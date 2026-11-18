@@ -74,6 +74,9 @@ export interface Lesson {
   deeper: string[];
 }
 
+/** hi = Hinglish, en = Indian English */
+export type AudioLang = "hi" | "en";
+
 export interface TopicDetail extends Omit<TopicSummary, "has_lesson" | "concept_count"> {
   summary: string;
   why: string;
@@ -84,7 +87,7 @@ export interface TopicDetail extends Omit<TopicSummary, "has_lesson" | "concept_
   interview: string;
   covers: string[];
   lesson: Lesson | null;
-  has_audio: boolean;
+  audio_langs: AudioLang[];
   updated_at: string | null;
 }
 

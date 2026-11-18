@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: human in the loop approval gates.
+
+Agent ज़्यादातर काम खुद कर सकता है. लेकिन कुछ पल इतने risky होते हैं कि वहाँ इंसान को हाँ या ना कहना चाहिए. उस रुकने की जगह को approval gate कहते हैं.
+
+Gate कैसे काम करता है, पाँच steps में. पहला, agent एक gated step पर पहुँचता है. जैसे, चार हज़ार रुपये का refund issue करो. दूसरा, system रुक जाता है और state save कर लेता है. अभी कुछ execute नहीं हुआ है. तीसरा, इंसान review करता है. उसे proposed action, agent का reasoning और evidence दिखते हैं. चौथा, इंसान decide करता है: approve करो, action edit करो, reject करो, या नए instructions दो. और पाँचवाँ, agent saved point से decision के साथ आगे बढ़ता है. LangGraph के interrupts इसी तरह run को pause करते हैं और जवाब आने तक state रखते हैं.
+
+अब gates कहाँ लगाएँ? पाँच बातें देखो. Impact: जहाँ पैसा, customers, legal या safety का असर हो. Reversibility: जो action वापस नहीं हो सकता, जैसे email भेजना या data delete करना. Confidence: जब agent unsure हो या case अजीब हो. Novelty: नया feature, जब तक evidence न हो कि वो काम करता है. और volume: कम volume में review सस्ता है, ज़्यादा volume में sampling चाहिए.
+
+एक छोटा example. Email का draft बनाना और email भेजना, दोनों में gate किस पर लगाओगे? भेजने पर, क्योंकि वो undo नहीं हो सकता.
+
+अब एक असली problem: approval fatigue. अगर लोग दिन में सैकड़ों routine actions approve करते हैं, तो वो पढ़ना बंद कर देते हैं और बस approve दबा देते हैं. Gates इतने कम हों कि सच में ध्यान मिले. Thresholds रखो, जैसे एक amount के नीचे auto approve. Sampling रखो, जैसे हर बीसवाँ case review. और साफ़ summary दिखाओ कि ठीक क्या होगा और क्यों. फिर override rate नापो, यानी इंसान कितनी बार agent का proposal बदलते हैं. अगर लगभग कभी नहीं, तो gate ढीला कर सकते हो. अगर अक्सर, तो agent अभी तैयार नहीं है.
+
+सबसे बड़ी misconception: human in the loop होने से system safe हो जाता है. सिर्फ़ तब, जब उस इंसान के पास time, context और सच में ना कहने का अधिकार हो. और ये मत सोचो कि approval steps बाद में जोड़ लेंगे. System को शुरू से ही pause और resume करने के लिए design करना पड़ता है.
+
+TPM के लिए: नए agent features में जितना सोचते हो उससे ज़्यादा gates से शुरू करो, और evidence बनने पर हटाओ. Controls ढीले करना आसान है, incident के बाद भरोसा वापस लाना मुश्किल. और पहले से तय करो कि तय समय में कोई approve न करे तो क्या हो: cancel, escalate या reminder. बिना जवाब के approvals काम अटकने की आम वजह हैं.
+
+याद रखो: risky पल पर रुको, state save करो, इंसान से पूछो, और फिर आगे बढ़ो. धन्यवाद!

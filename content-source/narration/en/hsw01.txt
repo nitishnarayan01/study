@@ -1,0 +1,20 @@
+Hello! Today's topic is how the web works: client, server, request and response.
+
+Let's start with the big picture. Every app you manage works in one basic way. On one side there is the client, which is the browser or the mobile app on someone's phone. It asks for something. On the other side is the server, a computer sitting in a data centre or in the cloud. It works out the answer and sends it back. That round trip is called a request and a response. It happens again and again, hundreds of times a day, every time a user opens a page.
+
+One important point. The client never touches the database directly. It only talks to the server. That is why teams are split into frontend and backend. And that is why so many incidents come down to one side waiting for the other.
+
+Now, what happens when you press Enter? There are six steps.
+
+First, the browser breaks the URL into its parts: the protocol, the domain, the path and the query.
+Second, DNS turns the domain name into an IP address, like looking up a name in a phone book to find a number.
+Third, the browser opens a secure connection to that address. This is called TLS, and it makes sure nobody in the middle can read the traffic.
+Fourth, the browser sends an HTTP request. It has a method, such as GET, then the path, some headers, and sometimes a body.
+Fifth, the server does the work. It checks who you are, reads the database, applies the business rules and builds a response.
+And sixth, the browser receives HTML, CSS, JavaScript and data, and draws the page.
+
+Here is an example. A user logs in. The browser sends a POST request over HTTPS to slash api slash login, with the email and password. The backend finds the user and checks the password hash. If it matches, it creates a token. The response comes back with status 200. If the password is wrong, it returns 401. After that, the browser sends the token with every request, so the server always knows who is asking.
+
+So next time someone says login is slow, you can ask: is DNS slow? Is the server slow at its work? Or is it the database? Those questions point a TPM to the right place.
+
+To recap: the client asks, the server answers, and the database sits behind the server. That simple mental model is enough to follow half of all engineering conversations. Thank you!

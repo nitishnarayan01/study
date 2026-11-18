@@ -1,0 +1,19 @@
+Hello! Today's topic is agent error recovery, retries and checkpoints.
+
+Agents fail in more ways than normal software. Tools time out, the model gives wrong arguments, a step produces a wrong result, or a run gets interrupted. So recovery needs to be designed. And each kind of failure needs a different response.
+
+Look at five kinds of failure. First, transient: for example a tool timeout, a rate limit or an overloaded model. Response: retry with backoff. Second, bad input from the model: for example a wrong date format or a missing field. Response: return a clear error so the agent corrects itself. Third, a wrong result: for example the agent fixed the wrong file. Response: detect it with checks or tests, and roll back. Fourth, an interrupted run: for example a server restart midway. Response: resume from the last checkpoint. And fifth, it cannot proceed: for example a missing permission or missing information. Response: stop safely and escalate to a human.
+
+Now, errors as feedback. A helpful error message is one of the best recovery tools. Invalid input gives the agent nothing. But order id must be eight digits, you sent seven lets it fix the call on the next step.
+
+Next, checkpoints and idempotency. If state is saved after each step, a crash at step seven resumes at step seven. But resuming is safe only if repeated actions do not double up. Idempotency makes an action safe to repeat. The usual way is to give each action a unique key, so the receiving system ignores duplicates. Payment providers use idempotency keys for exactly this reason.
+
+An example. The agent sent a refund, then crashed, and after resuming it sent the same refund again. Two refunds went out. With an idempotency key, the second one would have been ignored.
+
+Here is a recovery checklist. Timeouts on every tool and model call. Retries only for transient errors, with backoff and a cap. Clear, actionable error messages returned to the agent. Checkpoints after each significant step. Idempotency keys on every write action. And a final fallback: stop, explain, and hand over to a human.
+
+The top misconception is that retrying fixes most agent errors. It does not. Only transient ones. Logic errors need feedback or a human. It is also untrue that agents will notice their own mistakes. They will only if there are checks such as tests or validation. And checkpoints alone do not make resuming safe. They do so only together with idempotent actions.
+
+For a TPM: for every write action in an agent, ask, what happens if this step runs twice? If the answer is it happens twice, the design is not ready. And include failure injection in testing: deliberately time out a tool or return bad data, and check that the agent recovers sensibly.
+
+To recap: retry only temporary errors, pair checkpoints with idempotency, and keep a human as the last line of defence. Thank you!

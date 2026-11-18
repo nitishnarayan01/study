@@ -1,0 +1,15 @@
+Hello! Today's topic is API styles: REST, GraphQL, WebSockets and gRPC.
+
+REST is the default, but it is not the only API style. Each style fits a different need, and choosing well saves months of rework.
+
+Listen to the four styles. First, REST. Resources live at URLs, and you work on them with HTTP verbs. It is great for public and partner APIs and for most CRUD. The watch out is that one screen may need many calls. Second, GraphQL. There is one endpoint, and the client asks for exactly the fields it needs. It is good for complex UIs and for mobile on slow networks. But caching, security and cost controls become harder. Third, WebSockets. This is a connection that stays open and works in both directions. It is for chat, live dashboards and collaboration. Managing connections at scale is the challenge. And fourth, gRPC. It sends binary messages built from a strict contract, called protocol buffers. It is for fast calls between internal services. But it is not convenient for browsers, and it is harder to debug.
+
+Now four examples. For a public partner API, use REST, because everyone understands it and the tooling is available everywhere. For live chat, use WebSockets, because polling every second wastes resources and still feels laggy. For internal calls between forty microservices, use gRPC, for speed and strict contracts. And for a mobile app whose screens combine data from many sources, use GraphQL, so that one request returns exactly what the screen needs.
+
+Streaming in AI belongs here too. When an AI chat shows words appearing slowly, that is streaming, often done with Server Sent Events over HTTP. It improves perceived speed. Even if the full answer takes ten seconds, the user sees the first words in under a second.
+
+Now the misconceptions. First: GraphQL replaces REST. No. They live together, each for a different need. Second: any live feature needs WebSockets. No. For slowly changing data, polling every thirty seconds may be fine. Third: gRPC is only for big tech companies. No. It is common wherever microservices need fast internal calls.
+
+What should a TPM do? Debates about API style can eat weeks. So bring structure. List the consumers: public partners, internal services, mobile and browser. Look at the traffic pattern: request and response, or live updates. And look at the team's skills. Then write the decision and its trade offs in an architecture decision record, so the debate does not restart every quarter. If GraphQL is chosen, ask how query cost and abuse will be controlled. For real time features, like live order tracking or collaborative editing, ask about scale early: how many simultaneous connections, how often updates come, and what happens on reconnect. These decide infrastructure cost, and they are easy to underestimate.
+
+To recap: REST is the default, GraphQL is for flexible screens, WebSockets are for live features, and gRPC is for internal speed. And always write the decision down. Thank you!

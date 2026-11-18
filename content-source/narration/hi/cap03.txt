@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: Project three, Ollama के साथ पूरी तरह local AI app.
+
+सबसे पहले, ये क्या है. आप एक ऐसा AI app बनाते हो जो पूरी तरह आपके अपने computer पर चलता है. इसके लिए Ollama इस्तेमाल होता है, या LM Studio, और एक open weight model. कोई data आपकी machine से बाहर नहीं जाता. फिर आप उसकी quality, speed और cost की तुलना एक hosted model से करते हो, उन्हीं tasks पर. ये इसलिए मायने रखता है कि local models privacy, offline use और cost control के लिए काम आते हैं. और इसे चलाने से आपको वो असली trade offs समझ आते हैं, जिन पर आप security और finance teams से बात करोगे.
+
+क्या बनाना है? एक local tool, जैसे private document summariser या notes का question answerer, जो Ollama की local API को call करे. फिर वही tasks एक hosted model से चलाओ और compare करो.
+
+अब steps. पहला, Ollama install करो और एक छोटा model pull करो जो आपकी RAM में आ जाए. दूसरा, terminal में कुछ prompts से test करो. तीसरा, Claude Code से local API call करने वाला छोटा app बनवाओ. चौथा, अपने काम से दस tasks तैयार करो. Hosted comparison के लिए वो non confidential हों. पाँचवाँ, local और hosted दोनों चलाओ, quality को एक से पाँच तक score करो, और हर एक का समय नापो. और छठा, comparison और एक recommendation लिखो.
+
+एक example. Task: meeting notes का summary. Local quality तीन, hosted quality पाँच. Local में बारह seconds लगे, hosted में तीन seconds. Note: local model एक action item भूल गया. दूसरा task: ticket classify करना. Local चार, hosted पाँच. Local में दो seconds, hosted में एक second. Note: local पर भी काफ़ी अच्छा. तो ये comparison बताता है कि कहाँ local चल सकता है.
+
+Overall comparison ऐसा दिखेगा. Setup में local को करीब एक घंटा लगता है, model download के साथ. Hosted में बस कुछ मिनट, एक API key के साथ. Laptop पर speed local में धीमी होती है और hardware पर निर्भर करती है. Hosted आमतौर पर तेज़ होता है. Cost में local हर call पर free है, पर आपका hardware लगता है. Hosted में per token charge है. Privacy में local का data machine पर रहता है. Hosted में data provider को जाता है, उनकी terms के तहत. और quality को आप खुद score करो. Project का मक़सद evidence है, conclusion नहीं.
+
+Local model कब समझदारी है? जब data device या network से बाहर नहीं जाना चाहिए. जब offline हो या connectivity खराब हो. जब बहुत ज़्यादा volume के simple tasks हों, जहाँ per token cost जुड़ती जाती है. और जब बिना पैसे खर्च किए experiments और सीखना हो. जब सबसे strong reasoning या लंबा context चाहिए, तब कम suitable है.
+
+सबसे बड़ी गलतफ़हमी: local models free हैं. नहीं. Hardware, बिजली और maintenance में पैसे लगते हैं. ये भी गलत है कि local quality hosted के बराबर है. छोटे models कठिन tasks पर आमतौर पर पीछे रहते हैं. और local का मतलब अपने आप secure नहीं है. Device और app को फिर भी protect करना पड़ता है.
+
+Acceptance के लिए: network बंद करके भी app चले, कम से कम दस tasks पर comparison हो, hardware और model का size लिखा हो, और साफ़ recommendation हो कि local कहाँ फ़िट बैठता है. Tips: सबसे छोटा model लो जो काफ़ी अच्छा हो, क्योंकि बड़ा slow होता है. और write up में अपने laptop की specs लिखो, क्योंकि local speed hardware पर बहुत निर्भर करती है.
+
+याद रखो: इस project का असली output एक measured comparison है जो आप समझा सको, सिर्फ़ चलता हुआ app नहीं. धन्यवाद!

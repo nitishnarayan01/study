@@ -1,0 +1,17 @@
+Hello! Today's topic is screens, navigation and the app lifecycle.
+
+Many mobile bugs come from here, and they are cheap to test. So let's understand it.
+
+First, the building blocks of a screen. On Android, the classic way is an Activity, which hosts a screen, and a Fragment, which is a reusable part. The modern way is Jetpack Compose, with a single activity. On iOS, the classic way is the UIViewController, and the modern way is SwiftUI views.
+
+Now the lifecycle. An app moves through four states. Created, which means it is setting up. Foreground, which means it is visible and interactive. Background, which means it is not visible and may be paused. And killed, which means the process was ended by the user or the OS. Android's lifecycle guide explains that the system calls callbacks such as onCreate, onStart, onResume, onPause, onStop and onDestroy as an activity changes state. iOS has similar app and scene states.
+
+Navigation works like a stack. Moving to a new screen pushes it on the stack, and back pops it. But deep links and notifications can open a screen directly. Then the app must build a sensible back stack. Here is an example. A user opens an order from a notification. When they tap back, they should go to the orders list, not exit the app.
+
+Common lifecycle bugs are these. Form data lost after rotation or backgrounding. Duplicate API calls when a screen is recreated. A crash when returning to a screen whose data was cleared. And a video that keeps playing after the user leaves the screen.
+
+Now the common misconceptions. First, that apps run until the user closes them. They do not. The OS can kill backgrounded apps at any time. Second, that rotation bugs are rare. In fact they are among the most common Android issues, because by default an activity is destroyed and recreated on rotation. Third, that back always goes to the previous screen. For deep links, the back behaviour has to be designed.
+
+These bugs are common because developers often test only the happy path: the app is open, the screen is in front, and all is fine. But real users take calls in between, rotate the phone and switch apps all the time. Two tips for a TPM. Add lifecycle scenarios to the QA checklist for every new screen. And ask designers to write down the back behaviour for deep linked screens.
+
+To recap: an app can be killed at any time, rotation recreates the screen, and back must be designed. Thank you!

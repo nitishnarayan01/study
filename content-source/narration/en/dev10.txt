@@ -1,0 +1,15 @@
+Hello! Today's topic is Kubernetes at a high level.
+
+First, the big picture. Kubernetes is an open source platform that runs and manages containers across a cluster of machines. You simply say what you want, for example three copies of the backend. Then Kubernetes makes sure reality stays that way. It places containers, restarts failed ones, scales them and routes traffic.
+
+Now the vocabulary. A cluster is a group of machines managed together. A node is one machine in it. A pod is the smallest unit, where one or more containers run together. A deployment keeps a set number of identical pods running and handles updates. A service gives pods one stable address and shares the load. And an ingress brings outside traffic to the right service.
+
+The most important idea is desired state. Engineers write a YAML file saying what should run. Kubernetes keeps comparing it with reality. Say you asked for three backend pods, and one pod crashes. Kubernetes starts a new pod by itself, so there are three again. Nobody has to wake up at night to fix it. This is called self healing. The Kubernetes docs list service discovery, load balancing, self healing and automated rollouts among its main features.
+
+Now the question: does every product need Kubernetes? No. If you have many services, many teams and a need for portability, then often yes. If you have a single app or a small team, simpler options like a managed app platform or serverless are usually better. If compliance is heavy or you must run on your own premises, then also often yes, but with expertise. Kubernetes adds operational complexity. EKS from AWS, AKS from Azure and GKE from Google reduce that burden, but they do not remove it.
+
+The most common misunderstanding is that Kubernetes makes an app scalable automatically. It does not. The app must be designed to run as many copies. Another point: Kubernetes is not a container runtime. It orchestrates containers that a runtime runs. And even with managed Kubernetes, the team still owns configuration, upgrades and security.
+
+Why does this matter to a TPM? Many companies run production on Kubernetes. When someone proposes it, ask: who will run it, and what will it replace? Operational cost is the hidden line item that people often miss. Also learn to read a deployment's replica count and image tag. In an incident, those two things answer many questions.
+
+To recap: you state the desired state, and Kubernetes keeps reality matching it. But not every product needs it. Thank you!

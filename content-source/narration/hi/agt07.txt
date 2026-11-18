@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: agent error recovery, retries और checkpoints.
+
+Agents normal software से ज़्यादा तरीक़ों से fail होते हैं. Tools time out होते हैं, model गलत arguments देता है, कोई step गलत result बनाता है, run बीच में रुक जाता है. इसलिए recovery का design ज़रूरी है. और हर failure का जवाब अलग होता है.
+
+पाँच तरह के failures देखो. पहला, transient: जैसे tool timeout, rate limit या overloaded model. जवाब: backoff के साथ retry. दूसरा, model से गलत input: जैसे गलत date format या missing field. जवाब: साफ़ error लौटाओ ताकि agent खुद सुधार ले. तीसरा, wrong result: जैसे agent ने गलत file ठीक कर दी. जवाब: checks या tests से पकड़ो और rollback करो. चौथा, interrupted run: जैसे बीच में server restart. जवाब: आख़िरी checkpoint से resume करो. और पाँचवाँ, आगे नहीं बढ़ सकते: जैसे permission या information missing. जवाब: safely रुको और इंसान को escalate करो.
+
+अब errors को feedback की तरह इस्तेमाल करना. Helpful error message recovery का सबसे अच्छा tool है. Invalid input से agent को कुछ नहीं मिलता. लेकिन order id आठ digits का होना चाहिए, आपने सात भेजे से वो अगले step में call ठीक कर लेता है.
+
+अब checkpoints और idempotency. हर step के बाद state save हो तो सातवें step पर crash होने पर run सातवें से resume होता है. लेकिन resume तभी safe है जब दोहराए गए actions दोगुने न हो जाएँ. Idempotency से action को दोहराना safe बनता है. आम तरीक़ा: हर action को एक unique key देना, ताकि receiving system duplicates ignore कर दे. Payment providers इसी वजह से idempotency keys use करते हैं.
+
+एक example. Agent ने refund भेजा, फिर crash हुआ, और resume होकर उसने वही refund फिर भेज दिया. दो refunds चले गए. Idempotency key होती तो दूसरा ignore हो जाता.
+
+Recovery की checklist: हर tool और model call पर timeouts. Retries सिर्फ़ transient errors के लिए, backoff और cap के साथ. Agent को लौटाए गए साफ़ और actionable error messages. हर बड़े step के बाद checkpoints. हर write action पर idempotency keys. और आख़िरी fallback: रुको, समझाओ और इंसान को सौंपो.
+
+सबसे बड़ी misconception: retry से ज़्यादातर agent errors ठीक हो जाते हैं. नहीं. सिर्फ़ transient वाले. Logic errors के लिए feedback या इंसान चाहिए. और ये भी सच नहीं कि agents अपनी गलतियाँ खुद पहचान लेंगे. तभी, जब tests या validation जैसे checks हों. Checkpoints भी अकेले resume को safe नहीं बनाते, idempotent actions के साथ ही बनाते हैं.
+
+TPM के लिए: agent के हर write action पर पूछो, अगर ये step दो बार चल गया तो क्या होगा? अगर जवाब है दो बार हो जाएगा, तो design तैयार नहीं है. और testing में failure injection रखो: जान बूझकर tool को time out कराओ या खराब data दो, और देखो agent सही से संभलता है या नहीं.
+
+याद रखो: retry सिर्फ़ temporary errors के लिए, checkpoint के साथ idempotency, और आख़िरी बचाव इंसान. धन्यवाद!

@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: Project five, आपका अपना MCP server.
+
+सबसे पहले, ये क्या है. MCP यानी Model Context Protocol. आप एक MCP server बनाते हो, जो आपके अपने कुछ tools या data expose करता है, ताकि Claude उन्हें इस्तेमाल कर सके. जैसे local task list पढ़ना, अपने notes search करना, या एक छोटे SQLite database को query करना. इसे Claude Desktop या Claude Code से connect करके test करते हो. MCP, AI को tools और data से जोड़ने का standard तरीका है. Server बनाने से समझ आता है कि agents, tool design और उनसे उठने वाले security सवाल कैसे काम करते हैं.
+
+क्या बनाना है? एक छोटा MCP server, जो Claude Code से official MCP SDK के साथ scaffold हो. उसमें tools हों, जैसे list tasks, add task और search notes, किसी local folder या SQLite file पर.
+
+अब steps. पहला, अपना एक safe local data source चुनो. दूसरा, साफ़ names, descriptions और input schemas वाले tools design करो. तीसरा, Claude Code से MCP SDK के साथ server scaffold करवाओ. चौथा, उसे locally चलाओ और Claude Desktop या Claude Code से connect करो. पाँचवाँ, test करो: Claude से ऐसे काम माँगो जिनमें हर tool लगे, और calls और results देखो. छठा, input validation जोड़ो और जहाँ हो सके read only mode रखो. और सातवाँ, README और एक security note लिखो.
+
+Tool design की चार tips. Descriptions असल में prompts हैं: बताओ कि tool कब इस्तेमाल करना है और वो क्या लौटाता है. Results छोटे और काम के हों, बड़े dumps नहीं. एक सब कुछ करने वाले tool से बेहतर हैं specific tools. और destructive actions में confirmation माँगो, या उन्हें छोड़ ही दो.
+
+अब एक example: project tracker के लिए MCP server. पहला tool: list open risks. Input है project का नाम. वो risks लौटाता है, owner, impact और due date के साथ. Safety: read only. दूसरा tool: get milestones. Input project का नाम. वो milestones लौटाता है, dates और status के साथ. ये भी read only. तीसरा tool: add risk. Inputs: project, description, owner और impact. वो नए risk का ID लौटाता है. Safety: लिखने से पहले user से confirm कराओ. याद रखो, read only tools से शुरू करो. Write tools तभी जोड़ो जब साफ़ names, validation और user confirmation हो.
+
+Server को test कैसे करें? AI client से जोड़ने से पहले MCP Inspector से हर tool को सीधे call करके देखो. Bad inputs आज़माओ: अनजान project, खाली fields, बहुत लंबा text. फिर Claude से जोड़कर natural सवाल पूछो और देखो कि वो सही tool चुनता है या नहीं. Tool descriptions जाँचो, क्योंकि unclear descriptions model के गलत tool चुनने की सबसे आम वजह हैं. और हर call log करो, ताकि दिखे कि model ने असल में क्या किया.
+
+सबसे बड़ी गलतफ़हमी: MCP सिर्फ़ developers के लिए है. नहीं. इसे समझने से TPM integrations और security की planning कर पाते हैं. ये भी गलत है कि ज़्यादा tools से agent ज़्यादा smart बनता है. बहुत ज़्यादा tools model को confuse करते हैं. और local servers को security सोच नहीं चाहिए, ये भी गलत है. वो फिर भी आपकी files पढ़ या बदल सकते हैं.
+
+Acceptance के लिए: तीन working tools जिन्हें Claude ने successfully इस्तेमाल किया, input validation और साफ़ error messages, least privilege access documented, और setup steps वाला README और demo recording. Least privilege का मतलब है सिर्फ़ उतना access जितना सच में ज़रूरी हो. एक छोटा screen capture, जिसमें Claude आपका server इस्तेमाल कर रहा है, portfolio के लिए सबसे convincing चीज़ है.
+
+याद रखो: read only से शुरू करो, descriptions साफ़ लिखो, और security note ज़रूर लिखो. धन्यवाद!

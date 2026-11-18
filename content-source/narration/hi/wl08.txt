@@ -1,0 +1,20 @@
+नमस्ते! आज का topic है: environments, configuration और secrets.
+
+बहुत सी release problems environment के फ़र्क या missing configuration से आती हैं. और आप अक्सर coordinate करते हो कि कौन किस environment में कब test करेगा. इसलिए ये समझना काम आता है.
+
+पहले environment ladder देखो. एक change सीढ़ी चढ़ता है, और हर step पर check होता है.
+पहला, build वाला हिस्सा: Local यानी developer का laptop, और Dev यानी shared environment जिसमें latest merged code होता है.
+दूसरा, check वाला हिस्सा: QA, जहाँ testers features verify करते हैं. और Staging या UAT, जो production जैसा होता है और जहाँ business sign off देता है.
+तीसरा, live: Production, जहाँ असली users और असली data हैं.
+
+अब environments में क्या अलग होता है. Web address: staging में staging dot example dot com, और production में www dot example dot com. Database: staging में masked या fake data की copy, production में असली customer data. Payment gateway: staging में sandbox या test mode, production में live mode. Scale: staging में एक छोटा server, production में कई servers autoscaling के साथ. Secrets: staging में test keys, production में live keys, जो बहुत सख़्ती से restricted हैं. और monitoring: staging में basic, production में full alerts और on call.
+
+Configuration और secrets. हर जगह वही code चलता है, सिर्फ़ configuration बदलती है. ये twelve factor app guidelines का idea है. Configuration environment variables से आती है, जैसे DATABASE underscore URL. Secrets, यानी passwords, API keys और certificates, secrets manager में रहते हैं, जैसे AWS Secrets Manager, Azure Key Vault या CI CD tool का secret store. कभी code में नहीं. और production secrets का access सीमित और audited होता है.
+
+Feature flags. ये configuration में एक switch है, जो नई deployment के बिना feature on या off कर देता है. Team code flag off के साथ deploy करती है. फिर पहले internal users के लिए on करती है, फिर कुछ प्रतिशत customers के लिए, फिर सबके लिए. कुछ गलत हो तो सेकंडों में off. यानी flags deploy और release को अलग कर देते हैं.
+
+एक example लो. Staging के लिए shared calendar रखो कि कौन कब use कर रहा है, क्योंकि staging की खींचतान आम delay है. और हर release के notes में नए environment variables लिखो, ताकि DevOps deploy से पहले उन्हें set कर दे.
+
+टॉप गलतफ़हमियाँ. एक, staging बस छोटा production है. अगर data, configuration या scale में बहुत फ़र्क है, तो वो production की दिक्कतें नहीं पकड़ेगा. दो, feature flags सिर्फ़ experiments के लिए हैं. नहीं. वो risky launches के लिए safety switch भी हैं.
+
+याद रखो: environments एक जैसे रखो, secrets secrets manager में रखो, और feature flags से deploy और release अलग करो. धन्यवाद!

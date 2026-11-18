@@ -1,0 +1,17 @@
+Hello! Today's topic is caching strategies and invalidation.
+
+Here is the core idea. Caching keeps copies of data in a place where it is faster or closer to reach: in the browser, at a CDN, in an in memory store such as Redis or Memcached, or inside the app. Strategies differ in when data is loaded and how stale copies are removed. That removal is called invalidation. Caching is the cheapest big performance win, and also a common source of the bug: why do users see old data? A TPM should understand both sides.
+
+First, where caches sit. In the browser: static files and some API responses, such as images and CSS. At the CDN: static and some dynamic content near users, such as Cloudflare and CloudFront. In the application cache: computed results and sessions, such as Redis and Memcached. And in the database: query results and pages, in built in buffers.
+
+There are two main strategies. The first is cache aside, also called lazy: read the cache first, and on a miss, read the database and store the result. Only what is used gets cached. The first read is slow, and data can be stale. The second is write through: update the cache whenever the database is written. Data is fresher, but writes are slower and unused data also gets cached. AWS guidance calls lazy caching the most common form. It recommends combining it with write through for specific cases, and putting a time to live, or TTL, on entries.
+
+Now the ways of invalidation. TTL: entries expire after a set time. It is simple, and staleness is limited to the TTL. Explicit invalidation: delete or update the cache key when the data changes. Versioned keys: change the key when the content changes, which is common for static files. And CDN purge: clear the cached copies at the edge after a release.
+
+Here is our example: deciding the staleness tolerance with product. Each piece of data has its own tolerance. A product description can be an hour old. A price, maybe a minute. An account balance, not at all. If this is agreed up front, you avoid both slow pages and wrong data.
+
+The top misconception: caching is free speed. In truth, it adds staleness and invalidation complexity. Two more: do not cache everything, because sensitive or rapidly changing data may need no caching. And a cache is not a database. Caches can lose data, and the source of truth is somewhere else.
+
+For a TPM: add a staleness tolerance column to the data requirements, as it makes caching decisions fast. And after releases, check whether a CDN purge is part of the deploy steps.
+
+To recap: a cache hit is fast, and a miss goes to the source. TTL, explicit invalidation, versioned keys and CDN purge remove old data. And decide the staleness tolerance first. Thank you!

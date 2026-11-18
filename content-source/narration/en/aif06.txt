@@ -1,0 +1,16 @@
+Hello! Today's topic is the basics of prompting.
+With AI, you will write PRDs, user stories, analysis and code every day. And you will review the prompts your team puts into products. So this skill will be useful more than any other.
+A prompt is really a brief. It is a brief to a very capable colleague who knows nothing about you, your project or your audience. The quality of the output is mostly the quality of the brief. And the good news is that writing a clear brief is a PM skill you already have.
+Let's look at the six parts of a good prompt.
+First, role and goal. What you want, and why. For example: write a status update for the steering committee, so they can decide whether to approve extra budget.
+Second, context. The audience, the background and the constraints. Paste the important notes or data.
+Third, instructions. Clear requests, in order. Do not only say what not to do. Say what to do.
+Fourth, examples. One to five examples. This is the most reliable way to control format and tone.
+Fifth, output format. Length, structure, headings, a table or JSON.
+Sixth, criteria. How you will check it. For example: under two hundred words, risks first, simple language.
+Now a worked example, a weekly status report. A weak prompt: write a status update for my project. A strong prompt: I'm writing a weekly status update for executives who read it in two minutes. Use BLUF, that is, the overall status in the first line, green, amber or red, and why. Then three points: progress, risks with owners, and decisions needed. Use simple language, under one hundred and fifty words. Here are the notes.
+Then run it three times. Score each output against your criteria. Change the prompt, and keep the version that scores best. This is prompt engineering: give the brief, test, improve.
+Common mistakes and their fixes. The goal is vague? Give the purpose and the audience. No context? Paste the source material. Only do not rules? Say what you want. One huge request? Break it into steps. And the biggest mistake: judging by a single run. Test many runs against your criteria.
+A few misconceptions. Prompt engineering is not a game of magic words. It is a clear goal, context, examples and testing. A longer prompt is not always better. Clarity matters more than length, and extra details can distract. And a prompt that worked once is not finished. Test it on many inputs, and test again when the model changes.
+As a TPM, build your own prompt library: status, RAID log, PRD review, stakeholder email. For product prompts, ask for written success criteria and a test set before any tuning. And version prompts like code, because even a small change can alter behaviour.
+To recap: a prompt is a brief. Write it, test it, improve it. Thank you!

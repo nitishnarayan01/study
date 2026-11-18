@@ -1,0 +1,19 @@
+Hello! Today's topic is deep links and universal links.
+
+A deep link is a link that opens a specific screen inside an app directly. Marketing campaigns, notifications and emails all depend on it. And they break silently.
+
+First, the types of links. The first is the custom scheme. An example is a link with a myapp scheme that opens order one hundred and twenty three. It is simple, but it is not verified, and it fails if the app is not installed. The second is Android App Links. These are normal https links like shop dot com, verified through a file kept on the website. The third is iOS Universal Links. These are also https links, verified through an association file on the website. And the fourth is the deferred deep link: a link used before install, which opens the right screen after the app is installed. It needs a vendor or custom work.
+
+Android's docs explain that App Links verify links to your own website by building a trusted association between the app and the website, so verified links open the app directly, without a chooser.
+
+Why do links break? The verification file is missing, wrong, or not served over https. The signing certificate fingerprint changed, which is common after enabling Play App Signing. The in app browsers of some apps do not hand off to the app. The route for that URL pattern is not mapped in the app. And the back behaviour was not designed, so users get stuck.
+
+Here is an example. A campaign has the link shop dot com slash order slash one two three. The user taps it. If the verification file is right, the app opens that order directly. If the fingerprint changed, the same link opens in the browser instead. So re test links after you change app signing.
+
+What to write in the spec: the URL patterns and the target screens. What happens if the user is logged out. The fallback when the app is not installed. The analytics parameters. And the back navigation from the target screen.
+
+Common misconceptions. First, that deep links just work once added. Verification and routing often break silently. Second, that custom schemes are enough. They fail when the app is not installed, and they are not verified. Third, that one test on one phone is enough. Behaviour differs by browser, app and OS version.
+
+Tips for a TPM. Keep a deep link registry with owners, and test it before every campaign. And re test links after changing app signing or domains.
+
+To recap: verified links are normal URLs, they fall back to the web when the app is missing, and they need testing again and again. Thank you!

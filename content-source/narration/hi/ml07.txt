@@ -1,0 +1,20 @@
+नमस्ते! आज का topic है: Store listing और app review.
+
+Rejections launch को देर करवाते हैं. जो TPM listing और review की जानकारी जल्दी तैयार रखता है, वो release dates बचा लेता है.
+
+पहले देखते हैं कि आप submit क्या करते हो. App का name, subtitle और description: साफ़, सही, कोई भ्रामक दावा नहीं. Screenshots और preview video: required device sizes के लिए असली app screens. App icon: platform के rules के अनुसार. Category और age rating: rating questionnaire के जवाब ईमानदारी से दो. Privacy information: Apple के privacy labels, Google Play का Data safety form और privacy policy URL. Review notes और demo account: login details और instructions, ताकि reviewers app test कर सकें. और release notes: इस version में नया क्या है.
+
+अब common rejection reasons. Review के दौरान crashes या टूटे features. Reviewer login नहीं कर पाया, क्योंकि demo account नहीं था. Privacy details वैसे नहीं हैं जो app असल में collect करता है. बिना साफ़ मक़सद के permissions माँगना. अधूरी जानकारी, placeholder content या टूटे links. और digital purchases में platform का required payment system न इस्तेमाल करना, जहाँ rules लागू होते हैं.
+
+अब example: rejection आ गया तो क्या करें, पाँच steps में.
+पहला, ध्यान से पढ़ो और देखो कि कौन सी guideline cited है.
+दूसरा, fix करो या समझाओ. App बदलो, या अगर reviewer को गलतफ़हमी हुई तो clarification के साथ reply करो.
+तीसरा, resubmit करो, resolution centre से या console में reply देकर.
+चौथा, अगर आप असहमत हो तो platform के appeal process से appeal करो.
+और पाँचवाँ, सीखो: वो issue अपनी submission checklist में जोड़ दो.
+
+सबसे बड़ी गलतफ़हमियाँ. पहली: review बस formality है. नहीं. Rejections आम हैं और launch को देर कर सकते हैं. दूसरी: privacy labels एक बार भरकर छोड़ दो. नहीं. जब भी data collection बदले, उन्हें update करो.
+
+Real projects में listing और privacy content को development के साथ साथ तैयार करो, release day पर नहीं. और demo account को चालू रखो, क्योंकि reviewers हर update पर वापस आते हैं.
+
+याद रखो: listing जल्दी तैयार करो, demo account दो, privacy सही रखो, और rejection पर पहले guideline पढ़ो. धन्यवाद!

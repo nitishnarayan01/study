@@ -1,0 +1,14 @@
+नमस्ते! आज का topic है: Google AI Studio deep dive.
+Google AI Studio एक web workspace है, जहाँ आप Gemini models के साथ experiment करते हो. यहाँ पता चलता है कि model आपका task कर सकता है या नहीं. यहीं आप instructions और settings tune करते हो, और फिर नतीजा engineering को API key और code snippet के रूप में दे देते हो.
+इसके main controls देखो. Model: कौन सा Gemini model जवाब देगा. Tip: पहले fast और सस्ता model try करो, quality माँगे तभी ऊपर जाओ. System instructions: हर जवाब के लिए standing rules, यानी role, task, format, और जब पक्का न पता हो तब क्या करना है. Temperature: output की randomness. Classification और extraction के लिए low, ideas के लिए थोड़ा high. Files and media: PDFs, images, audio, video जोड़ो, और toy inputs की जगह असली, anonymised inputs से test करो. Structured output: JSON का shape force करो, ताकि नतीजे score करना और software में डालना आसान हो. और Get code: prompt और settings को code में export करता है. इसे अपने test results के साथ engineering को दो.
+अब एक feasibility test का example. छह steps.
+पहला, एक असली task चुनो: support tickets को product area के हिसाब से classify करना.
+दूसरा, बीस असली examples इकट्ठे करो. Personal data हटाओ, और हर एक का सही जवाब लिख लो.
+तीसरा, instruction लिखो. हर category की एक line की definition दो, और unknown को भी allowed answer रखो.
+चौथा, चलाओ और score करो. सही जवाब गिनो, और गलत वालों में pattern ढूँढो.
+पाँचवाँ, adjust करो और दोबारा चलाओ. उलझी हुई categories साफ़ करो, दो examples जोड़ो, और temperature घटाओ.
+और छठा, फ़ैसला लो. Accuracy, cost per call और failure types लिख लो. यही आपका pilot decision है.
+अब सबसे बड़ी गलती: एक शानदार demo देखकर मान लेना कि feature काम करता है. कुछ चुने हुए examples बहुत कम साबित करते हैं. बीस या उससे ज़्यादा असली cases पर test करो. और दो और गलतफ़हमियाँ: AI Studio production platform नहीं है, ये prototyping के लिए है. Production में companies Gemini API इस्तेमाल करती हैं, proper key management के साथ, या enterprise controls के लिए Google Cloud का Vertex AI. और सबसे powerful model हमेशा best नहीं होता. छोटे models अक्सर काफ़ी अच्छे, तेज़ और बहुत सस्ते होते हैं.
+एक चेतावनी: free tier का usage Google के products बेहतर करने में इस्तेमाल हो सकता है. इसलिए असली customer data डालने से पहले अपनी company की data policy देखो.
+TPM के लिए क्यों ज़रूरी? AI feature की बहस में राय नहीं, evidence लाओ. AI Studio में चलाया हुआ scored test set, यानी accuracy, typical errors और cost per call, ज़्यादातर बहसें खत्म कर देता है. और exact prompt, model और settings नतीजों के साथ save करो. इनमें से कुछ भी बदले तो नतीजे बदलते हैं, और engineering को reproduce करने के लिए ये चाहिए.
+तो recap: AI Studio में बीस असली cases पर scored test चलाओ, evidence के साथ फ़ैसला लो, और settings save करके engineering को दो.

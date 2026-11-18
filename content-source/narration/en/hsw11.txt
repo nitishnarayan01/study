@@ -1,0 +1,17 @@
+Hello! Today's topic is webhooks, events and idempotency.
+
+With a normal API, your system asks another system whether anything new has happened. With a webhook, the other system tells you itself, the moment something happens. It sends an HTTP request to a URL that you gave it. Payment providers, CRMs, GitHub and form tools all do this. The difference is like checking your mailbox every ten minutes, versus knowing when the doorbell rings.
+
+A webhook has five steps. First, register: you give the provider a URL and choose the events. Then the event: something happens, like a payment succeeding, and the provider sends a POST with a JSON payload. Next, verify: your system checks the signature, to confirm the message is genuine. Then acknowledge: you quickly reply with 200, and the heavy work goes to a queue. And finally, retry: if you do not reply, the provider sends it again. That means you may receive the same event more than once.
+
+Now the most important idea: idempotency. Because of retries, the same payment succeeded message can arrive twice. If your system ships the order twice, or credits the account twice, that is a real loss. An idempotent handler means that the result is the same whether a message is processed once or five times. The usual method is to store the ID of every event, and skip the ones you have already seen. In HTTP, GET, PUT and DELETE are idempotent by design, but POST is not. That is why payment APIs give idempotency keys, so that a retried POST does not charge twice.
+
+Here is an example. A customer makes a payment. The provider's webhook arrives. Your endpoint verifies the signature, records the event ID, sends 200 immediately, and puts the order work on a queue. If the same webhook arrives again, you see the ID and skip it. The customer is charged once, and the order goes out once.
+
+Now, what can go wrong? Double processing, when there are retries but no idempotency. The fix is to store and check event IDs. Missed events, when the endpoint is down and the retries run out. The fix is monitoring and a reconciliation job. Fake events, when there is no signature check. The fix is to verify signatures and use only HTTPS. And timeouts, when you do heavy work before replying. The fix is to reply fast and queue the work.
+
+Now the misconceptions. First: webhooks are delivered exactly once. No. Most providers deliver at least once, so duplicates happen. Second: webhooks arrive in order. Order is not guaranteed, so handle events that arrive out of order. Third: nobody can call my webhook URL. Without a signature check, anyone who finds the URL can call it.
+
+What should a TPM do? For any payment or financial integration, ask: what happens if this event arrives twice? Ask for reconciliation from day one. That is a job that runs every night and compares the provider's records with yours. Webhook problems show up as data mismatches, like an order shown as unpaid while the provider shows paid. Reconciliation turns silent data drift into a visible queue that can be fixed. Put webhook monitoring and alerting in the definition of done. And if you build webhooks yourself in Zapier or n8n, do three tests: send the same event twice, keep your endpoint down, and send payloads in reverse order.
+
+To recap: a webhook is a doorbell. Retries will happen, so keep every handler idempotent. Thank you!

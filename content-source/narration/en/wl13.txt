@@ -1,0 +1,21 @@
+Hello! Today's topic is security basics before going live.
+
+Let's start with this. Security issues found after launch are costly and public. So a TPM makes sure security checks are planned, and not skipped under deadline pressure.
+
+First, the top risks in plain words, from the OWASP Top 10.
+Broken access control: users can see or change things they should not. The defence is a permission check on every backend request.
+Injection: bad input is run as code or as a database query. The defence is to validate input and use parameterised queries.
+Security misconfiguration: default passwords, open storage, debug mode left on. The defence is hardened configuration and reviews.
+Vulnerable dependencies: old libraries with known holes. The defence is dependency scanning and updates.
+Authentication failures: weak passwords, no lockout, stolen sessions. The defence is MFA, rate limiting and secure cookies.
+Exposed secrets: keys sitting in code or logs. The defence is a secrets manager and secret scanning.
+
+Now the pre launch checklist. HTTPS everywhere, with a valid certificate. Security headers set, for example Content Security Policy and HSTS. CORS should allow only your own domains. Run automated scans: SAST, which scans the code, a dependency scan, and DAST, which tests the running app. A penetration test for high risk products. Rate limiting and a WAF on login and public APIs. Backups automated, and a restore tested. Logs should not contain passwords or personal data. And a privacy policy and cookie consent where required.
+
+Now an example on backups and disaster recovery. A backup only counts if you can restore it. Teams agree two numbers. RPO: how much data you can afford to lose, for example fifteen minutes. And RTO: how long you can be down, for example one hour. These two numbers decide how often you back up and how recovery is designed.
+
+Now the biggest misconceptions. First: HTTPS means the site is secure. It does not. HTTPS only protects traffic on the way, and the app can still have many other weaknesses. Second: we have backups, so we are safe. Backups that were never tested often fail when they are needed.
+
+Two practical points for a TPM. Book security reviews early in the plan, because they often have queues. And treat a high severity finding as a launch blocker, unless the risk owner accepts it formally in writing.
+
+To recap: know the top risks, run the checklist, test your restore, and do not launch with a high severity issue unless it is accepted in writing. Thank you!

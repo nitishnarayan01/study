@@ -1,0 +1,20 @@
+नमस्ते! आज का topic है: App बनाना, यानी screens, APIs, data और device features.
+
+एक mobile app कई हिस्सों से बनता है. इन्हें जानना TPM के लिए ज़रूरी है, ताकि आप समझ सको कि team किस पर काम कर रही है.
+
+पहले parts. UI और navigation: screens और उनके बीच जाना, जैसे SwiftUI, Jetpack Compose या Flutter widgets. State: app को याद रखना कि screen पर क्या है और user ने क्या किया, जैसे ViewModel, Bloc या Redux. Networking: backend APIs को call करना, जैसे URLSession, Retrofit या Dio. Local storage: phone पर data save करना, जैसे SQLite, Room, Core Data और secure keychain या keystore. Device features: camera, GPS, biometrics और contacts. Notifications: app बंद हो तब भी message, APNs यानी Apple और FCM यानी Firebase Cloud Messaging से. Deep links: link से किसी specific screen को खोलना, iOS में Universal Links और Android में App Links. और SDKs: दूसरों के बने ready made features, जैसे analytics, crash reporting, payments और maps.
+
+अब एक example: push notification phone तक कैसे पहुँचता है. पाँच steps हैं.
+पहला, register. App permission माँगता है और एक device token पाता है.
+दूसरा, store. App वो token आपके backend को भेजता है.
+तीसरा, trigger. कोई event होता है, जैसे order shipped.
+चौथा, send. Backend token के साथ APNs या FCM को message भेजता है.
+और पाँचवाँ, deliver. Apple या Google उसे device तक पहुँचाता है.
+
+अब mobile की अपनी challenges. Network भरोसे लायक नहीं होता, इसलिए timeouts और offline mode संभालो. Battery और memory की limits हैं, इसलिए भारी background काम से बचो. Permissions deny हो सकती हैं, तब भी app चलना चाहिए. App lifecycle: OS कभी भी app को pause या बंद कर सकता है. और iOS और Android के behaviour और design guidelines अलग हैं.
+
+सबसे बड़ी गलतफ़हमियाँ. पहली: cross platform का मतलब है कि platform specific काम नहीं. गलत. Notifications, permissions, signing और store का काम हर platform पर अलग रहता है. दूसरी: push notifications हमेशा पहुँचते हैं. नहीं. Delivery guaranteed नहीं है, इसलिए critical information के लिए उन पर निर्भर मत रहो.
+
+Real projects में दो बातें. Permission तब माँगो जब उसकी ज़रूरत हो, साफ़ कारण के साथ, तब accept होने की दर ज़्यादा होती है. और iOS और Android के designs अलग अलग check करो, एक platform के patterns दूसरे पर कॉपी करने से users को अजीब लगता है.
+
+याद रखो: app के आठ नौ parts होते हैं, push notification पाँच steps में पहुँचता है, और mobile में network, battery और permissions की अपनी मुश्किलें हैं. धन्यवाद!

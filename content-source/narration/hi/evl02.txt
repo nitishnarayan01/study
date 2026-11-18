@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: golden datasets और ground truth.
+
+Golden dataset test inputs का एक curated set है, जिसके सही जवाब पता होते हैं, यानी ground truth, या जिसके साथ साफ़ grading notes होते हैं. इससे AI system को हर बार एक ही तरीके से evaluate किया जाता है. ये हर eval की नींव है. अगर ये छोटा है, असली usage को represent नहीं करता, या गलत है, तो इस पर बना हर score गुमराह करेगा. और इसे बनाना एक practical काम है जिसे TPM domain experts के साथ lead कर सकता है.
+
+पहले ये देखो कि set में क्या जाता है. Common cases, जो रोज़ के usage को दिखाएँ, और ये set का बड़ा हिस्सा हों. Edge cases: अजीब पर जायज़ inputs, एक अच्छा खासा minority. Hard cases: ambiguous, multi part या tricky. Out of scope: वो चीज़ें जिन्हें system को मना करना या redirect करना चाहिए. और adversarial: rules तोड़ने या instructions inject करने की कोशिशें, थोड़ी सी.
+
+अब इसे step by step कैसे बनाएँ. First, असली examples इकट्ठा करो, logs, tickets, emails या user research से, और personal data हटा दो. Then, जो scenarios छूट गए हैं उनके examples लिखो या generate करो. After that, labelling guidelines लिखो: सही क्या माना जाएगा, examples के साथ. फिर domain experts से label कराओ, और एक sample पर दो लोगों से, ताकि agreement check हो. Metadata जोड़ो: category, difficulty और source, ताकि results को slice कर सको. और आख़िर में इसे version करो, ताकि scores समय के साथ comparable रहें.
+
+Ground truth हमेशा एक जवाब नहीं होता. Classification या extraction में आम तौर पर एक ही सही जवाब होता है. पर summaries या advice जैसे open ended tasks में ground truth होता है must include facts का set, must avoid errors, या एक reference answer और rubric. Labelling guideline उतनी ही ज़रूरी है जितने labels खुद.
+
+एक example: दो labellers अक्सर असहमत होते हैं. पहले क्या ठीक करोगे? Labelling guidelines. Labels की जगह guidelines पर ध्यान दो.
+
+Set को honest रखने के लिए चार आदतें. एक held out set रखो जिस पर आप prompts tune नहीं करते, ताकि overfitting पकड़ में आए. असली नए examples से set को refresh करते रहो. हर production bug को एक नया test case बनाओ. और set को आसान cases से भरने मत दो, वो scores को फुला देते हैं.
+
+सबसे common गलतियाँ. ज़्यादा data हमेशा बेहतर: नहीं, representative और अच्छी तरह labelled data एक बड़े लापरवाह set से बेहतर है. Synthetic data असली examples की जगह ले सकता है: नहीं, वो gaps भरता है पर असली users की quirks छोड़ देता है. और set एक बार बनकर पूरा हो गया: नहीं, usage बदलता है, तो set को भी बदलना होगा.
+
+TPM के लिए: project में जल्दी domain experts के साथ दो घंटे का labelling session चलाओ. उससे सही क्या है पर असहमतियाँ पहले ही सामने आ जाती हैं, वरना वो launch के बाद दिखतीं. और golden dataset को product artefact की तरह track करो: owner, version और change log. अलग versions के scores comparable नहीं होते.
+
+याद रखो: असली cases से बनाओ, labelling guidelines साफ़ रखो, held out set बचाकर रखो, और हर production bug को test बनाओ. धन्यवाद!

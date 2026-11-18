@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: Executive updates और BLUF.
+
+Executives skim करते हैं, पूरा नहीं पढ़ते. जिन updates में सबसे ज़रूरी बात सबसे पहले होती है, वही पढ़े जाते हैं, उन पर action होता है, और उन पर भरोसा बनता है.
+
+BLUF का मतलब है: Bottom line up front. यानी पहली line में नतीजा. Harvard Business Review में Kabir Sehgal बताते हैं कि military professionals अपनी emails एक छोटे BLUF से खोलते हैं, जो मक़सद और ज़रूरी action बता देता है. Structure ये है. पहला, bottom line: जैसे, पंद्रह मार्च के launch के लिए on track हैं, और extra eval budget की approval शुक्रवार तक चाहिए. दूसरा, पिछले update के बाद key changes. तीसरा, risks और आप क्या कर रहे हो. चौथा, जिन्हें चाहिए उनके लिए details या links.
+
+Status का मतलब भी साफ़ होना चाहिए. Green यानी on track, किसी मदद की ज़रूरत नहीं. Amber यानी at risk, plan है, और शायद मदद चाहिए. Red यानी बिना decision या resources के date miss होगी. और status क्यों बदला, ये हमेशा बताओ. लंबे समय तक green रहकर अचानक red हो जाना भरोसा तोड़ देता है.
+
+अब एक worked example: status update को rewrite करना. पहले का version ऐसा था: इस हफ़्ते team ने payment integration पर काम किया, vendor के साथ API changes पर कई discussions हुईं, और test environment में कुछ issues आए, जिनकी वजह से... और ये लंबा चलता रहता है. BLUF के बाद ये बनता है: Bottom line: payments launch तीन मार्च से सत्रह मार्च पर गया है. कारण: vendor ने पिछले हफ़्ते अपनी API बदली. माँग: नई date बचाने के लिए दो extra contractor weeks approve करें, cost appendix में है. बाकी सब on track है. तीन वाक्यों में decision लेने वाले को नतीजा, कारण और माँग मिल गई. Details नीचे या attachment में जाती हैं.
+
+Concise बोलने के लिए चार बातें. जवाब पहले दो, फिर एक कारण. फिर रुको और सवाल आमंत्रित करो. Adjectives की जगह numbers इस्तेमाल करो. और meeting से पहले अपना पहला वाक्य तैयार रखो.
+
+एक one page executive update का template भी रख लो. Headline: overall status और सबसे ज़रूरी बदलाव, एक वाक्य में. Status: green, amber या red, एक line में कारण के साथ. Progress: तीन bullets, activities नहीं बल्कि outcomes में. Risks: ऊपर के दो, हर एक का impact, likelihood और owner. Decisions या मदद: specific, deadline के साथ. और Next milestones: अगली दो या तीन dates.
+
+सबसे आम गलतियाँ. ज़्यादा detail देने से लगता है कि ज़्यादा काम दिखा, पर असल में वो message छुपा देती है. Green हमेशा अच्छी ख़बर नहीं होता, पुराना green risk छुपाता है. और BLUF रुखा नहीं है, ये व्यस्त पाठकों की इज़्ज़त है.
+
+TPM के लिए tip: भेजने से पहले Claude से कहो कि इसे एक सौ बीस शब्दों से कम में BLUF में rewrite करे. हर हफ़्ते वही template रखो, ताकि leaders को पता रहे कि कहाँ देखना है. और भेजने से पहले अपना पहला paragraph हटाकर देखो, अक्सर update और बेहतर पढ़ता है.
+
+याद रखो: नतीजा पहले, कारण फिर, और माँग साफ़. धन्यवाद!

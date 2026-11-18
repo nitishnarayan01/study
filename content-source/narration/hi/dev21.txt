@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Disaster recovery और backups.
+
+सबसे पहले core idea. Disaster recovery, यानी DR, वो plan है जिससे बड़े event के बाद service वापस आती है. Event जैसे region outage, data corruption या ransomware. Leaders अक्सर पूछते हैं: अगर data centre बंद हो गया तो क्या होगा? TPM के पास इसका clear जवाब होना चाहिए: RTO और RPO की commitments, cost, और tested evidence.
+
+DR दो numbers से define होता है. RTO का सवाल है: हम कितनी देर down रह सकते हैं? Example: service 4 hours में वापस आनी चाहिए. RPO का सवाल है: हम कितना data खो सकते हैं? Example: 15 minutes से ज़्यादा की transactions नहीं. AWS की guidance कहती है कि RTO और RPO जितने कम होंगे, downtime और data loss उतना कम होगा, लेकिन resources और complexity में cost ज़्यादा लगेगी. इसलिए targets business value के हिसाब से रखो.
+
+अब चार strategies, सस्ती से महँगी की तरफ. पहली, backup and restore: backups से नए infrastructure में restore करो. Recovery में hours लगते हैं और cost सबसे कम. दूसरी, pilot light: core data replicate होता है और minimal infrastructure तैयार रहता है. Recovery tens of minutes और cost कम. तीसरी, warm standby: एक छोटी copy हमेशा चलती रहती है. Recovery minutes में और cost medium. चौथी, multi site active active: कई regions में full copies traffic serve करती हैं. Recovery near zero और cost सबसे ज़्यादा.
+
+अब backups कैसे काम के बनें. पहला, three, two, one rule: तीन copies, दो तरह के media, और एक off site. दूसरा, कुछ backups immutable रखो, ताकि ransomware उन्हें encrypt न कर सके. तीसरा, restore regularly test करो. Untested backup एक उम्मीद है, plan नहीं. और चौथा, infrastructure as code इस्तेमाल करो ताकि environments जल्दी दोबारा बन सकें.
+
+अब हमारा example: DR drill. पहले एक scenario चुनो, जैसे primary database खो गया. फिर runbook को exactly follow करो. हर step का time RTO के against नापो. Data loss को RPO के against नापो. और आख़िर में runbook के gaps ठीक करके drill दोबारा करो.
+
+सबसे बड़ी misconception: replication को backup समझना. Replication गलतियाँ और deletions भी तुरंत copy कर देता है. दो और: cloud provider DR नहीं सँभालता, आपको अपना recovery खुद design और test करना होता है. और सिर्फ़ backups काफ़ी नहीं हैं, recovery के लिए infrastructure, runbooks और practice भी चाहिए.
+
+TPM के लिए practical बात: RTO और RPO business owner से sign off करवाओ. Downtime की cost का अंदाज़ा engineering को नहीं लगाना चाहिए. और quarterly reviews में last successful restore test की date report करो.
+
+तो याद रखो: RTO यानी कितनी देर down, RPO यानी कितना data loss. Strategy cost के साथ बढ़ती है. और tested restore ही असली सबूत है. धन्यवाद!

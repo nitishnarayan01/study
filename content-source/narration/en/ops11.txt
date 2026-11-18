@@ -1,0 +1,17 @@
+Hello! Today's topic is AI risk, data privacy and governance.
+
+AI governance is the set of policies, roles and processes an organisation uses to decide which AI uses are acceptable, to assess their risks and to approve them. A TPM should know this, because a good governance process places review in the right spots, and keeps the rest of the work fast.
+
+First, understand the NIST AI RMF as a table. It has four functions. Govern: who decides, and how? For example, AI policy, roles and a review board. Map: what is this system and what is its context? For example, the use case, users, data and possible harms. Measure: how big are the risks? For example, evals, bias tests and red teaming. And Manage: what do we do about them? For example, controls, monitoring and incident response. NIST describes it as voluntary, meant to help organisations build trustworthiness into the design, development, use and evaluation of AI systems. It also publishes a Generative AI Profile.
+
+Now the common AI risk categories. Reliability: wrong or made up answers. Fairness: worse outcomes for some groups. Privacy: misuse or leakage of personal data. Security: injection, data poisoning and misuse of tools. Transparency: users not knowing that AI is involved, or why it decided. And accountability: no clear owner when things go wrong.
+
+Now a practical governance process, in five steps. Intake: every AI use case is registered with its purpose, data and owner. Tiering: low, medium or high risk, based on impact on people and data sensitivity. Review: higher tiers need security, legal and ethics sign off. Controls: required evals, guardrails, human oversight and logging for each tier. And monitoring: periodic review, incident reporting and re assessment after big changes.
+
+Keep it proportionate. A grammar helper for internal emails and an AI that screens job applicants need very different scrutiny. Tiering keeps low risk work fast and focuses effort where harm is possible.
+
+Practical points for a TPM: start with a use case register. Most organisations do not know how many AI uses they have. And turn review outcomes into tracked controls with owners, so approvals do not become just paperwork.
+
+Now the misconceptions. One, that governance means saying no. Good governance speeds up approvals for low risk uses. Two, that one review at launch is enough. Models, data and usage change, so re assess periodically. Three, that governance is for legal. It needs product, engineering, security and legal together.
+
+To recap: Govern, Map, Measure, Manage. Build a use case register, tier by risk, and keep review proportionate. Thank you!

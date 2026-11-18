@@ -1,0 +1,15 @@
+Hello! Today's topic is no code automation: Zapier, Make and n8n.
+
+These tools connect apps with visual workflows. Something happens, like a new form response, a new email or a schedule. That is called a trigger. After that, actions run: create a ticket, call an AI model, post to Slack. This is a big deal for a PM, because you can automate real work this week, without engineering time. It is also a quick way to prototype before engineering builds it properly.
+
+Let's compare the three tools. The unit of automation: a Zap in Zapier, a scenario in Make, and a workflow in n8n. Zapier is the simplest step by step builder. Its strength is a huge app catalogue and an easy start. Make is a visual canvas with rich logic, and it handles complex data at good value. n8n has visual nodes, and code when you need it, and it runs in the cloud or self hosted. Control and being developer friendly are its strengths. All three now have AI features and ways to build agents. Choose by your organisation's approved tools, data rules and complexity.
+
+Now the anatomy of an automation. First, the trigger: something happens, like a new row, an email, a webhook or a schedule. Then, get data: fetch any extra details the later steps need. After that, transform: map fields, filter or format, or ask an AI model to summarise or classify. Act: create the ticket, send the message, update the record. And finally, handle errors: notify someone or retry if a step fails.
+
+Take meeting notes as an example. The transcript goes in, and the summary and action items come out in your team channel. Similarly, a weekly status form, summarised by AI, posted to stakeholders. Or reminders about overdue risks sent to owners every Monday.
+
+The top misconception is that no code means no maintenance. It does not. APIs change, credentials expire, and automations need owners. Every run costs tasks or operations, and AI steps add model costs on top. Set up error notifications to catch silent failures. If personal data flows through a third party tool, it needs approval. And for shared automations, use a service account, not your personal one.
+
+My advice for a TPM: automate your own reporting first. The risk is low, it saves time at once, and it gives you a story for stakeholders and interviews. Once you have more than a handful of automations, keep an automation register: name, owner, trigger, apps, data and cost. An automation with no owner breaks silently.
+
+To recap: start with a trigger, let actions do the work, watch for errors, and give every automation an owner. Thank you!

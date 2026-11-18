@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: agent framework landscape.
+
+Agent frameworks ऐसी libraries हैं जो loop, tool handling, memory, multi agent patterns और tracing पहले से देती हैं, ताकि teams सब कुछ scratch से न बनाएँ. Framework का चुनाव hiring, lock in, debugging और teams की shipping speed पर असर डालता है. TPM को सब X use करते हैं मान लेने की जगह सही सवाल पूछने आने चाहिए.
+
+मुख्य options ये हैं. LangChain और LangGraph: LangChain components और integrations देता है, और LangGraph stateful graph orchestration. Ecosystem बड़ा है, Python और JavaScript दोनों में. CrewAI: controlled flows के अंदर role based agents की crews. Multi agent prototypes में popular है. OpenAI Agents SDK: agents, handoffs, guardrails, sessions और tracing. ये OpenAI first है और इसने Swarm की जगह ली. Claude Agent SDK: वही agent loop और tools जो Claude Code को चलाते हैं, Python और TypeScript में. Vercel AI SDK: कई providers के लिए AI apps और agents का TypeScript toolkit, web front ends के लिए मज़बूत. Microsoft Agent Framework: AutoGen के agent patterns और Semantic Kernel के enterprise features का मेल. Semantic Kernel और AutoGen अब maintenance mode में हैं, यानी fixes मिलते हैं पर नए features नहीं. और LlamaIndex: data और RAG पर केंद्रित agents और workflows, जो अगले lesson में है.
+
+क्या framework चाहिए भी? Anthropic की guidance कहती है कि direct API calls से शुरू करो, क्योंकि कई patterns में बस कुछ lines का code लगता है. और अगर framework अपनाओ, तो उसका underlying code समझ लो. Frameworks retries, tracing और state जैसी plumbing में time बचाते हैं. पर वो abstraction जोड़ते हैं जो prompts छिपा सकता है और debugging मुश्किल कर सकता है.
+
+चुनते समय ये सवाल पूछो. Team पहले से कौन सी languages use करती है? क्या ये हमारे models support करता है, या हमें एक provider से बाँध देता है? State, human approval और tracing कैसे संभालता है? कितना mature है: release stability, documentation, support और community? कितनी hidden prompting जोड़ता है? और अगर ये छोड़ दिया जाए या दिशा बदले, तो हमारा exit plan क्या है?
+
+एक practical example. आप दो top candidates चुनो, और दोनों से वही छोटा task two days के spike में बनवाओ. Features की list से ज़्यादा debugging का अनुभव मायने रखता है.
+
+सबसे बड़ी misconception: सबसे popular framework सबसे safe है. नहीं. Team, models और ज़रूरतों से fit ज़्यादा मायने रखता है. Frameworks agents को reliable भी नहीं बनाते. Reliability design, tools और evaluation से आती है. और बाद में framework बदलना आसान नहीं है, क्योंकि state, tracing और prompts गहराई तक बँध जाते हैं.
+
+TPM के लिए: framework का चुनाव एक decision record में review date के साथ लिखो, क्योंकि ये क्षेत्र हर कुछ महीनों में बदलता है.
+
+याद रखो: framework चुनने से पहले पूछो कि क्या ज़रूरत है, फिर दो candidates को एक ही task पर परखो. धन्यवाद!

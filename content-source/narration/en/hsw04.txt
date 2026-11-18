@@ -1,0 +1,15 @@
+Hello! Today's topic is rendering strategies: SPA, MPA, CSR, SSR, SSG and ISR.
+
+Rendering means producing the HTML that the user sees. It can happen in three places. In the user's browser, on a server for every visit, or once in advance. Each choice is a trade between speed, freshness, SEO and cost.
+
+Listen to six terms. First, MPA, a multi page app. Every click loads a full new page from the server. It is simple and good for SEO, but it feels a little slower. Second, SPA with CSR, which is client side rendering. The server sends an almost empty page plus JavaScript, and the browser builds everything. After loading it feels like an app. But the first load is slower, and search engines may see less. Third, SSR, server side rendering. The server builds the full HTML on every request. The first view is fast and SEO is good, but the server has more work. Fourth, SSG, static site generation. Pages are built once, at deploy time, and served as files from a CDN. It is the fastest and cheapest, but the content is only as fresh as the last build. Fifth, ISR, incremental static regeneration. These are static pages that rebuild themselves in the background every few minutes. A middle path. And sixth, hydration. After the server's HTML arrives, JavaScript wakes it up and makes it interactive.
+
+Now an example: an online store. For the home and marketing pages, use SSG. They change rarely, and they must be fast and indexable. For the product page, use ISR or SSR, because it needs SEO, and price and stock change. For the cart and checkout, use CSR, because they are personal, interactive and not indexed. For the account dashboard, use CSR or SSR. If first load speed matters, choose SSR. And with frameworks like Next.js, you can choose a different strategy for every page.
+
+Trade offs in short. CSR gives rich interactivity and cheap servers, but a slower first load and weaker SEO. SSR gives a fast first view and good SEO, but costs more in servers and complexity. SSG gives speed and low cost, but content stays stale until the next build.
+
+Now the misconceptions. First: SPAs are always faster. No. They feel fast after loading, but the first load is often slower. Second: SSR is better for SEO, so use it everywhere. No. It adds server cost, and static pages are better for content that rarely changes. Third: you must pick one strategy for the whole app. That is not true.
+
+Why does this matter to a TPM? When marketing complains about SEO, or product complains about load time, bring data. Google Search Console shows indexing problems, and Lighthouse shows load metrics. Then the discussion is about which pages need server rendering, not a rewrite of the whole app. Also ask how soon changed content must appear. A ten minute delay is fine for a blog, but not for a flash sale. That freshness requirement decides between static, incremental and server rendering.
+
+To recap: where and when the page is rendered decides everything. So write freshness into your requirements. Thank you!

@@ -1,0 +1,19 @@
+Hello! Today's topic is infrastructure as code and configuration management.
+
+First, the basic idea. IaC means managing infrastructure through versioned code. So you do not create servers and networks by clicking by hand. You write them in files. An example is Terraform. HashiCorp describes it as declarative. That means in the files you write the end state, and Terraform works out the steps. It keeps a state file, which is the source of truth about the real infrastructure.
+
+The Terraform flow has four steps. First, you describe the resources you want in configuration files. After that, a plan runs, where Terraform shows what it will create, change or destroy. Then comes review, often in a pull request. And finally apply: Terraform makes the changes and records them in the state file.
+
+Why does this help? Four reasons. Repeatable: dev, staging and production can be exactly the same. Reviewable: changes go through pull requests. Recoverable: after a disaster you can rebuild an environment from code. And auditable: the history shows who changed what and when.
+
+One more difference to understand. Provisioning creates infrastructure. Examples are Terraform, AWS CloudFormation and Pulumi. Configuration management sets up software and settings on servers. Examples are Ansible, Chef and Puppet.
+
+Now the biggest danger: drift. Say someone opens the console and makes a manual fix in production. Now the real infrastructure and the code no longer match. That is drift. The next apply may undo that manual fix, or it may fail. So teams check for drift regularly and restrict console access for making changes.
+
+Now the misconceptions. First: IaC is only for big companies. No, even small teams benefit from repeatable environments. Second: write the code once and the work is done. No, code and reality slowly drift apart, so check regularly. Third: Terraform configures apps. No, it provisions infrastructure. App configuration is a separate thing.
+
+What does this mean for a TPM? In change reviews for production infrastructure, ask for the Terraform plan output. It shows the impact in plain terms. And treat manual console changes in production as incidents to learn from.
+
+Here is a quick check. What does the plan show? What will be created, changed or destroyed. And why is IaC good for disaster recovery? Because environments can be rebuilt from code. These two answers are useful in meetings.
+
+To recap: write the end state in code, look at the plan, review it, then apply. And keep watching for drift. Thank you!

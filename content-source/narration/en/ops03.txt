@@ -1,0 +1,17 @@
+Hello! Today's topic is latency optimisation and semantic caching.
+
+Latency is how long a user has to wait. To be honest, a slow AI feature feels broken to the user, and people abandon it. That is why the latency target belongs in the requirements, and the TPM has to weigh speed, quality and cost together.
+
+First, understand two numbers. One is time to first token, which is how long it takes before the first word appears. The other is total response time, which is when the full answer is complete. Also watch p95 latency. This is the slow experience that one in every twenty users gets. Do not look only at the average, because the average hides those slow users.
+
+Now the practical levers. First, choose the smallest model that still meets the quality bar. Second, keep prompts and outputs short, and set a maximum length. Third, stream the response, so the user sees text as it is generated. Fourth, run independent steps in parallel, such as retrieval from two sources. And fifth, use prompt caching for long prefixes that repeat, like a big system prompt.
+
+Now semantic caching. A normal cache only matches identical text. So How do I reset my password? and Forgot password, what now? count as two different questions. A semantic cache turns each question into an embedding. It works like this: first the question is embedded, then the cache is searched for the nearest match. If the similarity is above the threshold, that is a hit, and the saved answer is returned without calling the model. If it is below, that is a miss, so the model is called and the new answer is stored. Redis says thresholds are commonly set around point eight five to point nine five similarity.
+
+There are risks too. If the threshold is too low, you return the answer to a different question. When facts change, you get stale answers, so set expiry times, also called TTL. And personalised answers must never be shared between users, so scope the cache by user or tenant. Measure hit rate and error rate together.
+
+Here is an example. You have a support assistant, and FAQs like password reset come again and again. Start there. Use a high threshold, and review a sample of cache hits. Also ask for a latency budget per step, for example three hundred milliseconds for retrieval and two seconds for the model. This makes trade offs visible in design reviews.
+
+Now the top misconceptions. One, that faster hardware is the only fix. In reality prompt size, model choice, streaming and caching usually matter more. Two, that caching is always safe. If tuned badly, it can give wrong or stale answers. And three, that streaming makes the model faster. It does not. It only makes the wait feel shorter. Total time stays about the same.
+
+To recap: watch time to first token and p95, choose a smaller model and streaming, and add semantic caching carefully, with a high threshold. Thank you!

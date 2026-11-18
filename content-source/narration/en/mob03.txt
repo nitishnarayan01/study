@@ -1,0 +1,17 @@
+Hello! Today's topic is Flutter versus React Native.
+
+These are the two most popular cross platform frameworks. As a TPM, you should know the difference well enough to follow your team's debate and ask the right questions.
+
+First, side by side. Flutter is backed by Google, and React Native is backed by Meta. Flutter's language is Dart. React Native runs on JavaScript or TypeScript. For UI rendering, Flutter draws every pixel itself with its own engine. React Native uses the platform's native UI components. So in Flutter the look and feel is identical across platforms by default, while in React Native you get the native look on each platform. For reuse with web: Flutter web exists. React Native shares skills and some logic with React web apps. And for over the air updates: they are limited in Flutter. In React Native they are common, through tools such as Expo EAS Update.
+
+Let me explain rendering in plain words. Flutter's documentation says it controls each pixel on the screen. React Native maps to native widgets. So Flutter gives pixel perfect consistency, and React Native gives each platform its natural look and feel.
+
+Now, how to choose. If the team already knows React or JS, React Native makes the ramp up shorter. If the UI is highly custom and heavy on brand, Flutter's control helps. If you need frequent JS updates without a store release, React Native with OTA tooling fits. And one important check: the packages you need, such as payments, maps and analytics, must exist and be maintained for the framework you pick.
+
+Here is an example. The team is all React developers, and the app needs payments and maps. React Native looks like the natural choice. But before deciding, list the SDKs for payments, analytics and maps, and verify the support in both frameworks. If a package turns out to be missing or unmaintained, it creates extra native work, which means extra time and cost.
+
+The most common wrong belief is that one framework is clearly faster for every app. It is not true. Performance depends more on how the app is built. Also do not assume React Native needs no native developers. Complex apps still need native skills. And Flutter apps can look native, but it takes effort.
+
+A tip for a TPM: talk to teams that run each framework in production, and ask them about upgrade pain.
+
+To recap: Flutter means Dart and its own engine, React Native means JavaScript and native components. Choose by looking at your team, your UI and your packages. Thank you!

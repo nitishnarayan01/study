@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: Kubernetes at a high level.
+
+सबसे पहले बड़ी picture. Kubernetes एक open source platform है, जो बहुत सारी machines के cluster पर containers को चलाता और manage करता है. आप बस बता देते हो कि आपको क्या चाहिए, जैसे backend की तीन copies. फिर Kubernetes खुद ध्यान रखता है कि reality वैसी ही बनी रहे. वो containers को सही जगह रखता है, fail हुए को दोबारा चालू करता है, scale करता है और traffic route करता है.
+
+अब इसकी शब्दावली समझ लो. Cluster यानी machines का एक group, जो साथ में manage होता है. Node उसमें एक machine है. Pod सबसे छोटी unit है, जिसमें एक या ज़्यादा containers साथ चलते हैं. Deployment तय संख्या में एक जैसे pods चालू रखता है और updates सँभालता है. Service pods के सामने एक stable address देती है और load बाँटती है. और Ingress बाहर से आने वाले traffic को सही service तक पहुँचाता है.
+
+सबसे ज़रूरी idea है desired state. Engineers एक YAML file में लिखते हैं कि क्या चलना चाहिए. Kubernetes लगातार उसे reality से मिलाता रहता है. मान लो आपने backend के तीन pods माँगे हैं, और एक pod crash हो गया. Kubernetes खुद नया pod शुरू कर देता है, ताकि फिर से तीन हो जाएँ. किसी को रात में उठकर कुछ करना नहीं पड़ता. इसे कहते हैं self healing. Kubernetes docs में service discovery, load balancing, self healing और automated rollouts इसकी खास features बताई गई हैं.
+
+अब सवाल: क्या हर product को Kubernetes चाहिए? नहीं. अगर कई services हैं, कई teams हैं और portability चाहिए, तो अक्सर हाँ. अगर एक ही app है या team छोटी है, तो managed app platform या serverless जैसे आसान options अक्सर बेहतर रहते हैं. अगर compliance भारी है या on premises चाहिए, तो भी अक्सर हाँ, लेकिन expertise के साथ. Kubernetes operational complexity बढ़ाता है. AWS का EKS, Azure का AKS और Google का GKE इस बोझ को कम करते हैं, पर पूरा खत्म नहीं करते.
+
+सबसे आम गलतफ़हमी: लोग सोचते हैं कि Kubernetes लगाते ही app अपने आप scalable हो जाता है. ऐसा नहीं है. App को ऐसे design करना पड़ता है कि वो कई copies में चल सके. दूसरी गलतफ़हमी: Kubernetes कोई container runtime नहीं है. वो runtime के चलाए containers को orchestrate करता है. और managed Kubernetes में भी team को configuration, upgrades और security खुद देखनी होती है.
+
+एक TPM के लिए ये क्यों मायने रखता है? कई companies production Kubernetes पर चलाती हैं. जब कोई कहे कि Kubernetes ले आते हैं, तो पूछो: इसे कौन चलाएगा, और ये किसकी जगह लेगा? Operational cost वो hidden line item है जो अक्सर छूट जाता है. और deployment का replica count और image tag पढ़ना सीख लो. Incident में कई सवालों के जवाब इन्हीं दो चीज़ों में मिल जाते हैं.
+
+याद रखो: आप desired state बताते हो, और Kubernetes reality को उससे मिलाता रहता है. पर हर product को इसकी ज़रूरत नहीं होती. धन्यवाद!

@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: Mobile project setup, यानी tools, accounts और identifiers.
+
+Coding शुरू होने से पहले mobile team को कुछ चीज़ें तैयार करनी होती हैं. और account access और identifiers अक्सर blockers बनते हैं, ख़ासकर बड़ी companies में, जहाँ developer accounts organisation के होते हैं. इन्हें जानकर आप delays जल्दी हटा सकते हो.
+
+पहले देखते हैं कि क्या क्या होना चाहिए, iOS और Android की तुलना में. Development tool: iOS में Xcode, जिसे Mac चाहिए. Android में Android Studio. Language: iOS में Swift, पुरानी Objective C. Android में Kotlin, पुरानी Java. Cross platform option दोनों के लिए Flutter, यानी Dart, या React Native, यानी JavaScript. Store account: iOS में Apple Developer Program, जो हर साल paid है. Android में Google Play Console, जिसकी one time fee है. App identifier: iOS में Bundle ID, जैसे com dot company dot app. Android में Application ID, वैसा ही style. Dependencies: iOS में Swift Package Manager या CocoaPods. Android में Gradle. Test devices: iOS में Simulator और real iPhones. Android में Emulator और real Android phones.
+
+अब वो decisions जो जल्दी लेने हैं. Minimum OS versions कौन से support करने हैं, इससे features और testing effort बदलता है. Native या cross platform, यानी एक codebase या दो. Accounts organisation के नाम पर हों, personal नहीं. Bundle और application IDs, जो release के बाद बदलना मुश्किल है. और environment builds: dev, staging और production versions जो अलग backends की तरफ़ point करें. Android में इन्हें flavours कहते हैं, iOS में schemes या configurations.
+
+एक example सोचो. Team तैयार है, code भी लिखा जा चुका है, और तब पता चलता है कि developer account एक engineer के personal नाम पर है और वो छुट्टी पर है. Release रुक गई. इसीलिए accounts organisation के हों, ताकि access और ownership एक आदमी पर निर्भर न रहे.
+
+सबसे बड़ी गलतफ़हमियाँ. पहली: emulators testing के लिए काफ़ी हैं. नहीं. Real devices वो performance, camera, network और battery issues पकड़ते हैं जो emulators चूक जाते हैं. दूसरी: identifiers बाद में बदले जा सकते हैं. असल में बदलने का मतलब है नई app listing, और users अपने आप नए app पर नहीं जाते.
+
+TPM के लिए दो practical बातें. Developer account access और device budgets की request पहले हफ़्ते में करो, क्योंकि procurement में हफ़्ते लग सकते हैं. और minimum OS versions अपने users के devices के data से तय करो.
+
+याद रखो: tools और accounts पहले, organisation ownership, IDs सोच समझकर, और real devices का budget. धन्यवाद!

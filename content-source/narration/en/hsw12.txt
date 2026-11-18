@@ -1,0 +1,17 @@
+Hello! Today's topic is authentication and authorization, sessions and JWT.
+
+There are two different questions. Authentication, called AuthN, asks: who are you? Authorization, called AuthZ, asks: what are you allowed to do? Think of an office. Your badge proves who you are. And the access list decides which floors that badge opens. Many serious breaches are authorization mistakes. For example, a logged in user changes one ID in the URL and sees someone else's data.
+
+Now, how do people stay logged in? There are five steps. First, login: the user proves their identity with a password, a one time code, a passkey or SSO. Then a session: the server remembers that this session belongs to Asha, and gives the browser a cookie with the session ID. Or the other way, a token, which is a JWT: the server gives a signed token that carries claims like the user ID, the role and the expiry. Any server can verify the signature without looking at the database. Then, with every request, the cookie or token is sent, the server checks it, and then checks permissions. And finally, expiry and refresh: short lived access tokens are renewed using a longer lived refresh token, so that the damage is small if one leaks.
+
+A JWT has three parts, joined by dots. The header, which holds the algorithm. The payload, which holds the claims, like the user, the role manager, and the expiry time. And the signature. Remember: the payload is only encoded, not encrypted. Anyone can read it. So never put secrets in a JWT. The signature protects it from tampering.
+
+There are three models for permissions. RBAC, which means permissions attached to roles. For example, a manager can approve expenses. ABAC, which means rules based on attributes. For example, you can see records for your own region only. And record level checks, which means an ownership check on each item. For example, you can edit only your own tasks.
+
+Here is an example. The URL says invoices slash one thousand one. A user changes it to one thousand two, and sees someone else's invoice. The login was perfectly fine, but the authorization was broken. This is called IDOR, insecure direct object reference. It is especially dangerous in multi tenant products, where one customer must never see another customer's data.
+
+Now the misconceptions. First: if login is secure, the app is secure. No. Most data leaks come from authorization flaws after login. Second: JWTs are encrypted. No. They are signed, and anyone can read the payload. Third: long sessions are friendly and harmless. Long lived tokens increase the damage if they are stolen.
+
+What should a TPM do? Security reviews and enterprise questionnaires ask how access is controlled. The clearest thing you can own is a role and permission matrix. Roles in the rows, actions in the columns, and allowed or denied in each cell. It also becomes the basis for test cases, including negative tests that try forbidden actions. Ask QA and security to test IDOR explicitly, which means trying to open another user's record. And for AI agents, decide whose permissions the agent will act with. That is a top security question.
+
+To recap: authentication is identity, and authorization is permission. Most breaches happen in the second one. Thank you!

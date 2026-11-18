@@ -1,0 +1,15 @@
+Hello! Today's topic is vector databases: the database that searches by meaning.
+
+Suppose you have millions of embeddings. How do you quickly find the ones closest to a query? That is what a vector database is for. It keeps the vectors, and also their original text and metadata. It uses an ANN index, which means approximate nearest neighbour. This lets it search millions of vectors in a few milliseconds. In return, you lose a little accuracy, but you gain a lot of speed.
+
+What options are in the market? Pinecone is a fully managed service, for people who want zero operations work. Weaviate, Qdrant and Milvus are open source. You can host them yourself or take a managed version. Chroma is light, good for prototypes and small apps. FAISS is not a database. It is a library that engineers use to build custom search. And pgvector is an extension for PostgreSQL, for teams already on Postgres. Cloud platforms like OpenSearch, MongoDB Atlas and Redis also offer this feature.
+
+Speed alone is not enough. Look at five more things. First, metadata filtering. For example, search only documents from 2025, or only this customer's documents. Second, access control, so a user sees only what they are allowed to see. Third, hybrid search, which means keyword and vector together. Fourth, updates and deletes, so that when a document changes, the index changes too. And fifth, backup and scaling, which means readiness for production.
+
+Now an example. Say a company has ten thousand documents, which is about two hundred thousand chunks. And the company already runs PostgreSQL. In this case pgvector is often the most practical choice. There is no new system, the old backups and access control stay the same, and performance at this scale is good enough. But if you have hundreds of crores of vectors, heavy traffic, and no database team, then a managed vector database looks better.
+
+Now the biggest misconceptions. First: RAG needs a separate vector database. Not true. Vector support in your existing database is often enough. Second: vector search gives exact matches. No, it gives the approximately closest results. And third: permissions take care of themselves. No, you have to design permission filtering.
+
+Three points for a TPM. First, before adding a new system, ask: can our existing database do this? Second, make permission filtering a launch requirement for enterprise data. Third, do not forget deletion. When a document is removed, or a customer asks us to delete their data, its chunks and embeddings must go too. Ask how a delete reaches the whole pipeline. And when choosing a vendor, do not go by benchmarks. Run a small proof of concept on your own real data.
+
+To recap: a vector database searches by meaning, approximately. First check whether your existing database is enough, and think about permissions and deletion from the start. Thank you!

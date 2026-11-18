@@ -1,0 +1,14 @@
+नमस्ते! आज का topic है: Lovable और v0, यानी AI से app और UI prototype बनाना.
+Lovable और v0 दोनों AI app builders हैं. आप plain भाषा में बताते हो कि app कैसा चाहिए. वो एक चलता हुआ web app बना देते हैं, live preview में दिखाते हैं, और आप बातचीत या visual edits से उसे सुधारते जाते हो. जब मन भर जाए, तो उसे public URL पर publish कर देते हो.
+दोनों में फ़र्क समझ लो. Lovable पूरे छोटे products बनाने पर focus करता है, जिसमें database, user login और payments के integrations हैं. v0 Vercel ने बनाया है. वो Next.js और React code बनाता है, Vercel पर deploy करता है, और GitHub repository से जुड़कर review के लिए pull requests भी खोल सकता है.
+Comparison में: Lovable पूरे छोटे products जल्दी बनाने में best है. v0 UI और ऐसे Next.js apps में best है, जो पहले से Vercel या GitHub workflow में फ़िट होते हैं. Lovable का output hosted app है, और code GitHub से sync हो सकता है. v0 का output Next.js code है, जिसे Vercel पर deploy करो या PR खोलो. Backend के लिए Lovable में data और auth के built in options हैं, v0 में integrations और environment variables. और ध्यान किस पर रखना है: Lovable में real users से पहले security settings, और v0 में prototype code का engineering review.
+अब app builder को prompt कैसे दें. छह steps.
+पहला, user और उसके काम से शुरू करो. जैसे: मेरी team के लिए एक tracker, जिसमें लोग log करें कि कौन से lessons पूरे हुए.
+दूसरा, screens की list दो: dashboard, topic page, settings.
+तीसरा, data को आसान भाषा में बताओ. हर item का title, status और owner होता है.
+चौथा, rounds में build करो. पहले skeleton सही करो, फिर styling.
+पाँचवाँ, precise feedback दो. Card पर status chip mobile पर बहुत छोटा है, ये बोलना make it nicer से बहुत बेहतर है.
+और छठा, working versions save करो. बड़े changes से पहले version history या GitHub use करो.
+अब सबसे बड़ी गलती: जो app finished दिखता है, उसे production ready मान लेना. Generated app safe होने से बहुत पहले finished दिख सकता है. Real users या real data आने से पहले देखो कि कौन क्या देख सकता है, यानी row level security और auth. Secrets कहाँ रखे हैं. Errors पर क्या होता है. और इसे maintain कौन करेगा. Security, error handling, scale और maintenance अक्सर हुए ही नहीं होते. Lovable के अपने docs में security best practices का page है. Personal data वाला कुछ भी publish करने से पहले उसे पढ़ो.
+TPM के लिए ये क्यों ज़रूरी है? इन tools से आप idea को week six की जगह day two पर users के साथ test कर सकते हो. और engineering को document की जगह एक चलता हुआ reference दे सकते हो. बस एक बार में एक सवाल पूछो: क्या users ये flow समझेंगे? फिर prototype फेंक दो, या engineering को reference की तरह दे दो. और team का नियम बनाओ: app builder से बने prototypes में engineering और security review के बिना कभी real customer data या production credentials नहीं जाएँगे.
+तो recap: AI builders से जल्दी prototype बनाओ, rounds में बनाओ, और production से पहले security review ज़रूर कराओ.

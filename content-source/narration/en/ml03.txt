@@ -1,0 +1,20 @@
+Hello! Today's topic is building the app: screens, APIs, data and device features.
+
+A mobile app is made of many parts. A TPM should know them, so you can understand what the team is working on.
+
+First, the parts. UI and navigation: screens and moving between them, for example SwiftUI, Jetpack Compose or Flutter widgets. State: the app remembering what is on screen and what the user did, for example ViewModel, Bloc or Redux. Networking: calling backend APIs, for example URLSession, Retrofit or Dio. Local storage: saving data on the phone, for example SQLite, Room, Core Data and the secure keychain or keystore. Device features: camera, GPS, biometrics and contacts. Notifications: messages even when the app is closed, using APNs, which is Apple's service, and FCM, which is Firebase Cloud Messaging. Deep links: opening a specific screen from a link, with Universal Links on iOS and App Links on Android. And SDKs: ready made features from others, such as analytics, crash reporting, payments and maps.
+
+Now an example: how a push notification reaches a phone. There are five steps.
+First, register. The app asks permission and receives a device token.
+Second, store. The app sends that token to your backend.
+Third, trigger. An event happens, for example order shipped.
+Fourth, send. The backend sends a message with the token to APNs or FCM.
+And fifth, deliver. Apple or Google delivers it to the device.
+
+Now the challenges that are special to mobile. The network is unreliable, so handle timeouts and offline mode. Battery and memory are limited, so avoid heavy background work. Permissions can be denied, and the app must still work. App lifecycle: the OS can pause or close the app at any time. And iOS and Android differ in behaviour and design guidelines.
+
+The biggest misconceptions. First: cross platform means no platform specific work. Wrong. Notifications, permissions, signing and store work still differ on each platform. Second: push notifications always arrive. They do not. Delivery is not guaranteed, so do not rely on them for critical information.
+
+Two points for real projects. Ask for permission at the moment it is needed, with a clear reason, because acceptance rates are higher. And check the iOS and Android designs separately, because copying one platform's patterns to the other feels wrong to users.
+
+To recap: an app has many parts, a push notification reaches the phone in five steps, and mobile has its own difficulties with network, battery and permissions. Thank you!

@@ -146,18 +146,30 @@ def test_large_responses_are_compressed(client, learner_h):
 def test_audio_needs_login_and_serves_file(client, learner_h, tmp_path, monkeypatch):
     from app.config import get_settings
     monkeypatch.setattr(get_settings(), "audio_dir", str(tmp_path))
-    (tmp_path / "hsw01.mp3").write_bytes(b"ID3fake")
-    assert client.get("/api/topics/hsw01/audio").status_code == 401
-    r = client.get("/api/topics/hsw01/audio", headers=learner_h)
+    (tmp_path / "hi").mkdir()
+    (tmp_path / "hi" / "hsw01.mp3").write_bytes(b"ID3fake")
+    assert client.get("/api/topics/hsw01/audio/hi").status_code == 401
+    r = client.get("/api/topics/hsw01/audio/hi", headers=learner_h)
     assert r.status_code == 200
     assert r.headers["content-type"] == "audio/mpeg"
     assert r.content == b"ID3fake"
-    assert client.get("/api/topics/hsw01", headers=learner_h).json()["has_audio"] is True
-    assert client.get("/api/topics/hsw02", headers=learner_h).json()["has_audio"] is False
+    assert client.get("/api/topics/hsw01", headers=learner_h).json()["audio_langs"] == ["hi"]
+    assert client.get("/api/topics/hsw02", headers=learner_h).json()["audio_langs"] == []
 
 
-def test_audio_missing_or_unknown_topic_404(client, learner_h, tmp_path, monkeypatch):
+def test_audio_lists_both_languages(client, learner_h, tmp_path, monkeypatch):
     from app.config import get_settings
     monkeypatch.setattr(get_settings(), "audio_dir", str(tmp_path))
-    assert client.get("/api/topics/hsw01/audio", headers=learner_h).status_code == 404
-    assert client.get("/api/topics/nope/audio", headers=learner_h).status_code == 404
+    for lang in ("hi", "en"):
+        (tmp_path / lang).mkdir()
+        (tmp_path / lang / "hsw01.mp3").write_bytes(b"x")
+    assert client.get("/api/topics/hsw01", headers=learner_h).json()["audio_langs"] == ["hi", "en"]
+    assert client.get("/api/topics/hsw01/audio/en", headers=learner_h).status_code == 200
+
+
+def test_audio_missing_unknown_topic_or_language_404(client, learner_h, tmp_path, monkeypatch):
+    from app.config import get_settings
+    monkeypatch.setattr(get_settings(), "audio_dir", str(tmp_path))
+    assert client.get("/api/topics/hsw01/audio/hi", headers=learner_h).status_code == 404
+    assert client.get("/api/topics/nope/audio/hi", headers=learner_h).status_code == 404
+    assert client.get("/api/topics/hsw01/audio/fr", headers=learner_h).status_code == 404

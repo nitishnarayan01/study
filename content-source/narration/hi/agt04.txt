@@ -1,0 +1,22 @@
+नमस्ते! आज का topic है: agent memory और state management.
+
+एक बात से शुरू करते हैं. Models users को अपने आप याद नहीं रखते. Memory application बनाती है, जान बूझकर. तो agent की memory असल में क्या होती है? चार types हैं.
+
+पहला, working memory. ये current request की context window में होती है. जैसे आख़िरी दस messages और tool results.
+दूसरा, short term या thread memory. ये हर conversation या task के हिसाब से store होती है. जैसे एक चल रहा refund case, जिसे agent दोबारा उठा सकता है.
+तीसरा, long term memory. ये database या files में sessions के पार रहती है. जैसे, ये user summaries bullet points में पसंद करता है.
+और चौथा, knowledge. ये documents हैं जो ज़रूरत पड़ने पर retrieve होते हैं, यानी RAG. जैसे policy manuals और product docs.
+
+अब working memory को संभालना. Model APIs stateless होती हैं, इसलिए हर बार क्या भेजना है, ये application तय करती है. लंबे tasks में context window जल्दी भर जाती है. तो systems पुराने messages trim करते हैं, पिछले steps का summary बनाते हैं, या details को stored state में रखकर सिर्फ़ ज़रूरत पर वापस लाते हैं. Claude Code इसका example है: वो लंबे sessions को compact करता है और project memory को files से पढ़ता है.
+
+अब state और checkpoints. जो agents मिनटों या घंटों चलते हैं, उनका system चलते चलते state save करता है: plan, पूरे हुए steps और बीच के results. LangGraph जैसे frameworks हर step के बाद एक checkpoint save करते हैं. इससे तीन फ़ायदे होते हैं: human approval के लिए pause कर सकते हैं, crash के बाद resume कर सकते हैं, और debug के लिए run को दोबारा replay कर सकते हैं.
+
+एक example लो. Agent एक refund case पर काम कर रहा है, और सातवें step पर process crash हो जाता है. अगर checkpoint है, तो वो सातवें step से आगे बढ़ेगा. नहीं है, तो शुरू से करेगा और actions दोहराएगा. इसलिए long running agents के लिए resumability माँगो.
+
+अब privacy और correctness. तय करो कि क्या store हो सकता है: feature को जितने personal data की ज़रूरत है, उससे ज़्यादा कभी नहीं. Retention period रखो और users को अपनी memories देखने और delete करने का तरीक़ा दो. Memories गलत या पुरानी हो सकती हैं, इसलिए users उन्हें सुधार सकें. हर user की memory अलग रहे, एक customer का data दूसरे के session में कभी न दिखे. और memory content को untrusted input मानो, क्योंकि उसमें injected instructions आ सकती हैं.
+
+सबसे बड़ी misconception: ज़्यादा memory हमेशा मदद करती है. नहीं. Irrelevant या stale memory से quality गिरती है और risk बढ़ता है. और memory सिर्फ़ chat history नहीं है. उसमें state, checkpoints, preferences और retrieved knowledge भी आते हैं.
+
+TPM के लिए: memory को अपनी privacy review checklist में डालो. क्या store होता है, कहाँ, कितने समय तक, और deletion कैसे होता है. Memory features अक्सर data protection reviews से बच निकलते हैं क्योंकि वो UX जैसे दिखते हैं.
+
+याद रखो: memory application बनाती है, और checkpoints से agent वहीं से चलता है जहाँ रुका था. धन्यवाद!

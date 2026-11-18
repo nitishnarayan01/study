@@ -1,0 +1,21 @@
+नमस्ते! आज का topic है: Beta testing, यानी TestFlight और Play testing tracks.
+
+Beta वो step है जहाँ app असली users और असली devices तक store release से पहले पहुँचता है. आइए iOS और Android दोनों देखें.
+
+पहले iOS, TestFlight. यहाँ दो groups होते हैं. Internal testers आपकी App Store Connect team के members होते हैं, और उनके लिए beta review नहीं लगता. External testers कोई भी हो सकता है जिसे आप email या public link से invite करो, और उनके लिए पहला build beta app review से गुज़रता है.
+
+अब Android, Play testing tracks. Internal testing: एक छोटा भरोसेमंद group, हर build की fast checks के लिए. Closed testing: invited testers या groups, beta programmes के लिए. Open testing: store listing से कोई भी जुड़ सकता है, बड़े public betas के लिए. और Production: सभी users, public release, अक्सर staged. एक बात और: Google की requirement है कि तेरह November दो हज़ार तेईस के बाद बने personal accounts वाले developers को Google Play पर app publish करने से पहले testing requirements पूरी करनी होती हैं.
+
+अब एक अच्छा beta कैसे चलाएँ, छह steps में.
+पहला, goals तय करो: stability, usability या performance में क्या सीखना है.
+दूसरा, testers चुनो: devices, OS versions और user types का mix.
+तीसरा, cadence तय करो, जैसे हर मंगलवार नया build.
+चौथा, feedback इकट्ठा करो: in app feedback, form या chat channel.
+पाँचवाँ, data देखो: beta में crash free rate और key metrics.
+और छठा, exit criteria तय करो, जैसे crash free users निन्यानवे point पाँच percent से ऊपर और कोई critical bug नहीं.
+
+अब सबसे बड़ी गलतफ़हमियाँ. पहली: beta बस early access है. नहीं. वो goals और exit criteria वाला structured test है. दूसरी: सिर्फ़ feedback काफ़ी है. नहीं. Feedback को crash और usage data के साथ मिलाओ.
+
+Real projects में support और sales के internal staff को beta में शामिल करो, क्योंकि वे customers की तकलीफ़ें जानते हैं. और जिस exact build का beta test हुआ, वही production में promote करो.
+
+याद रखो: iOS में internal और external testers, Android में internal, closed और open tracks, beta के goals और exit criteria तय करो, और beta वाला build ही ship करो. धन्यवाद!

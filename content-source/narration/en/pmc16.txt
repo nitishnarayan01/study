@@ -1,0 +1,19 @@
+Hello! Today's topic is stakeholder management and conflict resolution.
+
+Stakeholder management means understanding who is affected, what they need, and how much influence they have. Then you engage each one in the right way. AI programmes have more stakeholders than usual: legal, security, data, ethics and worried users. If you manage them well, the work keeps moving.
+
+The first tool is the power and interest grid. People with high power and high interest, manage closely, and involve them in decisions. High power but low interest, keep them satisfied with short, focused updates. Low power but high interest, keep them informed with regular updates, and listen to them. And low power, low interest, just monitor.
+
+The second tool is RACI. R means Responsible, the person who does the work. A means Accountable, the final owner of the outcome, and there is only one per row. C means Consulted, and I means Informed.
+
+Now a worked example: a RACI for an AI launch. Define the use case and success metrics: the PM is accountable, and the others are consulted or informed. Choose the model and architecture: the engineering lead is accountable. Privacy and data review: legal is accountable, and the PM is responsible. Eval and quality sign off: the PM is accountable, and the engineering lead is responsible. Launch communication: the PM is accountable, and support is responsible. See, every activity has exactly one A, so there is no confusion.
+
+Now conflict. When goals clash, talk in four steps. First, separate the people from the problem. For example: we both want a safe launch, so let's look at the risk together. Second, find the interests. Do not ask only what they are asking for. Ask what they are worried about. A position is what someone says they want, and an interest is why they want it. Third, create at least three options, including partial or phased ones. Fourth, agree the criteria, such as risk, cost and time, then decide, and record who decided what and why. If you are stuck, escalate.
+
+AI also brings some special concerns. Jobs: be honest about what will change. Risk: involve legal and security early. Control: show human oversight and override. Quality: share eval results openly.
+
+Here are the common mistakes. Avoiding difficult stakeholders: in fact, early engagement prevents late blocks. Always compromising: it is better to look for options that meet both interests. And treating escalation as failure: in fact, escalating on time is good management.
+
+A practical point for a TPM: before a difficult meeting, meet the most concerned stakeholder one to one. Most conflicts soften once people feel heard. And write decisions down with the RACI owner and share them the same day.
+
+To recap: use the grid to understand stakeholders, use RACI to fix owners, and in a conflict look at interests, not positions. Thank you!

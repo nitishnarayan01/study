@@ -1,0 +1,17 @@
+Hello! Today's topic is AI CI CD with evaluation gates.
+
+Prompts and model versions change behaviour just as much as code does. Without eval gates, a one line prompt change can quietly break answers in production. So AI CI CD extends the normal build, test and deploy pipeline, so that every AI change is evaluated automatically before release.
+
+First, understand what counts as a change. The prompt or system prompt text. The model or model version. Retrieval settings, such as chunk size, number of results and the reranker. Tool definitions. And guardrail rules. All of these should live in version control and go through review.
+
+Now look at the pipeline. First comes the pull request. On it, lint, unit tests and a fast eval set run, with fifty to one hundred cases. After that comes the merge. Then the full eval suite runs and compares against the last release. Next is the gate, which blocks the release if scores are below the threshold. After that comes the release: first a canary, which is a small share of traffic. Then quality, cost and latency are monitored. And if the signals drop, you roll back. Tools like promptfoo run test cases from a config file and can run in CI, so the same suite runs on every change.
+
+How do you design gates? Take an example. Correctness: at least ninety two percent pass on the golden set, and no drop of more than two points. Safety: zero failures on the red team set. Format: one hundred percent valid JSON. Cost: average tokens per request not up by more than ten percent. And latency: p95 within budget.
+
+Now pinning and rollback. In production, pin the model version instead of using a moving alias, so behaviour changes only when you choose. Keep the previous prompt and config ready. A rollback should be a config change, not a code rewrite.
+
+A practical point for a TPM: agree the gate thresholds with product and engineering before the first release, not in the middle of an incident. And report eval results in the release notes, so stakeholders see quality movement over time.
+
+Now the top misconceptions. One, that prompts are content, not code. In reality they change system behaviour, so they need review, versioning and tests. Two, that evals slow us down. A fast PR level set takes minutes and prevents costly rollbacks. Three, that a model upgrade is always an improvement. A new version can get worse on your specific tasks. That is called a regression.
+
+To recap: treat prompts, models and settings like code. Run evals in the pipeline, block release with a gate, pin the model, and keep a rollback ready. Thank you!

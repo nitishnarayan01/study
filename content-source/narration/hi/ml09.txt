@@ -1,0 +1,27 @@
+नमस्ते! आज का topic है: launch के बाद crashes, performance और ratings.
+
+App launch हो गया, तो काम ख़त्म नहीं हुआ. असली काम अब शुरू होता है. Mobile की quality सीधे store ratings में दिखती है, और ratings से downloads तय होते हैं. इसलिए post launch health review आपकी ज़िम्मेदारी है, और आप ही तय करते हो कि कौन सा fix पहले होगा.
+
+पहले health metrics समझ लो. पाँच ज़रूरी हैं.
+पहला, crash free users. यानी कितने users को किसी period में एक भी crash नहीं मिला. Target है ninety nine point five percent से ऊपर.
+दूसरा, ANR rate, जो Android पर होता है. यानी app कुछ सेकंड के लिए freeze हो गया. ये जितना कम हो उतना अच्छा, और Google ज़्यादा rate को flag करता है.
+तीसरा, cold start time. यानी app को शुरू से खोलने में कितना समय लगा. दो सेकंड के आसपास या उससे कम.
+चौथा, app size. छोटा हो तो installs बेहतर होते हैं.
+पाँचवाँ, rating. चार point पाँच या उससे ऊपर strong मानी जाती है.
+
+ये data कहाँ से आता है? Crash reporting के लिए Firebase Crashlytics और Sentry. Platform consoles में Play Console का Android vitals, और iOS के लिए Xcode Organizer और App Store Connect. Product analytics के लिए Firebase Analytics, Mixpanel और Amplitude. और reviews आप App Store Connect और Play Console में पढ़ और जवाब दे सकते हो.
+
+अब example: rating गिर गई. क्या करें? पाँच steps.
+पहला, timing देखो. क्या ये किसी specific version से शुरू हुआ?
+दूसरा, reviews पढ़ो और complaints को themes में बाँटो.
+तीसरा, crashes देखो. उस version में कोई नया top crash है?
+चौथा, performance देखो. Start slow हुआ? ANRs बढ़े?
+और पाँचवाँ, fix भेजो, और fix आने पर reviews का जवाब दो.
+
+Real projects में हर sprint review में crash और rating trends देखो. और हर गर्मी में, public release से पहले, नए iOS और Android betas पर अपना app test करो.
+
+सबसे आम misconception: कुछ crashes से फ़र्क़ नहीं पड़ता. गलत. Crashes से बुरे reviews और uninstalls होते हैं, और stores quality भी देखते हैं. दूसरा misconception: ratings सिर्फ़ features पर निर्भर हैं. नहीं. Speed, stability और support के जवाब भी ratings पर बहुत असर डालते हैं.
+
+कुछ terms और याद रखो. ANR यानी Android का application not responding error. ASO यानी app store optimisation, जिससे store में visibility और conversion बेहतर होता है. Funnel यानी users के steps का क्रम, जिसमें हर step पर कुछ users छूट जाते हैं. Android vitals Google के quality metrics हैं. ये सब post launch review में बार बार आएँगे.
+
+याद रखो: crash free users, ANR, start time, size और rating देखो. Rating गिरे तो पहले timing देखो. धन्यवाद!

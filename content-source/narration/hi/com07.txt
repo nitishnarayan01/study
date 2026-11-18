@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: cross team dependencies और alignment.
+
+सबसे पहले सीधी बात. Dependency यानी वो काम, जो एक team को दूसरी team से चाहिए. और alignment का मतलब है कि सारी teams के goals, priorities और timelines एक जैसे हों. ज़्यादातर programme delays dependencies से आते हैं. इसलिए ये TPM का core काम है.
+
+अब एक अच्छा dependency agreement कैसा दिखता है? इसमें सात चीज़ें होती हैं. पहली, What: क्या चाहिए. दूसरी, Provider, यानी कौन देगा. तीसरी, Consumer, यानी किसे चाहिए. चौथी, Date needed. पाँचवीं, Quality, यानी कितना अच्छा और कितना तेज़. छठी, Check ins, यानी कितनी बार मिलकर status देखेंगे. और सातवीं, If it slips, यानी देर हुई तो क्या होगा.
+
+एक example लो. Order status API. वो एक order ID लेकर status और delivery date लौटाती है. Provider है Orders team, और उनका एक named lead owner है. Consumer है AI support assistant team. Date: दस March तक staging में, और चौबीस March तक production में. Quality: निन्यानवे percent calls में तीन सौ milliseconds के अंदर जवाब, और error codes documented हों. Check ins: हर हफ़्ते पंद्रह मिनट का sync, production तक. और अगर देर हो, तो एक working day के अंदर बताना है, और fallback है रात को आने वाला data export. देखो, सब कुछ साफ़ लिखा है. कोई अंदाज़ा नहीं.
+
+अब alignment कैसे लाते हैं? पहला, dependency को किसी shared company goal से जोड़ो, ताकि दूसरी team उसे prioritise करे. दूसरा, उसे दूसरी team के plan में डलवाओ, सिर्फ़ बातचीत में नहीं. तीसरा, सबसे risky items पर छोटे regular check ins रखो. चौथा, एक shared dependency board रखो, जो सारी teams और leaders को दिखे. और interfaces, जैसे API contracts और data formats, शुरू में ही लिखित में तय कर लो. तब teams parallel में build कर सकती हैं.
+
+अगर dependency slip हो जाए, तो चार steps. पहले, owner के साथ जल्दी बात करो. उसके बाद, options देखो: partial delivery, mock, या काम का क्रम बदलना. फिर, अगर priorities टकरा रही हैं, तो options के साथ escalate करो. और आख़िर में, जिन पर असर पड़ा है, सबको update करो.
+
+Real projects के लिए एक tip. Syncs में सिर्फ़ red और amber dependencies देखो, ताकि meeting छोटी रहे. और planning में पूछो: क्या हम इस dependency को design करके हटा सकते हैं?
+
+अब सबसे बड़ी गलतफ़हमी. लोग सोचते हैं कि verbal yes एक commitment है. नहीं है. उसे उनके plan में डलवाओ. और ये भी गलत है कि dependencies सिर्फ़ engineering की problem हैं. Coordination TPM का core काम है. Escalation का मतलब झगड़ा नहीं है. ये priority clashes सुलझाने का तरीका है.
+
+याद रखो: dependency साफ़ लिखो, plan में डलवाओ, board पर दिखाओ, और देर हो तो जल्दी बोलो. धन्यवाद!

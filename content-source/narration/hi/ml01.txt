@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Mobile journey, यानी पहली line of code से app stores तक.
+
+Mobile releases में कुछ gates होते हैं जो web में नहीं होते: signing, store review, और ऐसे users जो धीरे update करते हैं. Managers अक्सर test करते हैं कि आप ये फ़र्क समझते हो या नहीं.
+
+पूरा सफ़र तीन हिस्सों में है. पहला, Build it. Set up में Xcode, Android Studio और accounts. Code में screens, APIs और device features. और Test में unit, UI और real devices.
+दूसरा, Package it. Build and sign, यानी certificates के साथ release build. फिर Beta, जैसे TestFlight और Play testing tracks.
+तीसरा, Ship it. Store listing में text, screenshots और privacy. फिर Review, जहाँ Apple और Google app check करते हैं. फिर Rollout, यानी phased या staged release. और आख़िर में Monitor: crashes, ratings और analytics.
+
+अब web और mobile release की तुलना. Approve कौन करता है: web में आपकी team, mobile में आपकी team और ऊपर से Apple या Google का review. Users तक कब पहुँचता है: web में deploy के कुछ minutes बाद, mobile में घंटों से दिनों में, क्योंकि पहले review होता है और फिर users update करते हैं. Rollback: web में पुराना version redeploy कर दो. Mobile में true rollback नहीं है, नया version release करो या rollout रोक दो. Versions in use: web में एक, latest. Mobile में कई, क्योंकि users पुराने versions पर रहते हैं. Signing: web में नहीं चाहिए, mobile में builds आपके certificates से signed होने चाहिए. Testing: web में browsers, mobile में कई devices, screen sizes और OS versions.
+
+इसका planning पर असर. Release dates में store review का buffer रखो. Backend को पुराने app versions के साथ compatible रखो. Feature flags या remote config से बिना नए release के features switch करो. Minimum supported app version और critical fixes के लिए forced update का तरीका तय करो. और कई teams fixed release train चलाती हैं, जैसे हर दो हफ़्ते में.
+
+सबसे बड़ी गलतफ़हमियाँ. पहली: mobile app सबके लिए तुरंत update हो जाता है. नहीं, updates दिनों में रोल होते हैं और कई users देर करते हैं. दूसरी: app bug के लिए web fix काफ़ी है. सिर्फ़ तब, जब bug backend में हो. App code के लिए नया release चाहिए.
+
+TPM के लिए सबसे ज़रूरी बात: हर mobile release plan में store review का समय जोड़ो, और कभी same day mobile fix का वादा मत करो. साथ ही track करो कि कितने users किस app version पर हैं, ताकि पता चले पुराने versions कब retire हो सकते हैं.
+
+याद रखो: Build it, Package it, Ship it. और mobile में review, signing और धीमे updates वो extra gates हैं जो web में नहीं. धन्यवाद!

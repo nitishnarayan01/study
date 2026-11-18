@@ -1,0 +1,26 @@
+नमस्ते! आज का topic है: hallucinations और उन्हें कैसे कम करें.
+
+AI feature के बारे में executives, legal और customers सबसे पहले यही पूछते हैं: ये गलत जवाब तो नहीं देगा? तो आपके पास एक साफ़ और ईमानदार plan होना चाहिए.
+
+Hallucination वो output है जो सही लगता है पर गलत या बिना सबूत का होता है. कोई गढ़ा हुआ statistic, policy की ऐसी clause जो है ही नहीं, या नकली citation. ऐसा इसलिए होता है कि model सबसे plausible अगला text बनाता है, verified fact नहीं. जब उसके पास जानकारी नहीं होती, तब भी सही सा लगने वाला जवाब ही सबसे संभावित text होता है.
+
+कम करने के छह तरीके हैं.
+
+पहला, I don't know की इजाज़त दो. Model से साफ़ कहो कि जानकारी न हो तो बता दे. सिर्फ़ इससे गलत जवाब काफ़ी घटते हैं.
+दूसरा, sources में grounding. Documents दो और कहो: सिर्फ़ इनसे जवाब दो.
+तीसरा, पहले quotes. लंबे documents में model से पहले exact quotes निकलवाओ, फिर उन्हीं quotes से जवाब बनवाओ.
+चौथा, citations ज़रूरी करो. हर दावा एक source की तरफ़ इशारा करे. जिस दावे पर source नहीं, वो हटा दो.
+पाँचवाँ, verify करो. वही prompt कई बार चलाओ. जवाब बदलते रहें, तो वो hallucination का संकेत है. या दूसरा step दावों को sources से मिलवाए.
+छठा, human review. Legal, medical या financial जैसे high stakes output को इस्तेमाल से पहले कोई इंसान मंज़ूर करे.
+
+अब worked example, customer support bot. बिना controls के, customer टूटे सामान के refund के बारे में पूछता है, और bot साठ दिन की window गढ़ देता है. असली policy तीस दिन की है. ये वो वादा है जिसे company को निभाना पड़ सकता है.
+
+Controls के साथ: bot refund policy निकालता है, सिर्फ़ उसी से जवाब देता है, section 3.2 का हवाला देता है, और अगर सवाल उसमें नहीं है तो कहता है: ये मुझे हमारी policy में नहीं मिला, मैं आपको एक agent से जोड़ता हूँ. और हर हफ़्ते कुछ बातचीत चुनकर सही होने की जाँच होती है.
+
+Risk use case के हिसाब से अलग है. Brainstorming में असर कम है, हल्के controls चलेंगे. Internal summaries में medium risk, spot checks. Customer facing जवाबों में high risk: grounding, citations, fallbacks और monitoring. Legal, financial और medical में बहुत high risk, इंसान की मंज़ूरी ज़रूरी.
+
+अब misconceptions. पहली, नए models hallucinate नहीं करते. वो कम करते हैं, पर करते हैं. दूसरी, hallucination कोई random bug है जो पूरी तरह ठीक हो जाएगा. नहीं. ये model के text बनाने के तरीके में है. आप उसकी दर को संभालते हो. तीसरी, citation है तो जवाब सही है. नहीं. Citations भी गलत या गलत पढ़ी हुई हो सकती हैं. उन्हें जाँचो.
+
+TPM के तौर पर कभी zero hallucinations का वादा मत करो. वादा करो मापी हुई दर और controls का. तय करो कि जवाब न पता हो तो fallback क्या होगा. और groundedness और users की report की हुई गलतियों को product metrics की तरह track करो.
+
+याद रखो: model वही बनाता है जो plausible लगे, इसलिए sources दो, I don't know की इजाज़त दो, और verify करो. धन्यवाद!

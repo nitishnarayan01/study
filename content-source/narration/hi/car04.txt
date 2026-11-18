@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: portfolio और case studies.
+
+Core idea: portfolio आपके काम का एक छोटा public collection है: capstone projects, case studies, diagrams और demos. और case study एक project की कहानी है: problem, approach, decisions, results और learnings. अगर आप career बदल रहे हो, तो portfolio आपका proof है. वो मैं AI सीख रहा हूँ को बदल देता है ये देखो मैंने क्या बनाया और कैसे नापा.
+
+Case study के सात हिस्से हैं. पहला, problem: किसे था और क्यों मायने रखता था. दूसरा, goal और constraints. तीसरा, approach: architecture diagram और key decisions. चौथा, आपने क्या try किया और क्या काम नहीं किया. पाँचवाँ, results: metrics, benchmarks, feedback. छठा, आगे आप क्या करोगे. और सातवाँ, links: demo, repo और write up.
+
+अब एक example outline. Title: cited RAG assistant से support load कम करना. Problem: agents policy questions के जवाब में घंटों लगाते थे, और answers consistent नहीं थे. मेरा role: MVP scope किया, AI की मदद से prototype बनाया और eval set लिखा. Approach: architecture diagram, data sources, key decisions और trade offs. Results: benchmark table और pilot feedback. आगे: monitoring, ज़्यादा sources और cost controls.
+
+क्या शामिल करना है: measured results वाले capstones, architecture diagrams, छोटे demo videos और decision logs. क्या नहीं: employer का confidential data, बिना learning के अधूरे experiments, लंबे code walkthroughs और बिना outcomes के tools की list.
+
+कहाँ host करें: clear README वाले GitHub repositories, एक simple portfolio site, जैसे Vercel पर, या कोई published Claude artifact या Notion page. और सब कुछ LinkedIn और resume से link करो.
+
+Review आसान बनाओ. ऊपर तीन लाइन का summary रखो. कई screenshots की जगह एक diagram और एक results table. एक दो मिनट का video demo. अगर share कर सकते हो तो code या prompts का link. और honest रहो कि क्या काम नहीं किया और क्या सीखा. ये आख़िरी बात hiring managers को पसंद आती है, क्योंकि ये judgement और honesty दिखाती है.
+
+सबसे बड़ी गलती: सोचना कि polish substance से ज़्यादा ज़रूरी है. Measured results सबसे ज़रूरी हैं. दूसरी: लगता है portfolios सिर्फ़ designers के लिए हैं. असल में वो direction बदलने वाले TPMs के लिए बहुत powerful हैं. और TPM के लिए code quality नहीं देखी जाती, decisions और outcomes देखे जाते हैं.
+
+Tip: हर case study तीन मिनट में पढ़ने लायक रखो. किसी non technical दोस्त को पढ़ाओ. अगर उसे point समझ आ गया, तो काम कर गया. अगर कोई अजनबी तीन मिनट बाद explain न कर पाए, तो simplify करो.
+
+याद रखो: problem, approach, decisions, results, learnings, और ऊपर एक छोटा summary. धन्यवाद!

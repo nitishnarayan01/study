@@ -1,0 +1,19 @@
+Hello! Today's topic is tracking AI trends without drowning.
+
+The core idea: AI changes every week. The sustainable way is this: a few trusted sources, a fixed time budget, and a filter for what matters to your work. That means new capabilities, cost changes, regulation, and patterns that change how products are built. Staying current is part of the job. But chasing every announcement wastes time and creates anxiety.
+
+First, the routine. Forty five minutes every week, at the same time. Skim the headlines from your fixed sources. Pick at most three items to read properly. Test one thing hands on each month. And write two lines on what it means for your work.
+
+Now the filter. Ask four questions. Does it change capability? For example, models now handle longer documents or tools reliably. Does it change cost? For example, a price drop makes a use case viable. Does it change risk or rules? For example, new regulation timelines. And does it change how we build? For example, a new standard such as MCP.
+
+Types of sources: model provider blogs and docs, which are primary sources. Engineering blogs from practitioners. Policy sources for regulation. One or two curated newsletters. And communities for practical tips.
+
+An example weekly routine, about two hours. Monday, twenty minutes: skim one newsletter and the release notes of the tools you use. Wednesday, forty minutes: read one article or paper summary in depth, and write three takeaways. Friday, forty five minutes: try one new feature hands on. And every month, fifteen minutes: review your takeaways and drop the sources that rarely help.
+
+Ask these five questions about any new AI release. What problem does it solve that I or my team actually have? Is it available now, and at what cost? What evidence is there beyond the announcement? What would I need to change to use it? And can I test it in under an hour?
+
+The top mistake: thinking you must follow everything. A few good sources are enough. Another: thinking new means better for your product. Evaluate against your own needs. And a third: reading equals understanding. Hands on tests reveal the truth.
+
+Practical tips: unsubscribe from sources that rarely pass your filter. Test claims yourself before repeating them to leaders. And keep one running note of takeaways. It becomes material for posts and interviews.
+
+To recap: forty five minutes, few sources, a four question filter, and a hands on test. Thank you!

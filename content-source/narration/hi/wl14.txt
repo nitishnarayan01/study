@@ -1,0 +1,25 @@
+नमस्ते! आज का topic है: Monitoring, launch day और go live के बाद की ज़िंदगी.
+
+Launch day वो दिन है जब TPM सबसे ज़्यादा visible होता है. एक साफ़ checklist, owners और monitoring plan तनाव वाले दिन को routine दिन बना देते हैं.
+
+पहले go live checklist. हर area का एक owner होता है. Readiness: UAT sign off हो और कोई critical bug open न हो, owner QA और product. Release: release notes, version और artifact confirmed, owner release manager. Infrastructure: production scaled हो, environment variables और secrets set हों, owner DevOps. Domain: DNS records live, certificate valid, redirects चल रहे हों. Data: migrations tested और release से पहले backup लिया हुआ. Monitoring: dashboards और alerts तैयार, on call नाम से तय. Rollback: steps लिखे और tested, trigger agreed, owner tech lead. Support: support team को briefing, FAQ और known issues. Comms: internal और customer announcements scheduled, owner TPM और marketing.
+
+अब launch day का flow, छह steps में.
+पहला, go no go meeting. छोटी meeting जिसमें हर owner अपने checks confirm करता है.
+दूसरा, deploy, agreed strategy से.
+तीसरा, smoke test. Production में key journeys test करो.
+चौथा, open up. Feature flag on करो या DNS move करो, और announce करो.
+पाँचवाँ, watch. Dashboards पर errors, speed, sign ups या orders देखो.
+और छठा, hypercare. पहले कुछ दिनों या हफ़्तों तक extra support और fast fixes.
+
+Observability के तीन signals हैं. Logs बताते हैं कि detail में क्या हुआ. Metrics बताते हैं कितना और कितना fast: errors, latency, traffic. Traces बताते हैं कि कई services में समय कहाँ गया. इनके साथ uptime checks होते हैं, यानी बाहर से site up है या नहीं, error tracking जैसे Sentry, और product analytics जैसे Google Analytics, Mixpanel या Amplitude.
+
+नई site के लिए SEO basics. हर page पर title और meta description. Sitemap dot xml में pages की list, और robots dot txt में बताओ कि क्या crawl हो सकता है. Staging search engines से blocked हो और production नहीं. पुरानी site बदल रहे हो तो पुराने URLs 301 redirects से चलते रहें. और site को Google Search Console में submit करो.
+
+अब incident का example flow. Incident declare करो, एक incident commander बनाओ, regularly status बताओ, पहले service restore करो, अक्सर rollback से, और फिर blameless post mortem में root cause ढूँढो, action items के साथ.
+
+सबसे बड़ी गलतफ़हमियाँ. पहली: कोई alert नहीं आया तो सब ठीक है. असल में monitoring न होना भी healthy जैसा ही दिखता है, इसलिए check करो कि alerts सच में fire होते हैं. दूसरी: post mortem में blame होता है. नहीं, वो systems और processes ठीक करने पर focus करता है.
+
+Real projects में staging पर launch की छोटी dress rehearsal करो, rollback समेत. और launch day के लिए एक ही decision maker तय करो.
+
+याद रखो: checklist, go no go, smoke test, hypercare, और तीन signals: logs, metrics, traces. धन्यवाद!

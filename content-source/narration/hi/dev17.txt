@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Web servers, hosting, domains और SSL renewal.
+
+पहले web server. Nginx और Apache जैसे web servers HTTP requests लेते हैं और या तो files serve करते हैं, या request को application तक भेज देते हैं. Nginx की beginner's guide static content serve करना और एक simple proxy server लगाना सिखाती है. ज़्यादातर stacks में Nginx application के सामने बैठता है. वो HTTPS, compression और routing सँभालता है, और requests को app तक forward करता है. इसे कहते हैं reverse proxy.
+
+अब DNS mapping. A record एक नाम को IPv4 address से जोड़ता है, जैसे app dot example dot com को एक IP से. CNAME एक नाम को दूसरे नाम से जोड़ता है, जैसे www को example dot netlify dot app से. MX mail servers के लिए है. और TXT verification और policies के लिए, जैसे domain ownership और SPF. एक बात याद रखो: DNS बदलाव को फैलने में समय लगता है, क्योंकि caching होती है, जिसे TTL कहते हैं. Migration से पहले TTL घटा दो.
+
+अब certificates और renewal, जो TPM के लिए सबसे खतरनाक हिस्सा है. Let's Encrypt free certificates देता है, ACME protocol से. आपके server पर एक client साबित करता है कि domain आपके control में है, और certificate मिल जाता है. Renew करने का मतलब यही process दोबारा चलाना. इसके certificates कम समय के होते हैं, इसलिए renewal automated और monitored होना चाहिए. Certbot जैसा client या platform का built in support use करो. Expiry dates monitor करो और बहुत पहले alert लगाओ. और सभी domains और certificates की list रखो, पुरानी marketing sites समेत.
+
+Hosting options भी देखो. Static hosting या CDN marketing sites और documentation के लिए. Platform as a service ज़्यादातर web apps के लिए. VMs या containers custom ज़रूरतों के लिए, ज़्यादा control के साथ. और serverless spiky या event driven workloads के लिए.
+
+अब गलतफ़हमियाँ. पहली: certificates अपने आप renew होते हैं. सिर्फ़ तब, जब automation लगी हो और सही चल रही हो. दूसरी: DNS बदलाव तुरंत होते हैं. नहीं, caches TTL की अवधि तक पुराना जवाब रख सकते हैं. तीसरी: Nginx ही app है. नहीं, वो आमतौर पर app के सामने रहता है.
+
+TPM के लिए: owners और expiry dates के साथ domain और certificate register रखो. भूले हुए domains से outages होते हैं. और expiry monitoring को उसी alerting में जोड़ो जो uptime के लिए है.
+
+एक छोटा सा check करो. Reverse proxy क्या करता है? Requests लेकर backend apps को forward करता है. Certificate expiry की outage से कैसे बचें? Renewal automate करो और expiry dates monitor करो. और migration से पहले TTL क्यों घटाएँ? ताकि DNS बदलाव जल्दी असर करें.
+
+याद रखो: Nginx सामने, DNS में TTL का ध्यान, certificate renewal automated, और हर domain का एक owner. धन्यवाद!

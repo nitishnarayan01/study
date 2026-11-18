@@ -1,0 +1,21 @@
+नमस्ते! आज का topic है: Monolith, microservices और serverless में फ़र्क.
+
+Core idea. Architecture style तय करती है कि team कैसी होगी, release कितनी तेज़ होगी, cost कितनी आएगी, और failures कैसे होंगे. जब team monolith को तोड़ने की बात करती है, तब TPM अक्सर उसी room में होता है. इसलिए तीनों styles समझ लो.
+
+पहली style, monolith. ये एक single application है, जो एक unit की तरह deploy होती है. इसकी ताक़त: शुरुआत में development तेज़, debugging आसान, और deploy एक ही. इसकी कीमत: ये धीरे धीरे उलझ जाती है, एक bug सब कुछ down कर सकता है, और scaling या तो सब या कुछ नहीं.
+
+दूसरी, microservices. यहाँ system छोटी छोटी services में बँटा होता है, हर service अपने process में चलती है और independently deploy होती है. Lewis और Fowler के article के मुताबिक कम से कम central management होता है. ताक़त: independent deploys और scaling, और teams अपनी services own करती हैं. कीमत: network failures, distributed data, और ज़्यादा ops और monitoring.
+
+तीसरी, serverless. Code functions या managed services की तरह चलता है, कोई server आपको manage नहीं करना. Scaling automatic और pay per request. कीमत: cold starts, यानी idle से शुरू होने पर देरी, time और memory limits, और vendor lock in.
+
+अब एक ज़रूरी सलाह: simple से शुरू करो. कई experienced architects कहते हैं कि well structured monolith से शुरू करो, और services तभी अलग करो जब साफ़ ज़रूरत दिखे. जैसे कोई हिस्सा अलग scale करना हो, या shared releases की वजह से कोई team रुकी हो. Microservices तभी फ़ायदा देती हैं जब CI CD, monitoring और on call mature हों.
+
+Team shape भी मायने रखती है. Conway's law कहता है कि system उसी organisation की communication structure जैसा बन जाता है जो उसे बनाती है. अगर services बाँट दीं पर ownership नहीं बाँटी, तो कई services की coordinated releases करनी पड़ती हैं. ये दोनों दुनिया की सबसे बुरी बात है.
+
+अब हमारा example: gradual migration. पहला, एक well bounded area चुनो, जैसे notifications. दूसरा, उसे उसी interface के पीछे एक अलग service की तरह बनाओ. तीसरा, traffic थोड़ा थोड़ा उसकी तरफ़ route करो. चौथा, monolith से पुराना code हटा दो. और पाँचवाँ, यही दोबारा सिर्फ़ वहाँ करो जहाँ फ़ायदा साफ़ हो. इसे strangler pattern कहते हैं.
+
+Top misconception: microservices हमेशा ज़्यादा modern और बेहतर हैं. सच ये है कि वो simplicity देकर flexibility लेती हैं, और कई products को उसकी ज़रूरत नहीं. दो और: serverless का मतलब no ops नहीं है, monitoring, limits, cost और security आपकी ही रहती है. और monolith scale नहीं कर सकता, ये भी गलत है. कई बड़े products well structured monoliths पर चलते हैं.
+
+TPM के लिए: जब team microservices propose करे, पूछो कि आज कौन सी problem solve होगी, और monitoring व deployment maturity कितनी है. और split से पहले service ownership teams पर map करो, क्योंकि बिना owner की services जल्दी सड़ जाती हैं.
+
+Recap: monolith simple है, microservices flexible पर महँगी हैं, serverless में servers नहीं पर limits हैं. Simple से शुरू करो और ownership पहले तय करो. धन्यवाद!

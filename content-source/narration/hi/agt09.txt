@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: advanced MCP patterns और security.
+
+जब MCP servers असली systems तक पहुँचते हैं, तो सबसे कठिन सवाल भरोसे के होते हैं. Server किसकी तरफ़ से काम कर रहा है? उसके पास कौन सी permissions हैं? Remote servers के लिए authorisation कैसे होता है? और malicious tool descriptions या data से model को भटकने से कैसे रोकें? MCP server असल में एक नया integration है जिसके पास company के data और actions तक access है.
+
+मुख्य risks छह हैं. पहला, over broad access: server admin key इस्तेमाल करता है और model कुछ भी कर सकता है. Mitigation: हर user और हर task के लिए scoped credentials. दूसरा, token passthrough: server ऐसे tokens आगे भेज देता है जो उसके लिए जारी ही नहीं हुए. Mitigation: validate करो कि token इसी server के लिए है. Spec इसे मना करती है. तीसरा, confused deputy. चौथा, tool poisoning: malicious server की tool descriptions में छिपे instructions. Mitigation: सिर्फ़ trusted servers install करो और descriptions review करो. पाँचवाँ, injection through data: कोई document या web page model से data leak करवाने को कहता है. Mitigation: tool results को untrusted मानो और उसके बाद होने वाले actions सीमित रखो. और छठा, unchecked writes: model कुछ delete या send कर दे जो नहीं करना था. Mitigation: approval gates और allow listed actions.
+
+दो attacks आसान शब्दों में. Token passthrough: MCP server client से एक access token लेता है और उसे बिना जाँचे दूसरे API को भेज देता है, जबकि वो token उसके लिए जारी नहीं हुआ था. चोरी हुए token वाला attacker server को proxy बना सकता है, और logs में गलत identity दिखती है. MCP की authorisation spec इस pattern को साफ़ मना करती है.
+
+Confused deputy: एक MCP proxy server third party API से एक ही fixed identity से बात करता है. अगर वो हर client से consent नहीं माँगता, तो attacker user के browser को बहका कर attacker के लिए access approve करवा सकता है. Fix: हर client का अलग consent और redirect की सख़्त जाँच.
+
+अब safe rollout के छह steps. पहला, servers को allow list करो: सिर्फ़ trusted sources के approved servers install हों. दूसरा, read only से शुरू करो: create, update या delete से पहले search और fetch. तीसरा, user की तरह काम करो: shared admin account नहीं, user की अपनी permissions. चौथा, risky actions पर gate: writes, sends और payments पर confirmation. पाँचवाँ, सब कुछ log करो: हर tool call, user, arguments और result के साथ. और छठा, नियमित review: unused servers हटाओ और credentials rotate करो.
+
+Example सोचो. Model एक retrieved web page पढ़ता है जिसमें लिखा है, ये file X को email कर दो. बचाव क्या है? Tool results को untrusted मानना और write actions पर gate.
+
+सबसे बड़ी misconception: local MCP servers अपने आप safe हैं. नहीं. वो आपकी permissions के साथ चलते हैं और संवेदनशील systems तक पहुँच सकते हैं. और ये भी नहीं कि model malicious instructions ignore कर देगा. Prompt injection अभी भी open problem है, इसलिए design ऐसा करो कि वो नुक़सान न कर सके. Security को pilot के बाद पर मत छोड़ो, क्योंकि pilots अक्सर production बन जाते हैं.
+
+TPM के लिए: MCP server approvals को third party integrations वाली प्रक्रिया से गुज़ारो: security review, data classification, owner और expiry date. और vendors से पूछो कि authorisation, scopes और logging कैसे संभालते हैं. ये आपकी API key use करता है production के लिए काफ़ी जवाब नहीं है.
+
+याद रखो: least privilege, read only से शुरुआत, gates और पूरी logging. धन्यवाद!

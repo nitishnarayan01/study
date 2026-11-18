@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Project six, single agent, multi agent और automation workflows.
+
+सबसे पहले, ये क्या है. आप एक ही useful workflow के तीन versions बनाते हो. जैसे: tickets और notes से weekly status report. पहला, tools वाला single agent. दूसरा, multi agent version, जिसमें researcher, writer और reviewer हैं. और तीसरा, no code automation, n8n, Zapier या Make में, जो schedule पर चलती है. फिर reliability, cost और effort compare करते हो. Simple workflow, single agent या multiple agents में से चुनना AI design का सबसे common फ़ैसला है. तीनों बनाने से आपके पास opinion नहीं, evidence होता है.
+
+तीनों builds ऐसे हैं. Single agent: एक model, जिसके पास sources पढ़ने और report लिखने के tools हैं. Claude with tools या Agent SDK से. Multi agent: researcher जानकारी जुटाता है, writer draft लिखता है, और reviewer जाँचता है. Agent SDK, LangGraph या CrewAI से. Automation: scheduled trigger, data लाओ, model call करो, और result approval के लिए post करो. n8n, Zapier या Make से. Anthropic की guidance कहती है कि सबसे simple approach से शुरू करो, अक्सर एक workflow, और agentic complexity तभी जोड़ो जब वो results को साफ़ बेहतर करे.
+
+अब एक example task, जो तीनों के लिए एक ही है. हर Monday पिछले हफ़्ते के closed tickets इकट्ठा करो, उन्हें themes में group करो, product team के लिए summary का draft लिखो और उसे एक channel में post करो. इसे एक fixed automation workflow के रूप में बनाओ, एक single agent के रूप में, और दो या ज़्यादा agents के रूप में, researcher और writer. हर बार वही input data इस्तेमाल करो.
+
+Steps. पहला, inputs, output template और quality checklist तय करो. दूसरा, single agent version बनाओ, पाँच बार चलाओ और score करो. तीसरा, multi agent version बनाओ, पाँच बार चलाओ और score करो. चौथा, scheduled automation बनाओ, human approval step के साथ. पाँचवाँ, quality, consistency, cost per run, latency और maintenance का effort compare करो. और छठा, अपनी recommendation लिखो.
+
+Comparison कैसा दिख सकता है. Build time: automation में सबसे कम, single agent में medium, multi agent में सबसे ज़्यादा. Predictability: automation में सबसे ज़्यादा, single agent में medium, multi agent में सबसे कम. अजीब हफ़्तों को संभालना: automation कमज़ोर, single agent और multi agent अच्छे. Cost per run: automation में सबसे कम, multi agent में सबसे ज़्यादा. Debugging: automation में आसान, single agent में medium, multi agent में मुश्किल. अपनी observations खुद भरो. कई teams इस नतीजे पर पहुँचती हैं कि एक AI step वाला workflow काफ़ी है. और ये एक कीमती finding है.
+
+सबसे बड़ी गलतफ़हमी: multi agent हमेशा ज़्यादा smart होता है. नहीं. वो cost और failure points बढ़ाता है. ये भी गलत है कि automations को review नहीं चाहिए. AI steps को फिर भी checks चाहिए. और एक run से कुछ साबित नहीं होता. Consistency देखने के लिए कई बार चलाओ.
+
+Acceptance के लिए: तीनों versions एक ही inputs पर चलें, कुछ भी भेजने से पहले human approval हो, comparison table असली runs से भरी हो, और साफ़ और justified recommendation हो. Human approval इसलिए कि गलत output बाहर न जाए. Tips: simplest version अक्सर आपकी सोच से ज़्यादा बार जीतता है. हर run log करो, क्योंकि runs के बीच का फ़र्क़ एक key finding है. और write up के आख़िर में अपनी recommendation साफ़ लिखो. Reviewers judgement देखना चाहते हैं, सिर्फ़ तीन builds नहीं.
+
+याद रखो: simple से शुरू करो, तीनों को एक ही input पर चलाओ, और evidence के साथ recommend करो. धन्यवाद!

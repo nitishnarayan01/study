@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: guardrails for inputs and outputs.
+
+Guardrails वो checks हैं जो model के आसपास लगाए जाते हैं, ताकि AI safe और intended behaviour के अंदर रहे. सोचो एक banking chatbot है. आप नहीं चाहोगे कि वो किसी भी चीज़ पर बात करे या किसी का card number दिखा दे.
+
+सबसे पहले देखो कि guardrails कहाँ बैठते हैं. फ़्लो ऐसा है: पहले user का message आता है. उसके बाद input rails चलते हैं, जो topic, abuse, injection और PII चेक करते हैं. फिर LLM call होता है, system prompt के साथ. उसके बाद output rails चलते हैं, जो safety, grounding और format देखते हैं. साथ में action rails होते हैं, जो tools को approve करते हैं. और आखिर में user को safe response मिलता है.
+
+अब checks के types. Topic check: banking से बाहर के सवाल refuse करना. इसमें classifier या छोटा model लगता है. Abuse check: harassment रोकना, moderation model से. PII check: card numbers mask करना, pattern rules या PII detector से. Grounding check: answer को retrieved policy cite करना ज़रूरी है, model based check से. Format check: schema से match करता valid JSON, code validation से. और Action check: एक limit से ऊपर के transfers के लिए human approval, ये business rule है.
+
+Frameworks में NVIDIA का NeMo Guardrails एक open source toolkit है, जो input, output, dialogue और retrieval rails देता है. कई teams framework के साथ simple code checks और provider की अपनी safety features मिलाती हैं. Anthropic की जानकारी layered defences सुझाती है.
+
+अब balance. हर guardrail में false positives होते हैं, यानी ठीक चीज़ भी block हो जाती है. उन्हें measure करो. खाली error की जगह helpful fallback दो, जैसे मैं इसमें मदद नहीं कर सकता, इसके लिए ये व्यक्ति मदद करेगा. हर trigger log करो, क्योंकि उनसे attack patterns और product के gaps दिखते हैं. और high stakes actions के लिए hard rules रखो. Model से ये उम्मीद मत करो कि वो खुद अपनी police करे.
+
+एक TPM के तौर पर guardrail policy table को legal, security और support के साथ sign off करवाओ. इससे अस्पष्ट policy testable rules बन जाती है. और guardrail cases को eval suite में डालो, ताकि कोई change उन्हें चुपचाप कमज़ोर न कर दे.
+
+अब गलतफ़हमियाँ. पहली, कि model की built in safety काफ़ी है. नहीं, business specific policies के लिए आपके अपने checks चाहिए. दूसरी, कि जितने ज़्यादा guardrails, उतना अच्छा. हर एक latency और false positives जोड़ता है. तीसरी, कि ये एक बार का setup है. Attacks और usage बदलते हैं, इसलिए triggers को regularly review करो.
+
+याद रखो: input पर, output पर और actions पर checks लगाओ, false positives measure करो, fallback दो, और policy को समय समय पर review करो. धन्यवाद!

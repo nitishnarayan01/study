@@ -1,0 +1,17 @@
+Hello! Today's topic is the agent framework landscape.
+
+Agent frameworks are libraries that already provide the loop, tool handling, memory, multi agent patterns and tracing, so teams do not build everything from scratch. The choice of framework affects hiring, lock in, debugging and how fast teams ship. A TPM should be able to ask the right questions, rather than accept everyone uses X.
+
+Here are the main options. LangChain and LangGraph: LangChain gives components and integrations, and LangGraph gives stateful graph orchestration. The ecosystem is large, in both Python and JavaScript. CrewAI: crews of role based agents inside controlled flows. It is popular for multi agent prototypes. OpenAI Agents SDK: agents, handoffs, guardrails, sessions and tracing. It is OpenAI first, and it replaced Swarm. Claude Agent SDK: the same agent loop and tools that power Claude Code, in Python and TypeScript. Vercel AI SDK: a TypeScript toolkit for AI apps and agents across providers, strong for web front ends. Microsoft Agent Framework: it merges AutoGen's agent patterns with Semantic Kernel's enterprise features. Semantic Kernel and AutoGen are now in maintenance mode, which means they get fixes but no new features. And LlamaIndex: agents and workflows centred on data and RAG, which is covered in the next lesson.
+
+Do you even need a framework? Anthropic's guidance suggests starting with direct API calls, because many patterns take only a few lines of code. And if you adopt a framework, make sure you understand its underlying code. Frameworks save time on plumbing such as retries, tracing and state. But they add abstraction, which can hide prompts and make debugging harder.
+
+Ask these questions when choosing. Which languages does the team already use? Does it support the models we need, or lock us to one provider? How does it handle state, human approval and tracing? How mature is it, in release stability, documentation, support and community? How much hidden prompting does it add? And what is our exit plan if it is abandoned or changes direction?
+
+A practical example. Pick your top two candidates, and have both build the same small task in a two day spike. Debugging experience matters more than a feature list.
+
+The top misconception is that the most popular framework is the safest choice. It is not. Fit with the team, the models and the needs matters more. Frameworks also do not make agents reliable. Reliability comes from design, tools and evaluation. And switching frameworks later is not easy, because state, tracing and prompts get deeply tied in.
+
+For a TPM: record the framework choice in a decision record with a review date, because this space changes every few months.
+
+To recap: first ask whether you need a framework, then test two candidates on the same task. Thank you!

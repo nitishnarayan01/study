@@ -1,0 +1,17 @@
+Hello! Today's topic is disaster recovery and backups.
+
+Let's start with the core idea. Disaster recovery, or DR, is the plan for bringing a service back after a major event. For example a region outage, data corruption or ransomware. Leaders often ask: what if the data centre goes down? A TPM needs a clear answer: the RTO and RPO commitments, the cost, and tested evidence.
+
+DR is defined by two numbers. RTO asks: how long can we be down? For example, the service must be back within 4 hours. RPO asks: how much data can we lose? For example, no more than 15 minutes of transactions. AWS guidance says that a lower RTO and RPO mean less downtime and less data loss, but they cost more in resources and complexity. So set targets based on business value.
+
+Now the four strategies, from cheapest to most expensive. First, backup and restore: you restore from backups into new infrastructure. Recovery takes hours and the cost is lowest. Second, pilot light: core data is replicated and minimal infrastructure is ready. Recovery takes tens of minutes and the cost is low. Third, warm standby: a smaller copy is always running. Recovery takes minutes and the cost is medium. Fourth, multi site active active: full copies serve traffic in several regions. Recovery is near zero and the cost is highest.
+
+Now, how do backups become useful? First, follow the three, two, one rule: three copies, two types of media, and one off site. Second, keep some backups immutable, so ransomware cannot encrypt them. Third, test restores regularly. An untested backup is a hope, not a plan. And fourth, use infrastructure as code, so environments can be rebuilt quickly.
+
+Here is our example: a DR drill. First, choose a scenario, such as the primary database being lost. Then follow the runbook exactly. Time each step against the RTO. Measure the data loss against the RPO. And finally, fix the gaps in the runbook and repeat the drill.
+
+The top misconception is treating replication as a backup. Replication copies mistakes and deletions instantly. Two more: cloud providers do not handle DR for you, you design and test your own recovery. And backups alone are not enough, because recovery also needs infrastructure, runbooks and practice.
+
+A practical point for TPMs: get the RTO and RPO signed off by the business owner. Engineering should not guess the cost of downtime. And report the date of the last successful restore test in quarterly reviews.
+
+To recap: RTO is how long we can be down, RPO is how much data we can lose. Strategies get more expensive as recovery gets faster. And a tested restore is the real proof. Thank you!

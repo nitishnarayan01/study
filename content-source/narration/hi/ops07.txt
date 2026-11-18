@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: PII protection और data leakage.
+
+PII यानी personally identifiable information, वो data जो किसी व्यक्ति को पहचान सके: नाम, phone number, email, ID number और address. AI systems में ये data कई रास्तों से बाहर निकल सकता है, और ये TPM की ज़िम्मेदारी है कि वो रास्ते पहले से दिखें.
+
+पहले देखो कि AI data कहाँ leak करता है. एक: prompts vendors को जाते हैं. जैसे पूरा customer record किसी external model को भेज दिया. Control: fields कम से कम भेजो और vendor terms देखो. दो: logs और traces. जैसे phone numbers वाले prompts महीनों तक store रहे. Control: log करने से पहले mask करो, और retention सीमित रखो. तीन: retrieval. जैसे assistant ने किसी दूसरे customer का ticket उठा लिया. Control: user की permissions के हिसाब से filter करो. चार: outputs. Model context का data गलत व्यक्ति को दोहरा देता है. Control: output checks और context को scope करो. पाँच: training. Raw chat logs पर fine tuning. Control: training से पहले data साफ़ करो और consent लो.
+
+अब detect और mask. Microsoft Presidio जैसे tools patterns और models से नाम, phone numbers और card numbers जैसे PII entities पहचानते हैं, और उन्हें redact, replace या pseudonymise कर सकते हैं. Model या log तक text पहुँचने से पहले masking अक्सर सबसे आसान और मज़बूत control होता है. Pseudonymisation में identifier की जगह एक consistent token आता है, तो system records को जोड़ सकता है, बिना असली value दिखाए.
+
+Vendor से ये सवाल पूछो. क्या हमारा data models को train करने में use होता है? Prompts और outputs कितने समय तक, और कहाँ रखे जाते हैं? क्या zero या limited retention मिलती है? Data किस region में process होता है? और कौन से certifications और audit reports हैं?
+
+Design principles याद रखो. Data minimisation: model को सिर्फ़ उतना भेजो जितना चाहिए. Permission aware retrieval: model के देखने से पहले documents को requesting user के access से filter करो. Prompt logs की retention छोटी रखो, masking के साथ. और users को साफ़ notice दो कि AI use हो रहा है और data कैसे संभला जा रहा है.
+
+Example लो. Support assistant को customer का पूरा record भेजा जा रहा है. आपको बस नाम की जगह एक token और issue का description चाहिए. तो बाकी fields मत भेजो. Design review में एक data flow diagram बनाओ जिसमें PII marked हो. मिनटों में leak paths दिख जाते हैं. और vendor की data terms को pilot से पहले legal से review करवाओ, launch से पहले नहीं.
+
+अब गलतफ़हमियाँ. पहली, कि privacy की ज़िम्मेदारी vendor की है. नहीं, जो आप भेजते और store करते हो, उसकी ज़िम्मेदारी आपकी कंपनी की रहती है. दूसरी, कि masking से quality बिगड़ती है. ज़्यादातर tasks को असली नाम या numbers चाहिए ही नहीं. तीसरी, कि internal tools को privacy controls नहीं चाहिए. Employees और customers का data अंदर भी सुरक्षित चाहिए.
+
+याद रखो: कम data भेजो, log से पहले mask करो, retrieval को permissions से filter करो, और vendor से सवाल पूछो. धन्यवाद!

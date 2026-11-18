@@ -1,0 +1,17 @@
+Hello! Today's topic is AI regulation: the EU AI Act and India's approach.
+
+If your product serves EU users, the AI Act can apply, even if your company is based in India. Regulations shape requirements, documentation and timelines, so a TPM needs to know when legal review is needed. And remember, this lesson is orientation, not legal advice.
+
+First, the EU AI Act's risk levels. Prohibited: such as social scoring and certain manipulative or exploitative uses. These are banned. High risk: such as AI in hiring, credit, education and critical infrastructure. These need risk management, data quality, documentation, human oversight, logging and registration. Transparency: such as chatbots and AI generated content. Here people must be told that they are dealing with AI, and synthetic content must be labelled. And minimal: such as spam filters and game AI. No specific duties. The European Commission calls it the first comprehensive legal framework on AI, that is Regulation, EU, twenty twenty four, slash, one six eight nine. The rules for general purpose AI models have applied since August twenty twenty five.
+
+Now the timeline, as of November twenty twenty six. February twenty twenty five: prohibitions and AI literacy duties applied. August twenty twenty five: general purpose AI model obligations applied. July twenty twenty six: the Digital Omnibus on AI amended the timeline. December twenty twenty seven: high risk obligations for stand alone systems, called Annex three, moved from August twenty twenty six. And August twenty twenty eight: high risk obligations for AI built into regulated products, called Annex one. Dates have changed before, so check the official AI Act Service Desk timeline for the latest position.
+
+Now India's approach. MeitY released the India AI Governance Guidelines on the fifth of November twenty twenty five. They are principle based and voluntary, built on seven guiding principles called sutras, six pillars and an action plan, and they propose institutions including an AI Governance Group and the AI Safety Institute. The government's stated position is to use existing laws where possible, rather than enact a dedicated AI law now. Personal data used by AI falls under the Digital Personal Data Protection Act twenty twenty three. Its Rules were notified in November twenty twenty five, with a phased rollout of about eighteen months.
+
+What does this mean for a TPM? Ask early: where are our users, what does the AI decide, and does it affect people's rights or access to services? Know your role: providers, who build, carry more duties than deployers, who use. Plan documentation, logging and human oversight as features. And involve legal.
+
+In a real project, add regulatory classification to the AI intake form, so legal sees high risk uses before build starts. And keep a dated regulatory note in the project wiki, and review it each quarter.
+
+Now the misconceptions. One, that the EU AI Act only affects EU companies. No, it can apply to anyone placing AI on the EU market, or whose output is used there. Two, that the Omnibus cancelled the high risk rules. It postponed them. The obligations remain. Three, that no AI law in India means no rules. Data protection, IT, consumer and sector laws still apply.
+
+To recap: in the EU, rules depend on risk level. In India, there are voluntary guidelines plus existing laws. Timelines keep moving, so stay in touch with legal. Thank you!

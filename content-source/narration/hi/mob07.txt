@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: local storage और offline first design.
+
+Mobile users का network हमेशा अच्छा नहीं होता. इसलिए app को पता होना चाहिए कि data कहाँ रखना है और network न हो तो क्या करना है.
+
+पहले storage के options. Key value storage settings और flags के लिए है, जैसे SharedPreferences, DataStore या UserDefaults. Secure storage tokens और keys के लिए है: Keychain और Keystore. Files images और documents के लिए हैं, app के sandbox folders में. और local database structured data और offline content के लिए है: SQLite, Room, Core Data या Realm.
+
+अब offline first pattern. Android की guide के हिसाब से offline first app वो है जो अपने सारे core functions, या उनमें से ज़रूरी हिस्सा, बिना internet के कर सके, और जिसका कम से कम एक data source ऐसा हो जिसे network नहीं चाहिए.
+
+Read का flow: first, screen local database से पढ़ती है. After that, background में server से refresh होता है. Write का flow: first, change तुरंत locally save होता है. Then, pending changes एक queue में जाते हैं. After that, online आने पर upload होता है, और fail हो तो retry. इसलिए offline first में local database ही source of truth है, जिस पर UI भरोसा करती है.
+
+Conflicts का क्या? जब दो अलग changes एक ही data पर हों. चार तरीके हैं. Last write wins: सबसे आसान, पर changes खो सकते हैं. Server wins: prices जैसे authoritative data के लिए सुरक्षित. Field by field merge: बेहतर, पर complex. और user से पूछो: ज़रूरी conflicts में दोनों versions दिखाओ.
+
+Example सोचो: एक field app, जहाँ एजेंट गाँव में बिना network के form भरता है. Form तुरंत local में save होता है, queue में जाता है, और network मिलते ही upload होता है. User को साफ़ दिखना चाहिए कि app offline है और क्या pending है. User का input चुपचाप कभी नहीं खोना चाहिए, और sync की progress और failures दिखने चाहिए.
+
+आम गलत धारणाएँ. पहली, कि offline support बाद में जोड़ देंगे. नहीं, ये data architecture बदल देता है, इसलिए जल्दी plan करो. दूसरी, कि responses cache करना ही offline first है. Offline first writes और sync भी संभालता है. तीसरी, कि local data सुरक्षित है. Sensitive data को encrypt करना चाहिए.
+
+TPM के लिए tips. Field apps में हर screen के acceptance criteria में offline behaviour लिखो. और सिर्फ़ on और off नहीं, throttled या flaky network पर भी test करो.
+
+याद रखो: local database source of truth है, tokens secure storage में, और offline को शुरू से design करो. धन्यवाद!

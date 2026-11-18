@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: Observability, यानी logs, metrics, traces और alerting.
+
+पहले तीन signals. Logs बताते हैं कि क्या हुआ. जैसे: order one two three का payment fail हुआ, card declined. Metrics बताते हैं कितना और कितनी बार. जैसे: error rate two point one percent, और p95 latency eight hundred milliseconds. Traces बताते हैं कि समय कहाँ गया. जैसे: checkout request में चालीस milliseconds API में गए, और सात सौ milliseconds payment provider में. देखो, एक ही समस्या को तीनों अलग कोण से दिखाते हैं.
+
+अब tools. Prometheus एक open source monitoring और alerting toolkit है, जो मूल रूप से SoundCloud में बना था. वो metrics को time series की तरह इकट्ठा करता है. Grafana उन्हें dashboards में दिखाता है. और OpenTelemetry वो common standard है, जिससे अलग अलग vendors में traces, metrics और logs collect होते हैं.
+
+अब चार golden signals. ये Google की SRE practice से आए हैं, और किसी भी service dashboard के लिए अच्छा default हैं. Latency: requests में कितना समय लगता है. Traffic: कितनी demand है. Errors: कितनी requests fail हो रही हैं. और Saturation: resources कितने भरे हैं, यानी CPU, memory, connections.
+
+अब अच्छी alerting. Alerts user को दिखने वाले symptoms पर लगाओ, जैसे errors और slowness, हर अंदरूनी कारण पर नहीं. हर alert का एक owner हो और runbook का link हो. बहुत ज़्यादा alerts से थकान होती है, और लोग उन्हें ignore करने लगते हैं. और incident के बाद alerts review करो: क्या सही alert बजा, और समय पर बजा?
+
+अब गलतफ़हमियाँ. पहली: ज़्यादा dashboards मतलब बेहतर observability. नहीं, focused dashboards सवालों के जवाब जल्दी देते हैं. दूसरी: logs काफ़ी हैं. नहीं, metrics trends दिखाते हैं और traces दिखाते हैं कि समय कहाँ गया. तीसरी: हर चीज़ पर alert लगाओ. नहीं, शोर उन alerts को छुपा देता है जो सच में मायने रखते हैं.
+
+TPM के लिए: executives के लिए एक dashboard रखो, जिसमें availability और मुख्य business metric हो, और engineers के लिए दूसरा. एक ही dashboard किसी के काम का नहीं. और हर on call shift में alerts गिनो. मुट्ठी भर से ज़्यादा हों, तो आमतौर पर वो noise है.
+
+इसे hospital की तरह सोचो. Log डॉक्टर का note है, metric नब्ज़ की reading है, और trace वो रास्ता है जो मरीज़ ने अलग अलग departments में तय किया. बीमार system को समझने के लिए तीनों चाहिए. Observability का मतलब बस इतना है कि system के outputs से उसे समझ पाना.
+
+एक छोटा सा check करो. तीन मुख्य signals कौन से हैं? Logs, metrics और traces. चार golden signals? Latency, traffic, errors और saturation. Symptoms पर alert क्यों लगाएँ? क्योंकि वो user पर असर दिखाते हैं और noise घटाते हैं. और Grafana क्या करता है? Metrics को dashboards में दिखाता है.
+
+याद रखो: logs बताते हैं क्या हुआ, metrics कितना, traces कहाँ. Symptoms पर alert लगाओ, और noise कम रखो. धन्यवाद!

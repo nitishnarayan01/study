@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: AI ROI को pitch करना.
+
+Leaders ने AI का बहुत hype देख लिया है. इसलिए संतुलित और evidence वाला pitch अलग दिखता है और उसे funding मिलती है.
+
+Pitch की structure छह हिस्सों की है. पहला, Problem: दर्द, numbers के साथ. दूसरा, Solution: AI workflow में क्या करता है, सादे शब्दों में. तीसरा, Evidence: baseline के मुकाबले pilot के नतीजे. चौथा, Value और cost: conservative और expected, दोनों cases. पाँचवाँ, Risks और limits: क्या गलत हो सकता है और कौन से controls हैं. और छठा, Ask: decision, budget और अगला milestone.
+
+अब एक worked example: पाँच slides का AI pitch. Slide एक, problem: support हर महीने तीस हज़ार order status के सवाल संभालती है, और customers औसतन छह घंटे इंतज़ार करते हैं. Slide दो, proposal: एक assistant जो live order data से जवाब दे, और ज़रूरत पर agent को handover करे. Slide तीन, evidence: दो हज़ार conversations का pilot: बहत्तर percent बिना agent के हल हुए, और satisfaction नहीं बदला. Slide चार, cost और return: build और running cost बनाम बचे हुए agent hours, और payback period. Slide पाँच, risks और ask: accuracy safeguards, privacy review हो चुका है, और एक quarter के लिए budget और दो engineers.
+
+AI की limits ईमानदारी से बताओ. ये पूरे यकीन से गलत हो सकता है, इसलिए हम grounding, evals और human review इस्तेमाल करते हैं. Quality topic के हिसाब से बदलती है, इसलिए हम वहीं launch करते हैं जहाँ ये सबसे मज़बूत है. Cost usage के साथ बढ़ता है, इसलिए हम monitor करते हैं और cap लगाते हैं. और हम measure और report करेंगे, और अगर ये deliver न करे तो रुक जाएँगे. Anthropic की documentation भी कहती है कि models hallucinations कर सकते हैं, और सुझाव देती है कि model को कहने दो कि उसे नहीं पता, और जवाब quotes में grounded रखो.
+
+अब कठिन सवाल. अगर ये गलत हुआ तो? Controls, review, fallback और pilot का error rate बताओ. क्या ये नौकरियाँ ले लेगा? बताओ कि क्या बदलेगा, redeployment, और impact के बारे में honest रहो. अभी क्यों? इंतज़ार की कीमत, competitors की चाल और pilot का evidence. Scale पर cost क्या होगा? Run cost की range और caps.
+
+ख़ासकर इस सवाल का जवाब चार steps में दो: अगर ये गलत हुआ तो? पहला, मानो: ये कभी कभी गलत होगा, कोई system perfect नहीं, इंसान भी नहीं. दूसरा, measurement दिखाओ: हम हर release से पहले पाँच सौ असली सवालों पर test करते हैं, और हमारा target पंचानवे percent सही है. तीसरा, safeguards दिखाओ: ये सिर्फ़ order data पढ़ता है, कभी बदलता नहीं, और शक होने पर agent को दे देता है. चौथा, monitoring दिखाओ: हम हर हफ़्ते flagged जवाब देखते हैं और इसे मिनटों में बंद कर सकते हैं.
+
+सबसे बड़ी गलतियाँ. ये सोचना कि hype से funding मिलती है. Evidence और honesty से lasting funding मिलती है. Risks छोड़ देना ताकि pitch positive रहे. Leaders पूछेंगे ही, इसलिए उनसे आगे रहो. और ROI को बिल्कुल precise मानना. झूठी precision से credible range बेहतर है.
+
+TPM के लिए tip: conservative case से शुरू करो, बाद में उसे पार करने से भरोसा बनता है. पाँच सबसे कठिन सवालों के जवाब rehearse करो. और बड़ी meeting से पहले finance और risk stakeholders से one to one बात करके pitch pre wire करो.
+
+याद रखो: problem, evidence, ईमानदार limits, और साफ़ ask. धन्यवाद!

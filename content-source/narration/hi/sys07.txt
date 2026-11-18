@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Caching strategies और invalidation.
+
+Core idea. Caching में data की copies ऐसी जगह रखते हैं जहाँ से वो जल्दी या पास से मिलें: browser में, CDN पर, Redis या Memcached जैसे in memory store में, या app के अंदर. Strategies इस बात में अलग होती हैं कि data कब load होता है और पुरानी copies कैसे हटती हैं. इस हटाने को invalidation कहते हैं. Caching सबसे सस्ता बड़ा performance win है, और साथ ही उस bug की आम वजह भी: users को पुराना data क्यों दिख रहा है? TPM को दोनों पहलू समझने चाहिए.
+
+पहले देखो caches कहाँ बैठते हैं. Browser में static files और कुछ API responses, जैसे images और CSS. CDN पर static और कुछ dynamic content, users के पास, जैसे Cloudflare और CloudFront. Application cache में computed results और sessions, जैसे Redis और Memcached. और database में query results और pages, built in buffers में.
+
+दो main strategies हैं. पहली cache aside, यानी lazy: पहले cache पढ़ो, miss हो तो database से पढ़ो और cache में रखो. इसमें सिर्फ़ वही cache होता है जो use हुआ. पहली read slow होती है, और data stale हो सकता है. दूसरी write through: database में write होते ही cache update करो. Data fresher रहता है, पर writes slow होते हैं और unused data भी cache होता है. AWS की guidance lazy caching को सबसे आम बताती है, और specific cases में उसे write through के साथ जोड़ने की और हर entry पर time to live, यानी TTL, लगाने की सलाह देती है.
+
+अब invalidation के तरीके. TTL: entries एक तय समय बाद expire होती हैं. Simple है, और staleness TTL तक सीमित रहती है. Explicit invalidation: data बदलते ही cache key delete या update करो. Versioned keys: content बदले तो key बदल दो, static files में आम है. और CDN purge: release के बाद edge की cached copies साफ़ करो.
+
+अब हमारा example: staleness की tolerance product के साथ तय करना. हर data की अपनी tolerance होती है. Product description एक घंटा पुरानी चल सकती है. Price शायद एक minute. Account balance बिल्कुल नहीं. ये पहले से तय हो जाए तो slow pages और गलत data, दोनों से बचते हैं.
+
+Top misconception: caching free speed है. सच ये है कि वो staleness और invalidation की complexity जोड़ती है. दो और: सब कुछ cache मत करो, sensitive या तेज़ी से बदलने वाले data को शायद caching चाहिए ही नहीं. और cache database नहीं है, cache data खो सकता है, source of truth कहीं और रहता है.
+
+TPM के लिए: data requirements में एक staleness tolerance column जोड़ो, इससे caching के फ़ैसले तेज़ होते हैं. और releases के बाद देखो कि CDN purge deploy steps का हिस्सा है या नहीं.
+
+Recap: cache hit तेज़ है, miss में source तक जाना पड़ता है. TTL, explicit invalidation, versioned keys और CDN purge से पुराना data हटता है. और staleness की tolerance पहले तय करो. धन्यवाद!

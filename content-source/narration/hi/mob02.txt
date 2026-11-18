@@ -1,0 +1,21 @@
+नमस्ते! आज का topic है: native, hybrid और cross platform, इन तीन approaches में फ़र्क.
+
+ये choice team के size, cost, speed और app की quality को सालों तक shape करती है. और leadership के सामने ये decision अक्सर TPM को frame करना पड़ता है.
+
+तीन approaches हैं. पहली, native. यानी हर platform के अपने tools से बनाना: iOS के लिए Swift, Android के लिए Kotlin या Java. इसकी strength है कि performance सबसे अच्छी मिलती है और नए OS features तुरंत मिल जाते हैं. Weakness: दो codebases और दो teams.
+
+दूसरी, cross platform. जैसे Flutter, जो Dart language use करता है, और React Native, जो JavaScript या TypeScript use करता है. Strength: एक main codebase और तेज़ delivery. Weakness: कुछ native काम फिर भी करना पड़ता है, और framework पर dependency रहती है.
+
+तीसरी, hybrid. इसमें HTML, CSS और JavaScript एक web view के अंदर चलते हैं. Strength: web के skills और code reuse हो जाते हैं. Weakness: performance और native feel कमज़ोर होता है.
+
+Flutter और React Native में फ़र्क क्या है? Flutter अपना interface अपने rendering engine से खुद draw करता है और native code में compile होता है, इसलिए दोनों platforms पर एक जैसा दिखता है. React Native, JavaScript से असली native UI components को चलाता है.
+
+फ़ैसला कैसे लें? पाँच factors देखो. Performance: games, heavy animation या camera का काम हो, तो native की तरफ़ झुको. Platform features: अगर नए OS features पहले दिन चाहिए, तो native. Team: अगर web या JS skills हैं, तो React Native. नई team है, तो Flutter भी चल सकता है. Time और budget: cross platform आमतौर पर दोनों platforms जल्दी ship करता है. और long term: community की health और hiring market देखो.
+
+एक बात: ये शायद ही कभी सब या कुछ नहीं होता. Cross platform apps को भी कुछ features के लिए native code चाहिए, और native apps में भी shared modules हो सकते हैं. तो दोनों में से जो भी चुनो, कुछ platform specific काम plan करके रखो.
+
+सबसे आम misconception: cross platform का मतलब zero native code. ऐसा नहीं है. ज़्यादातर apps को कुछ platform specific काम चाहिए होता है. और hybrid और cross platform को एक मत समझो. Hybrid web views use करता है.
+
+ऐसे सोचो. Native यानी दो specialist teams रखना. Cross platform यानी एक team जो दोनों दुनिया सीखती है. Hybrid यानी app के खोल में एक website रख देना. हर एक की एक कीमत है, और आपका काम उस कीमत को सबको दिखाना है. TPM tip: decision को एक memo की तरह लिखो, scored criteria के साथ. इससे debate personal पसंद पर नहीं जाती. और commit करने से पहले सबसे मुश्किल screen को चुने हुए framework में prototype करो.
+
+याद रखो: native सबसे powerful, cross platform सबसे तेज़, hybrid सबसे हल्का. धन्यवाद!

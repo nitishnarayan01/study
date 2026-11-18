@@ -1,0 +1,14 @@
+नमस्ते! आज का topic है: Retrieval metrics. Recall at K, MRR और NDCG.
+RAG system में दो हिस्से होते हैं. पहला, retrieval, यानी सही documents ढूँढना. दूसरा, generation, यानी answer लिखना. इन दोनों को अलग अलग measure करना चाहिए. वजह सीधी है: ज़्यादातर बुरे RAG answers इसलिए बुरे होते हैं कि सही document कभी मिला ही नहीं. तो पहले search को नापो, फिर prompt को.
+चार metrics समझ लो. सबकी range zero से one तक होती है.
+Recall at K पूछता है: जितने relevant documents थे, उनमें से कितने top K results में आए?
+Precision at K पूछता है: top K results में से कितने सच में relevant थे?
+MRR पूछता है: पहला सही result कितना ऊपर आया? इसमें one divided by उसकी rank निकालते हैं.
+NDCG पूछता है: पूरी ranking ideal order के कितनी पास है? ऊपर की position और ज़्यादा relevant document को ज़्यादा credit मिलता है.
+अब एक example. सवाल है: हमारी refund window क्या है? दो documents relevant हैं: refund policy और FAQ. System पाँच results लौटाता है. FAQ rank two पर है और policy rank six पर, यानी top पाँच के बाहर.
+तो Recall at five होगा one by two, यानी zero point five. Precision at five होगा one by five, यानी zero point two. और reciprocal rank होगा one by two, यानी zero point five, क्योंकि पहला सही result rank two पर था. अब ध्यान दो: अगर model को सिर्फ़ top पाँच दिखते हैं, तो उसने policy कभी देखी ही नहीं. तब कितना भी अच्छा prompt लिख लो, वो answer ठीक नहीं होगा.
+कौन सा metric कब? RAG में आम तौर पर Recall at K सबसे ज़रूरी है, क्योंकि जो चीज़ model को दिखी नहीं, वो उसे use नहीं कर सकता. K उतना रखो जितने chunks आप सच में model को देते हो. MRR तब जब पहले result पर सब निर्भर हो. NDCG तब जब relevance के levels हों. Precision तब जब बेकार chunks model को confuse करें या tokens waste करें.
+एक table याद रखो. Retrieval अच्छा और answer अच्छा: सब ठीक. Retrieval अच्छा पर answer बुरा: problem generation में है, यानी prompt या model. दोनों बुरे: problem retrieval में है, यानी chunking, embeddings या search. और retrieval बुरा पर answer अच्छा: या तो किस्मत, या model अपनी memory से बोल रहा है, और वो एक risk है.
+सबसे बड़ी गलतफ़हमी: अच्छे answers का मतलब अच्छा retrieval. ज़रूरी नहीं. और ये भी गलत है कि ज़्यादा chunks हमेशा मदद करते हैं. वो noise, cost और confusion बढ़ाते हैं.
+एक TPM के तौर पर team से retrieval और answer metrics अलग अलग माँगो. और शुरू में ही पचास सवालों का एक छोटा labelled set बनवाओ. वो सस्ता है और हर बाद के फ़ैसले को तेज़ कर देता है.
+याद रखो: पहले देखो सही document आया या नहीं, यानी Recall at K. फिर बाकी सब. धन्यवाद!

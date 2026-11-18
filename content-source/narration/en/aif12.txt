@@ -1,0 +1,15 @@
+Hello! Today's topic is semantic search and hybrid search.
+
+Search can work in two ways. Keyword search finds documents that contain the exact words you typed. The standard method for this is BM25. Semantic search finds by meaning, with the help of embeddings. Each one fails where the other shines.
+
+Look at the difference. On exact codes, names and IDs, keyword search is excellent, and semantic is often weak. On synonyms and ideas said in a different way, semantic is excellent and keyword is weak. With typos, semantic does quite well. And keyword is easier to explain, because you can see which word matched.
+
+So what is hybrid search? It runs both and merges their ranked lists. Usually this is done with reciprocal rank fusion. Here is an example. The query is: refund policy for SKU 4471. Keyword search will catch the product code correctly. Semantic search will find the sections that talk about returns and exchanges, and do not contain the word refund at all. Together, they give the complete answer. Many production RAG systems then add a reranker, which puts the results found into the right order.
+
+Now the most common complaint: I know this document exists, but search cannot find it. How do you debug that? Five steps. First, look at the type of query. If it is an exact code or name, semantic search alone may miss it. Add keyword. Second, check indexing. Was the document really ingested and chunked properly? Third, check filters. Is a permission or date filter pushing it out? Fourth, check chunking. Did the answer get split across two chunks? And fifth, measure. Make a list of queries where you know the right documents, and see how often they are found. This is called recall at k.
+
+Know the misconceptions too. First: semantic search made keyword search obsolete. No, the two complement each other. Second: search quality is subjective. No, you can measure it with test queries and expected results. Third: more results means better. The opposite is true. With too many results, the right one gets buried.
+
+What should a TPM do? Ask for hybrid search by default in enterprise search and RAG. Collect failed searches from real users. They are the best test cases. Every week, look at a sample and sort them into categories: missed an exact code, missed a synonym, document missing, or a permission problem. Then set the priority of fixes by category. And if a vendor says we have semantic search, ask: do you have hybrid and reranking, and how do you handle exact identifiers? This separates a mature product from a demo.
+
+To recap: keyword catches exact words, semantic catches meaning, and hybrid does both. Search quality can be measured, so measure it. Thank you!

@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: Builds, versions और code signing.
+
+Signing और versioning की problems अक्सर release से ठीक पहले रास्ता रोक देती हैं. इन terms को जानकर आप readiness check कर सकते हो और सही सवाल पूछ सकते हो.
+
+पहले debug और release build. Debug build development और testing के लिए है, उसमें extra logging होती है, वो slower है, और development certificate से signed होता है. Release build store या beta distribution के लिए है, optimised होता है, distribution के लिए signed होता है और production backend की तरफ़ point करता है.
+
+अब दो version numbers. User को दिखने वाला version और internal build number. iOS में Version, जैसे तीन point चार point शून्य, और Build, जो हर upload के साथ बढ़ता है. Android में versionName, जैसे तीन point चार point शून्य, और versionCode, एक integer जो हर release में बढ़ना चाहिए. अगर build number पिछले से ज़्यादा नहीं है, तो store upload reject कर देता है.
+
+अब code signing. ये साबित करता है कि app आपसे आया है और बदला नहीं गया. iOS में एक distribution certificate चाहिए और एक provisioning profile, जो app ID, certificate और allowed devices या store distribution को जोड़ती है. Android में app एक keystore में रखी key से sign होता है. Play App Signing में Google app signing key रखता है और आप upload key से uploads sign करते हो. ध्यान रखो: iOS certificates expire होते हैं और renew करने पड़ते हैं. Android upload key खो गई तो Google से reset करवाना पड़ता है, इसलिए keys को संभालकर रखो.
+
+अब release files. IPA iOS का package है, जो App Store Connect पर upload होता है. AAB, यानी Android App Bundle, Google Play पर नए apps के लिए required format है, और Google हर device के लिए optimised APKs बनाता है. APK installable package है, direct installs और testing के लिए.
+
+Mobile CI and CD में teams building, signing और uploading को automate करती हैं, Fastlane, Xcode Cloud, Bitrise, Codemagic या GitHub Actions से. इससे वो risk हटता है कि release सिर्फ़ एक आदमी बना सकता है.
+
+सबसे बड़ी गलतफ़हमियाँ. पहली: version name और build number एक ही चीज़ हैं. नहीं. Version users के लिए है, build number internal है और हमेशा बढ़ना चाहिए. दूसरी: कोई भी अपने laptop पर release build बना सकता है. नहीं. Release builds को protected signing keys चाहिए, इसलिए CI इस्तेमाल करो.
+
+Real projects में signing keys को secure shared store में रखो, कम से कम दो owners के साथ. और certificate expiry dates team calendar में डालो.
+
+याद रखो: version और build अलग हैं, signing के बिना release नहीं, keys के दो owners, और builds CI से. धन्यवाद!

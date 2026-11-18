@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Claude Agent SDK.
+
+ये Claude Code जैसा ही agent loop, tools और context management देता है, लेकिन एक library के रूप में, Python और TypeScript के लिए. यानी जो काम Claude Code आपके लिए अच्छा करता है, उसे आप अपने product या internal workflow में अपने आप चलवा सकते हो. Agent projects को realistic तरीके से scope करने के लिए ये समझना ज़रूरी है.
+
+पहले ये देखो कि ये कहाँ fit होता है. Claude Code CLI या app है, जहाँ एक इंसान codebase में interactive काम करता है. Claude API में आप model को सीधे call करते हो और loop खुद बनाते हो. और Agent SDK बीच में है: आपके अपने agents, Claude Code के loop पर बने हुए, आपके code से चलते हुए. वैसे इसका पुराना नाम Claude Code SDK था.
+
+इसके main building blocks ये हैं. Built in tools: files पढ़ना और edit करना, commands चलाना, search करना. Custom tools: अपने tools जोड़ो, MCP servers से भी. Permissions: कौन से tools अपने आप चलें और किनके लिए approval चाहिए. Hooks: key points पर आपका अपना code चलता है, जैसे किसी command को block करना या action log करना. Subagents: छोटे subtasks के लिए focused agents. और sessions और context management, ताकि लंबे tasks context window में रहें.
+
+अब एक worked example: PR summary agent. First, trigger: एक pull request खुलता है, जैसे GitHub Actions से. Then, gather: agent diff और related files पढ़ता है. After that, analyse: बदलाव, risks और missing tests का summary बनाता है. Constrain: permissions सिर्फ़ reading की हैं, कोई edit या push नहीं. Report: एक comment post होता है, और hook उसे audit के लिए log करता है. और आख़िर में measure: कितनी बार engineers को summary useful लगी.
+
+Safety के लिए चार rules. Least permissions दो और isolated environment में चलाओ. Hooks से dangerous commands block करो और हर action log करो. पहले read only या suggest only agents से शुरू करो. और API keys secrets management में रखो, code में कभी नहीं.
+
+सबसे बड़ी misconception: लोग सोचते हैं कि SDK बस chat API का wrapper है. ऐसा नहीं है. इसमें पूरा agent loop, tools और context management है. और दूसरी गलती: ऐसे agents को review की ज़रूरत नहीं. शुरू में उनके outputs को भी वही checks चाहिए जो इंसान के काम को चाहिए.
+
+TPM के लिए: पहले project ऐसे चुनो जो repetitive हों, text heavy हों और जिन्हें verify करना आसान हो, जैसे release notes, PR summaries या log triage. Success नापना आसान है और गलती सस्ती. और हर production agent को service की तरह treat करो: owner, runbook, logs, cost budget और एक off switch.
+
+याद रखो: Agent SDK आपको Claude Code का loop और tools देता है, permissions और hooks से उसे बाँधो, और शुरुआत read only से करो. धन्यवाद!

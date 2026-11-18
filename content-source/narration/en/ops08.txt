@@ -1,0 +1,17 @@
+Hello! Today's topic is sandboxing, access control and secrets.
+
+There are three things here, and all three ask the same question: if something goes wrong with the AI, how far does the damage spread?
+
+First, sandboxing. When an AI writes and runs code, or browses, run it in a place where it cannot hurt anything. That means a container or a VM with no access to production systems, limited network, limited CPU and time, and nothing it can keep afterwards. If the agent is tricked into running harmful code, the damage stays inside the sandbox.
+
+Now role based access control, or RBAC. Look at an example. A human support agent can read their own customers' tickets, and can reply and escalate. The AI assistant for support can read the same tickets as the human using it, and can only draft replies. And an admin can read all tickets and change settings. A key rule: the AI should act with the permissions of the user it serves, never more. If it uses a powerful service account, any user can reach data through the AI that they should not reach.
+
+Now secrets. Keep keys in a secrets manager or environment variables, never in code or prompts. Use separate keys per environment and service, so one leak does not expose everything. Prefer short lived, scoped tokens over long lived master keys. Rotate keys regularly, and immediately if a leak is suspected. Turn on secret scanning in repositories. GitHub's secret scanning detects committed credentials.
+
+Also look at MCP and tool security. The Model Context Protocol security guidance covers risks such as confused deputy attacks and token passthrough, and says servers should validate tokens issued for them and apply least privilege. When you connect agents to tools, review each server's permissions the way you would review any third party integration.
+
+A practical point for a TPM: in every design review, ask, whose identity does the agent use? That one answer reveals most access control risks. And track secret rotation as an operational task, with an owner and a date.
+
+Now the misconceptions. One, that a service account with admin rights is simpler. It is simpler, but it lets any user reach any data through the AI. Two, that sandboxing is only for security teams. Any feature that runs AI written code needs it. Three, that private repos are safe for secrets. Repos get cloned, shared and leaked. Use a secrets manager.
+
+To recap: run AI code in a sandbox, give the AI no more permission than its user has, and keep secrets in a secrets manager and rotate them. Thank you!

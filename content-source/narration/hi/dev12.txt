@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Cloud platforms, यानी AWS, Azure और GCP की core services.
+
+पहले बुनियादी बात. AWS की overview whitepaper cloud computing को ऐसे बताती है: IT resources इंटरनेट पर, ज़रूरत के हिसाब से, और जितना use करो उतना पैसा. तीन service models याद रखो. IaaS में आप operating system, runtime और app खुद manage करते हो. Example है virtual machines, जैसे EC2. PaaS में आप सिर्फ़ app और data देखते हो. Example है managed app platforms और managed databases. और SaaS में आप बस use करते हो, जैसे Gmail या Jira.
+
+अब तीनों बड़े providers में बराबर की services. Virtual machines: AWS में EC2, Azure में Virtual Machines, Google Cloud में Compute Engine. Object storage: S3, Blob Storage और Cloud Storage. Relational database: RDS, Azure SQL Database और Cloud SQL. Serverless functions: Lambda, Functions और Cloud Run functions. और Kubernetes: EKS, AKS और GKE. नाम अलग हैं, काम लगभग वही है.
+
+अब regions और zones. Region एक geographic इलाका है, जैसे Mumbai. हर region में कई availability zones होते हैं, यानी अलग data centres, जिनकी power और networking independent होती है. कई zones में चलाने से एक data centre के fail होने से बचाव मिलता है. और region चुनने का असर latency और data residency पर पड़ता है.
+
+अब cost की basics, क्योंकि यहीं सबसे ज़्यादा surprise मिलता है. On demand में घंटे या second के हिसाब से pay करते हो. flexible है, पर सबसे महँगा. Reserved या savings plans में एक से तीन साल की commitment पर discount मिलता है. Spot या preemptible में सस्ती spare capacity मिलती है, लेकिन provider उसे वापस ले सकता है. Data का cloud से बाहर जाना, यानी egress, अक्सर उम्मीद से ज़्यादा महँगा पड़ता है. और resources पर team और product के tags लगाओ, ताकि खर्च बाँटा जा सके.
+
+अब गलतफ़हमियाँ. पहली: cloud हमेशा सस्ता होता है. नहीं. बिना management के ये on premises से भी महँगा हो सकता है. दूसरी: कोई एक provider साफ़ तौर पर सबसे अच्छा है. नहीं, वो मोटे तौर पर बराबर हैं. Fit, team की skills और contracts फ़ैसला करते हैं. तीसरी: serverless में servers नहीं होते. servers होते हैं, बस provider उन्हें manage करता है.
+
+TPM के लिए क्या करना है? Cost allocation tags पहले दिन से लगवाओ. बिना tag का खर्च बाद में manage करना नामुमकिन है. और region का चुनाव data residency की वजह के साथ document करवाओ.
+
+एक छोटा सा check करो. Azure Blob Storage का AWS में बराबर क्या है? S3. कई availability zones क्यों? ताकि एक data centre के fail होने पर भी service बची रहे. और egress क्या है? Cloud से बाहर जाने वाला data, जिस पर अक्सर charge लगता है.
+
+याद रखो: नाम अलग, काम बराबर. Zones से बचाव मिलता है, tags से cost control, और cloud अपने आप सस्ता नहीं होता. धन्यवाद!

@@ -1,0 +1,19 @@
+Hello! Today's topic is custom API automation built with Claude.
+
+When no code tools are not enough, a small script can call APIs directly. It fetches data from one system, processes it with an AI model, and writes the results to another system. With Claude Code, you describe the automation in plain English, and it writes the script, tests it and explains it. Then you can run it on a schedule. This is the step from user to builder, and you do not need to learn coding for it.
+
+First question: when should you go custom? Choose no code when the apps are in the tool's catalogue, the volume is modest, the logic is simple, and non technical owners maintain it. Choose a custom script when the API is not supported or needs special handling, when there are thousands of records or heavy processing, when the rules are complex, and when the script can live in a repo with tests and CI.
+
+Now, how do you specify it like a PM? Write six things. Inputs: which system, which records, which time window. Processing: exactly what to compute or ask the model. Outputs: where the results go and in what format. Credentials: which keys, kept as environment variables or secrets. Failure behaviour: retry, skip, or stop and alert. And safety: a dry run mode, which shows the changes without making them. Give this specification to Claude Code and ask for a plan first. A precise brief gives you a script you can trust. A vague brief gives you a script that works only on the happy path.
+
+Remember the reliability basics too. Handle pagination, which means APIs return results in pages, so get them all. Respect rate limits, with backoff and retries. Make writes idempotent, so a rerun does not create duplicates. Log what was read, decided and written. And alert someone on failure.
+
+Here is an example. A script processed only 100 of 900 records. The most likely cause? It did not handle pagination. This is a very common bug.
+
+For scheduling, GitHub Actions is a free and simple option. It can run the script on a cron schedule, and the secrets stay in the repository settings. For heavier jobs, cloud functions or a small server also work.
+
+The biggest misconception is that a script is done once it has worked one time. It is not. It needs error handling, logging and an owner. It is also untrue that custom code is always better. For simple flows, no code is often cheaper to maintain. You do not need to understand every line, but you must understand what it does, its risks and how it is tested.
+
+For a TPM: keep even the smallest automation in a repository, with a README, tests and CI. That is what separates a helpful script from a fragile personal hack. And get one engineer to review it.
+
+To recap: give a clear brief, ask for a plan first, keep a dry run, and never put keys in code. Thank you!

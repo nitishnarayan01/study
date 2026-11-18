@@ -1,0 +1,22 @@
+Hello! Today's topic is domains, DNS and HTTPS: making the site reachable.
+
+On launch day, domain and certificate steps are often last minute blockers. When you know them, you can schedule DNS changes early, and you can avoid an outage from an expired certificate.
+
+First, how a browser finds your site. Say a user types www dot example dot com.
+First, the browser checks its cache, and the resolver asks the DNS servers on its behalf.
+After that, the lookup: the root and the TLD say who handles dot com, and then your nameserver, which is your DNS provider, answers.
+Finally, the connect: the browser gets the IP address, and a secure HTTPS connection is made with a certificate.
+
+Now the pieces. The domain name is the human readable address, such as example dot com. The registrar is where you buy and renew the domain, such as GoDaddy, Namecheap or AWS Route 53. The DNS provider hosts the records that say where the domain points. Nameservers tell the internet which DNS provider is in charge. And hosting is the servers or platform the records point to, such as Vercel or AWS.
+
+Common DNS records. An A record points a name to an IPv4 address. An AAAA record points a name to an IPv6 address. A CNAME points one name to another name, for example www to mysite dot vercel dot app. MX says where the email for the domain goes, such as Google Workspace or Microsoft 365. TXT is text used for verification and email security, such as domain ownership checks and SPF. And NS says which nameservers handle the domain. It is set at the registrar.
+
+TTL and propagation. TTL, time to live, tells resolvers how long to remember an answer, for example three thousand six hundred seconds. After you change a record, some users keep seeing the old answer until it expires. This is called DNS propagation. So before a planned switch, teams lower the TTL a day or two ahead, for example to three hundred seconds, so the change takes effect quickly.
+
+HTTPS and certificates. HTTPS encrypts the traffic between the browser and the server using TLS. TLS is the successor to SSL. It needs a certificate that proves you control the domain, and a certificate authority issues it. Let's Encrypt issues free certificates automatically, and most platforms renew them for you. But certificates expire, and an expired certificate shows scary browser warnings. So monitor the expiry dates. Redirect HTTP to HTTPS, and pick one main address, with www or without, and keep a permanent 301 redirect from the other. HSTS tells browsers to always use HTTPS for your domain.
+
+Here is an example. Set up DNS and the certificate a few days before launch, and test on the real domain. Put domain renewal and certificate expiry on a shared calendar, with owners.
+
+The top misconceptions. One, DNS changes are instant. No. Depending on the TTL, they can take minutes to hours to reach everyone. Two, HTTPS is only for payment pages. No. Every page should use HTTPS, and browsers flag plain HTTP as not secure.
+
+To recap: do DNS early, lower the TTL first, and watch the certificate expiry. Thank you!

@@ -1,0 +1,19 @@
+Hello! Today's topic is portfolio and case studies.
+
+The core idea: a portfolio is a small public collection of your work: capstone projects, case studies, diagrams and demos. A case study is the story of one project: the problem, approach, decisions, results and learnings. If you are changing careers, the portfolio is your proof. It turns I am learning AI into here is what I built and how I measured it.
+
+A case study has seven parts. First, the problem: who had it and why it mattered. Second, the goal and constraints. Third, the approach: an architecture diagram and key decisions. Fourth, what you tried and what did not work. Fifth, the results: metrics, benchmarks and feedback. Sixth, what you would do next. And seventh, links: the demo, the repo and the write up.
+
+Now an example outline. Title: cutting support load with a cited RAG assistant. Problem: agents spent hours answering policy questions, and the answers were inconsistent. My role: I scoped the MVP, built the prototype with AI help, and wrote the eval set. Approach: an architecture diagram, data sources, key decisions and trade offs. Results: a benchmark table and pilot feedback. Next: monitoring, more sources and cost controls.
+
+What to include: capstones with measured results, architecture diagrams, short demo videos and decision logs. What to leave out: confidential employer data, unfinished experiments with no learning, long code walkthroughs, and lists of tools without outcomes.
+
+Where to host it: GitHub repositories with clear READMEs, a simple portfolio site, for example on Vercel, or a published Claude artifact or a Notion page. And link everything from LinkedIn and your resume.
+
+Make it easy to review. Put a three line summary at the top. Use one diagram and one results table instead of many screenshots. Add a two minute video demo. Link to the code or prompts if you can share them. And be honest about what did not work and what you learned. This last point is liked by hiring managers, because it shows judgement and honesty.
+
+The top mistake: thinking polish matters more than substance. Measured results matter most. Another one: believing portfolios are only for designers. In fact, they are powerful for TPMs changing direction. And for a TPM, code quality is not what is judged. Decisions and outcomes are.
+
+A tip: keep each case study readable in three minutes. Ask a non technical friend to read one. If they get the point, it works. If a stranger cannot explain it after three minutes, simplify it.
+
+To recap: problem, approach, decisions, results, learnings, and a short summary at the top. Thank you!

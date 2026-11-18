@@ -1,0 +1,21 @@
+नमस्ते! आज का topic है: web और mobile delivery glossary, A से Z.
+
+ये एक जगह है जहाँ इस course का सारा jargon है. Terms journey के order में रखे गए हैं, यानी code से लेकर launch और उसके बाद तक. Test या technical meeting से पहले revise करने के लिए बढ़िया है.
+
+इसे इस्तेमाल करने का तरीका सीधा है. हर term के लिए एक वाक्य की definition बोलो, और अपने product से एक example सोचो. और ये भी बताओ कि वो journey में कहाँ आता है. Tests अक्सर यही पूछते हैं.
+
+चलो journey में तेज़ी से चलते हैं. Setup और code में: repository यानी जहाँ code और उसकी history रहती है. Branch यानी काम की अलग line. Dependency यानी third party library. Frontend वो जो browser या app में चलता है, और backend वो जो servers पर चलता है. API यानी software के हिस्से आपस में कैसे बात करते हैं.
+
+Review और testing में: pull request यानी code merge करने की request, review और checks के साथ. Unit test छोटा हिस्सा जाँचता है, और E2E test पूरा user journey. Regression यानी जो पहले चलता था वो टूट गया. UAT में business users release को accept करते हैं.
+
+Build और deploy में: CI हर change को automatically build और test करता है. Pipeline उन steps की automated कड़ी है. Feature flag से feature बिना deploy के on या off होता है. Canary में पहले छोटे share को release देते हैं. Rollback यानी पिछले version पर लौटना.
+
+Hosting में: Kubernetes containers को बड़े scale पर चलाता है. Load balancer traffic को servers में बाँटता है. Domain, security और performance में: DNS नाम को server address में बदलता है, और CDN content को users के पास cache करता है.
+
+Mobile में: code signing साबित करता है कि app आपसे आया है. TestFlight Apple की beta testing service है. Phased release और staged rollout में users को धीरे धीरे release मिलता है. Operations में: observability यानी logs, metrics और traces से system को समझना. Hypercare यानी launch के बाद extra support का समय.
+
+आख़िर में confused pairs, जो tests के favourite सवाल हैं. जैसे deploy और release: deploy यानी code servers पर, release यानी feature users के लिए available. DNS और CDN: एक server ढूँढता है, दूसरा पास से cached content देता है. Severity और priority: impact और urgency. SLO और SLA: internal target और customer से वादा.
+
+Misconception: सिर्फ़ definitions आती हैं तो काफ़ी है. नहीं. Tests पूछते हैं कि term कहाँ fit होता है और क्यों ज़रूरी है. Confused pairs के flashcards बनाओ, और काम में नया term सुनो तो यहाँ जोड़ लो.
+
+याद रखो: एक वाक्य की definition, एक example, और journey में उसकी जगह. धन्यवाद!

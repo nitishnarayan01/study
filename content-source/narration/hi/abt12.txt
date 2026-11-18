@@ -1,0 +1,16 @@
+नमस्ते! आज का topic है: Vercel, यानी एक web app को minutes में deploy करना.
+Vercel आपका code GitHub से लेता है, उसे build करता है और एक global network पर serve करता है. इसे Next.js बनाने वाली company ने ही बनाया है, इसलिए Next.js apps लगभग बिना configuration के deploy हो जाते हैं. हालाँकि ये और भी कई frameworks को support करता है.
+सबसे ज़रूरी idea: deployment Git से जुड़ा होता है. आप हाथ से release नहीं करते. आप merge करते हो, और platform deploy कर देता है.
+अब preview और production का फ़र्क. जब आप किसी branch या pull request पर push करते हो, तो उसे अपना unique preview URL मिलता है. Reviewers, designers और stakeholders screenshot पढ़ने की जगह असली चलता हुआ version click करके देख सकते हैं. और जब PR को main में merge करते हो, तब production deployment होता है, आपके असली domain पर.
+अब पहला deploy, step by step.
+पहला, एक starter चुनो: Next.js template या GitHub पर अपना repo.
+दूसरा, repo import करो. Vercel में नया project बनाओ और repository चुनो.
+तीसरा, environment variables set करो. जैसे API URLs, project settings में, और preview व production के लिए अलग अलग.
+चौथा, deploy करो. Vercel framework पहचानता है, build करता है और आपको एक dot vercel dot app URL देता है.
+पाँचवाँ, एक branch पर change करो. Pull request खोलो और उसका preview link खोलो.
+और छठा, चाहो तो अपना custom domain जोड़ दो.
+इस hub के बारे में सोचो. इसके तीन हिस्से हैं: Next.js frontend, FastAPI backend और Postgres database. Frontend Vercel के लिए natural fit है. Backend और database Vercel पर भी चल सकते हैं, या किसी दूसरे provider पर. वहाँ cost, region और operations के trade offs आते हैं. ये फ़ैसला engineering के लिए frame करना बिल्कुल TPM का काम है.
+अब सबसे आम गलतफ़हमियाँ. पहली: Vercel सिर्फ़ Next.js host करता है. नहीं, कई frameworks और backend runtimes चलते हैं, बस Next.js सबसे अच्छा fit है. दूसरी: deploy करना और release करना एक ही है. नहीं. Feature flags से आप code deploy कर सकते हो, जो users को अभी दिखता नहीं. तीसरी: preview links default रूप से private होते हैं. ये मान मत लो. Project की deployment protection settings check करो.
+Deploy fail हो जाए, तो सबसे पहले build log देखो.
+TPM के लिए क्यों ज़रूरी? अपनी teams के workflow में preview deployments को push करो. Preview link ticket से जोड़ो, और UI changes के लिए stakeholder ने click करके देखा, इसे definition of done का हिस्सा बनाओ. और ये भी देखो कि preview URLs कौन देख सकता है. Regulated या confidential काम के unreleased features की protection ज़रूरी हो सकती है.
+तो recap: branch पर push से preview, main में merge से production, और build log पहली जगह है जहाँ fail देखते हैं.

@@ -1,0 +1,19 @@
+Hello! Today's topic is how to build authority with technical leads.
+
+First, a plain truth. A TPM usually has no direct authority over engineers. So you have to earn influence. And authority does not come from a title. It comes from credibility. Engineers trust people who understand their constraints and make their work easier.
+
+Credibility comes from five places. First, Understanding: learn the architecture, read the designs, use the product yourself. Second, good questions: ask about trade offs, risks and assumptions. Third, Usefulness: remove blockers, get decisions, clarify requirements. Fourth, Reliability: do what you say, on time. And fifth, Respect: trust engineering estimates and judgement.
+
+What do good questions sound like? For example: what is the riskiest part of this design? What would we do differently with twice the time? What happens if this dependency fails? How will we know it is working in production? And: what would make this easier for you?
+
+Now a worked example: your first one to one with a tech lead. First, state the purpose: I want to understand how you like to work and how I can be most useful. After that, ask for their view: what are the biggest technical risks, and what slows the team down. Then ask about history: what worked and what did not work with previous PMs. After that, make a working agreement: how decisions are made, how you will raise concerns, and how often you meet. And finally, follow up: act on one thing they mentioned within a week.
+
+If you disagree, follow four steps. First, understand their reasoning fully. Then, state the business constraint you are trying to meet. After that, explore options together. And if needed, escalate together, presenting both views fairly.
+
+How is trust built, and how is it lost? Trust is built when you protect the team from shifting priorities, admit what you do not know, bring clear problems and priorities, give credit publicly, and keep every commitment, however small. Trust is lost when you agree to new scope without asking, pretend to understand technical detail, dictate solutions to engineers, take credit for the team's work, or forget follow ups.
+
+The biggest misconception: authority comes from the title. It does not. It comes from credibility and from helping. It is also wrong to think you must code to be credible. Understanding and good questions matter more. And always agreeing does not build trust. Honest, respectful disagreement builds it too.
+
+One tip: batch your questions to engineers, and do not interrupt them all day. Protect their focus time.
+
+To recap: understand, ask good questions, help, and do what you promise. Thank you!

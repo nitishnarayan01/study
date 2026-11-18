@@ -1,0 +1,17 @@
+Hello! Today's topic is iOS versus Android: platforms and design guidelines.
+
+If you manage a mobile app, first understand that iOS and Android are not the same. And the difference affects your planning, your testing and your budget.
+
+The first difference is devices. On iOS there are only a few models, all from Apple. On Android there are thousands of models from many makers. Second, OS updates. On iOS, most users update quickly. On Android, users are spread across many versions. This is called OS fragmentation. Third, the store. iOS has the App Store, with human review. Android has Google Play, with automated and human review, and other stores exist too. Fourth, the design system. Apple has the Human Interface Guidelines, called HIG. Google has Material Design. And fifth, back navigation. On iOS you have swipe and in app back buttons. On Android you have the system back gesture or button.
+
+Why do design guidelines matter? The HIG has guidance and best practices for Apple platforms. Material Design is a design system for Android, Flutter and the web. When an app follows each platform's conventions, it feels familiar to users, and it also helps with store review.
+
+Now an example, from India. Here Android has the large majority of users, and many of them use mid range phones, with limited memory and weak networks. iOS users are fewer, but they often spend more. So many Indian products launch Android first, or both together, and they optimise for low end devices.
+
+What does this mean for planning? Set the minimum OS version based on your own user analytics. Keep more budget for Android device testing. Plan for different review times and rules. And decide whether to follow each platform's design, or one shared brand design.
+
+The biggest mistake is thinking one design will work the same everywhere. Users expect the conventions of their platform. And it is not true that iOS users are always the priority. It depends on the market and the business model.
+
+So the lesson is simple. Ask which platform your real users are on, and which phones they hold. The answer shapes how much testing you need, and how long each release will take. A practical tip for a TPM: decide using your own analytics, not global averages. And for India, include one low end Android device in every test cycle.
+
+To recap: iOS and Android are different, Android is big in India, and you should decide using your own data. Thank you!

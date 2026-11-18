@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: mobile state management.
+
+State का मतलब है वो data जो तय करता है कि screen पर क्या दिखेगा. जैसे कि user logged in है या नहीं, या cart में क्या है. इसे ठीक से संभालना बहुत ज़रूरी है.
+
+पहले तीन तरह की state समझो. पहली, local state. जैसे कोई dropdown खुला है या नहीं. ये screen के अंदर रहती है. दूसरी, app wide state. जैसे logged in user या cart की चीज़ें. ये एक shared store में रहती है. और तीसरी, server state. जैसे API से आई order history. ये एक cache में रहती है जो server के साथ sync होती है.
+
+Flutter की documentation में built in तरीके बताए गए हैं. जैसे setState, जो किसी एक widget की छोटी उम्र वाली, यानी ephemeral state के लिए है. और shared state के लिए Provider और Bloc जैसे packages.
+
+Libraries की list. Flutter में: setState, Provider, Riverpod और Bloc. React Native में: React hooks और Context, Redux Toolkit, Zustand, और server data के लिए React Query.
+
+अब ये मायने क्यों रखता है. एक source of truth हो, तो header और cart page हमेशा एक दूसरे से सहमत रहते हैं. Updates predictable हों, तो bugs को दोबारा reproduce करना आसान होता है. State की logic testable हो, तो कम UI tests चाहिए. और पूरी team एक जैसा तरीका अपनाए, तो नए लोग जल्दी सीखते हैं.
+
+एक example. User cart में एक item जोड़ता है. Header पर cart का number बदलना चाहिए, और cart page पर वही item दिखना चाहिए. अगर दोनों जगह state की अलग अलग copies हैं और वो sync नहीं हैं, तो header कहेगा एक item, और page कहेगा खाली cart. यही सबसे आम sync bug है. इसका इलाज है एक shared store, जहाँ दोनों एक ही data पढ़ें.
+
+आम गलत धारणाएँ. पहली, कि हर app को भारी state library चाहिए. नहीं. छोटे apps built in tools से चल सकते हैं. दूसरी, कि state management सिर्फ़ UI की चिंता है. असल में ये पूरे app का data flow और testing तय करता है. तीसरी, कि library बदलना आसान है. Migration ज़्यादातर screens को छूती है, इसलिए उसे plan करो.
+
+TPM के लिए tips. Team को एक approach चुनने दो और उसे document करो. असली problem मिले जुले approaches हैं. और जब भी sync bugs दिखें, पूछो: इस data का single source of truth कहाँ है?
+
+याद रखो: state तीन तरह की होती है, local, app wide और server. एक source of truth रखो, और एक ही approach पर टिके रहो. धन्यवाद!

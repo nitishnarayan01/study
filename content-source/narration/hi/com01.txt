@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: technology को सरल भाषा में समझाना.
+
+Leaders वही decide करते हैं जो वो समझते हैं. इसलिए clear explanation से approvals जल्दी मिलते हैं और महँगी गलतफ़हमियाँ रुकती हैं. एक TPM का बड़ा काम यही है: technical बात को business की भाषा में बदलना.
+
+एक सीधा structure याद रखो, चार हिस्सों का. पहला, वो चीज़ क्या है, एक वाक्य में. दूसरा, उनकी अपनी दुनिया से एक analogy. तीसरा, उनके लिए क्यों मायने रखती है: पैसा, समय, risk या customers. और चौथा, हमें उनसे क्या चाहिए: कोई decision, budget या धैर्य.
+
+कुछ ready made explanations भी रख लो. API एक waiter की तरह है: एक system तय format में कुछ माँगता है, और API जवाब ला देता है. App का cost एक दुकान चलाने जैसा है: fixed किराया यानी servers और database, और वो ख़र्चे जो customers के साथ बढ़ते हैं, जैसे AI calls और bandwidth. Database change गोदाम में shelves बदलने जैसा है: पुराना layout जानने वाले हर picker को update करना पड़ेगा, वरना orders गलत जाएँगे. Cloud यानी computers को घंटे के हिसाब से किराये पर लेना, पूरी building खरीदने की जगह. Scaling यानी ज़्यादा deliveries के लिए ज़्यादा trucks, और load बाँटने वाला एक dispatcher. और Automation workflow एक recipe है जो खुद चलती है: जब ये हो, तो ये steps करो, क्रम से, हर बार.
+
+अब audience के हिसाब से बोलो. Executives को impact, cost, risk और ज़रूरी decision चाहिए. Business teams को चाहिए कि उनके लिए क्या बदलेगा और कब. Engineers को details, trade offs और constraints चाहिए.
+
+अब एक worked example: एक sales director को API समझाना. पहला step, उसकी चिंता से शुरू करो: ये वो तरीका है जिससे हमारा app shipping company से delivery dates अपने आप खींचेगा. दूसरा, analogy दो: API एक restaurant के menu और waiter जैसा है. आप fixed list से order करते हो, और kitchen ठीक वही भेजती है जो माँगा. तीसरा, बताओ उनके लिए क्या मतलब है: customers को सही delivery dates दिखेंगी, तो कम लोग फ़ोन करके पूछेंगे. चौथा, limit बताओ: अगर shipping company का system down हुआ, तो हम estimated dates पर fallback करेंगे. और पाँचवाँ, समझ check करो: अगर कोई customer पूछे, तो आप उसे ये कैसे समझाओगे?
+
+AI के terms भी सरल करो. Large language model वो software है जो बहुत सारे text पर train हुआ है और अगले काम के शब्द predict करता है. Hallucination तब होती है जब AI पूरे यकीन से कुछ गलत बोल दे. RAG यानी जवाब देने से पहले AI को सही documents पढ़ने के लिए देना. Fine tuning यानी examples पर extra training ताकि वो एक खास तरह से behave करे. और Evaluation यानी AI को fixed सवालों पर test करना, जिनके सही जवाब पहले से पता हों.
+
+सबसे बड़ी गलती: ये सोचना कि simplify करना dumbing down है. असल में ये audience के समय की इज़्ज़त है. और technical detail से credibility नहीं बनती, clarity से ज़्यादा बनती है. एक explanation सबके लिए नहीं चलती.
+
+समझ check करो: उनसे कहो कि अपनी team को वो क्या बताएँगे. सिर्फ़ सिर हिलाने पर रुकना मत, धीरे से पूछो. और मुख्य बातें लिखकर follow up करो. अपने काम की analogies की एक file रखो.
+
+याद रखो: एक वाक्य, एक analogy, उनके लिए मतलब, और हमारी माँग. धन्यवाद!

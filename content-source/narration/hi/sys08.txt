@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: एक real architecture को पढ़ना, यानी architecture review exercise.
+
+Review वो जगह है जहाँ एक TPM technically सबसे ज़्यादा value add करता है. आप सही सवाल पूछते हो और risks को सबके सामने दिखाते हो. तो practice के लिए हम इसी learning hub को case study बनाते हैं.
+
+पहले system देखो. Frontend Next.js में है, जो pages और user interface देता है. Backend API FastAPI यानी Python में है, जो auth, permissions, progress और content संभालता है. Database PostgreSQL है, जिसमें users, topics और progress रहते हैं. Local में Docker Compose तीनों को साथ चलाता है. और CI में GitHub Actions हर push पर tests चलाता है.
+
+अब review checklist. सात areas हैं. Requirements: क्या करना है और कितने users के लिए? Data: क्या store हो रहा है, कितना sensitive है, backup है या नहीं? Scale: दस गुना users आएँ तो पहले क्या टूटेगा? Failure: database या backend down हो जाए तो क्या होगा? Security: auth, secrets और permissions server पर enforce हो रहे हैं? Operations: deploy, monitoring और rollback कैसे होता है? और Cost: महीने का running cost कितना है और उसे क्या चलाता है?
+
+अब कुछ sample findings. Availability में: एक ही database है और कोई replica नहीं. Recommendation: managed database लो, जिसमें automated backups हों. Operations में: अभी कोई monitoring नहीं है. Recommendation: uptime checks और error tracking जोड़ो. Security में: secrets एक dot env file में हैं. Recommendation: hosting platform का secret store use करो. Cost में: छोटा है, एक छोटा app host और एक managed database. अभी के scale पर ठीक है, usage बढ़े तो फिर से देखो.
+
+Cost को आसान भाषा में समझाओ. Running cost आमतौर पर चार जगह से आती है: compute, यानी servers या functions जो app चलाते हैं. Database. Storage और bandwidth. और third party services, जैसे AI APIs या email. छोटे app में database अक्सर सबसे बड़ा fixed cost होता है और AI calls सबसे बड़ा variable cost.
+
+Findings लिखने का एक अच्छा तरीका: risk, impact और recommendation. इससे priority तय करना आसान हो जाता है. और engineers से कहो कि एक real request को शुरू से आख़िर तक walk through करके दिखाएँ. ये किसी भी diagram से ज़्यादा सिखाता है.
+
+सबसे आम misconception: reviews सिर्फ़ गलतियाँ ढूँढने के लिए होते हैं. नहीं. वो risks को visible और agreed बनाने के लिए होते हैं. और ये भी मत सोचो कि cost सिर्फ़ finance की problem है. Architecture के choices ही cost तय करते हैं.
+
+याद रखो: checklist लेकर जाओ, single point of failure ढूँढो, findings को risk, impact और recommendation में लिखो, और cost को fixed और variable में बाँटकर समझाओ. धन्यवाद!

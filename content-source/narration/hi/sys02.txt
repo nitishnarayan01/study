@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: High level design, यानी HLD.
+
+Core idea. HLD system के main parts दिखाता है और ये भी कि वो आपस में कैसे जुड़े हैं: clients, APIs, services, databases, caches, queues और third parties. ये बताता है कि requirements कैसे पूरी होंगी, बिना code में गए. HLD review वो जगह है जहाँ बड़े risks सस्ते में पकड़े जाते हैं. TPM अक्सर इन reviews को facilitate करता है, इसलिए design को पढ़ना, उस पर सवाल करना और summary देना आना चाहिए.
+
+अच्छे HLD में क्या होता है? Problem और requirements, जिनमें non functional requirements भी हों, जैसे users, latency, availability और data size. Main components और उनके connections का diagram. Key user journeys का data flow. Data storage के choices और उनकी वजह. External dependencies. Key decisions, जो alternatives देखे गए और trade offs. और आख़िर में risks और open questions.
+
+Diagram को अलग zoom levels पर कैसे बनाएँ? इसके लिए C4 model है. पहला level Context: system, उसके users और दूसरे systems. इसे सब समझ सकते हैं, business भी. दूसरा Container: apps, services, databases और वो कैसे बात करते हैं. ये engineering, architects और TPMs के लिए है. तीसरा Component: एक container के अंदर के parts, engineers के लिए. चौथा Code: classes और functions, जो शायद ही कभी draw होते हैं.
+
+अब हमारा example: back of envelope estimate. पहला, daily active users को हर user के actions से गुणा करो. इससे requests per day मिलते हैं. दूसरा, उसे 86,400 से divide करो. इससे average requests per second मिलते हैं. Peak के लिए 2 से 5 से गुणा करो. तीसरा, storage के लिए data per record गुणा records per day गुणा retention. और चौथा, इन numbers से caching या sharding जैसे choices को justify करो.
+
+Decisions record करने के लिए ADRs होते हैं, यानी architecture decision records. ये छोटे notes हैं: context, decision, alternatives और consequences. ये teams को settled decisions पर दोबारा बहस करने से रोकते हैं और नए लोगों को समझाते हैं कि ऐसा क्यों किया गया.
+
+Top misconception: HLD सिर्फ़ architect का काम है. सच ये है कि TPMs requirements gather करने, facilitate करने और decisions track करने में मदद करते हैं. दो और: ज़्यादा detail बेहतर नहीं है, HLD 15 minutes में पढ़ा जाना चाहिए. और diagrams को special notation नहीं चाहिए, clear labels और legend ज़्यादा मायने रखते हैं.
+
+TPM के लिए practical बातें: हर design review में non functional requirements लाओ, क्योंकि वही सबसे ज़्यादा missing रहती हैं. और container diagram को project wiki में रखो और system बदलने पर update करो.
+
+Recap: HLD में requirements, diagram, data flow, storage, decisions और risks होते हैं. C4 से zoom level चुनो, और simple estimates से choices को support करो. धन्यवाद!

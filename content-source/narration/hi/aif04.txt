@@ -1,0 +1,21 @@
+नमस्ते! आज का topic है: tokens और tokenization.
+
+हर AI budget, rate limit और context limit tokens में नापी जाती है. तो ये unit समझना बहुत ज़रूरी है.
+
+Models words नहीं देखते. वो tokens देखते हैं, यानी text के छोटे टुकड़े. आम words अक्सर एक token होते हैं. दुर्लभ words कई tokens में टूट जाते हैं. English के लिए मोटा नियम है: एक token लगभग चार characters, यानी एक word का लगभग तीन चौथाई. तो सौ tokens लगभग पचहत्तर words हुए.
+
+ये tokens कहाँ दिखते हैं? चार जगह. Pricing: प्रति million input tokens और प्रति million output tokens. Output आमतौर पर कई गुना महँगा होता है. Context window: model एक बार में कितने tokens देख सकता है. Rate limits: tokens per minute और requests per minute. और speed: प्रति second कितने tokens बनते हैं.
+
+अब worked example. दस page का requirements document है. उसमें करीब पाँच हज़ार words हैं. पाँच हज़ार को 0.75 से भाग दो, तो करीब छह हज़ार सात सौ tokens. उसका पाँच सौ word का summary बनवाओ, तो करीब छह सौ सत्तर output tokens.
+
+अब मान लो दो सौ लोग रोज़ ऐसा करते हैं. तो रोज़ करीब 13 लाख 40 हज़ार input tokens और एक लाख 34 हज़ार output tokens. इन्हें model की per million कीमत से गुणा करो, तो रोज़ का खर्च निकल आएगा.
+
+एक और बात, भारत के लिए खास. वही text Hindi या Tamil में हो, तो दो गुना या उससे ज़्यादा tokens लग सकते हैं. क्योंकि tokenizers ज़्यादातर English heavy data से बने हैं. इससे cost और context limits दोनों बदलती हैं. तो Indian language products में ये ध्यान रखना ज़रूरी है.
+
+अब छुपे हुए token खर्चे. System prompts और instructions, जो हर request के साथ जाते हैं. Conversation history, जो हर turn में दोबारा भेजी जाती है. RAG में लाए गए documents. Agents में tool definitions और tool results. और reasoning models के thinking tokens. ये सब चुपचाप bill बढ़ाते हैं.
+
+तीन misconceptions. पहली, token मतलब word. नहीं. Token अक्सर word का टुकड़ा होता है, एक word कई tokens का हो सकता है. दूसरी, सिर्फ़ user का message bill होता है. नहीं. System prompt, history और context, सब input की तरह bill होते हैं. तीसरी, providers की token prices की सीधी तुलना हो सकती है. नहीं. Tokenizers अलग हैं, इसलिए cost per task की तुलना करो.
+
+TPM के तौर पर हर AI business case में प्रति request tokens का अनुमान लगाओ. Engineers से कहो कि हर feature के input और output tokens log करें. Testing उन भाषाओं में करो जो आपके users सच में बोलते हैं, सिर्फ़ English में नहीं. और providers की तुलना करते समय, price per token नहीं, cost per completed task देखो.
+
+याद रखो: token word का टुकड़ा है, bill input और output दोनों का बनता है, और Hindi में tokens ज़्यादा लगते हैं. धन्यवाद!

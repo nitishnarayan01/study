@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: screens, navigation और app lifecycle.
+
+Mobile app में सबसे ज़्यादा bugs यहीं से आते हैं, और इन्हें test करना सस्ता है. तो चलो समझते हैं.
+
+पहले screen के building blocks. Android में classic तरीका है Activity, जो एक screen host करती है, और Fragment, जो reusable हिस्सा है. Modern तरीका है Jetpack Compose, एक single activity के साथ. iOS में classic तरीका UIViewController है, और modern तरीका SwiftUI views.
+
+अब lifecycle. App चार states से गुज़रता है. Created, यानी set up हो रहा है. Foreground, यानी दिख रहा है और interactive है. Background, यानी दिख नहीं रहा और pause हो सकता है. और Killed, यानी user या OS ने process खत्म कर दिया. Android की lifecycle guide बताती है कि activity की state बदलने पर system onCreate, onStart, onResume, onPause, onStop और onDestroy जैसे callbacks बुलाता है. iOS में भी ऐसी ही app और scene states हैं.
+
+Navigation एक stack की तरह चलता है. नई screen पर जाना उसे stack पर push करना है, और back उसे pop करता है. लेकिन deep links और notifications सीधे किसी screen को खोल सकते हैं. तब app को एक समझदार back stack बनानी पड़ती है. Example: user notification से एक order खोलता है. वहाँ से back दबाने पर उसे orders list पर जाना चाहिए, app से बाहर नहीं निकलना चाहिए.
+
+आम lifecycle bugs ये हैं. Rotation या backgrounding के बाद form का data गायब. Screen दोबारा बनने पर duplicate API calls. जिस screen का data clear हो गया, उस पर लौटने पर crash. और screen छोड़ने के बाद भी video का चलते रहना.
+
+सबसे आम गलत धारणाएँ. पहली, कि apps तब तक चलते रहते हैं जब तक user बंद न करे. नहीं. OS backgrounded apps को कभी भी kill कर सकता है. दूसरी, कि rotation bugs कम होते हैं. असल में वो Android के सबसे आम issues में हैं, क्योंकि rotation पर activity default रूप से destroy होकर दोबारा बनती है. तीसरी, कि back हमेशा पिछली screen पर जाता है. Deep links के लिए back behaviour design करना पड़ता है.
+
+ये bugs इसलिए आम हैं क्योंकि developer अक्सर सिर्फ़ happy path पर test करता है: app खुला, screen सामने, सब ठीक. लेकिन असली users बीच में call लेते हैं, phone घुमाते हैं और app बदलते रहते हैं. TPM के लिए दो tips. हर नई screen के लिए QA checklist में lifecycle scenarios जोड़ो. और designers से कहो कि deep linked screens का back behaviour लिखकर दें.
+
+याद रखो: app किसी भी वक्त kill हो सकता है, rotation से screen दोबारा बनती है, और back को design करना पड़ता है. धन्यवाद!

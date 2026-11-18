@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: AI काम को project plan में कैसे estimate करें.
+
+सबसे पहले एक सच्ची बात. बहुत सी teams AI काम को normal feature की तरह plan करती हैं, और फिर dates miss कर देती हैं. वजह ये है कि AI में uncertainty ज़्यादा है. पता नहीं quality target मिलेगा या नहीं, data पर कितना काम लगेगा, और कितनी बार iteration करनी पड़ेगी. Realistic plan बनाओगे, तो आपकी credibility बची रहेगी.
+
+तो plan कैसे बनता है? काम को phases में बाँटो, और हर phase के आख़िर में एक gate रखो. Gate मतलब एक measured threshold, जिसे पार करके ही आगे बढ़ते हैं. पाँच phases हैं. Explore, एक से दो हफ़्ते, gate है कि prototype एक छोटे eval set पर minimum score ले आए. Build, दो से छह हफ़्ते, gate है कि real data और tools के साथ integrate हो गया हो. Evaluate and iterate, दो से चार हफ़्ते, gate है कि पूरे eval set पर quality thresholds मिल जाएँ. Harden, एक से तीन हफ़्ते, यानी guardrails, monitoring, और cost व latency budget में. और Launch, एक से दो हफ़्ते, जिसमें staged rollout healthy रहे.
+
+अब एक worked example लो: RAG assistant का estimate. पहले, Discovery और data audit, एक से दो हफ़्ते. Sources, owners और access confirm होने चाहिए. उसके बाद Prototype, दो से तीन हफ़्ते, जो पचास sample questions के जवाब दे, और team माने कि promising है. फिर Eval set और baseline, एक से दो हफ़्ते, जिसमें डेढ़ सौ से तीन सौ questions expected answers के साथ हों. उसके बाद Quality iterations, तीन से छह हफ़्ते, जब तक eval score target के ऊपर न आ जाए. फिर Hardening, दो से चार हफ़्ते, यानी security review, monitoring, cost limits और fallback. और आख़िर में Pilot, दो से चार हफ़्ते, real users के साथ, जहाँ adoption और satisfaction targets मिलने चाहिए. ये ranges चौड़ी हैं, और यही honest है. Quality iteration सबसे मुश्किल phase है predict करने के लिए. इसे time boxed rounds में plan करो, और हर round के बाद एक decision लो.
+
+कुछ काम अक्सर छूट जाते हैं. Eval cases लिखना और label करना. Data या documents को साफ़ करना. Prompt और retrieval के iteration cycles. Security और legal reviews. Human review का tooling और process. और monitoring व cost dashboards. इन्हें plan में साफ़ लिखो.
+
+Uncertainty कैसे बताएँ? Range दो, जैसे छह से दस हफ़्ते, और हर gate के बाद उसे narrow करो. Explore gate को go या no go decision बनाओ. और सिर्फ़ tasks पूरे हुए नहीं, quality का trend भी report करो. Estimate present करते समय बताओ कि range किस चीज़ पर निर्भर है, जैसे data quality, accuracy target और integrations. Assumptions लिखो, जैसे फलाँ date तक data access मिल जाएगा. और firm commitment सिर्फ़ अगले phase की दो. बाकी हर gate के बाद update करो.
+
+सबसे बड़ी गलती: ये सोचना कि evals आख़िर में आते हैं. नहीं. उन्हें शुरू में बनाओ, पहले sprint में. वही हर आगे के estimate की backbone है. और ये मानना भी गलत है कि AI feature जल्दी बनता है. Prototype जल्दी बनता है, production quality में iteration लगती है.
+
+एक TPM के लिए ये ज़रूरी है क्योंकि leadership हर gate पर रुक सकती है या दिशा बदल सकती है, पूरा budget ख़र्च होने से पहले. और actual versus estimated time का log रखो. दो या तीन projects के बाद आपकी ranges बहुत tight हो जाएँगी.
+
+याद रखो: phases बनाओ, gates रखो, ranges में बोलो, और evals पहले दिन से शुरू करो. धन्यवाद!

@@ -1,0 +1,17 @@
+Hello! Today's topic is backend basics: what the server side actually does.
+
+The backend is where the rules live. It receives requests from apps, checks who is asking, and decides whether they are allowed. It applies business logic, like prices, approvals and workflows. Then it reads or writes the database, talks to other systems, and returns a response. In simple words: the frontend shows things, and the backend decides things.
+
+Backend code is usually organised in layers. The request first arrives at the API gateway. This is the front door. It routes the request to the right service, checks tokens and applies rate limits. Next comes the controller. It reads the request, validates the input, calls the right service and prepares the response. After that comes the service, where the business logic lives. For example: an order above fifty thousand rupees needs manager approval. Then comes the data layer, which reads and writes the database, often through an ORM. And there is a fifth part, background jobs. Slow work, like emails, reports or AI calls, is put on a queue and done later, so the user does not have to wait.
+
+Here is an example: placing an order. The controller receives a POST request with the items and the address, and checks that the fields are present. The service checks stock, calculates price and tax, applies the discount, reserves inventory and calls the payment provider. The data layer saves the order in a transaction. And a background job sends the confirmation email.
+
+Now failures become easy to sort. If the card is declined, it came from the payment integration. If an item is out of stock, it came from the service rules. If there is a timeout, it came from a slow database or provider. Each one has a different owner and a different fix.
+
+Understand the difference between synchronous and asynchronous work. In synchronous work, the user waits. This is fine for quick reads and validation, but the risk is slow pages and timeouts. In asynchronous work, which means a queue, the user does not wait. This is for emails, reports, AI processing and integrations. But the risks are delays, retries and harder debugging. And this changes how failures behave. If emails are on a queue, an email provider outage does not break checkout. The mails go late, and they are retried. If emails are sent synchronously, checkout fails. So in design reviews, ask: is this synchronous, or is it queued?
+
+Now the misconceptions. First: business logic lives in the database. Mostly, no. It lives in the service layer, and the database only stores data. Second: background jobs are optional extras. No. In most systems they are essential for reliability and speed. Third: an API gateway is just a proxy. Often it handles authentication, rate limits and routing for everything.
+
+What should a TPM learn from this? When a small feature has a big estimate, ask which layers it touches. For example, adding an approval step to orders touches the service rules, a new status in the database, a notification job, API changes for the frontend, and reporting. Asking what changes in each layer turns a mysterious three sprint estimate into a list. You can then prioritise it or split it into phases. And make sure business rules are documented in one place, in the service layer, not scattered.
+
+To recap: gateway, controller, service, data layer. And slow work goes on a queue. Thank you!

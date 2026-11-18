@@ -1,0 +1,21 @@
+Hello! Today's topic is presenting architecture and your capstone.
+
+First, why this matters. Your capstone presentation is proof of your skills. And executive walkthroughs and leadership pitches use the same structure. The story must be clear: problem, solution, proof, and ask.
+
+Keep a ten minute structure like this. In the first minute, the problem and why it matters. From minute one to three, the solution and the architecture diagram. From minute three to six, a live demo of the main flow. From minute six to eight, the results: evals, metrics, cost. From minute eight to nine, risks, limits and next steps. And in the last minute, the ask or one key takeaway.
+
+Now the worked example, for a capstone. In the first minute, say who has the problem, and give one data point. Then your solution and a simple architecture diagram. After that, a live demo of the main path, with a recorded backup. Then explain how you measured quality: the eval set, the results, and one failure you fixed. After that, the cost, the risks, and what you would do next. And finally, a summary and questions.
+
+Four points about diagrams. For leaders, use a C4 context or container view. Label every box and arrow in plain words. Highlight the AI parts and the human checkpoints. And keep one idea per slide.
+
+How do you demo safely? First, script the demo path. Then, use realistic but safe data. After that, record a backup video. Keep screenshots ready too, in case everything fails. And while you demo, tell the audience what to notice.
+
+Speaking basics. Rehearse out loud at least three times. Pause after key points. Look at people, not at the slides. Answer a question briefly, then check: does that answer it? And it is fine to say: I don't know, I'll find out.
+
+How do you handle questions? Pause, repeat the question briefly, and answer the part you can. If you do not know, say so, and promise a follow up by a specific date. Bring the answer back to the problem and the evidence. Prepare answers to the three hardest questions in advance. And keep backup slides with more detail.
+
+The biggest misconception: more slides show more work. They do not. Fewer, clearer slides land better. It is also wrong to think live demos are too risky. With a backup, they are very compelling. And Q and A is not unpredictable. Prepare for the five likeliest questions.
+
+Two tips. The first rehearsal is usually 30 percent too long, so rehearse out loud with a timer at least twice. And rehearse with someone non technical. If they follow, leaders will too.
+
+To recap: problem, solution, proof, ask. Keep a backup demo, and end with one clear takeaway. Thank you!

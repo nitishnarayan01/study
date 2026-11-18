@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: AI CI CD with evaluation gates.
+
+Prompts और model versions भी code जितना ही behaviour बदलते हैं. Eval gates के बिना, prompt में एक लाइन का बदलाव production में answers को चुपचाप तोड़ सकता है. इसलिए AI CI CD normal build, test, deploy pipeline को आगे बढ़ाता है, ताकि हर AI change release से पहले अपने आप evaluate हो.
+
+सबसे पहले समझो कि change क्या गिना जाता है. Prompt या system prompt का text. Model या model version. Retrieval settings, जैसे chunk size, results की संख्या और reranker. Tool definitions. और guardrail rules. ये सब version control में रहने चाहिए और review से गुज़रने चाहिए.
+
+अब pipeline देखो. पहले pull request आता है. उस पर lint, unit tests और एक fast eval set चलता है, जिसमें पचास से सौ cases होते हैं. उसके बाद merge होता है. तब full eval suite चलता है, जो पिछले release से compare करती है. फिर gate आता है, जो score threshold से नीचे हो तो release रोक देता है. उसके बाद release होता है: पहले canary, यानी traffic का छोटा हिस्सा. फिर quality, cost और latency monitor होती है. और signals गिरें, तो rollback. Promptfoo जैसे tools config file से test cases चलाते हैं और CI में भी चल सकते हैं, तो हर change पर वही suite चलती है.
+
+Gates कैसे design करें? एक example लो. Correctness: golden set पर कम से कम ninety two percent pass, और दो points से ज़्यादा गिरावट नहीं. Safety: red team set पर zero failures. Format: सौ percent valid JSON. Cost: average tokens per request दस percent से ज़्यादा न बढ़ें. और latency: p95 budget के अंदर.
+
+अब pin और rollback. Production में moving alias की जगह model version pin करो, ताकि behaviour तभी बदले जब आप चाहो. पिछला prompt और config तैयार रखो. Rollback एक config change होना चाहिए, code का rewrite नहीं.
+
+TPM के लिए practical बात: gate thresholds पहले release से पहले product और engineering के साथ तय करो, किसी incident के बीच में नहीं. और eval results को release notes में डालो, ताकि stakeholders को समय के साथ quality का movement दिखे.
+
+अब सबसे बड़ी गलतफ़हमियाँ. पहली, कि prompts content हैं, code नहीं. असल में वो system का behaviour बदलते हैं, इसलिए उन्हें review, versioning और tests चाहिए. दूसरी, कि evals हमें slow करते हैं. PR level का fast set कुछ minutes लेता है और महँगे rollbacks से बचाता है. तीसरी, कि model upgrade हमेशा improvement होता है. नया version आपके खास tasks पर बिगड़ भी सकता है. इसे regression कहते हैं.
+
+याद रखो: prompt, model और settings को code की तरह मानो. Pipeline में evals चलाओ, gate से release रोको, model pin करो, और rollback तैयार रखो. धन्यवाद!

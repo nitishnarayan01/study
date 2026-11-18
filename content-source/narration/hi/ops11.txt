@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: AI risk, data privacy और governance.
+
+AI governance वो policies, roles और processes हैं जिनसे कोई organisation तय करती है कि कौन से AI uses ठीक हैं, उनके risks आँकती है और उन्हें approve करती है. TPM को ये इसलिए आना चाहिए कि governance का अच्छा process सही जगह पर review लगाता है, और बाकी काम को तेज़ रखता है.
+
+सबसे पहले NIST AI RMF को एक table की तरह समझो. इसमें चार functions हैं. Govern: कौन फ़ैसला करता है और कैसे? जैसे AI policy, roles और review board. Map: ये system क्या है और उसका context क्या है? जैसे use case, users, data और possible harms. Measure: risks कितने बड़े हैं? जैसे evals, bias tests और red teaming. और Manage: हम उनके बारे में क्या करेंगे? जैसे controls, monitoring और incident response. NIST इसे voluntary बताता है, जो organisations को AI के design, development, use और evaluation में trustworthiness लाने में मदद करता है. उसका एक Generative AI Profile भी है.
+
+अब AI risk की आम categories. Reliability: गलत या बनाए हुए answers. Fairness: कुछ groups के लिए बुरे नतीजे. Privacy: personal data का misuse या leak. Security: injection, data poisoning और tools का misuse. Transparency: users को पता नहीं कि AI शामिल है या उसने ऐसा फ़ैसला क्यों लिया. और Accountability: गड़बड़ होने पर कोई साफ़ owner नहीं.
+
+अब एक practical governance process, पाँच steps में. Intake: हर AI use case purpose, data और owner के साथ register हो. Tiering: लोगों पर असर और data की sensitivity के हिसाब से low, medium या high risk. Review: ऊँचे tiers के लिए security, legal और ethics का sign off. Controls: हर tier के लिए ज़रूरी evals, guardrails, human oversight और logging. और Monitoring: periodic review, incident reporting और बड़े changes के बाद दोबारा assessment.
+
+इसे proportionate रखो. Internal emails के लिए grammar helper और job applicants को screen करने वाले AI पर बहुत अलग scrutiny चाहिए. Tiering से low risk काम तेज़ रहता है और मेहनत वहाँ लगती है जहाँ नुकसान की संभावना है.
+
+TPM के लिए practical बातें: use case register से शुरू करो. ज़्यादातर organisations को पता ही नहीं होता कि उनके पास कितने AI uses हैं. और review के नतीजों को owners के साथ tracked controls में बदलो, ताकि approvals सिर्फ़ कागज़ी काम न बन जाएँ.
+
+अब गलतफ़हमियाँ. पहली, कि governance का मतलब मना करना है. अच्छी governance low risk uses की approval तेज़ करती है. दूसरी, कि launch पर एक review काफ़ी है. Models, data और usage बदलते हैं, तो समय समय पर दोबारा assess करो. तीसरी, कि governance legal का काम है. इसमें product, engineering, security और legal सब साथ चाहिए.
+
+याद रखो: Govern, Map, Measure, Manage. Use case register बनाओ, risk के हिसाब से tier करो, और review को proportionate रखो. धन्यवाद!

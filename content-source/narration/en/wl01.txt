@@ -1,0 +1,15 @@
+Hello! Today's topic is the web journey, from the first line of code to a live website.
+
+The core idea: every website, from a small blog to a bank, goes through the same journey. Code is written on a developer's laptop, checked by others, tested, packaged, sent to servers, connected to a web address, and then watched once real users arrive. Engineers call this the software delivery lifecycle, or SDLC, or the path to production. For a TPM, knowing the stages in order is the most useful thing, because every status update, risk and delay belongs to one of them.
+
+Now the twelve stages, in three groups. The first group is Build it. Plan: stories, design and estimates. Set up: repo, tools and local environment. Code: frontend, backend and database. Review: pull request and code review. The second group is Prove it. Test: unit, integration, QA and UAT. Build: the CI pipeline makes an artifact. Stage: deploy to a staging copy. The third group is Go live. Deploy: release to production servers. Domain: DNS and an HTTPS certificate. Speed: CDN and caching. Launch: the go live checklist. And monitor: logs, alerts and analytics.
+
+Know the main owner of each stage too. Plan: the PM, tech lead and designer. Set up: the tech lead and DevOps. Code: frontend and backend developers. Review: developers. Test: developers and QA. Build is done by the CI pipeline, which DevOps owns. Stage: QA and business users, and the output is a sign off. Deploy: DevOps or developers, through CD. Domain and HTTPS: DevOps. Launch: the TPM and release manager. And monitor: SRE and on call developers.
+
+One important point: where projects usually slip. In set up, when environments or access are not ready and developers wait. In review, when pull requests sit for days without a reviewer. In test, when testing starts after all coding ends and bugs are found late. In stage, when staging is different from production, so it worked in staging fails live. In domain and HTTPS, when DNS changes take time to spread and certificates expire. And in launch, when there is no rollback plan and a bad release stays live longer than it should.
+
+The top misconception: deploying and releasing are the same thing. They are not. Deploy puts code on servers. Release makes it available to users, often later, using feature flags. Also, testing is not one step at the end. It happens throughout the journey. And once the site is live, the work is not done. Monitoring and fixes continue.
+
+A practical tip for a TPM: in status reports, write the name of the stage, such as in review or on staging, instead of a vague percentage. And ask early who owns each stage. Gaps in ownership are the most common hidden risk.
+
+To recap: plan, set up, code, review, test, build, stage, deploy, domain, speed, launch and monitor. With this map, you can place any jargon you hear at the right stage. Thank you!

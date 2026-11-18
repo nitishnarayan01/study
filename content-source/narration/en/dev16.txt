@@ -1,0 +1,17 @@
+Hello! Today's topic is environment variables and secrets management.
+
+First, the basic idea. The Twelve Factor App says config, meaning anything that varies between deploys, should be stored in environment variables and kept strictly separate from code. That is why this project has a dot env example file with placeholders, and keeps the real dot env file out of Git.
+
+Now the difference between config and secrets. Log level is config, and it lives in an environment variable. The database URL, without the password, is config, and it lives in an environment variable. The database password is a secret. It lives in a secrets manager and is injected at run time. A third party API key is a secret, in a secrets manager. The JWT signing key is also a secret, in a secrets manager.
+
+Examples of secrets managers are AWS Secrets Manager, Azure Key Vault, Google Secret Manager, HashiCorp Vault and GitHub Actions secrets. They give encrypted storage, fine grained access and audit logs. And they support rotation without code changes.
+
+Now the most important part: what to do after a leak. Say an API key was committed to the code by mistake. First step, revoke or rotate the key immediately. Just deleting the commit is not enough. After that, check the logs for misuse. Then remove it from the code, and from the history if needed. And finally find out why it happened, and add secret scanning so it does not repeat. GitHub's secret scanning detects many known credential formats in repositories, and it can alert you or block pushes.
+
+Now the misconceptions. First: deleting the commit removes the leak. No, it remains in the history and in copies. Rotate the key. Second: private repos do not need secret hygiene. No, access widens over time. Treat every repo as something that could be exposed. Third: environment variables are fully secure. No, they can leak through logs and debugging. Use managers for secrets.
+
+For a TPM: run a leaked key drill once. Teams that have practised rotate in minutes, not days. And ask for secret scanning on every repository as a default.
+
+Here is a quick check. Why commit the dot env example file but not the real dot env? The example documents the settings, while the real file holds secrets. What is the first step after a leak? Revoke or rotate the key.
+
+To recap: config in environment variables, secrets in a secrets manager, and after a leak, rotate first. Leaked secrets are among the most common causes of breaches. Thank you!

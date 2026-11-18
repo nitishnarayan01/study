@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: agent loop, planning और reasoning, यानी ReAct.
+
+Agent असल में कैसे काम करता है, ये एक loop से समझ आता है. Loop में चार चीज़ें होती हैं. पहले Reason: मुझे क्या पता है, आगे क्या करूँ? फिर Act: कोई tool call करो. फिर Observe: tool का result, error या test output देखो. और फिर Decide: काम हो गया, आगे बढ़ना है, या मदद माँगनी है?
+
+हर बार loop से गुज़रने पर नया observation context में जुड़ता है. इससे agent की situation की समझ बेहतर होती जाती है. ये तब रुकता है जब goal पूरा हो जाए, कोई limit आ जाए, या कोई human बीच में आ जाए.
+
+अब ReAct. ये Princeton और Google के researchers के एक paper से आया है. Idea simple है. हर action से पहले model एक छोटा reasoning step लिखता है, और अगला step लेने से पहले उस action का result पढ़ता है. Reasoning से model को plan करने और surprises संभालने में मदद मिलती है. Actions से वो अंदाज़े की जगह असली information जमा करता है. ज़्यादातर modern agents ऐसे ही चलते हैं, भले users को reasoning दिखे या न दिखे.
+
+Planning के तीन styles हैं. पहला, plan as you go: एक बार में एक step तय करो. ये छोटे, exploratory tasks के लिए ठीक है. दूसरा, plan first then execute: पहले steps की list लिखो, फिर उस पर चलो. ये लंबे tasks के लिए अच्छा है, और human इस plan को review कर सकता है. तीसरा, plan and revise: result चौंकाए तो plan बदल दो. असली काम में ज़्यादातर यही चलता है. Claude Code का plan mode एक practical example है: agent पहले explore करके plan propose करता है, और कुछ बदलने से पहले human approve करता है.
+
+अब वो failure patterns जो आपको मिलेंगे. Looping: वही search या edit बार बार करना, क्योंकि उसे याद नहीं कि कर चुका है. Giving up early: बिना check किए success घोषित कर देना. Drifting: जो पूछा था उसकी जगह कोई और problem solve करना. और overconfidence: ऐसी assumption पर काम करना जो कभी verify नहीं की. इनके fixes हैं: step limits, tests जैसे साफ़ success checks, बेहतर tool feedback और human checkpoints.
+
+सबसे बड़ी misconception: एक बार plan लिख गया तो उसे follow करना चाहिए. नहीं. अच्छे agents तब plan बदलते हैं जब results उन्हें चौंकाते हैं. और एक बात और: agent का reasoning text उसकी सोच का पूरा record नहीं है. वो एक काम की खिड़की है, बस.
+
+TPM के लिए ये क्यों मायने रखता है? Reviews में agent traces माँगो: हर step, हर tool call और हर result. Loop पढ़ने लगो तो ज़्यादातर quality problems साफ़ दिख जाती हैं. और हर agent task के लिए done को testable शब्दों में define करो. जिस agent के पास passing test suite जैसा साफ़ success check है, वो उस agent से कहीं ज़्यादा reliable है जिसे बस कहा गया हो कि इसे improve करो.
+
+याद रखो: reason, act, observe, decide, और फिर repeat. Done की परिभाषा verifiable हो. धन्यवाद!

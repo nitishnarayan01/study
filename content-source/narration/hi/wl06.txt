@@ -1,0 +1,24 @@
+नमस्ते! आज का topic है: testing, unit tests से UAT तक.
+
+Testing से तय होता है कि release पर कितना भरोसा है. आपसे पूछा जाएगा कि क्या ये tested है. तब आपको पता होना चाहिए कि कौन से tests हुए हैं और कौन से बाकी हैं.
+
+पहले test pyramid समझो. Team नीचे बहुत सारे तेज़ और सस्ते tests चाहती है, और ऊपर कम, धीमे और महँगे tests. Unit tests कोड के छोटे हिस्से milliseconds में check करते हैं. Developers लिखते हैं.
+Integration tests देखते हैं कि हिस्से साथ में चलते हैं या नहीं, जैसे API और database. ये seconds में होते हैं.
+End to end tests, यानी E2E, असली browser में पूरी user journey चलाते हैं. इनमें minutes लगते हैं. QA automation या developers बनाते हैं.
+Manual या exploratory testing वो पकड़ती है जो automation छोड़ देता है, जैसे usability. इसमें घंटे लगते हैं और QA करता है.
+और UAT यानी user acceptance testing, जिसमें business users देखते हैं कि business की ज़रूरत पूरी हुई या नहीं. इसमें दिन लगते हैं.
+
+कुछ और test types. Regression: बदलाव के बाद पुराने features अब भी चल रहे हैं या नहीं. Smoke: deploy के बाद main paths का quick check. Performance या load: बहुत सारे users में speed और behaviour. Security: vulnerabilities ढूँढना, scans और penetration tests से. Accessibility: disabilities वाले लोगों के लिए usability. और cross browser या device: Chrome, Safari, Firefox और mobile sizes.
+
+अब bug triage, पाँच steps में.
+पहला, report: reproduce करने के steps, expected बनाम actual, environment और screenshots.
+दूसरा, severity: असर कितना बुरा है. Critical, major, minor या trivial.
+तीसरा, priority: कितनी जल्दी ठीक करना है. P1 अभी, P2 इसी release में, P3 बाद में.
+चौथा, assign: एक owner और target release.
+और पाँचवाँ, verify: QA fix को दोबारा test करता है, फिर bug बंद होता है.
+
+एक example, exit criteria का. सारे automated tests CI में pass हों. कोई open critical या major bug न हो. Regression suite staging पर pass हो. UAT पर business owner sign off करे. और performance test agreed targets पूरे करे. ये criteria sprint planning में तय करो, release के दिन नहीं. और flaky tests को bugs की तरह लो, वरना team pipeline पर भरोसा छोड़ देती है.
+
+टॉप गलतफ़हमियाँ. एक, सौ प्रतिशत test coverage का मतलब कोई bug नहीं. नहीं. Coverage बस दिखाता है कि code चला, ये नहीं कि behaviour सही है. दो, QA सब कुछ आख़िर में test कर लेगा. नहीं. देर से testing में bugs मिलते हैं जब उन्हें ठीक करना सबसे महँगा होता है.
+
+याद रखो: unit tests सबसे ज़्यादा और सबसे तेज़, UAT सबसे ऊपर. Severity असर है, priority जल्दी है. धन्यवाद!

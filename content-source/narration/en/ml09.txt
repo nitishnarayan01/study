@@ -1,0 +1,27 @@
+Hello! Today's topic is after launch: crashes, performance and ratings.
+
+Once the app is launched, the work is not over. The real work starts now. Mobile quality shows up directly in store ratings, and ratings decide downloads. So the post launch health review is your responsibility, and you decide which fix comes first.
+
+First, the health metrics. There are five important ones.
+One, crash free users. This is the share of users who had no crash in a given period. The target is above ninety nine point five percent.
+Two, ANR rate, which is on Android. It means the app froze for several seconds. The lower the better, and Google flags high rates.
+Three, cold start time. This is how long the app takes to open from scratch. A couple of seconds or less.
+Four, app size. A smaller app improves installs.
+Five, rating. Four point five or higher is considered strong.
+
+Where does this data come from? For crash reporting, Firebase Crashlytics and Sentry. In platform consoles, Android vitals in Play Console, and Xcode Organizer and App Store Connect for iOS. For product analytics, Firebase Analytics, Mixpanel and Amplitude. And you can read and reply to reviews in App Store Connect and Play Console.
+
+Now the example: the rating has dropped. What do you do? Five steps.
+First, check the timing. Did it start with a specific version?
+Second, read the reviews and group the complaints by theme.
+Third, check crashes. Is there a new top crash in that version?
+Fourth, check performance. Is the start slower? Are there more ANRs?
+And fifth, ship a fix, and reply to reviews once it is fixed.
+
+In real projects, review crash and rating trends in every sprint review. And every summer, before the public releases, test your app on the new iOS and Android betas.
+
+The most common misconception: a few crashes don't matter. That is wrong. Crashes drive bad reviews and uninstalls, and the stores consider quality too. The second misconception: ratings only reflect features. They do not. Speed, stability and replies from support also affect ratings strongly.
+
+A few more terms to remember. ANR means application not responding on Android. ASO means app store optimisation, which improves visibility and conversion in the stores. A funnel is the sequence of steps users take, with some drop off at each step. Android vitals are Google's quality metrics. You will hear all of these again and again in a post launch review.
+
+To recap: watch crash free users, ANRs, start time, size and rating. When the rating drops, check the timing first. Thank you!

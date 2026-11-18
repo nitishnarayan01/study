@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: Auto scaling, storage types और managed services.
+
+पहले auto scaling. इसका मतलब है demand के हिसाब से capacity अपने आप घटना या बढ़ना. आप तीन संख्याएँ तय करते हो: minimum, यानी हमेशा चालू instances, desired, और maximum, जो cost की सीमा है. Scaling किसी metric पर होती है, जैसे CPU, हर server पर requests, या queue की लंबाई. अगर peak पहले से पता है, जैसे शाम का समय या sale, तो scheduled scaling काम आती है. और एक शर्त: app stateless होना चाहिए, ताकि कोई भी instance कोई भी request सँभाल सके.
+
+अब storage के तीन types. Block storage ऐसी है जैसे एक server से जुड़ी hard disk. AWS में EBS. Databases और OS disks के लिए अच्छी. File storage ऐसी है जैसे shared network drive. AWS में EFS. कई servers में shared folders के लिए. Object storage एक विशाल, web से पहुँचने वाली bucket है. AWS में S3. Uploads, media, backups और data lakes के लिए. AWS की comparison बताती है कि तीनों में फर्क ये है कि data कैसे organise और access होता है. Object storage लगभग बिना सीमा के scale होती है और unstructured data के लिए ठीक है.
+
+अब managed services. Self managed में आप VM पर PostgreSQL खुद install और patch करते हो. Managed में आप RDS या Cloud SQL जैसा managed database लेते हो. वैसे ही अपना Redis cluster चलाने की जगह managed cache, और Kafka खुद चलाने की जगह managed streaming service. Managed services प्रति unit महँगी होती हैं, लेकिन patching, backups और failover में engineering का समय बचाती हैं. Shared responsibility model में provider platform को secure करता है, पर data, access और configuration आपके पास ही रहते हैं.
+
+अब गलतफ़हमियाँ. पहली: auto scaling हर performance problem ठीक कर देती है. नहीं, databases और slow code फिर भी bottleneck बनते हैं. दूसरी: managed का मतलब कोई ज़िम्मेदारी नहीं. नहीं, data और access आपके हैं. तीसरी: object storage एक disk है. नहीं, उसे APIs से access करते हैं, drive की तरह mount नहीं करते.
+
+TPM के लिए: scaling limits माँगो, और maximum scale पर cost भी पूछो. Traffic spike आने पर finance को कभी चौंकना नहीं चाहिए. और storage lifecycle rules review करो. पुराने logs और backups का खर्च अक्सर उम्मीद से ज़्यादा निकलता है.
+
+एक छोटा सा check करो. User uploads के लिए कौन सी storage? Object storage. Maximum instance count किसे बचाता है? Cost को. और managed database में भी आपके पास क्या रहता है? Data, access control और configuration.
+
+याद रखो: scale करने के लिए app stateless चाहिए, uploads के लिए object storage, और managed service में भी data और access आपकी ज़िम्मेदारी हैं. धन्यवाद!

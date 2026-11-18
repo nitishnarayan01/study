@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: resume और impact positioning.
+
+Core idea: एक strong TPM resume impact से शुरू होता है. यानी outcomes, scale और numbers, duties नहीं. और अगर आप AI enabled roles की तरफ़ जा रहे हो, तो resume में programme leadership के साथ AI projects, tools और results भी दिखने चाहिए. Recruiters resume कुछ ही सेकंड में skim करते हैं. Impact first bullets और साफ़ AI story से interviews मिलते हैं.
+
+Bullet का formula याद रखो: action verb, फिर आपने क्या किया, फिर scale, फिर measurable result. अगर exact numbers नहीं हैं, तो honest estimates use करो और उन्हें explain करने के लिए तैयार रहो.
+
+अब duty से impact के examples देखो. पहला: release management के लिए responsible की जगह लिखो: तीन mobile apps के monthly releases lead किए, चालीस लाख users, और release time पाँच दिन से दो दिन किया. दूसरा: stakeholders manage किए की जगह: छह teams को payments migration पर align किया, जो तीन हफ़्ते पहले और zero downtime के साथ deliver हुआ. तीसरा, AI वाला: AI tools पर काम किया की जगह: चालीस policy documents पर RAG assistant बनाया, और hybrid search और reranking से answer accuracy पैंसठ percent से तिरासी percent की.
+
+एक और example. AI chatbot project manage किया की जगह: तीन teams में AI support assistant का launch lead किया, और दो महीने में चालीस percent order queries बिना agents के resolve हुईं. यहाँ दिखता है कि बदलाव सिर्फ़ शब्दों का नहीं, एक विशेष result का है.
+
+Resume का structure ऐसा रखो. Headline: Technical Programme Manager, AI enabled delivery. Summary: तीन लाइन में experience, strengths और AI skills. Experience में impact bullets, सबसे recent पहले. फिर AI projects section, capstones के links और results के साथ. फिर Skills, grouped. और resume दो पेज से ज़्यादा नहीं.
+
+Checklist: सबसे relevant काम पहले. Summary में वो role का नाम जो आप चाहते हो. हर bullet strong verb से शुरू हो और result दिखाए. जहाँ honest हो, वहाँ numbers: size, time, money, percentages. Portfolio का link. और job description के keywords, लेकिन सिर्फ़ सच के साथ.
+
+सबसे बड़ी गलती: हर responsibility लिख देना. सबसे impressive impact दिखाओ. दूसरी गलती: सोचना कि सिर्फ़ AI keywords से interviews मिल जाएँगे. असली projects का evidence ही काम करता है. और एक ही resume हर role के लिए नहीं चलता. हर role के हिसाब से emphasis बदलो.
+
+Practical tips: Claude से कहो कि हर bullet को एक sceptical hiring manager की तरह critique करे. एक master resume रखो और हर application के लिए एक copy tailor करो. और किसी दोस्त से तीस सेकंड में resume पढ़वाओ. अगर वो बता न पाए कि आप कौन सा role चाहते हो, तो summary दोबारा लिखो.
+
+याद रखो: duty नहीं, impact. Action, काम, scale और measurable result. धन्यवाद!

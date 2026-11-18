@@ -1,0 +1,21 @@
+Hello! Today's topic is beta testing: TestFlight and the Play testing tracks.
+
+Beta is the step where the app reaches real users and real devices before the store release. Let's look at both iOS and Android.
+
+First, iOS, with TestFlight. There are two groups. Internal testers are members of your App Store Connect team, and they do not need beta review. External testers can be anyone you invite by email or public link, and for them the first build goes through beta app review.
+
+Now Android, with the Play testing tracks. Internal testing: a small trusted group, for fast checks of every build. Closed testing: invited testers or groups, for beta programmes. Open testing: anyone can join from the store listing, for large public betas. And Production: all users, the public release, often staged. One more point: Google requires developers with personal accounts created after thirteen November two thousand twenty three to meet testing requirements before an app can be published on Google Play.
+
+Now, how to run a good beta, in six steps.
+First, define goals: what you want to learn, whether stability, usability or performance.
+Second, pick testers: a mix of devices, OS versions and user types.
+Third, set a cadence, for example a new build every Tuesday.
+Fourth, collect feedback: in app feedback, a form or a chat channel.
+Fifth, watch the data: crash free rate and key metrics in beta.
+And sixth, set exit criteria, for example crash free users above ninety nine point five percent and no critical bugs.
+
+Now the biggest misconceptions. First: beta is just early access. It is not. It is a structured test with goals and exit criteria. Second: feedback alone is enough. It is not. Combine feedback with crash and usage data.
+
+In real projects, include internal staff from support and sales in the beta, because they know the customers' pain points. And promote the exact build that was beta tested to production.
+
+To recap: iOS has internal and external testers, Android has internal, closed and open tracks, set goals and exit criteria for the beta, and ship the same build that was tested. Thank you!

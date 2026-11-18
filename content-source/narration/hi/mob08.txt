@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: background tasks और device features.
+
+Background में upload करो या delivery track करो, ऐसे features अक्सर OS की limits की वजह से फेल होते हैं. एक TPM को पता होना चाहिए कि realistically क्या possible है.
+
+पहले background work के options. Android पर WorkManager है, जो deferrable और guaranteed काम के लिए है, जो restart के बाद भी बचा रहता है. Android पर ही foreground service है, जो लंबे काम के लिए है जो user को दिखता है, एक notification के साथ, जैसे navigation. iOS पर background tasks हैं, जो छोटे और system के schedule किए काम हैं. और iOS पर background modes हैं, खास cases के लिए: audio, location और VoIP.
+
+Android की background work guide बताती है कि asynchronous work, WorkManager और foreground services में से कैसे चुनना है, और device की power limits के अंदर काम करने पर ज़ोर देती है.
+
+अब device features. Camera: photos लेना या documents scan करना, इसके लिए permission चाहिए. Photo picker: modern pickers से user पूरी gallery का access दिए बिना सिर्फ़ चुनी हुई photos share कर सकता है. Location: approximate और precise अलग हैं. Background location पर बहुत पाबंदियाँ हैं और stores उसे review करते हैं. और हर feature की permission तब माँगो जब user को उसकी ज़रूरत हो.
+
+Battery और trust का मामला. ज़्यादा background use battery खाता है, और OS ऐसे apps को flag कर देता है या users उन्हें uninstall कर देते हैं. Store reviewers भी पूछते हैं कि background location का user को क्या फ़ायदा है. इसलिए कम से कम में design करो.
+
+Example सोचो: delivery tracking. Team कहती है कि app background में location भेजता रहे. लेकिन background location एक संवेदनशील permission है और stores उसके लिए साफ़ justification माँगते हैं. अगर navigation जैसा काम है, तो foreground service notification के साथ चल सकती है.
+
+यहाँ lesson ये है कि OS बॉस है, आपका app नहीं. Business से किसी feature का वादा करने से पहले engineers से पूछो कि वो कौन सा tool use करेंगे और असली phone पर OS क्या allow करेगा. ये एक सवाल हफ़्तों बचा सकता है. आम गलत धारणाएँ. पहली, कि background tasks जब चाहें तब चलते हैं. नहीं, OS उन्हें schedule और restrict करता है. दूसरी, कि location बस location है. Precise और background access अलग, संवेदनशील permissions हैं. तीसरी, कि features सब phones पर एक जैसे चलते हैं. Manufacturers अपनी battery restrictions जोड़ते हैं.
+
+TPM के लिए tips. Background features का prototype जल्दी, असली devices पर बनाओ, क्योंकि emulators OS की पाबंदियाँ छुपा देते हैं. और background location माँगने से पहले साफ़ justification तैयार रखो, stores पूछेंगे.
+
+याद रखो: OS तय करता है कि background में क्या चलेगा. असली devices पर जल्दी test करो, और permissions कम से कम माँगो. धन्यवाद!

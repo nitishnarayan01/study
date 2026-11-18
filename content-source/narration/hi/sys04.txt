@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Scalability, यानी horizontal और vertical scaling.
+
+Core idea. System को ज़्यादा load उठाना हो तो दो दिशाएँ हैं. Vertical scaling, यानी scale up: एक बड़ी machine ले लो. Horizontal scaling, यानी scale out: ज़्यादा machines जोड़ो.
+
+अब ये बात business को समझानी हो तो एक आसान analogy काम आती है. Scale up मतलब एक बड़ा truck खरीदना. Scale out मतलब ज़्यादा trucks और एक dispatcher रखना. ज़्यादा trucks ज़्यादा growth सँभालते हैं और एक truck ख़राब हो जाए तो भी काम नहीं रुकता. लेकिन dispatcher और coordination चाहिए.
+
+दोनों की तुलना करो. Vertical scaling simple है और code बदलना नहीं पड़ता. पर इसकी hard ceiling है, यानी machine की एक सीमा, ये single point of failure है, और ऊपर जाकर बहुत महँगी हो जाती है. यानी शुरू में आसान लगती है, पर एक limit के बाद आगे नहीं बढ़ सकते. Horizontal scaling लगभग unlimited है और resilient है. पर इसके लिए apps stateless होने चाहिए, load balancing चाहिए, और ops का काम बढ़ता है.
+
+अब data layer. यहाँ पाँच tools हैं. Caching: बार बार पढ़े जाने वाले data को memory से serve करो. Read replicas: database की copies reads सँभालती हैं और writes primary पर जाते हैं. Partitioning: बड़ी table को date या region से बाँटो. Sharding: data को कई databases में किसी key से बाँटो, जैसे user id. ये powerful है पर complex. और queues: slow काम, जैसे emails और reports, request path से बाहर निकालो.
+
+अब हमारा example: bottleneck कैसे ढूँढें. पहला, measure करो कि कौन सा resource saturated है: CPU, memory या database connections. दूसरा, सबसे बड़ा bottleneck पहले ठीक करो. तीसरा, load test से confirm करो कि फ़ायदा हुआ. और चौथा, दोबारा करो, क्योंकि अगला bottleneck कहीं और आ जाएगा.
+
+Top misconception: किसी भी slowness का हल है और servers जोड़ना. सच ये है कि bottleneck अक्सर database या code होता है. दो और: sharding पहला step नहीं है, वो usually आख़िरी है, caching और replicas के बाद. और cloud अपने आप scale नहीं करता, तभी करता है जब app और data layer उसके लिए design किए गए हों.
+
+TPM के लिए: बड़े launch से पहले load test माँगो, expected peak plus margin पर, सिर्फ़ average traffic पर नहीं. और database limits आम तौर पर असली वजह होती हैं, इसलिए connections और slow queries के बारे में जल्दी पूछो.
+
+Recap: scale up बड़ी machine है, scale out ज़्यादा machines. Bottleneck measure करके ढूँढो. Database पर पहले नज़र डालो और sharding आख़िर में सोचो. धन्यवाद!

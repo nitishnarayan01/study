@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: TPM और AI PM interview practice.
+
+Core idea: interview में आपकी सोच बोलकर दिखानी होती है. इसलिए सबसे तेज़ improvement का तरीका है अलग अलग question types पर deliberate practice. Mock interviews, AI practice tools के साथ भी, आपकी fluency बढ़ाते हैं.
+
+पहले पाँच question types देखो. Behavioural: जैसे, एक failed launch के बारे में बताओ. ये self awareness और learning test करता है. Programme: दो teams की dependencies slip हो गईं, आप क्या करोगे? ये judgement और communication test करता है. System design: high level पर एक notification system design करो. ये technical depth और trade offs देखता है. AI product: आपको कैसे पता चलेगा कि chatbot launch के लिए काफ़ी अच्छा है? यहाँ evals, risk और metrics देखे जाते हैं. और Presentation: अपना capstone present करो. यहाँ clarity और executive presence देखी जाती है.
+
+Scenario questions का जवाब पाँच steps में दो. पहला, goal और constraints clarify करो. दूसरा, अपनी assumptions बताओ. तीसरा, options और trade offs सामने रखो. चौथा, एक recommendation दो और कारण बताओ. पाँचवाँ, बताओ कि आप कैसे measure करोगे और adjust करोगे.
+
+अब एक worked example. Question: आपके AI feature की accuracy model update के बाद गिर गई. आप क्या करोगे? Strong answer ऐसे चलता है. पहले eval set और production feedback से drop confirm करो. फिर देखो क्या बदला: model version, prompt या data. उसके बाद impact limit करो, rollback करके या feature को safer mode में डालकर. Stakeholders को status बताओ. फिर fix करो और re release से पहले evals दोबारा चलाओ. आख़िर में failing cases को test set में जोड़ो, और model versions pin करो, ताकि अगले updates के लिए एक test step रहे.
+
+AI के सवाल भी तैयार रखो. LLM feature को कैसे evaluate करोगे? Hallucinations कैसे कम करोगे? AI cost कैसे control करोगे? Prompt injection से कैसे बचाओगे? AI कब use नहीं करना चाहिए? और executives को AI risk कैसे समझाओगे?
+
+TPM interviews में पाँच themes आम हैं: program execution, technical depth, stakeholder management, AI judgement और communication.
+
+Practice plan सीधा है. एक महीने तक हफ़्ते में दो mock interviews. रोज़ छोटे drills के लिए Claude या कोई AI interview tool. Human mocks से किसी एक चीज़ पर blunt feedback माँगो. और fix करने के बाद वही answer दोबारा record करो. Timer लगाकर practise करो, ज़्यादातर answers दो से तीन मिनट में पूरे होने चाहिए.
+
+सबसे बड़ी गलती: perfect answers रट लेना. Structures practise करो, answers natural सुनाई देने चाहिए. दूसरी गलती: system design सिर्फ़ engineers के लिए है. TPM interviews में अक्सर high level design आता है. और AI tools human mocks की जगह नहीं ले सकते. वो volume में मदद करते हैं, लेकिन subtle बातें इंसान पकड़ते हैं.
+
+याद रखो: पाँच types, पाँच step scenario answer, और बार बार practice. धन्यवाद!

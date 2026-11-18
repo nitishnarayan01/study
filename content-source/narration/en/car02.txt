@@ -1,0 +1,19 @@
+Hello! Today's topic is TPM and AI PM interview practice.
+
+The core idea: in an interview, you have to show your thinking out loud. So the fastest way to improve is deliberate practice across different question types. Mock interviews, including AI practice tools, build your fluency.
+
+First, the five question types. Behavioural: for example, tell me about a failed launch. This tests self awareness and learning. Programme: two teams' dependencies slip, what do you do? This tests judgement and communication. System design: design a notification system at a high level. This tests technical depth and trade offs. AI product: how would you know a chatbot is good enough to launch? Here they look at evals, risk and metrics. And presentation: present your capstone. Here they look at clarity and executive presence.
+
+Answer scenario questions in five steps. First, clarify the goal and constraints. Second, state your assumptions. Third, lay out the options and trade offs. Fourth, give a recommendation and explain why. Fifth, say how you would measure and adjust.
+
+Now a worked example. Question: your AI feature's accuracy dropped after a model update. What do you do? A strong answer goes like this. First, confirm the drop with the eval set and production feedback. Then check what changed: the model version, the prompt or the data. After that, limit the impact, by rolling back or by switching the feature to a safer mode. Tell stakeholders the status. Then fix the problem and run the evals again before re release. Finally, add the failing cases to the test set, and pin model versions, so there is a test step for future updates.
+
+Prepare for AI questions too. How do you evaluate an LLM feature? How do you reduce hallucinations? How do you control AI costs? How do you protect against prompt injection? When should you not use AI? And how would you explain AI risk to executives?
+
+Five themes are common in TPM interviews: program execution, technical depth, stakeholder management, AI judgement and communication.
+
+The practice plan is simple. Two mock interviews a week for a month. Use Claude or an AI interview tool for short daily drills. Ask human mocks for blunt feedback on one thing to fix. And record the same answer again after fixing it. Practise with a timer. Most answers should finish in two to three minutes.
+
+The top mistake: memorising perfect answers. Practise structures instead. Your answers should sound natural. Another mistake is thinking system design is only for engineers. TPM interviews often include high level design. And AI tools cannot replace human mocks. They help with volume, but humans catch the subtler issues.
+
+To recap: five question types, a five step scenario answer, and practice again and again. Thank you!

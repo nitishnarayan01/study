@@ -1,0 +1,20 @@
+नमस्ते! आज का topic है: practice test, code to live.
+
+ये एक self test है. इसमें तीस सवाल हैं, definitions और scenarios, पूरे web और mobile journey पर. Manager जैसे पूछ सकता है, वैसे ही style में. पहले खुद जवाब दो, फिर हर सवाल खोलकर check करो. Real test से पहले gaps ढूँढने का ये सबसे तेज़ तरीका है.
+
+Test कैसे लेना है, पाँच steps में.
+पहला, timer लगाओ: तीस सवालों के लिए तीस मिनट.
+दूसरा, ज़ोर से या कागज़ पर जवाब दो, और try करने से पहले answers मत खोलो.
+तीसरा, score करो: हर सवाल एक point, और आधा जवाब सही हो तो आधा point.
+चौथा, हर गलती के लिए topic लिखो और उसे दोबारा पढ़ो.
+और पाँचवाँ, कुछ दिन बाद दोबारा दो. Target है पच्चीस या उससे ज़्यादा.
+
+शुरू करने से पहले एक warm up है: journey को order में लगाओ, याददाश्त से. सही order है: पहले repo set up, फिर code लिखना, फिर code review, फिर automated tests, उसके बाद CI में build, फिर staging पर UAT, फिर deploy, उसके बाद DNS और certificate, फिर launch, और आख़िर में monitor. DNS और certificates अक्सर पहले तैयार होते हैं, पर go live पर confirm होते हैं.
+
+अब कुछ सवालों का स्वाद. Git branch और pull request में क्या फ़र्क़ है? Branch काम की अलग line है, और pull request उस branch को main में merge करने की request है, review और checks के साथ. Blue green deployment क्या है? नया version पुराने के साथ चलाओ और traffic switch करो, ताकि तुरंत वापस आ सको. Mobile rollback web से अलग क्यों है? क्योंकि installed versions phones पर रहते हैं. आप rollout halt कर सकते हो या नया version भेज सकते हो, पर वापस नहीं खींच सकते.
+
+Scenario सवाल में structure ज़रूरी है: facts check करो, impact contain करो, communicate करो, fix करो, और सीखो. जैसे, launch कल है और high severity security issue मिला. तब security के साथ assess करो, risk owner के साथ fix या delay तय करो, सबको बताओ, और accept न हुए high risk के साथ launch मत करो.
+
+Misconception: जवाब रट लेना काफ़ी है. नहीं. Managers सवाल दूसरे शब्दों में पूछते हैं, इसलिए हर जवाब के पीछे का why समझो. और test दो बार दो: एक बार अभी, और एक बार manager के test से एक दिन पहले.
+
+याद रखो: timer लगाओ, खुद जवाब दो, score करो, गलतियाँ दोबारा पढ़ो, और कुछ दिन बाद retake करो. धन्यवाद!

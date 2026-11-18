@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: evals क्यों ज़रूरी हैं, और quality को define कैसे करें.
+
+Eval एक AI system का repeatable test है. इसमें inputs का एक set होता है, system के outputs होते हैं, और उन्हें grade करने का एक तरीका. Quality define करने का मतलब है ये अच्छा होना चाहिए को specific और measurable criteria में बदलना: accuracy, tone, safety, latency और cost. Evals के बिना हर prompt change, model upgrade या bug fix एक अंदाज़ा है. Evals से AI quality ऐसी चीज़ बन जाती है जिसे आप plan कर सकते हो, report कर सकते हो और जिस पर release रोक सकते हो. एक TPM को यही चाहिए.
+
+पहले vague से measurable तक. Accurate answers को बनाओ: 200 questions के test set पर कम से कम 90 percent सही. Safe बनता है: safety filter 0.1 percent से कम outputs flag करे. Fast बनता है: 95 percent responses 2 seconds में शुरू हों. Affordable बनता है: हर conversation का average cost 2 rupees से कम. और on brand बनता है: defined rubric पर average tone score 4 या उससे ऊपर. Anthropic की guidance कहती है कि अच्छे criteria specific, measurable, achievable और relevant होते हैं, और ज़्यादातर use cases को एक नहीं, कई dimensions चाहिए.
+
+अब grading के तीन तरीके. Code based: exact match, contains, valid JSON, length. ये classification, extraction और format rules के लिए अच्छा है. Model based, यानी LLM as judge: दूसरा model rubric के against score देता है. ये tone, helpfulness और faithfulness के लिए है. और Human: experts review और label करते हैं, calibration और high stakes या subtle judgements के लिए.
+
+Metrics चुनने से पहले error analysis करो. Hamel Husain जैसे practitioners कहते हैं: असली outputs देखो. 50 से 100 traces पढ़ो, जो गलत हुआ वो लिखो, failures को group करो, और जो failure types सबसे ज़्यादा मायने रखते हैं उनके लिए evals बनाओ. Generic scores शायद ही बताते हैं कि क्या ठीक करना है. Specific failure categories बताती हैं. और traditional unit tests के उलट, 100 percent pass rate ज़रूरी नहीं. Acceptable pass rate एक product decision है.
+
+Offline और online, दोनों चाहिए. Offline evals release से पहले fixed test set पर चलते हैं, regression tests की तरह. Online monitoring असली traffic देखती है: user feedback, escalation rates, sampled reviews. Offline regressions जल्दी पकड़ता है, online वो पकड़ता है जो test set से छूट गया.
+
+सबसे common गलतियाँ. पहली: evals data science का काम है. नहीं. अच्छा क्या है, ये product और domain experts तय करते हैं, और वही सबसे मुश्किल हिस्सा है. दूसरी: एक overall score काफ़ी है. नहीं, एक number trade offs छुपा देता है. और तीसरी: evals launch के बाद जोड़ेंगे. तब आप जान ही नहीं पाओगे कि launch day के बदलावों से फ़ायदा हुआ या नुकसान.
+
+TPM के लिए: किसी भी AI feature को बनाने की entry criterion में eval plan agreed रखो, जैसे stories के acceptance criteria होते हैं. और weekly status report में eval scorecard डालो. इससे AI बेहतर लग रहा है की जगह ऐसे numbers आते हैं जिन्हें stakeholders track कर सकें.
+
+याद रखो: vague को measurable बनाओ, पहले errors देखो, offline और online दोनों चलाओ, और build शुरू करने से पहले eval plan agree करो. धन्यवाद!

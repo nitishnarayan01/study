@@ -1,0 +1,19 @@
+Hello! Today's topic is golden datasets and ground truth.
+
+A golden dataset is a curated set of test inputs with known correct answers, which is the ground truth, or with clear grading notes. It lets you evaluate an AI system the same way every time. It is the foundation of every eval. If it is small, does not represent real usage, or is wrong, every score built on it will mislead. And building one is a practical task that a TPM can lead with domain experts.
+
+First, what goes into the set. Common cases, which reflect everyday usage, and these form most of the set. Edge cases: unusual but legitimate inputs, a meaningful minority. Hard cases: ambiguous, multi part or tricky. Out of scope: things the system should decline or redirect. And adversarial: attempts to break the rules or inject instructions, just a few.
+
+Now, how to build it step by step. First, collect real examples from logs, tickets, emails or user research, and remove personal data. Then, write or generate examples for the scenarios that are missing. After that, write labelling guidelines: what counts as correct, with examples. Next, have domain experts label it, and have two people label a sample, to check agreement. Add metadata: category, difficulty and source, so you can slice the results. And finally, version it, so scores stay comparable over time.
+
+Ground truth is not always one answer. For classification or extraction, there is usually one correct answer. But for open ended tasks like summaries or advice, ground truth is a set of must include facts, must avoid errors, or a reference answer with a rubric. The labelling guideline matters as much as the labels themselves.
+
+Here is an example. Two labellers disagree often. What do you fix first? The labelling guidelines. Focus on the guidelines, not the labels.
+
+Four habits keep the set honest. Keep a held out set that you do not tune prompts against, so you can detect overfitting. Refresh the set with new real examples as usage changes. Turn every production bug into a new test case. And do not let easy cases dominate the set, because they inflate scores.
+
+Now the common misconceptions. More data is always better: no, representative and well labelled data beats a large sloppy set. Synthetic data can replace real examples: no, it fills gaps but misses the quirks of real users. And the set is done once built: no, usage changes, so the set must evolve.
+
+For a TPM: run a two hour labelling session with domain experts early in the project. It brings out disagreements about what is correct, which would otherwise appear after launch. And track the golden dataset like a product artefact: owner, version and change log. Scores from different versions are not comparable.
+
+To recap: build from real cases, keep labelling guidelines clear, protect a held out set, and turn every production bug into a test. Thank you!

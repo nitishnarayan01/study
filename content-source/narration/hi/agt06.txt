@@ -1,0 +1,22 @@
+नमस्ते! आज का topic है: multi agent patterns, यानी supervisor, sequential, parallel और handoffs.
+
+कई बार एक agent की जगह कई agents मिलकर काम करते हैं. इसके छह common patterns हैं.
+
+पहला, prompt chaining. Step A का output step B को जाता है. जैसे, पहले outline, फिर draft, फिर tone check.
+दूसरा, routing. Input को classify करो और सही specialist के पास भेजो. जैसे billing, technical और sales के सवाल.
+तीसरा, parallelisation. काम बाँटो, या कई attempts एक साथ चलाओ, फिर जोड़ दो. जैसे contract की clauses parallel में review करना, या तीन reviewers का vote.
+चौथा, orchestrator workers. एक lead agent task तोड़ता है और बाँट देता है. जैसे market research में हर competitor के लिए एक worker.
+पाँचवाँ, evaluator optimizer. एक generate करता है, दूसरा critique करता है, और ये repeat होता है. जैसे draft, rubric पर score, फिर improve.
+और छठा, handoff. एक agent control किसी specialist को सौंप देता है. जैसे triage agent refund case को refunds agent को देता है.
+
+काम बाँटते क्यों हैं? चार वजहें. Focus: जिस specialist के पास सिर्फ़ ज़रूरी tools हों, वो बेहतर चलता है. Parallel speed: independent subtasks जल्दी ख़त्म होते हैं. Separation of concerns: एक हिस्से को test और improve करना आसान होता है. और independent checking: reviewer वो पकड़ लेता है जो लिखने वाले से छूट गया.
+
+लेकिन कीमत भी है. ज़्यादा model calls, यानी ज़्यादा cost और अक्सर ज़्यादा latency. Handoffs में information खो सकती है, specialist को वो दिखा ही नहीं जो ज़रूरी था. Debugging मुश्किल, क्योंकि failure कई agents में फैली होती है. Coordination failures, जैसे दोहराया काम, contradictions और agents के बीच loops. और हर connection के साथ testing बढ़ती जाती है.
+
+अब एक worked example, research brief. तीन competitors पर brief चाहिए. पहले, orchestrator plan बनाता है और इसे तीन research tasks में बाँटता है. उसके बाद, workers parallel में चलते हैं, हर एक web search से एक competitor पर research करता है. फिर orchestrator सारे findings जोड़कर एक draft बनाता है. उसके बाद evaluator draft को citations और gaps के लिए score करता है. और आख़िर में, leadership को जाने से पहले एक इंसान approve करता है.
+
+सबसे बड़ी misconception: ज़्यादा agents का मतलब smarter system. नहीं. मतलब है ज़्यादा moving parts. Value अच्छे decomposition से आती है. Agents इंसानों की तरह बात भी नहीं करते. वो text या structured data पास करते हैं, और context आसानी से खो जाता है. और complex task के लिए multi agent ज़रूरी नहीं है. कई complex tasks एक agent और अच्छे tools से बढ़िया चलते हैं.
+
+TPM के लिए: जब design में कई agents हों, तो पूछो कि हर agent ऐसा क्या जोड़ता है जो एक अच्छे prompt वाला single agent नहीं कर सकता. गैर ज़रूरी agents हटाना अक्सर reliability का सबसे बड़ा फ़ायदा होता है. और agents के आरपार end to end traces माँगो. उनके बिना multi agent bugs हफ़्तों की investigation बन जाते हैं.
+
+याद रखो: सरल से शुरू करो, और तभी बाँटो जब साफ़ फ़ायदा दिखे. धन्यवाद!

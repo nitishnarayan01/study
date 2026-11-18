@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: no code automation, यानी Zapier, Make और n8n.
+
+ये tools apps को visual workflows से जोड़ते हैं. कुछ होता है, जैसे नया form response, नई email या कोई schedule, उसे trigger कहते हैं. फिर उसके बाद actions चलते हैं: ticket बनाना, AI model call करना, Slack पर post करना. एक PM के लिए ये बड़ी बात है, क्योंकि आप इसी हफ़्ते, बिना engineering time के, असली काम automate कर सकते हो. और engineering के proper बनाने से पहले, prototype करने का भी ये तेज़ तरीका है.
+
+तीनों tools की तुलना देखो. Automation की unit: Zapier में Zap, Make में scenario, और n8n में workflow. Zapier सबसे simple step by step builder है. उसकी strength है बहुत बड़ा app catalogue और आसान शुरुआत. Make एक visual canvas है जिसमें rich logic है, और complex data handling अच्छे value पर मिलती है. n8n में visual nodes हैं, ज़रूरत पड़े तो code भी, और ये cloud या self hosted, दोनों तरह चल सकता है. Control और developer friendly होना इसकी strength है. तीनों में अब AI features और agents बनाने के तरीके हैं. चुनाव अपने organisation के approved tools, data rules और complexity के हिसाब से करो.
+
+अब एक automation की anatomy. First, trigger: कुछ होता है, जैसे नई row, email, webhook या schedule. Then, get data: आगे के steps को जो extra details चाहिए, वो लाओ. After that, transform: fields map करो, filter या format करो, या AI model से summarise या classify कराओ. Act: ticket बनाओ, message भेजो, record update करो. और आख़िर में error handling: कोई step fail हो तो किसी को notify करो या retry करो.
+
+Example लो, meeting notes. Transcript अंदर जाता है, और summary और action items आपके team channel में आ जाते हैं. ऐसे ही weekly status form, AI से summary, और stakeholders को post. या हर Monday overdue risks के reminders owners को.
+
+सबसे common गलती: लोग सोचते हैं no code का मतलब no maintenance. ऐसा नहीं है. APIs बदलती हैं, credentials expire होते हैं, और automations को owners चाहिए. हर run में tasks या operations का cost लगता है, और AI steps का model cost अलग से. Silent failures के लिए error notifications लगाओ. Personal data किसी third party tool से जाए, तो approval चाहिए. और shared automations के लिए service account use करो, अपना personal account नहीं.
+
+TPM के लिए सलाह: सबसे पहले अपनी reporting automate करो. Risk कम है, time तुरंत बचता है, और stakeholders और interviews के लिए एक कहानी भी मिलती है. जब कुछ से ज़्यादा automations हो जाएँ, तो एक automation register रखो: नाम, owner, trigger, apps, data और cost. जिसका owner नहीं, वो चुपचाप टूटता है.
+
+याद रखो: trigger से शुरू, actions से काम, errors पर नज़र, और हर automation का एक owner. धन्यवाद!

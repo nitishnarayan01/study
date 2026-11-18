@@ -126,7 +126,7 @@ class TopicDetail(ORM):
     interview: str
     covers: list[str]
     lesson: dict | None = None
-    has_audio: bool = False
+    audio_langs: list[str] = []
     updated_at: datetime | None = None
 
 

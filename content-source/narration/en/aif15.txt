@@ -1,0 +1,15 @@
+Hello! Today's topic is the basics of machine learning: supervised, unsupervised, classification, regression and clustering.
+
+Machine learning existed before LLMs, and it still does. Classical machine learning learns patterns from data and makes predictions. Fraud detection, demand forecasting, recommendations and churn prediction still run on it. And for narrow, repeated, high volume work, a classic model can be cheaper, faster and more accurate than an LLM.
+
+There are four main types. First, supervised classification. Here you have labelled examples, and the job is to predict a category. For example, spam or not spam, or which team a ticket belongs to. Second, supervised regression. Here also you have labelled examples, but you predict a number, such as delivery time or the price of a house. Third, unsupervised clustering. Here there are no labels, and the model finds groups by itself, such as customer segments. Fourth, reinforcement learning, where actions are learned through rewards. It is used in games, and in RLHF for LLMs.
+
+How is a supervised model built? First, collect labelled data, such as thousands of old tickets and the team that resolved each one. Then split the data into three parts: training, from which the model learns. validation, for tuning. and test, which gives an honest score at the end. After that, train, with algorithms like logistic regression, decision trees or random forests. Then measure accuracy, precision and recall on the test set. And finally deploy and monitor, because the world changes and accuracy slowly falls. This is called drift.
+
+A worked example: routing support tickets. If you do it with an LLM, you need no data at the start, the first version is ready in days, and if categories change you just change the prompt. But the cost per ticket is higher. A classic classifier needs thousands of labelled tickets, the first version takes weeks, and if categories change you must label and retrain again. But the cost per ticket is very low, and on stable categories the accuracy is often better. The common path: launch quickly with an LLM, and collect labelled data alongside. Then, when volume and data grow, train a classifier.
+
+Misconceptions. First: AI means LLM. No, an LLM is just one branch of a big field. Second: more data always beats better data. Often the quality of labels matters more than the quantity. Third: unsupervised learning needs no humans. No, people still have to understand and check the results.
+
+For a TPM: before choosing an LLM, ask, do we need generation or only prediction? Check whether old labelled data exists. This often decides the matter. If a team jumps straight to an LLM for churn, fraud or ticket routing, ask about the data science team and labelled data. For every model in production, keep a monitoring plan: how accuracy will be tracked and when retraining will start. Drift is a slow and silent failure.
+
+To recap: not every problem is an LLM problem. If you have labelled data and the task is narrow, a classic model may be better. Thank you!

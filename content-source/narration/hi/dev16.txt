@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Environment variables और secrets management.
+
+पहले बुनियादी बात. Twelve Factor App कहता है कि config, यानी वो सब कुछ जो अलग अलग deploys में बदलता है, environment variables में रहना चाहिए और code से पूरी तरह अलग रहना चाहिए. इसी वजह से इस project में एक dot env example file है, जिसमें placeholders हैं, और असली dot env file Git से बाहर रखी जाती है.
+
+अब config और secrets का फर्क. Log level config है, और environment variable में रहता है. Database URL, बिना password के, config है, और environment variable में रहता है. Database password एक secret है, जो secrets manager में रहता है और run time पर inject होता है. Third party API key secret है, secrets manager में. JWT signing key भी secret है, secrets manager में.
+
+Secrets managers के examples हैं: AWS Secrets Manager, Azure Key Vault, Google Secret Manager, HashiCorp Vault और GitHub Actions secrets. इनमें encrypted storage होती है, fine grained access होता है और audit logs मिलते हैं. और ये code बदले बिना rotation सपोर्ट करते हैं.
+
+अब सबसे ज़रूरी हिस्सा: leak के बाद क्या करें. मान लो एक API key गलती से code में commit हो गई. पहला कदम, key को तुरंत revoke या rotate करो. सिर्फ़ commit delete करना काफ़ी नहीं है. उसके बाद, logs में देखो कि कहीं misuse तो नहीं हुआ. फिर code से, और ज़रूरत हो तो history से, उसे हटाओ. और आखिर में पता करो कि ऐसा क्यों हुआ, और दोबारा रोकने के लिए secret scanning लगाओ. GitHub की secret scanning कई जाने पहचाने credential formats को repositories में पकड़ लेती है और alert दे सकती है या push रोक सकती है.
+
+अब गलतफ़हमियाँ. पहली: commit delete करने से leak हट जाता है. नहीं, वो history और copies में रहता है. Key rotate करो. दूसरी: private repos में secret hygiene ज़रूरी नहीं. नहीं, access समय के साथ बढ़ता है. हर repo को ऐसा मानो जो कभी भी exposed हो सकता है. तीसरी: environment variables पूरी तरह secure हैं. नहीं, वो logs और debugging से leak हो सकते हैं. Secrets के लिए managers use करो.
+
+TPM के लिए: एक बार leaked key का drill करवाओ. जिन teams ने practice की होती है, वो मिनटों में rotate कर देती हैं, दिनों में नहीं. और हर repository पर secret scanning को default बनवाओ.
+
+एक छोटा सा check करो. Dot env example file commit क्यों करते हैं, और असली dot env क्यों नहीं? क्योंकि example settings को document करती है, और असली file में secrets होते हैं. Leak के बाद पहला कदम? Key को revoke या rotate करना.
+
+याद रखो: config environment variables में, secrets manager में secrets, और leak हो तो पहले rotate करो. Leaked secrets breaches की सबसे आम वजहों में से हैं. धन्यवाद!

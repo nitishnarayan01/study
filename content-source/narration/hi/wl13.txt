@@ -1,0 +1,21 @@
+नमस्ते! आज का topic है: Launch से पहले security की basics.
+
+सबसे पहले ये बात. Launch के बाद मिले security issues महँगे भी होते हैं और public भी. इसलिए TPM का काम है कि security checks plan में हों, deadline के दबाव में skip न हों.
+
+पहले top risks सरल भाषा में, OWASP Top 10 से.
+Broken access control: users वो चीज़ें देख या बदल सकते हैं जो उन्हें नहीं करनी चाहिए. Defence है हर backend request पर permission check.
+Injection: गलत input को code या database query की तरह चला दिया जाता है. Defence है input validate करना और parameterised queries.
+Security misconfiguration: default passwords, खुला storage, debug mode on. Defence है hardened configuration और reviews.
+Vulnerable dependencies: पुरानी libraries जिनमें known holes हैं. Defence है dependency scanning और updates.
+Authentication failures: कमज़ोर passwords, lockout नहीं, चुराए हुए sessions. Defence है MFA, rate limiting और secure cookies.
+Exposed secrets: keys code या logs में. Defence है secrets manager और secret scanning.
+
+अब pre launch checklist. HTTPS हर जगह, valid certificate के साथ. Security headers set हों, जैसे Content Security Policy और HSTS. CORS सिर्फ़ आपके अपने domains को allow करे. Automated scans चलें: SAST यानी code की scanning, dependency scan, और DAST यानी running app की testing. High risk products के लिए penetration test. Login और public APIs पर rate limiting और WAF. Backups automated हों और restore test किया हो. Logs में passwords और personal data न हो. और जहाँ ज़रूरी हो, privacy policy और cookie consent.
+
+अब backups और disaster recovery का example. Backup तभी गिना जाता है जब आप उसे restore कर सको. Teams दो numbers agree करती हैं. RPO: कितना data खोना सह सकते हो, जैसे पंद्रह minutes. और RTO: कितनी देर down रह सकते हो, जैसे एक घंटा. यही दो numbers तय करते हैं कि backup कितनी बार हो और recovery कैसे design हो.
+
+अब सबसे बड़ी गलतफ़हमियाँ. पहली: HTTPS है तो site secure है. नहीं. HTTPS सिर्फ़ रास्ते में traffic को बचाता है, app में और भी कई कमज़ोरियाँ हो सकती हैं. दूसरी: हमारे पास backups हैं तो हम safe हैं. Test न किए हुए backups अक्सर ज़रूरत के समय fail होते हैं.
+
+TPM के लिए दो practical बातें. Security reviews plan में जल्दी book करो, उनकी अक्सर queue होती है. और high severity finding को launch blocker मानो, जब तक risk owner उसे लिखित में formally accept न करे.
+
+याद रखो: top risks जानो, checklist चलाओ, backup restore करके देखो, और high severity issue पर launch मत करो जब तक लिखित मंज़ूरी न हो. धन्यवाद!

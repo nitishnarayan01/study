@@ -1,0 +1,24 @@
+Hello! Today's topic is code setup: the repository, branches and the local environment.
+
+Before any feature is built, the team creates a home for the code. They also create a way for every developer to run the app on their own computer. This is the foundation. If it is messy, every later stage becomes slower. That is why a TPM should understand it.
+
+There are eight setup steps.
+First, create the repository. A Git repo on GitHub, GitLab or Bitbucket stores the code and its full history.
+Second, choose the structure. In a monorepo, the frontend, backend and shared code live in one repo. Or each service gets its own repo.
+Third, pick the stack. For example, Next.js for the frontend, and Node.js or Python for the backend.
+Fourth, add dependencies. These libraries are installed with a package manager, such as npm or pip. A lock file pins the exact versions.
+Fifth, configure environment variables. Settings such as the database address and API keys live in a dot env file on the local machine. And they are never committed.
+Sixth, set the branching rules. For example, main is protected, work happens on feature branches, and every merge needs a review.
+Seventh, write the README. It has the exact steps to run the app, often just one command, such as docker compose up.
+And eighth, run it locally. The app opens on the developer's machine at localhost, port three thousand.
+
+Now the branching strategies.
+In trunk based development, small branches are merged into main every day, and unfinished work is hidden behind feature flags. This suits teams that deploy often.
+In GitHub flow, you branch from main, open a pull request, get a review, merge and deploy. Most web teams use this.
+In GitFlow, develop, release and hotfix branches are kept separate. This suits scheduled releases, mobile apps and regulated products.
+
+Here is an example. A new developer joins. The README is correct, one command starts the app, and they start work the same day. That is a healthy setup. Now imagine the README is out of date. Then a week goes by. So track the time to first run for new joiners. And ask: is main always deployable? If it is not, releases will be stressful.
+
+The top misconceptions. One, Git and GitHub are the same. They are not. Git is the version control tool, and GitHub is a hosting service for Git repos. Two, more branches mean more control. No. Long lived branches cause painful merges. Short lived branches are safer.
+
+To recap: a good setup means a new developer runs the app in one day, secrets are not in the repo, and main is always deployable. Thank you!

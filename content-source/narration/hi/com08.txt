@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: clear engineering requirements और effective standups.
+
+पहले बड़ी बात. Unclear requirements से rework होता है. और bloated standups में घंटे बर्बाद होते हैं. अच्छी बात ये है कि दोनों आदतें हैं, और दोनों ठीक हो सकती हैं.
+
+Requirements से शुरू करते हैं. एक clear requirement में problem, behaviour, constraints और acceptance criteria साफ़ लिखे होते हैं. Vague और clear का फ़र्क़ देखो. Vague है: search को better बनाओ. Clear है: search p ninety five पर पाँच सौ milliseconds के अंदर results दे, और एक character तक की spelling mistake पकड़े. Vague है: बड़ी files support करो. Clear है: दो सौ MB तक की files upload हों, progress दिखे, और network टूटने के बाद upload आगे चल सके.
+
+अच्छी requirement के लिए पाँच सवाल पूछो. User कौन है और उसका goal क्या है? ठीक क्या होना चाहिए, examples के साथ? क्या नहीं होना चाहिए? Limits क्या हैं: performance, size, security, accessibility. और हम इसे test कैसे करेंगे?
+
+अब एक worked example. Vague version: assistant को refunds पर अच्छे जवाब देने चाहिए. थोड़ा बेहतर: assistant refund questions का जवाब current refund policy page से दे. और build के लिए तैयार version: refund eligibility, timing या method के सवालों पर assistant सिर्फ़ refund policy page से जवाब दे, जो section use किया वो बताए, और अगर order नब्बे दिन से पुराना है या कीमत पाँच सौ से ज़्यादा है, तो agent को hand over करे. Target: एक सौ बीस सवालों के refund test set पर पचानवे percent सही. देखो, scope, source, edge case के rules और measurable target, चारों आ गए.
+
+एक tip. किसी engineer से अपनी requirement पढ़कर सुनाने को कहो. Gaps तुरंत दिख जाते हैं.
+
+अब standups. Scrum Guide के अनुसार daily scrum पंद्रह मिनट का event है, जिसमें sprint goal की तरफ़ progress देखी जाती है और plan adjust होता है. पाँच बातें याद रखो. पंद्रह मिनट, रोज़ एक ही समय. Board को right से left walk करो, यानी जो काम सबसे पास पूरा होने के है, वो पहले. Blockers और sprint goal पर focus करो. Problem solving एक follow up में ले जाओ, सिर्फ़ ज़रूरी लोगों के साथ. और blockers और owners लिख लो.
+
+Formats तीन हैं. Classic three questions, नई teams के लिए. Walk the board, जब बहुत parallel काम हों. और async written updates, अलग time zones वाली teams के लिए. समय पर खत्म करो. बचे topics parking lot में डालो.
+
+सबसे बड़ी गलतफ़हमी: engineers details खुद समझ लेंगे. नहीं, इससे rework होता है. और standup manager के लिए status report नहीं है. वो team का दिन plan करने के लिए है. लंबा standup ज़्यादा नहीं सुलझाता, ज़्यादा waste करता है.
+
+याद रखो: requirement specific और testable रखो, और standup पंद्रह मिनट में खत्म करो. धन्यवाद!

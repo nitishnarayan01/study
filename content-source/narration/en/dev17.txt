@@ -1,0 +1,17 @@
+Hello! Today's topic is web servers, hosting, domains and SSL renewal.
+
+First, the web server. Web servers like Nginx and Apache receive HTTP requests, and then either serve files or pass the request to an application. The Nginx beginner's guide covers serving static content and setting up a simple proxy server. In most stacks, Nginx sits in front of the application. It handles HTTPS, compression and routing, and forwards requests to the app. This is called a reverse proxy.
+
+Now DNS mapping. An A record points a name to an IPv4 address, like app dot example dot com to one IP. A CNAME points a name to another name, like www to example dot netlify dot app. MX is for mail servers. And TXT is for verification and policies, such as domain ownership and SPF. Remember one thing: DNS changes take time to spread because of caching, which is called TTL. Lower the TTL before a migration.
+
+Now certificates and renewal, which is the most dangerous part for a TPM. Let's Encrypt issues free certificates through the ACME protocol. A client on your server proves you control the domain, and gets a certificate. Renewing means repeating the same process. Its certificates are short lived, so renewal must be automated and monitored. Use a client such as Certbot, or your platform's built in support. Monitor expiry dates and set alerts well in advance. And keep an inventory of all domains and certificates, including old marketing sites.
+
+Also look at the hosting options. Static hosting or a CDN for marketing sites and documentation. Platform as a service for most web apps. VMs or containers for custom needs, with more control. And serverless for spiky or event driven workloads.
+
+Now the misconceptions. First: certificates renew themselves. Only if automation is set up and working. Second: DNS changes are instant. No, caches can hold the old answer for the TTL period. Third: Nginx is the app. No, it usually sits in front of the app.
+
+For a TPM: keep a domain and certificate register with owners and expiry dates. Forgotten domains cause outages. And add expiry monitoring to the same alerting that is used for uptime.
+
+Here is a quick check. What does a reverse proxy do? It receives requests and forwards them to backend apps. How do you avoid a certificate expiry outage? Automate renewal and monitor expiry dates. And why lower the TTL before a migration? So DNS changes take effect faster.
+
+To recap: Nginx in front, mind the TTL in DNS, automate certificate renewal, and give every domain an owner. Thank you!

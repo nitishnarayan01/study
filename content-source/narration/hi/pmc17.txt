@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: TPMs के लिए data का काम, AI की मदद से SQL पढ़ना.
+
+पहले problem देखो. Data request के लिए दिनों तक wait करना decisions को slow कर देता है. Basic SQL और AI साथ में हों, तो आप कई सवालों के लिए खुद चल सकते हो, और performance issues पर बेहतर बात कर पाते हो.
+
+SQL के core clauses याद कर लो. SELECT columns चुनता है, जैसे name और signup date दिखाओ. FROM table चुनता है. WHERE rows filter करता है, जैसे सिर्फ़ India के users. GROUP BY totals के लिए groups बनाता है, जैसे हर महीने की count. JOIN tables को जोड़ता है, जैसे users और उनके orders. और ORDER BY sort करता है, जैसे सबसे नया पहले.
+
+अब एक worked example, जिसे आप पढ़ सकते हो. Query ऐसी है: SELECT plan, COUNT of all rows as customers, AVG of monthly spend as avg spend, FROM customers, WHERE signup date इस साल की शुरुआत के बाद की हो, GROUP BY plan, ORDER BY customers, सबसे ज़्यादा पहले. सादी भाषा में: जो customers इस साल जुड़े, उनमें से हर plan पर कितने हैं और उनका average monthly spend क्या है, और plans को ज़्यादा से कम customers के क्रम में दिखाओ. देखो, SELECT बताता है क्या दिखाना है, FROM customers बताता है कौन सी table पढ़नी है, WHERE बताता है कौन सी rows रखनी हैं, GROUP BY plan हर plan की एक row बनाता है, और ORDER BY उसे बड़े से छोटे में sort करता है.
+
+AI के साथ काम करने का तरीका: पहले, सवाल सादे शब्दों में लिखो और table और column names दो. फिर query माँगो, और line by line explanation भी. उसके बाद पहले छोटी date range पर चलाओ. फिर totals को किसी जाने हुए number से मिलाओ. और query को save करो, एक note के साथ कि वो किस सवाल का जवाब देती है.
+
+AI का लिखा SQL check कैसे करें? AI से कहो कि हर line plain English में समझाए. Row count देखो कि सही लग रही है, जैसे total customers किसी known figure से मिलें. Joins पर नज़र रखो, क्योंकि गलत join rows को double count कर सकता है. Date filters और time zones check करो. और जो query किसी decision को चलाए, उसे analyst से review करवाओ.
+
+Queries slow क्यों होती हैं? Filter या join वाले columns पर index नहीं होता. ज़रूरत से बहुत ज़्यादा data select किया जाता है. Indexed columns पर WHERE में functions लगा दिए जाते हैं. या बड़ी tables को बिना filter के join किया जाता है. Index एक structure है जो lookups तेज़ करता है.
+
+सबसे बड़ी गलती: production database पर query चलाना. ऐसा मत करो, इससे असली users slow हो सकते हैं. Read replica या analytics warehouse का read only access माँगो. Read replica यानी database की एक copy जो analysis queries के लिए safe है. और ये मानना भी गलत है कि AI का SQL हमेशा सही है. Joins और filters में छोटी गलतियाँ जवाब बदल देती हैं.
+
+एक TPM के लिए ये मायने रखता है क्योंकि basic SQL पढ़ना हर TPM के काम आता है, सिर्फ़ analysts के नहीं. एक trusted queries की shared file रखो, explanations के साथ. और कुछ जाने हुए numbers रखो, जैसे total customers और पिछले महीने का revenue, ताकि हर result को sanity check कर सको.
+
+याद रखो: सवाल सादे शब्दों में पूछो, query पढ़ो, छोटी range पर चलाओ, और numbers मिलाओ. धन्यवाद!

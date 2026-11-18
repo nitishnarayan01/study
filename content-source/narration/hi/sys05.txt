@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Availability, fault tolerance और circuit breakers.
+
+Core idea. Availability यानी वो समय का हिस्सा जब system users के लिए काम करता है. Fault tolerance का मतलब है कि कुछ parts fail हो जाएँ तब भी system चलता रहे. हर dependency कभी न कभी fail होती है. जो designs failure की उम्मीद रखकर बनते हैं, वो customers को serve करते रहते हैं. TPM को launch से पहले check करना चाहिए कि ये patterns मौजूद हैं.
+
+मुख्य patterns ये हैं. Redundancy: कई copies चलाओ ताकि एक failure जानलेवा न हो. Failover: primary fail हो तो standby पर switch करो. Timeout: slow dependency का इंतज़ार बंद करो. Retry with backoff: बढ़ते waits के बाद दोबारा कोशिश. Circuit breaker: failing service को कुछ देर के लिए call करना बंद करो. Fallback: simpler result दो, जैसे cached data. और bulkhead: resources अलग रखो ताकि एक failure सब कुछ न खा जाए.
+
+अब circuit breaker कैसे काम करता है, यही हमारा example है. इसकी तीन states होती हैं. पहली Closed: calls चल रही हैं और failures गिने जा रहे हैं. दूसरी Open: calls तुरंत fail होती हैं, और dependency पर कोई load नहीं जाता. तीसरी Half open: कुछ test calls भेजी जाती हैं, और सफल हों तो breaker वापस closed हो जाता है. Martin Fowler बताते हैं कि protected call को एक circuit breaker object में wrap करते हैं. Failures एक threshold तक पहुँचें तो breaker trip होता है, और आगे की calls तुरंत error लौटाती हैं.
+
+Graceful degradation भी समझो. Recommendations service down हो तो bestsellers दिखाओ. Reviews slow हों तो product page बिना reviews के load करो. Payment provider down हो तो order queue करो और बाद में confirm करो, या दूसरा method दो. और ये fallbacks product के साथ तय करो, सिर्फ़ engineering के साथ नहीं.
+
+Retry safely करना भी ज़रूरी है. अगर सारे clients एक साथ retry करें तो outage और बिगड़ सकता है. इसलिए exponential backoff with jitter, यानी random delay, इस्तेमाल करो. Attempts limit करो. और operations idempotent रखो ताकि retry से card दो बार charge न हो.
+
+Top misconception: retries हमेशा मदद करती हैं. सच ये है कि बेकाबू retries outage को बढ़ा सकती हैं. दो और: high availability का मतलब no failures नहीं है, मतलब है कि failures से service नहीं रुकती. और circuit breakers सिर्फ़ microservices के लिए नहीं हैं, किसी भी remote dependency को फ़ायदा होता है.
+
+TPM के लिए: launch से पहले हर critical dependency के लिए एक session करो: अगर X down हो तो क्या? और fallback behaviour product के पास रखो, क्योंकि वो user experience का फ़ैसला है.
+
+Recap: failure मानकर design करो. Timeouts, careful retries और circuit breakers से failures फैलते नहीं. और fallback product तय करे. धन्यवाद!

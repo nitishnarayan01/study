@@ -1,0 +1,15 @@
+Hello! Today's topic is mobile project setup: tools, accounts and identifiers.
+
+Before coding starts, a mobile team has to get a few things ready. And account access and identifiers are often blockers, especially in large companies, where developer accounts belong to the organisation. If you know them, you can remove delays early.
+
+First, what needs to exist, comparing iOS and Android. Development tool: on iOS, Xcode, which needs a Mac. On Android, Android Studio. Language: on iOS, Swift, and Objective C is older. On Android, Kotlin, and Java is older. The cross platform option is the same for both: Flutter, which uses Dart, or React Native, which uses JavaScript. Store account: on iOS, the Apple Developer Program, which is paid every year. On Android, Google Play Console, with a one time fee. App identifier: on iOS, the Bundle ID, for example com dot company dot app. On Android, the Application ID, in the same style. Dependencies: on iOS, Swift Package Manager or CocoaPods. On Android, Gradle. Test devices: on iOS, the Simulator plus real iPhones. On Android, the Emulator plus real Android phones.
+
+Now the decisions to make early. Which minimum OS versions to support, because it affects features and testing effort. Native or cross platform, which means one codebase or two. Accounts owned by the organisation, not personal ones. Bundle and application IDs, which are hard to change after release. And environment builds: dev, staging and production versions that point to different backends. On Android these are called flavours, and on iOS, schemes or configurations.
+
+Think of an example. The team is ready and the code is written, and then you find the developer account is in one engineer's personal name, and that person is on leave. The release is stuck. That is why accounts should belong to the organisation, so access and ownership do not depend on one person.
+
+The biggest misconceptions. First: emulators are enough for testing. They are not. Real devices catch performance, camera, network and battery issues that emulators miss. Second: identifiers can be changed later. Changing them means a new app listing, and users do not move over automatically.
+
+Two practical points for a TPM. Ask for developer account access and device budgets in week one, because procurement can take weeks. And decide minimum OS versions using data about your users' devices.
+
+To recap: tools and accounts first, organisation ownership, IDs chosen with care, and a budget for real devices. Thank you!

@@ -1,0 +1,14 @@
+Hello! Today's topic is transformers and attention, at concept level only.
+You do not need maths. You only need to understand what it means for your product.
+Before 2017, language models read text one word at a time. They were slow, and they forgot older parts. Then a paper came out, called Attention Is All You Need. It introduced the transformer. It processes all the words together, in parallel, and lets every word look at every other word. This made training on internet scale data possible. And the T in GPT stands for this.
+Let's look at five steps.
+First, tokens become vectors. Each token turns into an embedding, a list of numbers that carries its meaning and its position.
+Second, self attention. Each token asks: which other tokens do I need, to be understood? And it mixes in information from them. Take the sentence: The bank raised rates. Here attention connects bank with rates, so bank means a money bank, not a river bank.
+Third, multi head attention. Many attention heads run together, and each one catches a different relationship: grammar, references, topic.
+Fourth, layers. Dozens of such layers are stacked, and each layer sharpens the understanding.
+Fifth, output. The last layer scores every possible next token. One is chosen and added, and the process runs again.
+Here is an analogy. Imagine a meeting. Before speaking, everyone looks at everyone else, and pays more attention to those whose points connect with theirs. Then they update their own view. After fifty such rounds, the understanding of the whole room gets deeper. Attention is this looking and weighing, for every word at once.
+Now the practical meaning. In attention, tokens are compared with each other, so the longer the context, the higher the cost and delay. Generation happens one token at a time, so long answers take longer, and streaming makes them feel faster. The parallel maths suits GPUs, so AI depends on GPU supply and cost. And older tokens are kept in the KV cache, so memory decides how many users one server can handle.
+Now the misconceptions. First, attention means the model understands like a human. No. It is a learned way of weighting. It is powerful, but different from human understanding. Second, transformers are only for text. No. They also work on images, audio, video and code. Third, you need heavy maths to understand this. No. Intuition is enough for product decisions.
+As a TPM, when someone says just send the whole document every time, you should be able to explain that it has a cost. In vendor and engineering conversations, recognise these terms: attention, context length, KV cache, tokens per second. You need the consequences, not the maths.
+To recap: attention means every word looks at the other words, and long context is expensive. Thank you!

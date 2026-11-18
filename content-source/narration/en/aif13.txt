@@ -1,0 +1,17 @@
+Hello! Today's topic is RAG, which stands for retrieval augmented generation.
+
+First, understand the problem. A language model knows only what was in its training data. It has never seen your HR policy, your product docs, or last week's release notes. Ask it, and it will either say I don't know, or, worse, give a confident answer that sounds right but is wrong.
+
+RAG takes a direct path. When a question arrives, find the few passages most likely to hold the answer. Give them to the model along with the question, and tell it to answer only from these. It is like turning a closed book exam into an open book one, where someone hands the student the right three pages.
+
+The pipeline has two parts. The first part runs ahead of time, when documents are added or changed. First, cut the documents into chunks, pieces of a few hundred words. If they are too small, the meaning is lost. If they are too big, the right sentence gets buried in noise. Then turn every chunk into an embedding. After that, store them in a vector database, along with the original text and metadata, such as the document name, the date, and who is allowed to see it.
+
+The second part runs on every question. First, embed the question too, and pull out the closest chunks, usually three to ten. Then, optionally, a reranker puts these in order again. And finally the model gets the question, the passages and instructions: answer only from these sources, cite them, and say so if the answer is not there.
+
+Example: an HR policy assistant. An employee asks: can I carry my leftover leave into next year? Retrieval pulls three chunks out of four hundred pages: the carry over section of the leave policy, a 2025 policy update that changed the limit, and an FAQ. The model is told that if the sources conflict, take the newest and say so. The answer comes: yes, up to ten days, to be used by thirty first March. The old handbook says five days, but the update changed it. The employee can click the citation and check. If the 2025 update had not been retrieved, the model would have given the old wrong limit.
+
+Where does RAG fail? If the right document was never retrieved, improve chunking, and add hybrid search and reranking. If a chunk has no context, add a short summary of the document to every chunk. Anthropic reported that this cut failed retrievals by about half. If you have old or conflicting documents, remove the superseded ones and keep the date in metadata. If the wrong person can see a document, that is a data leak, so filter by the user's permissions inside retrieval itself.
+
+What must a TPM decide and track? The scope of the corpus, and an owner for every document. Permissions from the start. Build or buy. Before launch, fifty to a hundred real questions with known correct answers, measured on every release. Cost: embedding documents once is cheap, but if the model changes you must do it again, and the cost of every question grows with the chunks sent. And what the assistant should say when it does not know, and who fixes a wrong answer. Often that is the content owner, not an engineer.
+
+To recap: RAG means find first, then answer. If retrieval is right, the answer is right. Thank you!

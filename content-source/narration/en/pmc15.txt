@@ -1,0 +1,19 @@
+Hello! Today's topic is your AI enabled PM operating system.
+
+First, what is a PM operating system? It is the set of routines, templates, tools and prompts you use to run your work: planning, documentation, status, meetings, decisions and learning. Making it AI enabled means you build reusable prompts, Claude Projects and automations around your real workflows. What is the benefit? A consistent system makes you faster and more reliable. AI does the drafting and summarising, and you spend your time on judgement and people.
+
+Start by mapping your routines. The status update, every week: AI drafts it from the board and notes. Meeting notes, every day: AI summarises and pulls out actions. PRD and specs, for each feature: AI drafts and critiques. Risk review, every two weeks: AI spots new risks from updates. And stakeholder updates, once a month: AI tailors one update for several audiences.
+
+Now the building blocks. One Claude Project for each product, with PRDs, glossaries and decisions as context. A prompt library: status, critique, edge cases, BLUF rewrite and risk scan. Skills for repeatable tasks with many steps. Templates for PRDs, decisions and retros. And automations to gather inputs, such as n8n or Zapier.
+
+You also need a quality loop. First, draft with AI. After that, check facts and numbers against the sources. Then rewrite the key messages in your own voice. Next, send it, and note what needed fixing. And finally, improve the prompt or template.
+
+Now a worked example: one PM's weekly AI routine. On Monday, you plan the week. AI summarises open actions from last week's notes, and you choose the three priorities. Every day in meetings, AI transcribes and lists actions, and you confirm decisions and owners. On Wednesday, backlog refinement: AI drafts acceptance criteria and edge cases, and you edit them and agree with the team. On Thursday, risk review: AI scans the board and threads for blockers, and you decide what to escalate. On Friday, the status report: AI drafts it from sources with links, and you write the headline and the asks. See the pattern? AI drafts, and the decision stays with you.
+
+How do you build a prompt library? First, capture: save any prompt that gave a good result, with an example input and output. Then name it clearly, such as PRD critic. Next, make it a template: mark the parts to replace, like the project name or the audience. Then share it in a team space. And finally review: retire prompts that stop working well after a model or tool change.
+
+The top mistake is to set it up once and forget it. Systems need regular tuning. Another wrong belief is that more automation is always better. Automate only stable, repeated tasks. And AI does not replace your judgement. It gives you more time for it.
+
+A practical tip for a TPM: spend thirty minutes a week improving one prompt or template. It builds up quickly. Share your best prompts with the team. And review your routine every quarter.
+
+To recap: map your routines, build the blocks, run the quality loop, and keep tuning your system. Thank you!

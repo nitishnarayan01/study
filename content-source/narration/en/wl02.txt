@@ -1,0 +1,33 @@
+Hello! Today's topic is who does what: the roles in a web and mobile team.
+
+As a TPM, you coordinate all of these people. So you need to know what each role owns. Then you know who to ask, who to escalate to, and which handoffs need watching.
+
+First, the core roles.
+The product manager decides what to build and why. Priorities and acceptance also sit with this role.
+The designer creates user flows, screens and the design system.
+The frontend developer builds everything the user sees in the browser: pages, buttons and forms.
+The backend developer handles server logic, APIs, the database and integrations.
+A full stack developer does both.
+A mobile developer builds the iOS and Android apps.
+The QA engineer writes test plans, runs manual and automated tests, and reports bugs.
+The DevOps or platform engineer looks after the C I C D pipelines, the cloud, the environments and the infrastructure.
+The SRE focuses on uptime, monitoring, incident response and SLOs.
+The security engineer does threat reviews, scans and penetration tests.
+The tech lead handles technical design and standards, and removes blockers for developers.
+And the release manager looks after the release schedule, the go or no go decision, and coordination.
+
+Now the most important part: handoffs. This is where work gets stuck.
+First, product to design: the problem, the users and the goals become flows and screens.
+Second, design to developers: approved screens are handed over, and developers ask about edge cases.
+Third, developers to QA: the feature arrives on a test environment, with notes on what changed.
+Fourth, QA to business users: UAT on staging, with test scripts.
+Fifth, developers to DevOps: the need for new services, environment variables and secrets.
+And sixth, everyone to support: release notes and known issues before launch.
+
+Here is an example. A feature needs a new service, and DevOps hears about it only in the last week. The environment is not ready, and the release slips. So if a feature needs new infrastructure, invite DevOps to planning on day one. And ask QA to review the acceptance criteria before coding starts.
+
+In small teams, one person covers many roles. In a startup, a full stack developer may also run deployments, and the PM may also do QA. So do not assume a job title exists. Ask who covers each responsibility.
+
+The biggest misconception: DevOps is just one person who deploys. That is not true. DevOps is a way of working. The role builds pipelines and platforms so that teams can deploy safely on their own. And a second misconception: quality is only the job of QA. No. Quality belongs to everyone. QA designs and runs the checks, and points out risk.
+
+To recap: every role has an owner, and every handoff can get stuck. Keep your eyes on those handoffs. Thank you!

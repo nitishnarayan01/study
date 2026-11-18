@@ -1,0 +1,16 @@
+Hello! Today's topic is Vercel: deploying a web app in minutes.
+Vercel takes your code from GitHub, builds it, and serves it on a global network. It is made by the company behind Next.js, so Next.js apps deploy with almost no configuration. It also supports many other frameworks.
+The key idea is that deployment is tied to Git. You do not release by hand. You merge, and the platform deploys.
+Now the difference between preview and production. Every time you push to a branch or a pull request, it gets its own unique preview URL. Reviewers, designers and stakeholders can click a real working version, instead of reading screenshots. When the pull request is merged into main, the production deployment happens, on your real domain.
+Now the first deploy, step by step.
+First, pick a starter: a Next.js template, or your own repo on GitHub.
+Second, import the repo. In Vercel, create a new project and select the repository.
+Third, set environment variables. For example API URLs, in project settings, separately for preview and production.
+Fourth, deploy. Vercel detects the framework, builds it, and gives you a dot vercel dot app URL.
+Fifth, make a change on a branch. Open a pull request and open its preview link.
+And sixth, if you like, connect a custom domain.
+Now think about this hub. It has three parts: the Next.js frontend, the FastAPI backend and a Postgres database. The frontend is a natural fit for Vercel. The backend and database could run on Vercel, or on another provider. That choice has trade offs in cost, region and operations. Framing this decision for engineering is exactly a TPM's job.
+Now the common misconceptions. First: Vercel only hosts Next.js. No, it supports many frameworks and backend runtimes. Next.js is just the strongest fit. Second: deploying is the same as releasing. No. With feature flags, you can deploy code that users cannot see yet. Third: preview links are private by default. Do not assume that. Check your project's deployment protection settings.
+If a deploy fails, look at the build log first.
+Why does this matter for a TPM? Push for preview deployments in your teams' workflow. Attach the preview link to the ticket, and make the stakeholder clicked it part of the definition of done for UI changes. Also check who can see preview URLs. Unreleased features in regulated or confidential work may need protection.
+So, to recap: a push to a branch gives a preview, a merge to main gives production, and the build log is the first place to look when a deploy fails.

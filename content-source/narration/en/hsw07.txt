@@ -1,0 +1,15 @@
+Hello! Today's topic is backend stacks: Node.js, Python, PHP and their frameworks.
+
+The job is the same, but the tools are different. A backend can be written in many languages. Three you will meet most often are JavaScript or TypeScript on Node.js, Python, and PHP. Each has frameworks that give structure, in the way a house plan gives structure to bricks.
+
+First, Node.js. Its frameworks are Express, which is minimal, and NestJS, which is structured and used in enterprises. Node.js is known for using the same language as the frontend, and it is very good for real time features and APIs. Second, Python. Its frameworks are Django, which comes with everything built in, Flask, which is minimal, and FastAPI, which is modern and made for fast APIs. Python leads in AI, data and machine learning. Third, PHP. Its framework is Laravel. PHP has a huge footprint on the web, and CRUD apps can be built quickly with it.
+
+Now an example. Suppose your product's backend is in PHP and Laravel. The AI team asks for Python, because the best AI libraries come first in Python. A common pattern is this: keep the main app as it is, and add a small Python FastAPI service, which the Laravel app calls through an internal API. But note this. It adds a new deployment, new monitoring and a new on call duty. All of that must be in your plan. Plan it as a real service: its own repository, CI pipeline, monitoring, an API contract with the main app, and an owner. Teams often treat it as a side script, and regret it in production.
+
+There is also a difference between sync and async. Node.js handles many waiting connections efficiently. Python and PHP traditionally handle one request at a time per worker, though FastAPI and modern setups can do async too. AI features mostly wait for model APIs, so async matters for cost and throughput.
+
+Now the misconceptions. First: Python is too slow for production. No. It runs large production systems, and speed depends more on design. Second: PHP is outdated. No. Modern PHP with Laravel powers many active products. Third: choosing the best language matters most. Usually, the skills of the team and the fit of the ecosystem matter more.
+
+Why does this matter to a TPM? A stack choice is not only technical. It is also a hiring and operations decision. When engineering suggests a new language, ask about the full lifecycle. Who will build it? Who will be on call at two in the morning? How will it be deployed and monitored? How will security patches be applied? A second language can double the operational load. A new language means new CI, monitoring and skills, so keep a budget for them. And before you endorse it, ask: what does the existing team know well?
+
+To recap: team and operations matter more than the language. A Python service for AI is common, so just plan it like a real service. Thank you!

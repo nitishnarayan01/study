@@ -1,0 +1,17 @@
+Hello! Today's topic is scalability: horizontal and vertical scaling.
+
+Here is the core idea. When a system must carry more load, there are two directions. Vertical scaling, also called scaling up: get a bigger machine. Horizontal scaling, also called scaling out: add more machines.
+
+When you have to explain this to the business, an easy analogy helps. Scaling up is like buying a bigger truck. Scaling out is like adding more trucks and a dispatcher. More trucks handle more growth, and if one truck breaks down, the work does not stop. But you need the dispatcher and the coordination.
+
+Let's compare the two. Vertical scaling is simple and needs no code change. But it has a hard ceiling, which means a limit on machine size, it is a single point of failure, and it gets very expensive at the top. In other words, it looks easy at the start, but after a point you cannot go further. Horizontal scaling is near unlimited and resilient. But it needs stateless apps, load balancing, and more ops work.
+
+Now the data layer. There are five tools here. Caching: serve frequent reads from memory. Read replicas: copies of the database handle reads, and writes go to the primary. Partitioning: split a big table by date or region. Sharding: split data across several databases by a key, such as user id. It is powerful but complex. And queues: move slow work, such as emails and reports, out of the request path.
+
+Here is our example: how to find the bottleneck. First, measure which resource is saturated: CPU, memory or database connections. Second, fix the biggest bottleneck first. Third, run a load test to confirm the gain. And fourth, repeat, because the next bottleneck will appear somewhere else.
+
+The top misconception: add more servers to fix any slowness. In truth, the bottleneck is often the database or the code. Two more: sharding is not the first step. It is usually the last, after caching and replicas. And the cloud does not scale automatically. It does so only if the app and the data layer are designed for it.
+
+For a TPM: before a big launch, ask for a load test at the expected peak plus a margin, not just average traffic. And database limits are the usual culprit, so ask early about connections and slow queries.
+
+To recap: scaling up is a bigger machine, scaling out is more machines. Find the bottleneck by measuring. Look at the database first, and think of sharding last. Thank you!

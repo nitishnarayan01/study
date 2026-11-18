@@ -1,0 +1,14 @@
+Hello! Today's topic is how to build safely with AI when you don't write code.
+Let's start with the basic point. The code AI writes is usually fine. But sometimes it makes a mistake that looks right. Experienced engineers catch some of these by reading. You mostly cannot, at least not yet. So your safety net is not reading skill. It is process. These are the same controls every good engineering team already uses.
+Think of approving a supplier's work. You don't inspect every weld. You ask for test certificates, you keep a sign off process, and you keep the ability to roll back. Here, you do the same.
+Now the safe build loop, in six steps.
+First, ask for a plan before anything is built. In plain English: which files will change, and what could break. Then approve it or correct it.
+Second, make one small change at a time. If you can describe a change in one sentence, you can check it.
+Third, commit after every working step. A commit is a save point. If the next step goes wrong, you can return to it.
+Fourth, let tests and CI decide. Ask for a test with every behaviour change. Never merge on a red CI run.
+Fifth, ask Claude what could go wrong. Have it list the risks, the edge cases and anything it is unsure about.
+And sixth, get a second opinion. A fresh session, a different tool or a human engineer should review before real users see the change.
+Now secrets. API keys, passwords and tokens live in a dot env file, which gitignore keeps out of Git. Never in code, screenshots or chat. Commit a dot env dot example with the names but not the values. And if a secret is ever committed, treat it as leaked and rotate it, even if you deleted the commit. This is the most common misconception: that removing the key from the code fixes the leak. It does not. The key stays in Git history, and it may already be copied. Also, don't paste customer personal data into AI tools your company has not approved.
+One more risk. AI sometimes suggests a library that does not exist, or one with a name close to a popular library. Attackers register such names. Before adding a dependency, check that it is real, widely used and maintained.
+Why does this matter to a TPM? Before you merge anything an AI wrote, ask three questions. What changed? What could break? And which test proves it works? If nobody can answer the third, the change is not finished. And for anything touching auth, payments or personal data, keep a two keys rule: an engineer must review it.
+To recap: small steps, commits, tests and CI, secrets outside the code, and independent review. Thank you!

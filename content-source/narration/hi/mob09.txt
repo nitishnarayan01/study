@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: deep links और universal links.
+
+Deep link एक ऐसा link है जो app की किसी खास screen को सीधे खोलता है. Marketing campaigns, notifications और emails, सब इसी पर निर्भर हैं. और ये चुपचाप टूट जाते हैं.
+
+पहले links के types. पहला, custom scheme. उदाहरण है एक myapp scheme वाला link, जो order एक सौ तेईस खोलता है. ये आसान है, पर verified नहीं होता, और app installed न हो तो फेल हो जाता है. दूसरा, Android App Links. ये shop dot com के जैसे normal https link होते हैं, जो website पर रखी एक file से verify होते हैं. तीसरा, iOS Universal Links. ये भी https links हैं, जो website पर रखी एक association file से verify होते हैं. और चौथा, deferred deep link: install से पहले का link, जो install के बाद सही screen खोलता है. इसके लिए vendor या custom काम चाहिए.
+
+Android की docs बताती हैं कि App Links आपकी अपनी website से app का trusted association बनाकर verify करते हैं, इसलिए verified links बिना chooser के सीधे app खोलते हैं.
+
+Links क्यों टूटते हैं? Verification file missing हो, गलत हो, या https पर serve न हो रही हो. Signing certificate का fingerprint बदल गया हो, जो Play App Signing चालू करने के बाद आम है. कुछ apps के in app browsers app को hand off नहीं करते. App में उस URL pattern का route map नहीं है. और back behaviour design नहीं हुआ, इसलिए user अटक जाता है.
+
+Example: campaign में link है shop dot com slash order slash one two three. User दबाता है. अगर verification file सही है, तो app सीधे उस order को खोलता है. अगर fingerprint बदल गया, तो वही link browser में खुल जाएगा. इसलिए app signing बदलने पर links दोबारा test करो.
+
+Spec में क्या लिखें: URL patterns और target screens. User logged out हो तो क्या होगा. App installed न हो तो fallback. Analytics parameters. और target screen से back navigation.
+
+आम गलत धारणाएँ. पहली, कि deep link जोड़ते ही चल जाता है. Verification और routing अक्सर चुपचाप टूटते हैं. दूसरी, कि custom schemes काफ़ी हैं. वो app न हो तो फेल होते हैं और verified नहीं होते. तीसरी, कि एक phone पर एक test काफ़ी है. Behaviour browser, app और OS version से बदलता है.
+
+TPM के लिए tips. Owners के साथ एक deep link registry रखो और हर campaign से पहले test करो. और app signing या domains बदलने पर links फिर से test करो.
+
+याद रखो: verified links normal URLs हैं, app न हो तो web पर fallback होते हैं, और उन्हें बार बार test करना पड़ता है. धन्यवाद!

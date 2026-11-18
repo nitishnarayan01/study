@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: Stakeholder management और conflict resolution.
+
+Stakeholder management का मतलब है: समझो कि कौन affected है, उन्हें क्या चाहिए, और उनके पास कितना influence है. फिर हर एक से सही तरीके से जुड़ो. AI programmes में stakeholders आम projects से ज़्यादा होते हैं: legal, security, data, ethics और घबराए हुए users. इन्हें अच्छे से संभालोगे, तो काम आगे बढ़ता रहेगा.
+
+पहला tool है power और interest का grid. High power और high interest वालों को manage closely करो, उन्हें decisions में involve करो. High power पर low interest वालों को satisfied रखो, छोटे और focused updates से. Low power पर high interest वालों को informed रखो, regular updates दो और उनकी सुनो. और low power, low interest वालों को बस monitor करो.
+
+दूसरा tool है RACI. R मतलब Responsible, जो काम करता है. A मतलब Accountable, जो outcome का final owner है, और हर row में सिर्फ़ एक. C मतलब Consulted, और I मतलब Informed.
+
+अब एक worked example: AI launch का RACI. Use case और success metrics तय करना: PM accountable, बाकी consulted या informed. Model और architecture चुनना: Eng lead accountable. Privacy और data review: Legal accountable, और PM responsible. Eval और quality sign off: PM accountable, और Eng lead responsible. Launch communication: PM accountable, और Support responsible. देखो, हर activity में एक ही A है, इसलिए confusion नहीं होता.
+
+अब conflict. जब goals टकराएँ, तो चार steps में बात करो. पहला, लोगों को problem से अलग करो. जैसे: हम दोनों safe launch चाहते हैं, चलो risk साथ में देखते हैं. दूसरा, interests ढूँढो. ये मत पूछो कि वो क्या माँग रहे हैं, ये पूछो कि वो किस बात से डर रहे हैं. Position वो है जो कोई कहता है कि उसे चाहिए, और interest वो है कि क्यों चाहिए. तीसरा, कम से कम तीन options बनाओ, जिनमें partial या phased options भी हों. चौथा, agreed criteria तय करो, जैसे risk, cost और time, फिर decide करो, और record करो कि किसने क्या और क्यों तय किया. अगर बात अटक जाए, तो escalate करो.
+
+AI में कुछ खास चिंताएँ भी होती हैं. Jobs: honest रहो कि क्या बदलेगा. Risk: legal और security को जल्दी involve करो. Control: human oversight और override दिखाओ. Quality: eval results खुलकर share करो.
+
+सबसे आम गलतियाँ ये हैं. Difficult stakeholders से बचना: असल में early engagement late blocks को रोकता है. हमेशा compromise करना: बेहतर है कि ऐसे options ढूँढो जो दोनों के interests पूरे करें. और escalation को failure मानना: असल में समय पर escalate करना अच्छा management है.
+
+एक TPM के लिए practical बात: मुश्किल meeting से पहले सबसे ज़्यादा चिंतित stakeholder से one to one मिलो. जब लोगों को लगता है कि उनकी सुनी गई, तो ज़्यादातर conflict नरम पड़ जाते हैं. और decisions उसी दिन RACI owner के साथ लिखकर share करो.
+
+याद रखो: grid से stakeholders समझो, RACI से owner तय करो, और conflict में position नहीं, interest देखो. धन्यवाद!

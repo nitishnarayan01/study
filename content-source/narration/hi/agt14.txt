@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: Claude के साथ custom API automation बनाना.
+
+जब no code tools काफ़ी नहीं पड़ते, तब एक छोटी script सीधे APIs call कर सकती है. वो एक system से data लाती है, AI model से process कराती है, और नतीजे दूसरे system में लिख देती है. Claude Code के साथ आप automation को सादी English में बताते हो, और वो script लिखता है, test करता है और समझाता है. फिर उसे schedule पर चलाया जा सकता है. ये user से builder बनने का कदम है, और इसके लिए coding सीखनी ज़रूरी नहीं.
+
+पहले सवाल: कब custom जाएँ? No code तब चुनो जब apps tool के catalogue में हों, volume कम हो, logic simple हो, और owners non technical हों. Custom script तब चुनो जब API supported न हो या उसे special handling चाहिए, जब हज़ारों records या heavy processing हो, जब rules complex हों, और जब script एक repo में tests और CI के साथ रह सके.
+
+अब PM की तरह specify कैसे करें. छह चीज़ें लिखो. Inputs: कौन सा system, कौन से records, कौन सी time window. Processing: बिल्कुल क्या compute करना है या model से क्या पूछना है. Outputs: नतीजे कहाँ जाएँगे और किस format में. Credentials: कौन सी keys, जो environment variables या secrets में रहें. Failure behaviour: retry करो, skip करो, या रुककर alert दो. और safety: एक dry run mode, जो बदलाव दिखाए पर करे नहीं. ये specification Claude Code को दो और पहले plan माँगो. Precise brief से ऐसी script मिलती है जिस पर भरोसा हो सके. Vague brief से वो script मिलती है जो सिर्फ़ happy path पर चलती है.
+
+Reliability की basics भी याद रखो. Pagination handle करो, यानी APIs results pages में देती हैं, सारे लाओ. Rate limits का सम्मान करो, backoff और retries के साथ. Writes को idempotent बनाओ, ताकि दोबारा चलाने पर duplicate न बने. जो पढ़ा, जो तय किया और जो लिखा, सब log करो. और failure पर किसी को alert दो.
+
+एक example: script ने 900 में से सिर्फ़ 100 records process किए. सबसे likely कारण? उसने pagination handle नहीं की. ये बहुत common bug है.
+
+Schedule के लिए GitHub Actions एक free और simple option है. वो cron schedule पर script चला सकता है, और secrets repository settings में रहते हैं. भारी jobs के लिए cloud functions या छोटा server भी चलता है.
+
+सबसे बड़ी misconception: एक बार चल गई तो script पूरी हो गई. नहीं. उसे error handling, logging और एक owner चाहिए. और ये भी सच नहीं कि custom code हमेशा बेहतर है, simple flows के लिए no code अक्सर सस्ता maintain होता है. आपको हर line समझने की ज़रूरत नहीं, पर ये समझना ज़रूरी है कि वो क्या करती है, उसके risks क्या हैं और वो कैसे test हुई.
+
+TPM के लिए: छोटी से छोटी automation भी repository में रखो, README, tests और CI के साथ. इसी से helpful script और fragile personal hack का फ़र्क़ बनता है. और एक engineer से review करा लो.
+
+याद रखो: साफ़ brief दो, पहले plan माँगो, dry run रखो, और keys कभी code में नहीं. धन्यवाद!

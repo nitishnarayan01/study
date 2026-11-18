@@ -13,8 +13,9 @@ All course content is written here, then exported to `backend/app/seed/content.j
 | `scripts/build.js` | Combines `src/` files in a fixed order |
 | `scripts/check.js` | Checks for mistakes: missing fields, unknown links, duplicate ids |
 | `scripts/export.js` | Writes `backend/app/seed/content.json` |
-| `scripts/make_audio.py` | Turns `narration/<topic id>.txt` into `audio/<topic id>.mp3` (free voice, see below) |
-| `narration/` | Spoken Hinglish script for each lesson (Hindi in Devanagari, English terms in Latin letters) |
+| `scripts/make_audio.py` | Turns narration scripts into MP3 files (free voices, see below) |
+| `scripts/check_narration.py` | Lists lessons that changed after their audio script was written |
+| `narration/` | Spoken scripts: `hi/` Hinglish (Hindi in Devanagari, English terms in Latin letters) and `en/` English |
 | `dist/` | Build output (dashboard.html); not stored in Git |
 
 ## Which file holds which course
@@ -56,9 +57,10 @@ Each topic is one `addTopic(topic, lesson, extras)` call:
 
 Headings have no numbers; the app numbers them. Links must be real and checked.
 
-## Hinglish audio (listen while travelling)
-Each lesson can have a spoken version. Phase 1 is done as a trial.
-1. Write `narration/<topic id>.txt`. It is a talking version of the lesson, not a copy: no tables or bullets. See `narration/hsw01.txt`.
-2. `pip install edge-tts`, then `python content-source/scripts/make_audio.py` (or pass topic ids). It uses free Microsoft Hindi voices, needs internet, and only redoes scripts that changed.
-3. MP3 files land in `audio/` (not stored in Git, too big). Docker mounts that folder into the backend. A topic with a file there shows a "Listen in Hinglish" player.
-4. On a hosted site (Render) the `audio/` folder is not included yet. Audio works on your own computer for now.
+## Audio (listen while travelling)
+Each lesson has two spoken versions: Hinglish (`hi`, voice Swara) and Indian English (`en`, voice Neerja).
+1. Scripts live in `narration/hi/<topic id>.txt` and `narration/en/<topic id>.txt`. They are a talking version of the lesson, not a copy: no tables or bullets. Both must make the same points. See `hsw01` in each folder.
+2. `pip install edge-tts`, then `python content-source/scripts/make_audio.py` (add topic ids or `--lang en` to limit). Free Microsoft voices, needs internet, only redoes scripts that changed.
+3. MP3 files land in `audio/hi/` and `audio/en/` (not stored in Git, too big). Docker mounts that folder into the backend. A topic shows the player with a language switch for whichever files exist.
+4. **When you change a lesson**, the audio does not follow by itself. Run `python content-source/scripts/check_narration.py`. It lists lessons changed since their scripts were written. Update both scripts, run `make_audio.py`, then `check_narration.py --stamp <ids>` to mark them current.
+5. On a hosted site (Render) the `audio/` folder is not included yet. Audio works on your own computer for now.

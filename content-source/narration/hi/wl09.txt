@@ -1,0 +1,21 @@
+नमस्ते! आज का topic है: hosting, यानी website असल में कहाँ चलती है.
+
+Hosting के choices से cost, speed, reliability और releases का तरीका तय होता है. Planning में आप EC2, Kubernetes, Vercel या Lambda सुनोगे. तब आपको पता होना चाहिए कि इनका मतलब क्या है.
+
+Options देखो.
+Virtual machine, यानी VM: operating system, software और scaling आप संभालते हो. Examples हैं AWS EC2 और Azure VMs. Full control और legacy apps के लिए अच्छा है.
+Containers के साथ orchestration: आप container images और cluster setup संभालते हो. Kubernetes पर Docker, या AWS ECS. कई services और बड़ी teams के लिए.
+PaaS, यानी platform as a service: बस अपना code और settings. जैसे Render, Heroku या Azure App Service. तेज़ setup और छोटी teams के लिए.
+Serverless functions: आप अलग अलग functions संभालते हो. जैसे AWS Lambda. Spiky traffic और event driven tasks के लिए.
+Static या frontend hosting: सिर्फ़ built files. जैसे Vercel या Netlify. Websites और frontends के लिए.
+और managed database, जैसे Amazon RDS: बस data और settings आपके. ज़्यादातर apps के लिए.
+
+अब traffic app तक कैसे पहुँचता है. पहले edge: DNS address ढूँढता है, और CDN cached files देता है. उसके बाद entry: load balancer traffic बाँटता है, और कई web servers में app की कई copies हैं. आख़िर में data: database, primary और replicas के साथ, और Redis cache तेज़ reads के लिए.
+
+Scaling और reliability. Vertical scaling यानी बड़ा server. आसान है, पर सीमित. Horizontal scaling यानी load balancer के पीछे ज़्यादा servers. यही आम तरीका है. Autoscaling में platform load के हिसाब से servers खुद जोड़ता या हटाता है. Regions भौगोलिक जगहें हैं, जैसे Mumbai या Singapore. Availability zones region के अंदर अलग data centres हैं. एक से ज़्यादा zone में चलने से एक data centre के fail होने से बचाव होता है. और servers को users के पास और database के पास रखो, क्योंकि दूरी हर request में देरी जोड़ती है.
+
+एक example लो. App servers एक region में हैं और database दूसरे में. हर request धीमी हो जाती है. इसलिए check करो कि दोनों एक ही region में हों. और हर hosting decision के साथ cost estimate माँगो, क्योंकि cloud bills चुपचाप बढ़ते हैं.
+
+टॉप गलतफ़हमियाँ. एक, serverless का मतलब servers नहीं हैं. Servers हैं, बस provider उन्हें संभालता है. दो, Kubernetes हमेशा सबसे अच्छा choice है. नहीं. वो complexity जोड़ता है, और छोटी teams अक्सर PaaS पर तेज़ रहती हैं.
+
+याद रखो: जितना कम आप खुद संभालते हो, उतना setup तेज़, और जितना ज़्यादा control चाहिए, उतनी ज़्यादा ज़िम्मेदारी. धन्यवाद!

@@ -1,0 +1,19 @@
+Hello! Today's topic is precision, recall and F1.
+
+Precision asks: of everything the system flagged, how much was right? Recall asks: of everything it should have flagged, how much did it find? F1 is a single score that balances the two. These are the standard metrics for classification tasks, like spam detection, fraud flags or ticket routing. They expose trade offs that accuracy hides. And whether precision or recall matters more is a business decision. A TPM should often be the one to make it explicit.
+
+First, the four outcomes. True positive: the system said yes, and it really was yes. False positive: the system said yes, but it was not, which is a false alarm. False negative: the system said no, but it was yes, which is a missed case. True negative: it said no, and it really was no.
+
+Now the formulas, in words. Precision is true positives divided by true positives plus false positives. The question: when it says yes, how often is it right? Recall is true positives divided by true positives plus false negatives. The question: of all the real yeses, how many did it catch? F1 is the balance of the two: two times precision times recall, divided by precision plus recall. And accuracy is how often it is right overall.
+
+Here is a worked example. Fifty flagged, forty correct, twenty missed. Precision is forty divided by fifty, which is zero point eight zero. Recall is forty divided by sixty, which is roughly zero point six seven. F1 is two times zero point eight zero times zero point six seven, divided by one point four seven, which is roughly zero point seven three.
+
+Now the trade off. Google's Machine Learning Crash Course notes that precision and recall are often in tension. Raise the threshold for saying yes, and precision usually goes up while recall goes down. Lower it, and the opposite happens. You choose based on which error costs more. In cancer screening, recall matters more, because missing a case is far worse than a false alarm. In a spam filter, precision matters more, because losing a real email is worse than seeing some spam. In fraud alerts, balance, because missed fraud costs money and false alarms annoy customers.
+
+Now the big trap: why accuracy misleads. Say one percent of transactions are fraud. A model that always says not fraud is ninety nine percent accurate, and completely useless. On imbalanced data, look at precision, recall and F1, not accuracy.
+
+Common misconceptions. High accuracy means a good model: not on imbalanced data. You can maximise precision and recall together: usually improving one lowers the other. And F1 is always the right single metric: no, choose based on which errors cost more.
+
+For a TPM: in every classification review, ask for a confusion matrix, not just accuracy. The four numbers tell a much richer story. And write down the cost of each error type, in money or customer impact. It turns the threshold choice into a business decision instead of a technical default.
+
+To recap: precision tells you how right a yes is, recall tells you how much was caught, F1 balances them, and never trust accuracy alone. Thank you!

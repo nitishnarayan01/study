@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: Cloud networking और security, यानी VPC, security groups और IAM.
+
+पहले बड़ी picture. VPC आपका अपना isolated network है, cloud के अंदर. इसे subnets में बाँटा जाता है. एक typical three tier layout देखो. सबसे पहले internet से users आते हैं, HTTPS port four four three पर. वो public subnet में रखे load balancer तक पहुँचते हैं. यही अकेला public entry point है. उसके बाद traffic private subnets में app servers तक जाता है, और app servers सिर्फ़ load balancer से आए traffic को port पर लेते हैं. आखिर में database है, जो सिर्फ़ app से बात करता है.
+
+अब पुर्ज़े. VPC आपका private network है. Public subnet internet से पहुँचने लायक है, load balancers के लिए. Private subnet सीधे पहुँच में नहीं है, apps और databases के लिए. Security group एक allow list है, कि resource तक कौन सा traffic आ सकता है. Load balancer traffic बाँटता है और servers की health check करता है. और NAT gateway private servers को बाहर जाने देता है, बिना उन्हें बाहर से reachable बनाए.
+
+अब IAM. AWS की IAM guide बताती है कि account root user से शुरू होता है, जिसके पास full access होता है, और उसे रोज़ के काम में use न करने की सलाह दी जाती है. इसके बजाय लोगों और applications को ऐसी identities मिलती हैं जिनकी policies सिर्फ़ ज़रूरी actions allow करती हैं. Users लोग या long lived identities हैं. Roles temporary permissions हैं, जो services या लोग लेते हैं. Policies JSON rules हैं, जो resources पर actions allow या deny करते हैं. और least privilege का मतलब: शून्य से शुरू करो, और जो ज़रूरी हो वही जोड़ो.
+
+Review में ये सवाल पूछो. क्या database private subnet में है, बिना public IP के? कौन से security group rules zero point zero point zero point zero slash zero, यानी पूरे internet से traffic allow करते हैं? क्या root और admin accounts पर multi factor authentication चालू है? और क्या apps stored access keys की जगह roles use करते हैं?
+
+अब गलतफ़हमियाँ. पहली: cloud resources हर जगह by default private होते हैं. नहीं, गलत configuration उन्हें public कर सकता है. दूसरी: IAM सिर्फ़ लोगों के लिए है. नहीं, applications और services को भी identities चाहिए. तीसरी: edge पर एक firewall काफ़ी है. नहीं, defence in depth का मतलब है हर tier के आसपास rules.
+
+TPM के लिए: हर architecture review में network diagram माँगो. Exposure की समस्या एक नज़र में दिख जाती है. और resources open to anywhere को एक security metric की तरह track करो.
+
+याद रखो: database private में, security groups में सिर्फ़ ज़रूरी traffic, और IAM में least privilege. धन्यवाद!

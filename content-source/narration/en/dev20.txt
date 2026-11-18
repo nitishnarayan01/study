@@ -1,0 +1,17 @@
+Hello! Today's topic is incident management, RCA, MTTR and MTBF.
+
+Let's start with the core idea. An incident is any disruption to a service. Incident management is the process of detecting the problem, responding to it, and learning from it afterwards. For a TPM this matters because incident communication and the follow up actions often land on your desk. A calm, structured process shortens the outage and builds trust.
+
+Now let's look at the roles during an incident. The incident commander coordinates everything, makes decisions and keeps everyone focused. The technical lead investigates and fixes. The communications lead updates stakeholders and customers on a fixed schedule. And the scribe records the timeline.
+
+Now the steps, which we will use as our example. First, declare the incident and set its severity. Second, assign the roles. Third, mitigate first. That means restore the service first and find the root cause later. Fourth, update stakeholders every 30 minutes, even if nothing has changed. And fifth, declare the incident resolved and schedule the postmortem.
+
+After that comes the postmortem. Google's SRE book says it should be blameless. That means you focus on the contributing causes and do not blame any person or team. The reason is simple: if people fear punishment, they hide information. A good postmortem has a timeline, the impact, the causes, what went well, and action items that each have an owner and a date.
+
+Now the three metrics. MTTA is mean time to acknowledge: the time from the alert to someone responding. MTTR is mean time to recover: total downtime divided by the number of incidents. MTBF is mean time between failures: total uptime divided by the number of failures. Atlassian says availability can be estimated as MTBF divided by, MTBF plus MTTR. They also advise that your team should say clearly what the R in MTTR means, because it can stand for repair, recovery, respond or resolve.
+
+Now the biggest misconception. Many people think an RCA finds one single root cause. In truth, incidents usually have several contributing factors. Two more wrong ideas: blameless does not mean no accountability, because teams are still responsible for fixing systems and completing their actions. And MTTR alone does not show reliability. Look at how often incidents happen and how big their impact is, too.
+
+What should a TPM do? Track postmortem action items like any other backlog, because unfinished actions are the reason incidents repeat. And volunteer to be the communications lead. That is where a TPM adds the most value during an incident.
+
+To recap: mitigate first, root cause later. Update every 30 minutes. Hold a blameless postmortem with owned actions. And read MTTR and MTBF together. Thank you!

@@ -1,0 +1,19 @@
+Hello! Today's topic is incidents, rollbacks and post mortems.
+
+In an incident, the TPM is often the communications lead, and later the facilitator of the post mortem. Calm, clear communication reduces panic and builds trust.
+
+First, the incident update template. Four things. What is happening and who is affected. What we are doing now. A workaround, if there is one. And the time of the next update, even if nothing changes. Example: since ten twenty, about ten percent of card payments are failing. Engineers are rolling back this morning's release. UPI is unaffected. Next update at eleven. And remember, give the next update time even when nothing has changed. Silence breeds rumours.
+
+How do you explain a rollback? Like this: we have returned the app to yesterday's version, which was working. This restores payments. The new features from today's release are temporarily unavailable while we fix the issue and test again. Keep it short, focus on user impact, and avoid blame.
+
+Now a worked example: an incident timeline. At fourteen oh two, the error rate on checkout rises from zero point five percent to eighteen percent. At fourteen oh six, the alert fires and the on call engineer starts investigating. At fourteen twelve, the incident is declared, and an incident commander and a comms lead are assigned. At fourteen fifteen, the first customer status update is posted. At fourteen twenty four, the cause is linked to the thirteen fifty five deployment, and the rollback starts. At fourteen thirty one, the rollback is complete, and the error rate is back to normal. At fourteen forty five, the incident is resolved, and the post mortem is scheduled for Thursday. A clear timeline keeps the post mortem factual. The key measures here are four minutes to detect, and twenty two minutes from detection to recovery.
+
+Now how to facilitate a post mortem. First, share the draft timeline beforehand. Second, set the tone: blameless, focused on systems. Google's SRE book explains that a blameless post mortem focuses on contributing causes without blaming individuals, and this encourages people to share openly. Third, walk the timeline: what happened, what people knew then, and why the decisions made sense at that time. Fourth, identify the contributing factors. Fifth, agree a few high value actions, with owners and dates. And sixth, publish, and track the actions until they are done.
+
+Keep these parts in the post mortem document: a summary of what happened, the impact and the current status. The timeline. Root causes and contributing factors, without blame. What went well, so it is kept. Action items, each with an owner and a due date. And lessons for other teams.
+
+The top mistake is to wait for the fix before communicating. Communicate early and regularly. A rollback is not a failure. It is a safe, planned response. And a post mortem is not to find who is responsible. It is to find what to improve.
+
+An important point for a TPM: track post mortem actions in the same backlog as feature work. Unfinished actions are the reason the same incidents repeat.
+
+To recap: tell early, give the next update time, stay blameless, and finish the actions. Thank you!

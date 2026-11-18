@@ -1,0 +1,16 @@
+Hello! Today's topic is Postman for API testing.
+Postman is an API client. That means it is a tool where you build a request, send it, and look at the response, all without writing code. In the earlier API lessons you learned the theory of methods, status codes and JSON. In Postman, you see all of it for real.
+Here Postman plays the client, just like a browser or a mobile app would. So you can test the backend on its own and see exactly what it sends back.
+Let us look at the parts of a request. The method, for example POST. The URL, for example localhost colon eight thousand, then slash api slash auth slash login. The headers, such as Content Type application json. The body, which holds the email and password as JSON. And the answer comes back with a status: 200 OK, or 401 Unauthorized if the password is wrong. The response body carries an access token.
+Now a worked example with this hub's API. There are six steps.
+First, start the app. Run docker compose up from the README, and the backend runs on port eight thousand.
+Second, log in. Send your email and password as JSON, and copy the access token from the response.
+Third, save the token as a variable. Create an environment called Local, with variables baseUrl and token.
+Fourth, call a protected endpoint. Send a GET to slash api slash progress slash me, with the header Authorization Bearer and your token.
+Fifth, try the same call without the token. You should get 401. This proves that the backend enforces access, not the screen.
+And sixth, add a test that checks the status is 200. Then you can run the same collection again and again as a quick health check.
+A collection is a saved, ordered set of requests. For example: can a user log in, load the catalog and save progress? An environment holds variables like the base URL. So by changing one dropdown, the same collection runs against local, staging or production.
+The biggest mistake is to think that if the screen hides a button, the action is protected. It is not. Only the backend protects data, so check by calling the API directly. Another mistake is to think a 200 status means the answer is correct. It only means the request succeeded. You still have to check the data.
+Take care of secrets. Keep tokens and passwords as secret variables, or in Postman's Vault. Never share a collection export that still has real credentials.
+Why does this matter to a TPM? Before you file a bug, reproduce it in Postman. If the API returns wrong data, it is a backend bug. If the API is right but the screen is wrong, it belongs to the frontend. This one step sends the ticket to the right team and saves a day. Also keep a smoke test collection for every product: log in, fetch the main data, do one key action. It runs in two minutes after a release.
+So, to recap: build the request in Postman, add the token, try without it, and route the bug to the right place.

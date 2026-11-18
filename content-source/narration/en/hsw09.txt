@@ -1,0 +1,17 @@
+Hello! Today's topic is JSON and data formats.
+
+JSON is plain text that represents structured data. Almost every modern API, configuration file, automation tool and AI structured output uses it. If you can read JSON, you can read most of what flows between systems.
+
+JSON has five building blocks. First, an object: curly brackets with pairs of a key and a value. For example, name is Asha, and role is PM. Second, an array: square brackets holding a list. For example, P0, P1, P2. Third, values: text in double quotes, numbers, true or false, null, or nested objects and arrays. Fourth, nesting: objects inside objects. For example, a project has a list of tasks, and each task has an owner object. And fifth, a schema. It describes what shape the JSON must have: which fields are required, what their types are, and which values are allowed.
+
+Here is an example: a risk record. It has an id, RSK twelve. The title is Vendor API rate limit. The severity is high. There is a nested owner, with the name Ravi and the team Integrations. There is a list of mitigations with two items: Request higher tier, and Add caching. And a closed flag, which is false. Read it like a form: a risk with an id, a title, a severity, an owner, a list of mitigations, and a yes or no closed flag. A schema would say that severity can only be low, medium or high, and that the id is required.
+
+Now the common errors. First, single quotes. JSON needs double quotes. Second, a trailing comma, which is an extra comma at the end of a list. Remove it. Third, a wrong type. For example, the count five is written in quotes, but it should be a number. Fourth, a missing field, like having no id at all. The cure is to validate against a schema.
+
+Now the misconceptions. First: JSON is only for JavaScript. No. It is language neutral, and it is used everywhere. Second: the order of keys matters. Generally, the order of keys in an object carries no meaning. Third: an empty string and null are the same. No. They mean different things, and they are often handled differently.
+
+Why does this matter to a TPM? When an integration breaks after a release, the cause is often a change in the JSON shape. A field was renamed, a number arrived as text, or a null came where an object was expected. So ask for real sample payloads in bug reports, and compare them with the agreed schema. Claude can compare two JSON payloads and show the difference in a few seconds. Ask for example request and response JSON in every integration spec. And put schema validation into the acceptance criteria for integrations and AI outputs.
+
+JSON matters in AI too. When a model must return data that software will use, ask engineering to enforce a schema with structured outputs, and to validate before saving. If you ever hear that the model returned bad JSON, do not call it bad luck. It is a gap in the design.
+
+To recap: JSON has objects, arrays and values, and a schema decides the shape. When an integration breaks, check the JSON shape first. Thank you!

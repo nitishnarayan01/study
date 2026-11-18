@@ -1,0 +1,24 @@
+Hello! Today's topic is testing, from unit tests to UAT.
+
+Testing decides how much confidence you have in a release. People will ask you whether something is tested. Then you need to know which tests are done and which are missing.
+
+First, the test pyramid. A team wants many fast, cheap tests at the bottom, and fewer slow, expensive tests at the top. Unit tests check small pieces of code in milliseconds. Developers write them.
+Integration tests check that parts work together, such as an API and a database. They run in seconds.
+End to end tests, or E2E, drive a real browser through a whole user journey. They take minutes. QA automation or developers build them.
+Manual or exploratory testing catches what automation misses, such as usability. It takes hours, and QA does it.
+And UAT, user acceptance testing, is where business users check that the business need is met. It takes days.
+
+Some other test types. Regression: do old features still work after a change? Smoke: a quick check of the main paths after a deploy. Performance or load: speed and behaviour with many users. Security: finding vulnerabilities, with scans and penetration tests. Accessibility: usability for people with disabilities. And cross browser or device: Chrome, Safari, Firefox and mobile sizes.
+
+Now bug triage, in five steps.
+First, report: steps to reproduce, expected versus actual, the environment and screenshots.
+Second, severity: how bad the impact is. Critical, major, minor or trivial.
+Third, priority: how soon to fix it. P1 now, P2 in this release, P3 later.
+Fourth, assign: an owner and a target release.
+And fifth, verify: QA retests the fix before the bug is closed.
+
+Here is an example of exit criteria. All automated tests pass in CI. There is no open critical or major bug. The regression suite passes on staging. The business owner signs off on UAT. And the performance test meets the agreed targets. Agree these criteria at sprint planning, not on release day. And treat flaky tests as bugs, or the team will stop trusting the pipeline.
+
+The top misconceptions. One, a hundred percent test coverage means no bugs. No. Coverage shows that the code was run, not that the behaviour is correct. Two, QA can test everything at the end. No. Late testing finds bugs when they are most expensive to fix.
+
+To recap: unit tests are the fastest and most numerous, and UAT sits at the top. Severity is impact, and priority is urgency. Thank you!

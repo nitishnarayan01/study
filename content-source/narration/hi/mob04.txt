@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: mobile app architecture और auth flows.
+
+Architecture सुनने में बड़ा लगता है, लेकिन इसका मतलब बस इतना है कि app का code किन हिस्सों में बँटा है और हर हिस्से की ज़िम्मेदारी क्या है.
+
+तीन layers समझो. पहली, UI layer. इसमें screens और state holders होते हैं, जिन्हें ViewModel कहते हैं. इनका काम है data दिखाना और user input संभालना. दूसरी, domain layer, जो optional है. इसमें use cases होते हैं, यानी business rules जो कई screens में share होते हैं. तीसरी, data layer. इसमें repositories, local database और API clients होते हैं. ये data और उसके source of truth के मालिक हैं. Repository का काम है ये छुपाना कि data local storage से आ रहा है या network से.
+
+ये separation क्यों? Android की architecture guide चेतावनी देती है कि OS किसी भी वक्त app के components destroy कर सकता है. इसलिए data और state screens में नहीं रहने चाहिए. UI को data models से चलाना चाहिए.
+
+SDKs भी जान लो. Android SDK और iOS SDK platform के toolkits हैं: libraries, APIs और tools. Payments या analytics जैसे third party SDKs ऊपर से जुड़ते हैं और आपके app के अंदर चलते हैं.
+
+अब mobile login flow, एक example. पहला, app provider का sign in page एक secure browser view में खोलता है. दूसरा, user sign in करता है और provider एक code के साथ app पर वापस भेजता है. तीसरा, app उस code और अपने PKCE verifier को देकर tokens लेता है. चौथा, tokens iOS में Keychain में, और Android में Keystore backed storage में रखे जाते हैं. पाँचवाँ, छोटी उम्र वाले access tokens को refresh token से refresh किया जाता है. और छठा, logout पर tokens device से हटते हैं और server पर revoke होते हैं. PKCE इसलिए है कि mobile apps client secret छुपा नहीं सकते, और PKCE code exchange को protect करता है.
+
+सबसे बड़ी गलत धारणा: mobile apps secrets रख सकते हैं. नहीं. App में जो भी है, उसे निकाला जा सकता है, क्योंकि app को decompile किया जा सकता है. इसलिए app में API keys मत डालो. Permissions server पर enforce करो, app में नहीं. और ये भी मत सोचो कि login बस एक form है. असली काम token storage, refresh और revocation है.
+
+TPM के लिए: पूछो कि users कितनी देर signed in रहते हैं और sessions revoke कैसे होते हैं. Product और security अक्सर तब तक असहमत रहते हैं जब तक कोई पूछता नहीं. और check करो कि app bundle में कोई API key न हो.
+
+याद रखो: तीन layers, tokens secure storage में, और secrets कभी app में नहीं. धन्यवाद!

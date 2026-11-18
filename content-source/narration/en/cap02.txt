@@ -1,0 +1,19 @@
+Hello! Today's topic is Project two, a Model API application with structured output.
+
+First, what it is. You build a small application that calls a model API, Claude or another provider. It sends a prompt and gets structured JSON back. Your app validates that JSON and shows it. It also has error handling, retries, cost tracking and a simple interface. API apps are the building block of every AI product. Building one end to end teaches you what engineers deal with: keys, errors, rate limits, latency and cost.
+
+What do you build? A command line tool or a small web page. It takes text, such as meeting notes, and returns JSON with action items, owners and due dates, validated against a schema.
+
+Now the steps. First, get an API key and store it in a .env file. Never commit it. Second, ask Claude Code to scaffold the app and a JSON schema. Third, make a first call and print the raw response. Fourth, validate the JSON. If it fails, retry once with the error message. Fifth, handle errors: wait and retry on rate limits, handle timeouts, and handle bad input. Sixth, log the input tokens, output tokens and estimated cost for every call. And seventh, add a simple UI and a README.
+
+An example schema. For a meeting notes extractor, ask the model to return JSON with fixed fields. Decisions, which is a list of text. Actions, which is a list of objects, each with an owner, a task and a due date. Risks, which is a list of text. And open questions, which is a list of text. Fixed fields make the output easy to show in a table, save to a database, or send to a task tool. And they make it easy to check automatically.
+
+Common problems and their fixes. The output is not valid JSON: use the provider's structured output or tool use feature, and validate before saving. Fields are missing: mark them required in the schema, and test with short or messy inputs. The model invented owners or dates: tell it to leave a field empty when the source does not say, and test for it. Costs grow with long inputs: track tokens per call, and trim inputs to what is needed. The API key is exposed: keep keys in environment variables, never in code or screenshots.
+
+The biggest misconception: models always return valid JSON. They do not. Validate, and handle failures. It is also wrong to think errors are rare. Rate limits and timeouts are normal. And cost is not too small to track. Tracking builds the habit you will need at scale.
+
+For acceptance: the key is in an environment variable, and .env is in .gitignore. Valid JSON on at least nine of ten sample inputs. A graceful message on API errors. The cost per call is logged. And a README that explains setup and limits.
+
+For real projects: run your app on messy real inputs, not just clean samples. Set a spending limit on your API account before you start. And put one deliberately messy input in your demo. Graceful handling impresses more than a perfect happy path.
+
+To recap: a fixed schema, validation, retries, cost tracking, and a safe key. Thank you!

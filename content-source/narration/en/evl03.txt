@@ -1,0 +1,17 @@
+Hello! Today's topic is LLM as a judge rubrics.
+
+In LLM as a judge, one model grades another model's output against a rubric. For example: did the answer resolve the customer's question? Pass or fail, with reasoning. This scales evaluation to thousands of cases, but only after the judge has been checked against a human expert's judgement. It matters because many important qualities, like helpfulness, tone and faithfulness, cannot be checked with simple code. A calibrated judge makes them measurable every day.
+
+First question: why pass or fail instead of a scale of one to five? Scores sound precise, but it is hard to say what makes a three rather than a four. Hamel Husain's widely cited approach, which he calls critique shadowing, works like this: a principal domain expert makes the pass or fail decision, and writes a critique explaining why. Those critiques then become the examples in the judge's prompt. Pass or fail is clearer, more consistent, and tells you what to fix.
+
+Now, how to build a judge. First, find the domain expert, one trusted person, so judgements stay consistent. Then, collect real or realistic outputs that cover varied cases. After that, the expert labels each output pass or fail, with a critique detailed enough that a new employee would understand. Next, write the judge prompt: the rubric plus a few of the expert's labelled examples. Then measure agreement: compare the judge and the expert on cases the judge has not seen. And finally, iterate until agreement is acceptable, and after that, monitor.
+
+Now the known biases of a judge. Position bias: it prefers the first or the second option in comparisons. The fix: swap the order and average. Length bias: it prefers longer answers. The fix: make the rubric reward concision clearly. Self preference: it rates its own style higher. The fix: use a different model as the judge, or calibrate. Leniency: it passes almost everything. The fix: include clear fail examples and check against humans.
+
+Some practical rules. One judge for each specific failure mode beats one giant quality judge. Ask for reasoning before the verdict, which improves consistency and makes debugging easier. Allow an unknown verdict when evidence is not enough. Re check agreement whenever the product, the prompt or the judge model changes. And use code checks wherever you can, because they are cheaper and deterministic.
+
+Think of an example: the judge passes a reply, but the expert says fail. That is a drop in the agreement rate, and a sign that you should add fail examples to the prompt. This is why you must measure agreement on unseen cases before you trust the judge.
+
+For a TPM: when a team says the judge score is ninety, ask how closely it agrees with the expert, on how many cases, and who labelled them. A judge without calibration is just a confident opinion.
+
+To recap: pass or fail with critiques, measure agreement with the expert first, watch for biases, and use code wherever code can check. Thank you!

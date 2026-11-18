@@ -1,0 +1,17 @@
+Hello! Today's topic is mobile app architecture and auth flows.
+
+Architecture sounds big, but it only means how the app's code is split into parts, and what each part is responsible for.
+
+Understand three layers. First, the UI layer. It has screens and state holders, called ViewModels. Their job is to show data and handle user input. Second, the domain layer, which is optional. It has use cases, which are business rules shared across screens. Third, the data layer. It has repositories, the local database and API clients. These own the data and its source of truth. A repository's job is to hide whether the data comes from local storage or from the network.
+
+Why this separation? Android's architecture guide warns that the OS can destroy app components at any time. So data and state should not live in screens. The UI should be driven from data models.
+
+Know about SDKs too. The Android SDK and the iOS SDK are the platform toolkits: libraries, APIs and tools. Third party SDKs, such as payments or analytics, are added on top and run inside your app.
+
+Now the mobile login flow, as an example. First, the app opens the provider's sign in page in a secure browser view. Second, the user signs in, and the provider redirects back to the app with a code. Third, the app exchanges that code, along with its PKCE verifier, for tokens. Fourth, the tokens are stored in the Keychain on iOS, and in Keystore backed storage on Android. Fifth, short lived access tokens are refreshed using a refresh token. And sixth, on logout the tokens are cleared from the device and revoked on the server. PKCE exists because mobile apps cannot keep a client secret, and PKCE protects the code exchange.
+
+The biggest misconception is that mobile apps can keep secrets. They cannot. Anything inside the app can be extracted, because an app can be decompiled. So never put API keys in the app. Enforce permissions on the server, not in the app. And do not think login is just a form. The real work is token storage, refresh and revocation.
+
+For a TPM: ask how long users stay signed in, and how sessions are revoked. Product and security often disagree until someone asks. And check that no API key ships inside the app bundle.
+
+To recap: three layers, tokens in secure storage, and never secrets in the app. Thank you!

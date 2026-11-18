@@ -1,0 +1,26 @@
+Hello! Today's topic is writing the code: frontend, backend, APIs and the database.
+
+How is a web feature actually built? Through four layers. The frontend runs in the browser. The backend runs on servers. The API connects the two. And the database stores the data. Most estimates, bugs and dependencies come from how these layers fit together. So for every change, ask: is this a frontend change, a backend change, or a data change?
+
+Let's follow one example: a user saves a form.
+First, in the browser, the frontend handles the form, the validation and the button.
+After that, an API call goes over the network: a POST to slash api slash wishlist, with JSON.
+Then, on the server, the backend checks the login and applies the rules, and the database stores the row.
+Finally, the browser gets a response: 200 OK and the updated data. The screen shows Saved.
+
+Now, what each layer does.
+The frontend handles screens, interaction, input checks and API calls. Tools like React, Next.js, Angular or Vue.
+The API is an agreed contract for how requests and responses look. For example, REST with JSON, or GraphQL.
+The backend holds business rules, security checks and integrations. It is written in Node.js, Python, Java or .NET.
+The database stores and queries data. PostgreSQL or MySQL, MongoDB, and Redis for caching.
+And integrations mean outside services: a payment gateway, email, SMS, maps.
+
+Now, changing the database safely. When a feature needs a new column or table, developers write a migration. It is a small script that changes the database structure in a controlled and repeatable way. Migrations run in each environment in order, so dev, staging and production stay in step. Risky migrations, such as renaming or deleting columns on large tables, are planned carefully. They can lock tables, or break the old version during deployment.
+
+Login and permissions. Authentication means proving who you are. Authorisation means what you are allowed to do, such as admin or viewer. Sessions or tokens, often JWT, keep you logged in. And the key point: permissions must be checked on the backend. Hiding a button is not security.
+
+In real projects, when you estimate, ask whether the change touches the API contract. If the contract changes, frontend, backend and mobile teams need to work together. And agree contracts early, so frontend and backend can work in parallel with mock data.
+
+The top misconceptions. One, frontend is just styling. No. It also includes state, validation, accessibility, performance and API integration. Two, adding a database column is trivial. On large tables, a schema change can lock data or break older code. It needs planning.
+
+To recap: frontend, API, backend, database. Identify every change by its layer. Thank you!

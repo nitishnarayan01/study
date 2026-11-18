@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: AI trends को track करना, बिना डूबे.
+
+Core idea: AI हर हफ़्ते बदलता है. Sustainable तरीका ये है: कुछ trusted sources, एक fixed time budget, और एक filter कि आपके काम के लिए क्या मायने रखता है. यानी नई capabilities, cost में बदलाव, regulation और ऐसे patterns जो products बनाने का तरीका बदलते हैं. Updated रहना job का हिस्सा है, लेकिन हर announcement के पीछे भागने से समय बर्बाद होता है और anxiety बढ़ती है.
+
+पहले routine. पैंतालीस मिनट हर हफ़्ते, एक ही समय पर. अपने fixed sources की headlines skim करो. ज़्यादा से ज़्यादा तीन items चुनो जिन्हें ठीक से पढ़ना है. हर महीने एक चीज़ hands on test करो. और दो लाइन लिखो कि इसका आपके काम के लिए क्या मतलब है.
+
+अब filter. चार सवाल पूछो. क्या ये capability बदलता है? जैसे models लंबे documents या tools को reliably handle करने लगे. क्या ये cost बदलता है? जैसे price घटने से कोई use case viable हो जाए. क्या ये risk या rules बदलता है? जैसे regulation की नई timelines. और क्या ये बदलता है कि हम कैसे build करते हैं? जैसे MCP जैसा नया standard.
+
+Sources के प्रकार: model providers के blogs और docs, जो primary sources हैं. Practitioners के engineering blogs. Regulation के लिए policy sources. एक या दो curated newsletters. और practical tips के लिए communities.
+
+एक example weekly routine, करीब दो घंटे की. सोमवार, बीस मिनट: एक newsletter और अपने tools के release notes skim करो. बुधवार, चालीस मिनट: एक article या paper summary गहराई से पढ़ो और तीन takeaways लिखो. शुक्रवार, पैंतालीस मिनट: एक नया feature hands on try करो. और हर महीने पंद्रह मिनट: takeaways review करो और जो sources कम काम आते हैं उन्हें हटाओ.
+
+किसी भी नई AI release के बारे में ये पाँच सवाल पूछो. ये कौन सी problem solve करता है जो मेरी या मेरी team की सच में है? क्या ये अभी available है, और किस cost पर? Announcement के अलावा क्या evidence है? इसे use करने के लिए मुझे क्या बदलना होगा? और क्या मैं इसे एक घंटे से कम में test कर सकता हूँ?
+
+सबसे बड़ी गलती: सोचना कि सब कुछ follow करना ज़रूरी है. कुछ अच्छे sources काफ़ी हैं. दूसरी: जो नया है वो आपके product के लिए बेहतर है. अपनी ज़रूरतों के against evaluate करो. और तीसरी: पढ़ना मतलब समझना. Hands on test ही सच बताता है.
+
+Practical tips: जो sources आपके filter से कम निकलते हैं, उन्हें unsubscribe करो. Leaders को कुछ बताने से पहले उस claim को खुद test करो. और takeaways का एक running note रखो, वो posts और interviews का material बनता है.
+
+याद रखो: पैंतालीस मिनट, कम sources, चार सवालों का filter, और hands on test. धन्यवाद!

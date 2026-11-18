@@ -20,9 +20,13 @@ from app.schemas import (
 router = APIRouter(prefix="/api", tags=["catalog"])
 
 
-def _audio_file(topic_id: str) -> Path:
-    # Only called with ids already confirmed to exist in the database, so no path tricks are possible.
-    return Path(get_settings().audio_dir) / f"{topic_id}.mp3"
+AUDIO_LANGS = ("hi", "en")  # hi = Hinglish, en = Indian English
+
+
+def _audio_file(topic_id: str, lang: str) -> Path:
+    # Only called with ids already confirmed to exist in the database and a lang from AUDIO_LANGS,
+    # so no path tricks are possible.
+    return Path(get_settings().audio_dir) / lang / f"{topic_id}.mp3"
 
 
 def _summary(t: Topic, lesson_ids: set[str]) -> TopicSummary:
@@ -41,7 +45,7 @@ def _detail(db, t: Topic) -> TopicDetail:
         hours=t.hours, order=t.order, status=t.status, summary=t.summary, why=t.why,
         concepts=t.concepts or [], resources=[ResourceOut.model_validate(found[k]) for k in keys if k in found],
         do_it=t.do_it, prove=t.prove, interview=t.interview, covers=t.covers or [],
-        lesson=t.lesson.content if t.lesson else None, has_audio=_audio_file(t.id).is_file(), updated_at=t.updated_at,
+        lesson=t.lesson.content if t.lesson else None, audio_langs=[g for g in AUDIO_LANGS if _audio_file(t.id, g).is_file()], updated_at=t.updated_at,
     )
 
 
@@ -95,12 +99,14 @@ def create_topic(body: TopicCreate, db: DB, admin: AdminUser):
     return _detail(db, t)
 
 
-@router.get("/topics/{topic_id}/audio")
-def topic_audio(topic_id: str, db: DB, user: CurrentUser):
-    """Hinglish audio version of a lesson. Login required, like the lesson text."""
+@router.get("/topics/{topic_id}/audio/{lang}")
+def topic_audio(topic_id: str, lang: str, db: DB, user: CurrentUser):
+    """Spoken version of a lesson (lang: hi = Hinglish, en = English). Login required, like the lesson text."""
+    if lang not in AUDIO_LANGS:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Unknown audio language.")
     if not db.get(Topic, topic_id):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Topic not found.")
-    f = _audio_file(topic_id)
+    f = _audio_file(topic_id, lang)
     if not f.is_file():
         raise HTTPException(status.HTTP_404_NOT_FOUND, "No audio for this topic yet.")
     return FileResponse(f, media_type="audio/mpeg")

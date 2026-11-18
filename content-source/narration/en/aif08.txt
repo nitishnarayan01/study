@@ -1,0 +1,16 @@
+Hello! Today's topic is hallucinations, and how to reduce them.
+When it comes to an AI feature, executives, legal and customers ask this first: will it give wrong answers? So you must have a clear and honest plan.
+A hallucination is an output that looks right but is wrong or has no evidence. It could be an invented statistic, a policy clause that does not exist, or a fake citation. It happens because the model produces the most plausible next text, not a verified fact. Even when it has no information, an answer that looks right is still the most likely text.
+There are six ways to reduce it.
+First, allow I don't know. Tell the model clearly to say so when it lacks the information. This alone cuts wrong answers quite a bit.
+Second, grounding in sources. Give documents and say: answer only from these.
+Third, quotes first. For long documents, ask the model to pull out exact quotes first, then build the answer from those quotes.
+Fourth, require citations. Every claim must point to a source. Remove any claim that has no source.
+Fifth, verify. Run the same prompt several times. If the answers keep changing, that is a sign of hallucination. Or add a second step that matches claims against sources.
+Sixth, human review. For high stakes output, such as legal, medical or financial, a person approves it before use.
+Now a worked example, a customer support bot. Without controls, a customer asks about a refund for a broken item, and the bot invents a sixty day window. The real policy is thirty days. This is a promise the company may have to keep.
+With controls: the bot retrieves the refund policy, answers only from it, cites section 3.2, and if the question is not covered, it says: I could not find this in our policy, let me connect you to an agent. And every week, a few conversations are picked and checked for accuracy.
+Risk depends on the use case. Brainstorming has low impact, so light controls are fine. Internal summaries are medium risk, so do spot checks. Customer facing answers are high risk: grounding, citations, fallbacks and monitoring. Legal, financial and medical are very high risk, and human approval is a must.
+Now the misconceptions. First, newer models do not hallucinate. They do it less, but they still do. Second, hallucination is a random bug that will be fully fixed. No. It comes from the way the model generates text. You manage its rate. Third, if there is a citation, the answer is right. No. Citations can also be wrong or misread. Check them.
+As a TPM, never promise zero hallucinations. Promise a measured rate and controls. Decide what the fallback is when the answer is not known. And track groundedness and user reported errors as product metrics.
+To recap: the model produces what seems plausible, so give sources, allow I don't know, and verify. Thank you!

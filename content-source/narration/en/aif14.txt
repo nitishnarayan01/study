@@ -1,0 +1,15 @@
+Hello! Today's topic is the difference between RAG, fine tuning and prompting, and when to choose which.
+
+There are three ways to shape a general model for your work. With prompting, you change the instructions. With RAG, you change what knowledge the model sees at question time. And with fine tuning, you change the model itself by training it more on your examples. These three solve different problems. Most teams use the first two, and the third much later.
+
+The most useful question is this: is it a knowledge gap or a behaviour gap? If the model simply lacks facts, such as your pricing, policies or product docs, choose RAG. If the model is not doing the task properly, for example the format is wrong or steps are missed, start with better prompting. If you need one consistent style or a narrow skill at large scale and low cost, such as sorting a million tickets into your own taxonomy, choose fine tuning. And if you need both, use RAG with a light fine tune.
+
+Fine tuning has types too. Full fine tuning changes all the weights. It is the most powerful and the most expensive. LoRA trains only small add on matrices, so it is much cheaper, and adapters can be swapped. QLoRA runs the same thing on a compressed model, so it fits on smaller GPUs. And in hosted fine tuning, the provider takes your examples and fine tunes through an API, so you do not have to handle GPUs.
+
+Now an example. An engineer says: let's fine tune the model on the company wiki, then it will know everything. Look at the problems. The wiki changes every week, so the model becomes outdated. The model may absorb the facts and still hallucinate. Citing sources and applying permissions is hard. And every update needs training again. The better path: RAG on the wiki, with citations and permission filtering. Even then, if you need a special tone or format that prompting cannot give, think about a small fine tune on top.
+
+Now the misconceptions. First: fine tuning reliably teaches the model new facts. No. It is better at teaching behaviour and format. For facts, retrieval is better. Second: fine tuning is a one time job. No, data, models and requirements change, so it needs maintenance. Third: you need millions of examples. For some tasks, a few hundred to a few thousand good examples are enough.
+
+The rule for a TPM. In every adaptation discussion, ask: is it a knowledge gap or a behaviour gap? Before approving fine tuning, ask for a baseline of prompting and RAG, with evaluation. And count the full cost: preparing data, training, evaluation, hosting and training again. Whenever fine tuning is proposed, get a one page decision record. It should have the problem, the type of gap, baseline results, expected improvement, available data, total cost and how success will be measured. And do not reject fine tuning outright. In high volume classification or extraction, a small fine tuned model can replace a big general model, and cut cost and latency.
+
+To recap: missing facts mean RAG, a behaviour gap means prompting, and style or skill at large scale means fine tuning. Thank you!

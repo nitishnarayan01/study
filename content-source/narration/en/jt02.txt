@@ -1,0 +1,20 @@
+Hello! Today's topic is the practice test: code to live.
+
+This is a self test. It has thirty questions, with definitions and scenarios, covering the whole web and mobile journey. It is in the style a manager might use. First answer by yourself, then open each question to check. It is the fastest way to find gaps before the real test.
+
+Here is how to take the test, in five steps.
+First, set a timer: thirty minutes for thirty questions.
+Second, answer aloud or on paper, and don't open the answers until you have tried.
+Third, score yourself: one point each, and half a point if you were partly right.
+Fourth, for each miss, note the topic and reread it.
+And fifth, retake it after a few days. The target is twenty five or more.
+
+Before you start, there is a warm up: put the journey in order from memory. The correct order is: set up the repo, then write code, then code review, then automated tests, after that build in CI, then UAT on staging, then deploy, after that DNS and certificate, then launch, and finally monitor. DNS and certificates are often prepared earlier, but confirmed at go live.
+
+Now a taste of the questions. What is the difference between a Git branch and a pull request? A branch is a separate line of work, and a pull request asks to merge that branch into main, with review and checks. What is blue green deployment? You run the new version alongside the old one and switch traffic, so you can switch back instantly. Why is mobile rollback different from web rollback? Because installed versions stay on phones. You can halt a rollout or ship a new version, but you cannot pull it back.
+
+For scenario questions, structure matters: check the facts, contain the impact, communicate, fix, and learn. For example, launch is tomorrow and a high severity security issue is found. Then you assess with security, decide fix or delay with the risk owner, communicate to everyone, and do not launch with a high risk that has not been accepted.
+
+The misconception: memorising answers is enough. It is not. Managers rephrase questions, so understand the why behind each answer. And take the test twice: once now, and once the day before your manager's test.
+
+To recap: set a timer, answer yourself, score, reread your misses, and retake after a few days. Thank you!

@@ -1,0 +1,24 @@
+नमस्ते! आज का topic है: CORS, proxies और reverse proxies.
+
+एक बात पक्की है. जब भी frontend और backend team मिलकर integrate करती हैं, कोई न कोई बोलता है: CORS error आ रहा है. तो चलो आज समझते हैं कि ये क्या है और किसे ठीक करना है.
+
+पहले CORS. Browser एक safety rule रखता है. अगर कोई web page किसी दूसरे origin से जवाब पढ़ना चाहे, तो browser उसे रोक देता है. Origin मतलब domain, protocol और port, तीनों का combination. ये rule इसलिए है कि कोई बुरी website आपके logged in session का इस्तेमाल करके चुपचाप आपका bank data न पढ़ ले. इसे कहते हैं same origin policy. और CORS वो तरीका है जिससे server कहता है: हाँ, इस दूसरे origin को allow है.
+
+अब देखो ये कैसे चलता है. चार steps हैं.
+
+पहला, app.example.com का frontend, api.example.com को call करता है. ये दो अलग origins हैं.
+दूसरा, कई requests में browser पहले एक OPTIONS request भेजता है, जिसे preflight कहते हैं. वो पूछता है: क्या मैं ये call कर सकता हूँ?
+तीसरा, API जवाब में एक header भेजती है, Access Control Allow Origin, और उसमें frontend का address लिखा होता है.
+चौथा, browser देखता है. अगर allowed है, तो असली request चलती है. अगर नहीं, तो browser उसे block करके CORS error दिखा देता है.
+
+सबसे ज़रूरी बात: CORS को enforce browser करता है, लेकिन configure server पर होता है. इसलिए frontend team अकेले इसे ठीक नहीं कर सकती.
+
+अब proxies. दो तरह के होते हैं. Forward proxy users के सामने बैठता है. जैसे company का filtering या privacy. Reverse proxy servers के सामने बैठता है. वो routing करता है, SSL संभालता है, caching करता है, rate limiting करता है और असली servers को छुपाकर रखता है. Nginx, HAProxy, Cloudflare और cloud load balancers, ये सब reverse proxy की तरह काम करते हैं.
+
+एक example लो. Launch से दो दिन पहले नया frontend app.example.com पर है, और वो API call नहीं कर पा रहा. दो रास्ते हैं. सबसे तेज़: backend team CORS allow list में frontend का origin जोड़ दे. दूसरा: reverse proxy API को app.example.com के नीचे ही serve करे, तो call cross origin रहेगी ही नहीं.
+
+अब सबसे बड़ी गलती. कई लोग सोचते हैं कि सभी origins को allow कर दो, यानी star लगा दो, तो problem खत्म. Credentials के साथ ऐसा करना security hole है. और ये भी गलत है कि frontend CORS बंद कर सकता है. सिर्फ़ server ही access allow कर सकता है.
+
+एक TPM के तौर पर तीन काम करो. CORS ticket आए तो उसे API owner को भेजो, exact origin और error text के साथ. हर environment के लिए, यानी dev, staging और prod, allowed origins को release checklist में डालो. और पूछो कि आपके architecture में reverse proxy क्या कर रहा है, क्योंकि वहाँ अक्सर timeouts और upload limits जैसी ज़रूरी config रहती है.
+
+याद रखो: CORS browser का rule है, server उसे allow करता है, और reverse proxy कई बार इसे आसान बना देता है. धन्यवाद!

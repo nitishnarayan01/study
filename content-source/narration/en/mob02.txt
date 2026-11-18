@@ -1,0 +1,21 @@
+Hello! Today's topic is native, hybrid and cross platform: the difference between these three approaches.
+
+This choice shapes team size, cost, speed and app quality for years. And TPMs often have to frame this decision for leadership.
+
+There are three approaches. First, native. This means building with each platform's own tools: Swift for iOS, and Kotlin or Java for Android. The strength is the best performance, and immediate access to new OS features. The weakness is two codebases and two teams.
+
+Second, cross platform. For example Flutter, which uses the Dart language, and React Native, which uses JavaScript or TypeScript. The strength is one main codebase and faster delivery. The weakness is that some native work is still needed, and you depend on the framework.
+
+Third, hybrid. Here, HTML, CSS and JavaScript run inside a web view. The strength is that you reuse web skills and code. The weakness is weaker performance and a weaker native feel.
+
+How do Flutter and React Native differ? Flutter draws its own interface with its own rendering engine and compiles to native code, so it looks the same on both platforms. React Native uses JavaScript to drive real native UI components.
+
+How do you decide? Look at five factors. Performance: if you have games, heavy animation or camera work, lean native. Platform features: if you need the newest OS features on day one, lean native. Team: if you have web or JS skills, React Native fits. A fresh team can pick Flutter. Time and budget: cross platform usually ships both platforms faster. And long term: look at the health of the community and the hiring market.
+
+One point: it is rarely all or nothing. Cross platform apps still need native code for some features, and native apps can also embed shared modules. So whichever you choose, plan for some platform specific work.
+
+The most common misconception is that cross platform means zero native code. It does not. Most apps need some platform specific work. And do not treat hybrid and cross platform as the same. Hybrid uses web views.
+
+Think of it like this. Native is like hiring two specialist teams. Cross platform is like one team that learns both worlds. Hybrid is like putting a website inside an app shell. Each has a price, and your job is to make that price visible. A TPM tip: write the decision as a memo with scored criteria. It keeps the debate from becoming personal preference. And before you commit, prototype the hardest screen in the chosen framework.
+
+To recap: native is the most powerful, cross platform is the fastest, and hybrid is the lightest. Thank you!

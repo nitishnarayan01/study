@@ -1,0 +1,17 @@
+Hello! Today's topic is embeddings: turning the meaning of text into numbers.
+
+What is an embedding? It turns any piece of text into a long list of numbers. That list is called a vector, and it can be hundreds or thousands of numbers long. Texts with similar meaning get numbers that sit close together. Take cheap flights to Goa and low cost airfare to Goa. Almost all the words are different, yet they come very close to each other. Now take Python programming and python snake. They share one word, yet they stay very far apart.
+
+Let's understand it with a small map. Imagine a map with only two directions: one for royalty and one for being a fruit. King and queen sit together on the royalty side. Apple and banana sit together on the fruit side. Real embeddings have hundreds of directions, and it is hard to name them. But the idea is the same: close means similar in meaning.
+
+How is it used? There are four steps. First, every chunk of every document goes through an embedding model, and the vectors are stored. Second, the user's question also becomes a vector, using the same model. Third, we measure how close the two are, usually with cosine similarity. And fourth, the closest ones go into search results, RAG or recommendations. Note this: the same model must be used for the query and for the documents.
+
+When choosing a model, look at five things. Quality on your own domain, because legal, medical or code text needs special models. Languages, especially a multilingual model for Indian languages. Dimensions: more dimensions can give better quality, but storage grows. Cost and hosting, meaning an API or your own server. And lock in, because if you change the model, all documents must be embedded again.
+
+That is the biggest risk. Suppose you have millions of documents, and a year later the team wants to change the model. Everything must be embedded again. That takes time and money. So treat this as an architecture decision.
+
+There are a few misunderstandings too. Embeddings do not store text. They are only numbers for meaning. The text is kept somewhere else. And not every model is good in every language. Also, embeddings are weak on exact codes or IDs. Add keyword search there.
+
+As a TPM, ask in the design review: which embedding model, tested on which queries, in which languages, and what is the plan if we have to change it? Have candidate models tested on real questions from your users, and keep a budget for embedding again. There is one benefit too. Once you have embeddings, spotting duplicate tickets or grouping customer feedback into themes becomes cheap.
+
+To recap: an embedding is numbers for meaning. Close means similar, and changing the model is expensive. Thank you!

@@ -1,0 +1,19 @@
+Hello! Today's topic is final revision and integration.
+
+The core idea: final revision ties the whole path together. You review weak areas, rehearse your explanations, polish your portfolio, and create clear architecture diagrams for your capstones and interviews, with Canva or any diagram tool. Integration turns many topics into one story that you can tell and defend. It is the bridge from learning to getting the role.
+
+The review plan has five steps. First, self assess each category from one to five. Second, revisit the key lessons of the lowest three categories. Third, retake quizzes for topics marked Done more than a month ago. Fourth, rehearse the In an interview answers for ten topics. And fifth, fix each gap with one small hands on exercise.
+
+The end to end story has three phases. Build: problem and scope, meaning PRD and MVP. Design: HLD, RAG or agents. And build: API, MCP, prompts. Then Prove: evaluate, meaning eval sets and thresholds, and secure, meaning OWASP and guardrails. Then Run: deploy, meaning CI CD and canary. Operate: tracing, cost and incidents. And communicate: with executives and users.
+
+Now an example story. A support team was overwhelmed by policy questions. That is the problem. I framed the problem with data, scoped an MVP, and chose RAG over fine tuning because policies change often. Those are the decisions. I built the prototype, wrote a fifty question eval set, and improved accuracy from seventy two percent to eighty six percent. That is the evidence. I planned a phased launch with guardrails, monitoring and a rollback. That is production. Next I would add more sources and cost alerts. Those are the next steps. This one story touches problem framing, AI fundamentals, evaluation, security and delivery: the whole path.
+
+Four points for diagrams. One message in each diagram: context, containers or data flow. Plain labels on every box and arrow. A legend if you use colours. And tools: Canva, draw.io, Excalidraw, or ask Claude for Mermaid code.
+
+For the next ninety days, decide four things: which applications or internal moves you are targeting, one new project to build, which talks or posts are planned, and which skills to deepen.
+
+Also fill in a final self assessment. It has six areas: how software and APIs work, LLMs prompting and RAG, agents and MCP, evals and quality, security and responsible AI, and delivery and stakeholders. For each one: can I explain it, have I done it, and what is the evidence. Any row without evidence is your next small project.
+
+The top mistake: thinking that finishing the path means you are done learning. AI changes constantly, so keep building. Another: breadth beats depth. In fact, two or three deep projects matter most. And diagrams are not decoration. They are how leaders understand systems.
+
+To recap: self assess, tell one story of build, prove and run, and start a project wherever you have no evidence. Thank you!

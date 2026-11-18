@@ -1,0 +1,17 @@
+Hello! Today's topic is SLA, SLO, SLI and error budgets.
+
+First, the three terms. An SLI is a measured indicator. Example: the share of checkout requests that succeed in under two seconds. An SLO is the internal target for that indicator. Example: ninety nine point nine percent over thirty days. And an SLA is the contract with customers. Example: ninety nine point five percent monthly, with service credits if it is missed. Google's SRE book defines an SLO as a target value or range for a service level, measured by an SLI.
+
+Now what the nines mean. Ninety nine percent availability allows about seven hours twelve minutes of downtime per thirty days. Ninety nine point nine percent allows about forty three minutes. Ninety nine point nine five percent allows about twenty two minutes. And ninety nine point nine nine percent allows about four minutes. Each extra nine costs much more to achieve. So pick the level that users actually need.
+
+Now the error budget. This is the most useful idea. If the SLO is ninety nine point nine percent, the error budget is zero point one percent. That means in a month of one million requests, one thousand can fail. While budget remains, the team can take risks and ship features. When the budget is spent, priority shifts to reliability until it recovers.
+
+One rule: keep the SLA looser. Set the internal SLO tighter than the external SLA. That way you get a warning, and you can act before contractual penalties apply.
+
+Now the misconceptions. First: one hundred percent availability is the goal. No, it is impossibly expensive, and users do not need it. Second: SLA and SLO are the same. No, the SLA is a contract, the SLO is an internal target. Third: uptime is the only SLI. No, latency and correctness matter too.
+
+Why does this matter to a TPM? An SLO turns reliability into a shared, numeric agreement between product and engineering. Put SLO status in the sprint review. It makes the trade off between reliability and features clear and based on data. And agree the error budget policy before you need it.
+
+Here is a quick check. What is the error budget for a ninety nine point nine percent SLO? Zero point one percent of requests or time. And what happens when the error budget is spent? Priority shifts to reliability work.
+
+To recap: the SLI measures, the SLO is the target, and the SLA is the contract. Ship while budget remains, and fix reliability when it is spent. Thank you!

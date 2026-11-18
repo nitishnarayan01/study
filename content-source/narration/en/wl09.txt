@@ -1,0 +1,21 @@
+Hello! Today's topic is hosting: where a website actually runs.
+
+Hosting choices decide cost, speed, reliability and how releases work. In planning, you will hear EC2, Kubernetes, Vercel or Lambda. Then you need to know what they mean.
+
+Let's look at the options.
+A virtual machine, or VM: you manage the operating system, the software and the scaling. Examples are AWS EC2 and Azure VMs. Good for full control and legacy apps.
+Containers with orchestration: you manage the container images and the cluster setup. Docker on Kubernetes, or AWS ECS. Good for many services and large teams.
+PaaS, platform as a service: just your code and settings. For example Render, Heroku or Azure App Service. Good for fast setup and small teams.
+Serverless functions: you manage individual functions. For example AWS Lambda. Good for spiky traffic and event driven tasks.
+Static or frontend hosting: just the built files. For example Vercel or Netlify. Good for websites and frontends.
+And a managed database, such as Amazon RDS: only the data and settings are yours. Good for most apps.
+
+Now, how traffic reaches your app. First the edge: DNS finds the address, and the CDN serves cached files. After that, the entry: the load balancer spreads the traffic, and several web servers each run a copy of the app. Finally, the data: the database, with a primary and replicas, and a Redis cache for fast reads.
+
+Scaling and reliability. Vertical scaling means a bigger server. It is simple, but limited. Horizontal scaling means more servers behind a load balancer. This is the common approach. With autoscaling, the platform adds or removes servers by itself, based on load. Regions are geographic locations, such as Mumbai or Singapore. Availability zones are separate data centres inside a region. Running in more than one zone protects you if a single data centre fails. And put servers close to users and close to the database, because distance adds delay to every request.
+
+Here is an example. The app servers are in one region and the database is in another. Every request becomes slower. So check that both are in the same region. And ask for a cost estimate with every hosting decision, because cloud bills grow quietly.
+
+The top misconceptions. One, serverless means there are no servers. Servers exist, but the provider manages them. Two, Kubernetes is always the best choice. No. It adds complexity, and small teams are often faster on PaaS.
+
+To recap: the less you manage yourself, the faster the setup. The more control you want, the more responsibility you carry. Thank you!

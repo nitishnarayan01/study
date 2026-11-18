@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Project 7, production readiness package.
+
+सबसे पहले core idea समझ लो. आपका AI prototype demo में बढ़िया चलता है. लेकिन launch से पहले एक real team को पूरा एक package चाहिए. ये package एक TPM की signature deliverable है. इससे दिखता है कि आप AI prototype को responsibly production तक ले जा सकते हो. आप अपने capstone apps में से एक चुनते हो, अच्छा हो तो RAG assistant, और उसके लिए ये package बनाते हो.
+
+Package में नौ चीज़ें हैं. पहला, Architecture document, जिसमें C4 diagrams, data flow और key decisions हैं. दूसरा, API documentation: endpoints, schemas, errors और limits. तीसरा, Evaluation framework: eval sets, metrics, thresholds और cadence. चौथा, LLMOps dashboard: traces, cost, latency, quality और alerts. पाँचवाँ, Security assessment, जो OWASP LLM Top 10 से map होता है. छठा, Test strategy. सातवाँ, Deployment plan, जिसमें environments, canary steps और go या no go होता है. आठवाँ, Rollback plan, जिसमें triggers, steps, owner और rollback में लगने वाला समय होता है. और नौवाँ, Readiness checklist, जिसमें ऊपर की सब चीज़ें और sign offs होते हैं.
+
+काम का क्रम ऐसा है. पहले app चुनो और scope freeze करो. फिर architecture और API docs लिखो. उसके बाद अपने benchmark से eval framework बनाओ. फिर dashboard और alerts design करो. उसके बाद security assessment चलाओ. फिर test, deployment और rollback plans लिखो. आख़िर में checklist बनाकर review करवाओ और mock launch board को present करो.
+
+अब एक example: risk register. इसके पाँच columns होते हैं: risk, likelihood, impact, mitigation और owner. जैसे, refunds पर गलत जवाब. Likelihood medium, impact high. Mitigation: release से पहले eval set का gate, और जब assistant sure न हो तो human को handover. Owner है PM. दूसरी entry: customer messages से prompt injection. Mitigation है input filtering, और assistant कोई action नहीं ले सकता. तीसरी: logs में personal data. Mitigation: logging से पहले redact करो, और retention तीस दिन.
+
+Launch runbook भी सीधा है. Launch से पहले eval scores target के ऊपर हों, security review पास हो, dashboards और alerts live हों और support team को brief किया गया हो. Launch में feature flag के पीछे पाँच percent users के लिए enable करो, और अड़तालीस घंटे errors, cost और feedback देखो. फिर पच्चीस percent, और metrics ठीक रहें तो सौ percent. Rollback में flag off करो, कुछ ही मिनटों में. और पहले महीने हर हफ़्ते flagged answers और cost का review करो.
+
+सबसे बड़ी गलती: लोग सोचते हैं कि अच्छा demo मतलब launch के लिए ready. नहीं. Readiness का मतलब है operations, risk और evidence. और ये सिर्फ़ engineering का काम नहीं है. TPM evidence इकट्ठा करता है और sign off drive करता है. कई लोग ये भी सोचते हैं कि documents launch को slow करते हैं. असल में वो एक painful launch से बचाते हैं.
+
+TPM के लिए ये क्यों ज़रूरी है? क्योंकि launch review में सवाल यही होगा: मैं ये feature approve क्यों करूँ? ये package उसका जवाब है. एक honest technical reviewer ज़रूर लो. उसके सवाल ही असली exam हैं.
+
+याद रखो: नौ documents, छोटे percent से launch, tested rollback, और हर चीज़ पर recorded sign off. यही production readiness है. धन्यवाद!

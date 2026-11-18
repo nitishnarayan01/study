@@ -1,0 +1,22 @@
+नमस्ते! आज का topic है: domains, DNS और HTTPS, यानी site को reachable बनाना.
+
+Launch के दिन domain और certificate के steps अक्सर आख़िरी मिनट के blockers बनते हैं. जब आपको ये पता हो, तो आप DNS changes जल्दी schedule कर सकते हो, और expired certificate से होने वाले outage से बच सकते हो.
+
+पहले देखो कि browser आपकी site कैसे ढूँढता है. मान लो user www dot example dot com टाइप करता है.
+पहले, browser अपना cache देखता है, और resolver आपकी तरफ़ से DNS servers से पूछता है.
+उसके बाद lookup: root और TLD बताते हैं कि dot com कौन संभालता है, और फिर आपका nameserver, यानी DNS provider, जवाब देता है.
+आख़िर में connect: browser को IP address मिलता है, और certificate के साथ HTTPS secure connection बनता है.
+
+अब हिस्से. Domain name इंसान के पढ़ने लायक address है, जैसे example dot com. Registrar वो जगह है जहाँ आप domain खरीदते और renew करते हो, जैसे GoDaddy, Namecheap या AWS Route 53. DNS provider वो records रखता है जो बताते हैं कि domain कहाँ जाता है. Nameservers internet को बताते हैं कि कौन सा DNS provider ज़िम्मेदार है. और hosting वो servers या platform है जहाँ records पहुँचाते हैं, जैसे Vercel या AWS.
+
+आम DNS records. A record नाम को IPv4 address से जोड़ता है. AAAA record नाम को IPv6 address से. CNAME एक नाम को दूसरे नाम से जोड़ता है, जैसे www को mysite dot vercel dot app से. MX बताता है कि domain की email कहाँ जाए, जैसे Google Workspace या Microsoft 365. TXT verification और email security के लिए text है, जैसे domain ownership check और SPF. और NS बताता है कि कौन से nameservers domain संभालते हैं, ये registrar में set होता है.
+
+TTL और propagation. TTL यानी time to live, resolvers को बताता है कि जवाब कितनी देर याद रखना है, जैसे तीन हज़ार छह सौ सेकंड. Record बदलने के बाद कुछ users पुराना जवाब तब तक देखते हैं जब तक वो expire न हो. इसे DNS propagation कहते हैं. इसलिए planned switch से एक दो दिन पहले teams TTL घटा देती हैं, जैसे तीन सौ सेकंड, ताकि change जल्दी लागू हो.
+
+HTTPS और certificates. HTTPS browser और server के बीच traffic को TLS से encrypt करता है. TLS, SSL का नया रूप है. उसे एक certificate चाहिए जो साबित करे कि domain आपके control में है, और certificate authority उसे जारी करती है. Let's Encrypt free certificates अपने आप देता है, और ज़्यादातर platforms उन्हें renew भी कर देते हैं. पर certificates expire होते हैं, और expired certificate पर browser डरावनी warning दिखाता है. इसलिए expiry dates monitor करो. HTTP को HTTPS पर redirect करो, और एक main address चुनो, www या बिना www, और दूसरे से permanent 301 redirect रखो. HSTS browsers को बताता है कि इस domain के लिए हमेशा HTTPS use करें.
+
+एक example लो. Launch से कुछ दिन पहले DNS और certificate set up करो, और असली domain पर test करो. Domain renewal और certificate expiry को shared calendar में owners के साथ रखो.
+
+टॉप गलतफ़हमियाँ. एक, DNS changes तुरंत होते हैं. नहीं. TTL के हिसाब से सबके पास पहुँचने में मिनट से घंटे लग सकते हैं. दो, HTTPS सिर्फ़ payment pages के लिए है. नहीं. हर page पर HTTPS होना चाहिए, और browser plain HTTP को not secure दिखाता है.
+
+याद रखो: DNS जल्दी करो, TTL पहले घटाओ, और certificate की expiry पर नज़र रखो. धन्यवाद!

@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: Escalations, delays और bad news.
+
+देर से मिली bad news, जल्दी मिली bad news से कहीं ज़्यादा बुरी होती है. आप उसे कैसे देते हो, इसी से तय होता है कि भरोसा बचेगा या नहीं.
+
+पहले, कब escalate करना है. जब कोई decision आपके authority से बाहर हो. जब teams सच्ची कोशिश के बाद भी agree न कर पाएँ. जब कोई risk committed date, budget या customer को ख़तरे में डाले. और जब आपको ऐसे resources चाहिए जो आप खुद नहीं ला सकते. Escalation एक tool है, failure नहीं. जल्दी करो, और options के साथ करो.
+
+Escalation का format पाँच हिस्सों का है. Issue, यानी problem क्या है. Impact, यानी क्या असर होगा. Options, यानी रास्ते. Recommendation, यानी आपकी पसंद. और Ask, यानी ठीक क्या चाहिए. जैसे: Issue: vendor API की rate limits load testing रोक रही हैं. Impact: launch दो हफ़्ते देर हो सकता है. Options: A, ऊँचा tier खरीदो. B, scope घटाओ. C, delay मानो. Recommendation: A, जिसका cost X रुपये है, और date बच जाती है. Ask: बुधवार तक spend approve करें.
+
+अब एक worked example: एक blocked dependency को escalate करना. Subject: गुरुवार तक decision चाहिए: data platform access AI pilot को रोक रहा है. Bottom line: अगर data team गुरुवार तक support database का read access नहीं देती, तो pilot दो हफ़्ते खिसकेगा. Impact: launch एक अप्रैल से पंद्रह अप्रैल पर जाएगा, और support cost की बचत देर से शुरू होगी. अब तक की कोशिश: तीन मार्च को ticket डाला, दो follow ups किए, data team lead से मिले, जिन्हें अपने director की approval चाहिए. Options: एक, director इसी हफ़्ते read only access approve करें. दो, pilot के लिए पिछले महीने का exported data इस्तेमाल करें, जिससे accuracy घटेगी. तीन, slip मान लें. Recommendation: option एक. Ask: क्या आप आज ही data director से बात उठा सकते हैं?
+
+Delay बताना हो तो ये क्रम रखो. जैसे ही पता चले तब बताओ, पक्का होने का इंतज़ार मत करो. नई expected date और अपना confidence पहले बताओ. कारण छोटे में बताओ और ज़िम्मेदारी लो. Options दो और अपनी recommendation दो. बताओ कि दोबारा न हो इसके लिए क्या बदल रहे हो. और लिखित detail के साथ follow up करो.
+
+Do और Don't. जब options बचे हों तब escalate करो, deadline निकलने के बाद नहीं. Facts, options और recommendation लाओ, सिर्फ़ problem नहीं. दूसरी team को बताओ कि आप escalate कर रहे हो, बिना बताए किसी के ऊपर मत जाओ. Issue की बात करो, इंसान की नहीं, और blame मत करो. और नतीजे के साथ follow up करो, escalation को खुला मत छोड़ो.
+
+सबसे बड़ी गलती: पक्का होने तक रुकना. Early warning से ज़्यादा options मिलते हैं. और ये डर कि escalation से रिश्ते बिगड़ते हैं, गलत है. Surprises रिश्ते ज़्यादा बिगाड़ते हैं. कारण की हर detail मत समझाओ, impact और options पर ध्यान दो.
+
+TPM के लिए tip: बड़ी bad news से पहले key stakeholders से one to one बात करो. और कभी problem बिना कम से कम एक option के मत रखो. कहो कि हमें एक decision चाहिए, ये नहीं कि वो हमें रोक रहे हैं. इससे जवाब जल्दी और कम defensive मिलते हैं.
+
+याद रखो: जल्दी बताओ, options लाओ, और साफ़ माँग रखो. धन्यवाद!

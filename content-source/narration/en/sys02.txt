@@ -1,0 +1,17 @@
+Hello! Today's topic is high level design, also called HLD.
+
+Here is the core idea. An HLD shows the main parts of a system and how they connect: clients, APIs, services, databases, caches, queues and third parties. It explains how the requirements will be met, without going into code. HLD reviews are where big risks get caught cheaply. A TPM often facilitates these reviews, so you must be able to read the design, question it and summarise it.
+
+What does a good HLD contain? The problem and requirements, including non functional requirements such as users, latency, availability and data size. A diagram of the main components and their connections. The data flow for the key user journeys. The data storage choices and the reasons. External dependencies. Key decisions, the alternatives considered and the trade offs. And finally, risks and open questions.
+
+How do you draw the diagram at different zoom levels? There is the C4 model. The first level is Context: the system, its users and other systems. Everyone can understand it, including the business. The second is Container: apps, services, databases and how they talk. It is meant for engineering, architects and TPMs. The third is Component: the parts inside one container, for engineers. The fourth is Code: classes and functions, which are rarely drawn.
+
+Here is our example: a back of envelope estimate. First, multiply daily active users by the actions per user. That gives requests per day. Second, divide by 86,400. That gives average requests per second. For the peak, multiply by 2 to 5. Third, for storage, multiply data per record by records per day by the retention period. And fourth, use these numbers to justify choices such as caching or sharding.
+
+To record decisions, we use ADRs, which are architecture decision records. They are short notes with the context, the decision, the alternatives and the consequences. They stop teams from arguing again about settled decisions, and they help newcomers understand why something was done.
+
+The top misconception: HLD is only the architect's job. In truth, TPMs help gather requirements, facilitate, and track decisions. Two more: more detail is not better, because an HLD should be readable in 15 minutes. And diagrams do not need special notation. Clear labels and a legend matter more.
+
+Practical points for a TPM: bring non functional requirements to every design review, because they are the ones most often missing. And keep the container diagram in the project wiki, and update it when the system changes.
+
+To recap: an HLD has requirements, a diagram, data flow, storage, decisions and risks. Use C4 to pick the zoom level, and support choices with simple estimates. Thank you!

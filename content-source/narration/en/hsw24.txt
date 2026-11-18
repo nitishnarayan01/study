@@ -1,0 +1,14 @@
+Hello! Today's topic is CORS, proxies and reverse proxies.
+Here is one thing you can be sure of. Whenever the frontend and backend teams integrate, someone says: I'm getting a CORS error. So let's understand what it is, and who has to fix it.
+First, CORS. The browser keeps a safety rule. If a web page tries to read a response from a different origin, the browser stops it. An origin is the combination of domain, protocol and port. The rule exists so that a bad website cannot quietly use your logged in session to read your bank data. This is called the same origin policy. CORS is the way a server says: yes, this other origin is allowed.
+Now let's see how it works. There are four steps.
+First, the frontend at app dot example dot com calls api dot example dot com. These are two different origins.
+Second, for many requests the browser first sends an OPTIONS request, called a preflight. It asks: am I allowed to make this call?
+Third, the API replies with a header called Access Control Allow Origin, and it contains the frontend's address.
+Fourth, the browser checks it. If the origin is allowed, the real request goes through. If not, the browser blocks it and shows a CORS error.
+The most important point: the browser enforces CORS, but the server configures it. So the frontend team alone cannot fix it.
+Now, proxies. There are two kinds. A forward proxy sits in front of users. Think of company filtering or privacy. A reverse proxy sits in front of servers. It does routing, handles SSL, caches responses, applies rate limits and hides the real servers. Nginx, HAProxy, Cloudflare and cloud load balancers all work like a reverse proxy.
+Here is an example. Two days before launch, the new frontend is live at app dot example dot com, and it cannot call the API. There are two ways out. The fastest is that the backend team adds the frontend's origin to the CORS allow list. The other is that a reverse proxy serves the API under app dot example dot com itself, so the call is no longer cross origin at all.
+Now, the biggest mistake. Many people think: just allow every origin, put a star, and the problem is gone. Doing that together with credentials is a security hole. It is also wrong to think the frontend can switch CORS off. Only the server can allow access.
+As a TPM, do three things. When a CORS ticket comes, send it to the API owner, with the exact origin and the error text. Put the allowed origins for every environment, that is dev, staging and prod, into the release checklist. And ask what the reverse proxy does in your architecture, because important settings like timeouts and upload limits often live there.
+To recap: the browser enforces CORS, the server configures it, and a reverse proxy sits in front of your servers. Thank you!

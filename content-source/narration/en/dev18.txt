@@ -1,0 +1,19 @@
+Hello! Today's topic is observability, that is, logs, metrics, traces and alerting.
+
+First, the three signals. Logs tell you what happened. For example: payment failed for order one two three, card declined. Metrics tell you how much and how often. For example: error rate two point one percent, and p95 latency eight hundred milliseconds. Traces tell you where the time went. For example: in a checkout request, forty milliseconds went in the API, and seven hundred milliseconds in the payment provider. See, all three show the same problem from different angles.
+
+Now the tools. Prometheus is an open source monitoring and alerting toolkit, originally built at SoundCloud. It collects metrics as time series. Grafana shows them in dashboards. And OpenTelemetry is the common standard for collecting traces, metrics and logs across vendors.
+
+Now the four golden signals. These come from Google's SRE practice, and they are a good default for any service dashboard. Latency: how long requests take. Traffic: how much demand there is. Errors: how many requests fail. And saturation: how full resources are, meaning CPU, memory and connections.
+
+Now good alerting. Alert on symptoms that users can see, like errors and slowness, not on every internal cause. Every alert should have an owner and a runbook link. Too many alerts cause fatigue, and people start ignoring them. And review alerts after an incident: did the right alert fire, and early enough?
+
+Now the misconceptions. First: more dashboards mean better observability. No, focused dashboards answer questions faster. Second: logs are enough. No, metrics show trends and traces show where time went. Third: alert on everything. No, noise hides the alerts that really matter.
+
+For a TPM: keep one dashboard for executives, with availability and the key business metric, and another for engineers. One dashboard for everyone suits nobody. And count alerts per on call shift. If there are more than a handful, it is usually noise.
+
+Think of it like a hospital. The log is the doctor's note, the metric is the pulse reading, and the trace is the path the patient took through the departments. You need all three to understand a sick system. Observability simply means being able to understand a system from its outputs.
+
+Here is a quick check. What are the three main signals? Logs, metrics and traces. The four golden signals? Latency, traffic, errors and saturation. Why alert on symptoms? Because they reflect user impact and cut noise. And what does Grafana do? It shows metrics in dashboards.
+
+To recap: logs tell what happened, metrics tell how much, traces tell where. Alert on symptoms, and keep noise low. Thank you!

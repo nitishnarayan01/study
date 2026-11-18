@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: DevSecOps और security scanning.
+
+Core idea ये है. DevSecOps में security delivery के हर stage में built in होती है, आख़िर में check करने की बजाय. Pipeline में automated scans चलते हैं. ये code को देखते हैं, जिसे SAST कहते हैं. Dependencies को देखते हैं, जिसे SCA कहते हैं. Secrets, containers और infrastructure code को देखते हैं. और running app को देखते हैं, जिसे DAST कहते हैं. जो findings निकलती हैं, वो उस team के पास जाती हैं जो उसकी owner है. Late security review release को delay करता है और issues miss भी करता है. इसलिए checks को shift left करते हैं, यानी lifecycle में पहले ले आते हैं.
+
+Pipeline में कहाँ क्या चलता है, चलो देखते हैं. Plan stage में threat model और design review. Code stage में SAST, जो code patterns देखता है, और secret scan, जो credentials ढूँढता है. Build stage में SCA, container scan जो image की CVEs देखता है, और IaC scan जो misconfigurations ढूँढता है. और आख़िर में test and run: staging में DAST और runtime में monitoring.
+
+अब हमारा example: एक scan finding को कैसे handle करते हैं. पहला, scanner severity के साथ finding raise करता है. दूसरा, वो owning team के backlog में route होती है. तीसरा, agreed timeline में fix करो, जैसे critical हो तो 7 days में. चौथा, अगर fix नहीं हो सकता, तो exception record करो, जिसमें risk owner और expiry हो. और पाँचवाँ, दोबारा scan करके confirm करो. Expiry इसलिए ज़रूरी है ताकि accepted risk पर फिर से नज़र जाए.
+
+Supply chain भी देखो. App का ज़्यादातर code open source packages से आता है, और SCA उनकी known vulnerabilities track करता है. Versions pin करो और lockfiles इस्तेमाल करो. एक SBOM रखो, यानी software bill of materials, जिसमें सारे components लिखे हों. और third party CI actions और container base images verify करो.
+
+Scans को fast रखने के लिए: PR पर quick scans चलाओ और deeper scans रात को. False positives कम करने के लिए rules tune करो. और शुरुआत में सिर्फ़ high confidence, high severity findings पर block करो.
+
+अब top misconception. लोग सोचते हैं कि DevSecOps का मतलब developers अकेले security करें. सच ये है कि security teams tools, guidance और review देती हैं. दो और: ज़्यादा scanners का मतलब ज़्यादा security नहीं है, untriaged findings सिर्फ़ noise हैं. और security delivery को slow नहीं करती, late surprises ज़्यादा slow करते हैं.
+
+TPM के लिए: security के साथ पहले से severity के हिसाब से fix timelines तय करो, और फिर किसी SLA की तरह उन पर report करो. Scanners को पहले report only mode में चलाओ, tune करो, फिर blocking चालू करो.
+
+तो recap: security को shift left करो, findings का owner और deadline रखो, exceptions की expiry रखो, और noise कम रखो. धन्यवाद!

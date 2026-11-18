@@ -1,0 +1,19 @@
+Hello! Today's topic is explaining technical debt to executives.
+
+Executives fund what they understand. So put tech debt in business terms: speed, risk and cost. Then it gets prioritised.
+
+First, the analogy. Martin Fowler's technical debt metaphor compares design shortcuts to borrowing money. The extra effort on every future change is the interest. And improving the design is paying down the principal.
+
+Now see how it shows up in the business. Features take longer each quarter, which means slower time to market. The same areas keep causing incidents, which means customer impact and higher support cost. New engineers take months to be productive, which means the return on hiring drops. And old libraries have known vulnerabilities, which means security and compliance risk.
+
+Five steps to make the case. First, pick debt that blocks business goals. Second, turn the interest into numbers: hours lost per sprint, incidents per month. Third, estimate the cost of paying it down. Fourth, show the payback, for example: six weeks of work saves two days per sprint and removes our top incident cause. And fifth, propose a capacity allocation, such as fifteen to twenty percent per sprint.
+
+Now a worked example: making the case in numbers. The first symptom is slow releases. The evidence: each release needs three days of manual testing. The business effect: features reach customers two weeks later than competitors. The second is frequent incidents. The evidence: six incidents last quarter in the old billing module. The business effect: about forty hours of engineering time, and customer credits. The third is slow onboarding. The evidence: new engineers take eight weeks to be productive in the old code. The business effect: hiring costs more and delivers later. The proposal: spend twenty percent of capacity for two quarters on the billing module and test automation. The expected result is that release testing comes down to half a day, and billing incidents are halved. You then track this and report it.
+
+Ways to fund debt work. A fixed share of every sprint, often fifteen to twenty percent. Bundling the fix with a feature that touches the same code. A dedicated short project with a clear before and after metric. Or fix it weeks between major releases.
+
+The top mistakes. Believing all debt is bad. Deliberate, managed debt can sometimes be smart. Believing executives do not care about code. They care about speed and risk, so translate. And thinking you must stop features to fix all the debt. A steady allocation works better.
+
+A tip for a TPM: track a debt interest metric, such as hours lost per sprint, so the debt becomes visible. Bundle debt paydown with feature work in the same area. And when the debt work finishes, report the before and after numbers. It makes the next request much easier to approve.
+
+To recap: turn debt into interest, show the numbers, and ask for a steady allocation. Thank you!

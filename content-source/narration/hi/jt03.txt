@@ -1,0 +1,23 @@
+नमस्ते! आज का topic है: अपने manager को journey समझाना.
+
+Manager के test में अक्सर यही जाँचा जाता है कि आप पूरी journey को क्रम से और सही terms के साथ साफ़ समझा सकते हो या नहीं. इसके लिए एक five minute talk track है. नौ steps हैं. हर एक आप अपने शब्दों में बोल सकते हो.
+
+पहला, setup. Code Git repository में रहता है. Developers locally चलाते हैं, feature branches पर काम करते हैं, और secrets को environment variables में रखते हैं.
+दूसरा, code. एक feature अक्सर browser का frontend, एक API, backend logic और database को छूता है, कभी migration के साथ.
+तीसरा, review. Developer pull request खोलता है. CI linting और tests चलाता है, और main में merge से पहले कोई साथी review करता है.
+चौथा, build. CI pipeline एक artifact बनाता है, अक्सर Docker image, version number के साथ.
+पाँचवाँ, test. वही artifact QA और staging पर जाता है, regression और UAT के लिए.
+छठा, deploy. Safe strategy से, जैसे blue green या canary, अक्सर feature flag के पीछे, और tested rollback plan के साथ.
+सातवाँ, reachable. DNS domain को hosting platform तक ले जाता है, और TLS certificate से HTTPS मिलता है.
+आठवाँ, fast और safe. CDN और caching से speed, Core Web Vitals की tracking, और security में OWASP risks, scans और backups.
+नौवाँ, launch और run. Go no go meeting, smoke tests, फिर logs, metrics और traces से monitoring, alerts, on call और hypercare.
+
+Mobile में दो मिनट का फ़र्क़ बताओ. Builds signed होते हैं. हर upload का build number ज़्यादा होना चाहिए. Beta TestFlight और Play testing tracks से. Store listing और app review release का gate है. Release धीरे धीरे होता है, Apple का सात दिन का phased release और Google का staged rollout. Halt कर सकते हो, पर installed versions वापस नहीं खींच सकते. और backend को पुराने app versions support करने चाहिए.
+
+Whiteboard पर एक line खींचो: Laptop, Git, CI, Artifact, Staging, Production, Users. Production के ऊपर DNS और CDN. नीचे Monitoring.
+
+Follow up सवाल आएँगे. जैसे release ready है ये कैसे पता चले? Exit criteria: tests green, कोई critical bug नहीं, UAT sign off, rollback ready, monitoring चालू. Scenario में पाँच steps: clarify, contain, communicate, fix, learn.
+
+Misconception: ज़्यादा jargon बोलने से expert लगते हो. उल्टा, सही क्रम और सरल explanation, सही terms के साथ, ज़्यादा असर डालती है. अपने product के नाम इस्तेमाल करो.
+
+याद रखो: नौ steps, mobile का फ़र्क़, और whiteboard की एक line. धन्यवाद!

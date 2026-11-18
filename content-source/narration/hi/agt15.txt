@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: reliable automations, यानी error handling, monitoring, security और scaling.
+
+जिस automation पर लोग depend करते हैं, उसे एक छोटे product जितनी care चाहिए. उसे errors handle करने होंगे, अपनी health बतानी होगी, data और credentials बचाने होंगे, और volume बढ़ने पर चलते रहना होगा. Automations चुपचाप fail होते हैं. किसी को पता तभी चलता है जब customer, report या audit सवाल उठाता है. इसलिए TPM को एक reliability checklist चाहिए.
+
+पहले error handling. Temporary API failure हो, तो backoff के साथ retry करो. Data खराब या missing हो, तो उस record को skip करो, log करो और आगे बढ़ो. Credentials expire हो गए, तो रुको और owner को alert दो. AI का output अनपेक्षित आए, तो validate करो और human queue में भेजो. और बार बार failure हो, तो automation को pause करो और alert दो. Make, n8n और Zapier, तीनों में error handlers या error workflows होते हैं.
+
+दूसरा, monitoring. Runs, successes, failures और duration को समय के साथ track करो. Failures पर alert लगाओ, और silence पर भी. जो automation समय पर चला ही नहीं, वो भी failure है, और error alerts उसे नहीं पकड़ते. यही सबसे ज़रूरी बात है. AI steps के outputs को sampling से review करो, सिर्फ़ success codes से नहीं. और debugging और audits के लिए run history रखो.
+
+Example लो. एक AI step valid JSON लौटाता है, पर values बकवास हैं. Success code तो हरा दिखेगा. इसे validation rules और sampled human review पकड़ते हैं.
+
+तीसरा, security. Personal accounts नहीं, minimal permissions वाले service accounts use करो. Credentials tool के secure store या secrets manager में रखो. Company ने जो tools approve नहीं किए, उनसे personal या confidential data मत भेजो. जो automations important systems छूती हैं, उन्हें edit करने वाले सीमित रखो. और ज़रूरत ख़त्म होने पर automation और credentials हटा दो.
+
+चौथा, scaling. जहाँ APIs allow करें, वहाँ हर item के लिए अलग call की जगह records batch करो. Rate limits मानो और काम को समय में फैलाओ. Costs देखते रहो, क्योंकि tasks, operations और AI tokens volume के साथ बढ़ते हैं. और जब कोई heavy या critical flow no code tool से बड़ा हो जाए, तो उसे engineered service में ले जाओ.
+
+सबसे common गलती: अगर कोई शिकायत नहीं कर रहा, तो सब ठीक है. असल में monitoring के बिना silent failures ही आम बात हैं. और दूसरी गलती: security vendor का काम है. नहीं, permissions, data के choices और credentials आपके हैं.
+
+TPM के लिए दो habits. हर quarter automation review करो: list, owner, last successful run, cost और क्या अब भी ज़रूरत है. जिसका कोई owner नहीं, उसे delete करो. और leadership reports में जाने वाली हर automation में एक दिखने वाला last updated timestamp लगाओ, ताकि पुराना data तुरंत दिखे.
+
+याद रखो: errors संभालो, silence पर भी alert दो, service accounts use करो, और scale के साथ cost देखो. धन्यवाद!

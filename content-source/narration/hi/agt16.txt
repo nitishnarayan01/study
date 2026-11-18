@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: event driven architecture और message queues.
+
+Event driven architecture में services एक दूसरे को सीधे call नहीं करतीं. वो events publish करती हैं, जैसे order placed या payment failed, और बाकी services उन पर react करती हैं. RabbitMQ, Amazon SQS और Apache Kafka जैसे platforms इन events को producers से consumers तक reliably ले जाते हैं. ये इसलिए ज़रूरी है कि कई automations और agents events से ही शुरू होते हैं, और ज़्यादातर बड़े systems आंशिक रूप से event driven होते हैं.
+
+पहले request response और events की तुलना. Request response में service A, B को call करके wait करती है. Event driven में A बस announce करती है कि X हो गया, और जिन्हें दिलचस्पी है वो react करती हैं. Coupling: पहले में A को B को जानना पड़ता है, दूसरे में producers को consumers का पता नहीं होता. Failure: अगर B down है, तो A की request fail होती है. Event driven में events queue में इंतज़ार करते हैं, जब तक consumers वापस न आ जाएँ. Timing: पहला immediate है, दूसरा asynchronous है और थोड़ा delay हो सकता है.
+
+अब queue और event stream का फ़र्क़. Message queue, जैसे RabbitMQ या SQS में, messages किसी worker के process करने का इंतज़ार करते हैं, और process होने के बाद आम तौर पर हट जाते हैं. ये background jobs के लिए अच्छा है. Kafka जैसे event stream में events एक log में जुड़ते जाते हैं, जिसे कई consumers पढ़ते हैं. Events तय समय तक रखे जाते हैं और दोबारा पढ़े जा सकते हैं. ये high volume data pipelines के लिए अच्छा है.
+
+AI के लिए ये क्यों मायने रखता है? Agents अक्सर events से शुरू होते हैं: नया ticket, failed build, signed contract. Event driven design में AI processing background में चलती है और user facing system धीमा नहीं होता. और queues उन bursts को सोख लेती हैं जो वरना model rate limits से टकरातीं.
+
+अब जो चीज़ें गलत होती हैं. Duplicates: ज़्यादातर systems at least once deliver करते हैं, इसलिए consumers idempotent होने चाहिए. Ordering: events उल्टे क्रम में आ सकते हैं, जब तक design उसे बचाए नहीं. Poison messages: एक खराब event बार बार fail होता है, और dead letter queue उसे अलग रख देती है. Eventual consistency: system के अलग हिस्से अलग समय पर update होते हैं. और debugging मुश्किल होती है, क्योंकि एक event को कई services में trace करना पड़ता है, यानी अच्छी observability चाहिए.
+
+सबसे बड़ी misconception: events ठीक एक बार और सही क्रम में आते हैं. नहीं. आम तौर पर at least once, और क्रम की guarantee default में नहीं होती. और ये भी गलत कि queues से error handling की ज़रूरत ख़त्म हो जाती है. वो बस आगे खिसक जाती है: consumers को फिर भी retries और dead letter handling चाहिए.
+
+TPM के लिए: event driven design review करते समय चार सवाल पूछो: duplicates, ordering, dead letters और replay. इनसे ज़्यादातर छुपा risk सामने आ जाता है. और launch से पहले support और product teams को eventual consistency समझा दो, ताकि थोड़ी देर पुराना data bug बनकर escalate न हो.
+
+याद रखो: events decouple करते हैं, queues और streams उन्हें ले जाते हैं, और duplicates, ordering, dead letters और replay के सवाल हमेशा पूछो. धन्यवाद!

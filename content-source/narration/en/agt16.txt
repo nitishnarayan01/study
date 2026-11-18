@@ -1,0 +1,17 @@
+Hello! Today's topic is event driven architecture and message queues.
+
+In an event driven architecture, services do not call each other directly. They publish events, like order placed or payment failed, and other services react to them. Platforms such as RabbitMQ, Amazon SQS and Apache Kafka carry these events reliably from producers to consumers. This matters because many automations and agents are started by events, and most large systems are partly event driven.
+
+First, request response compared with events. In request response, service A calls B and waits. In event driven, A just announces that X happened, and the interested services react. Coupling: in the first, A must know B. In the second, producers do not know their consumers. Failure: if B is down, A's request fails. In event driven, events wait in the queue until the consumers recover. Timing: the first is immediate. The second is asynchronous and may be slightly delayed.
+
+Now, queues compared with event streams. In a message queue, like RabbitMQ or SQS, messages wait for a worker to process them, and are usually removed afterwards. This is good for background jobs. In an event stream like Kafka, events are added to a log that many consumers read. Events are kept for a set time and can be read again. This is good for high volume data pipelines.
+
+Why does this matter for AI? Agents are often started by events: a new ticket, a failed build, a signed contract. An event driven design lets AI processing run in the background, so the user facing system is not slowed down. And queues absorb bursts that would otherwise hit model rate limits.
+
+Now, the things that go wrong. Duplicates: most systems deliver at least once, so consumers must be idempotent. Ordering: events can arrive out of order unless the design protects it. Poison messages: one bad event fails again and again, and a dead letter queue sets it aside. Eventual consistency: different parts of the system catch up at different times. And debugging is harder, because tracing one event across services needs good observability.
+
+The biggest misconception is that events arrive exactly once and in order. They do not. Usually it is at least once, and order is not guaranteed by default. It is also wrong to think queues remove the need for error handling. They only move it: consumers still need retries and dead letter handling.
+
+For a TPM: when reviewing an event driven design, ask four questions: duplicates, ordering, dead letters and replay. They surface most of the hidden risk. And before launch, explain eventual consistency to the support and product teams, so that data being briefly out of date is not escalated as a bug.
+
+To recap: events decouple services, queues and streams carry them, and always ask about duplicates, ordering, dead letters and replay. Thank you!

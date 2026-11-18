@@ -1,0 +1,15 @@
+Hello! Today's topic is grounding: tying an AI's answers to trusted sources.
+
+Let's start with the basic idea. Grounding means the model answers from sources you give it, and not from its old training memory. Those sources can be your documents, a database, or live search results. Think of a closed book exam that has become an open book exam. It is even better when the student also tells you which page they used. That is a citation.
+
+There are four ways to ground an answer. First, document grounding. The answer comes from your files, through RAG or an upload. An example is an HR policy assistant. Second, data grounding. The answer comes from a database or an API. For example, a user asks, what is my order status? Third, search grounding. The answer comes from a live web search, such as news or today's pricing. And fourth, tool grounding. A calculator or some code is run to get the answer, so the maths stays exact.
+
+Now an example: NotebookLM. It looks only at the sources you upload. Every answer comes with numbered citations. Click one, and the exact passage opens. Try this. Upload three project documents, ask ten questions, and check every citation. You will see that when something is not in your sources, it says so clearly. You will also see that the quality of the answer depends on what you uploaded.
+
+How do we measure this? There is a measure called faithfulness, or groundedness. It tells you how much of the answer is supported by the given sources. Evaluation tools can check this automatically. But remember, being faithful is not the same as being correct. An answer can be faithful to an old document and still be wrong.
+
+This is the biggest misconception. People think grounding guarantees accuracy. It does not. Grounding ties the answer to the sources, but making sure the sources are right is your job. A second misunderstanding is this: I uploaded a document, so the model has learned it. No. It only reads the document in its context at that moment. It does not learn anything permanently.
+
+Why does this matter for a TPM? First, write it into the requirements that an enterprise assistant must cite approved sources. Second, give every source document an owner. Decide which sources are approved, how often they are reviewed, and who removes old documents. This content governance is often missed in AI projects. Third, track groundedness together with user satisfaction. And when you demo to stakeholders, click on the citations and show them. No accuracy number builds as much trust as that.
+
+To recap: grounding means an answer with proof. If the sources are right, you can trust the answer. Thank you!

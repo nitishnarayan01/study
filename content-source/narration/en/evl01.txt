@@ -1,0 +1,17 @@
+Hello! Today's topic is why evals matter, and how to define quality.
+
+An eval is a repeatable test for an AI system. It has a set of inputs, the system's outputs, and a way to grade them. Defining quality means turning it should be good into specific, measurable criteria: accuracy, tone, safety, latency and cost. Without evals, every prompt change, model upgrade or bug fix is a guess. With evals, AI quality becomes something you can plan, report, and use to gate releases. This is exactly what a TPM needs.
+
+First, from vague to measurable. Accurate answers becomes: at least ninety percent correct on a two hundred question test set. Safe becomes: fewer than zero point one percent of outputs flagged by the safety filter. Fast becomes: ninety five percent of responses start within two seconds. Affordable becomes: average cost per conversation under two rupees. And on brand becomes: average tone score of four or more on a defined rubric. Anthropic's guidance says good criteria are specific, measurable, achievable and relevant, and that most use cases need several dimensions, not one.
+
+Now, three ways of grading. Code based: exact match, contains, valid JSON, length. This is good for classification, extraction and format rules. Model based, also called LLM as judge: another model scores against a rubric. This is for tone, helpfulness and faithfulness. And human: experts review and label, for calibration and for high stakes or subtle judgements.
+
+Before choosing metrics, do error analysis. Practitioners like Hamel Husain say: look at real outputs. Read fifty to one hundred traces, write down what went wrong, group the failures, and build evals for the failure types that matter most. Generic scores rarely tell you what to fix. Specific failure categories do. And unlike traditional unit tests, you do not need a hundred percent pass rate. The acceptable pass rate is a product decision.
+
+You need both offline and online. Offline evals run on a fixed test set before release, like regression tests. Online monitoring watches real traffic: user feedback, escalation rates and sampled reviews. Offline catches regressions early. Online catches what the test set missed.
+
+Now the common misconceptions. First: evals are a data science job. No. Product and domain experts define what good means, and that is the hardest part. Second: one overall score is enough. No, one number hides trade offs. And third: we will add evals after launch. Then you cannot tell whether launch day changes helped or hurt.
+
+For a TPM: make eval plan agreed an entry criterion for building any AI feature, just like acceptance criteria for stories. And put the eval scorecard in the weekly status report. It turns the AI seems better into numbers that stakeholders can track.
+
+To recap: make vague goals measurable, look at errors first, run both offline and online checks, and agree the eval plan before you start building. Thank you!

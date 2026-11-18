@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: SLA, SLO, SLI और error budgets.
+
+पहले तीन शब्द. SLI एक measured indicator है. Example: checkout की वो requests का हिस्सा, जो दो second से कम में सफल होती हैं. SLO उस indicator का internal target है. Example: तीस दिन में ninety nine point nine percent. और SLA customers के साथ contract है. Example: महीने में ninety nine point five percent, और चूकने पर service credits. Google की SRE book SLO को ऐसे परिभाषित करती है: एक service level का target value या range, जिसे SLI से नापा जाए.
+
+अब nines का मतलब. Ninety nine percent availability में तीस दिन में करीब सात घंटे बारह मिनट downtime की छूट है. Ninety nine point nine percent में करीब तैंतालीस मिनट. Ninety nine point nine five percent में करीब बाईस मिनट. और ninety nine point nine nine percent में करीब चार मिनट. हर अतिरिक्त nine हासिल करना बहुत ज़्यादा महँगा पड़ता है. इसलिए वही level चुनो जो users को सच में चाहिए.
+
+अब error budget. ये सबसे काम की चीज़ है. अगर SLO ninety nine point nine percent है, तो error budget zero point one percent है. यानी दस लाख requests वाले महीने में एक हज़ार requests fail हो सकती हैं. जब तक budget बचा है, team risk ले सकती है और features ship कर सकती है. जब budget खत्म हो जाए, तो priority reliability पर चली जाती है, जब तक budget वापस न बने.
+
+एक नियम: SLA को ढीला रखो. Internal SLO को external SLA से सख़्त रखो. ऐसे में आपको चेतावनी मिल जाती है, और contractual penalties लगने से पहले आप कार्रवाई कर सकते हो.
+
+अब गलतफ़हमियाँ. पहली: सौ percent availability लक्ष्य है. नहीं, वो असंभव रूप से महँगा है, और users को उसकी ज़रूरत भी नहीं. दूसरी: SLA और SLO एक ही हैं. नहीं, SLA contract है, SLO internal target है. तीसरी: uptime ही अकेला SLI है. नहीं, latency और correctness भी मायने रखते हैं.
+
+TPM के लिए ये क्यों ज़रूरी है? SLO turn करता है reliability को product और engineering के बीच एक साझा, numeric समझौते में. Sprint review में SLO की स्थिति रखो. इससे reliability बनाम features का trade off साफ़ और data पर आधारित हो जाता है. और error budget policy पहले से तय कर लो, ज़रूरत पड़ने से पहले.
+
+एक छोटा सा check करो. Ninety nine point nine percent SLO का error budget क्या है? Requests या समय का zero point one percent. और error budget खत्म हो जाए तो? Priority reliability के काम पर चली जाती है.
+
+याद रखो: SLI नापता है, SLO target है, SLA contract है. Budget बचा हो तो ship करो, खत्म हो जाए तो reliability ठीक करो. धन्यवाद!

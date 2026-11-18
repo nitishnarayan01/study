@@ -1,0 +1,17 @@
+Hello! Today's topic is PII protection and data leakage.
+
+PII means personally identifiable information. It is data that can identify a person: names, phone numbers, emails, ID numbers and addresses. In AI systems, this data can leak through many paths, and it is the TPM's job to make those paths visible early.
+
+First, where does AI leak data? One: prompts going to vendors. For example, a full customer record sent to an external model. The control is to send the minimum fields and check the vendor terms. Two: logs and traces. For example, prompts with phone numbers stored for months. The control is to mask before logging and to limit retention. Three: retrieval. For example, the assistant retrieves another customer's ticket. The control is to filter by the user's permissions. Four: outputs. The model repeats data from its context to the wrong person. The control is output checks and a scoped context. Five: training. Fine tuning on raw chat logs. The control is to clean the data and get consent before training.
+
+Now detecting and masking. Tools such as Microsoft Presidio detect PII entities like names, phone numbers and card numbers, using patterns and models, and can redact, replace or pseudonymise them. Masking before text reaches a model or a log is often the simplest strong control. In pseudonymisation, an identifier is replaced by a consistent token, so the system can still link records without exposing the real value.
+
+Ask the vendor these questions. Is our data used to train models? How long are prompts and outputs kept, and where? Is zero or limited retention available? Which region processes the data? And what certifications and audit reports exist?
+
+Remember the design principles. Data minimisation: send the model only what it needs. Permission aware retrieval: filter documents by the requesting user's access before the model sees them. Keep prompt log retention short, with masking. And give users clear notice that AI is used and how data is handled.
+
+Take an example. A support assistant is being sent the customer's full record. All you need is a token instead of the name, and the issue description. So do not send the other fields. In design review, draw a data flow diagram with PII marked. It shows leak paths in minutes. And get the vendor's data terms reviewed by legal before the pilot, not before launch.
+
+Now the misconceptions. One, that the vendor is responsible for privacy. No, your company remains responsible for what it sends and stores. Two, that masking ruins quality. Most tasks do not need real names or numbers. Three, that internal tools do not need privacy controls. Employees' and customers' data needs protection internally too.
+
+To recap: send less data, mask before logging, filter retrieval by permissions, and question your vendor. Thank you!

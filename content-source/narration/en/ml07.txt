@@ -1,0 +1,20 @@
+Hello! Today's topic is the store listing and app review.
+
+Rejections delay launches. A TPM who prepares the listing and review information early keeps the release dates.
+
+First, what you submit. The app name, subtitle and description: clear, accurate, with no misleading claims. Screenshots and a preview video: real app screens for the required device sizes. The app icon: it must meet platform rules. Category and age rating: answer the rating questionnaire honestly. Privacy information: Apple's privacy labels, Google Play's Data safety form and a privacy policy URL. Review notes and a demo account: login details and instructions, so the reviewers can test the app. And release notes: what is new in this version.
+
+Now the common rejection reasons. Crashes or broken features during review. The reviewer cannot log in, because there is no demo account. Privacy details do not match what the app really collects. Asking for permissions without a clear purpose. Incomplete information, placeholder content or broken links. And digital purchases that do not use the platform's required payment system, where the rules apply.
+
+Now an example: what to do when a rejection arrives, in five steps.
+First, read carefully and find the exact guideline that is cited.
+Second, fix or explain. Change the app, or reply with a clarification if the reviewer misunderstood.
+Third, resubmit, using the resolution centre or by replying in the console.
+Fourth, if you disagree, appeal using the platform's appeal process.
+And fifth, learn: add that issue to your submission checklist.
+
+The biggest misconceptions. First: review is a formality. It is not. Rejections are common and can delay launches. Second: privacy labels can be filled once and forgotten. They cannot. Update them whenever data collection changes.
+
+In real projects, prepare the listing and privacy content in parallel with development, not on release day. And keep the demo account working, because reviewers come back for every update.
+
+To recap: prepare the listing early, give a demo account, keep privacy accurate, and after a rejection, read the guideline first. Thank you!

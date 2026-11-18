@@ -1,0 +1,21 @@
+Hello! Today's topic is the web and mobile delivery glossary, A to Z.
+
+This is one place that holds all the jargon from this course. The terms are arranged in journey order, from code to launch and what comes after. It is very useful for revising before a test or a technical meeting.
+
+The way to use it is simple. For each term, say a one sentence definition, and think of one example from your own product. Also say where the term fits in the journey. Tests often ask exactly this.
+
+Let's walk through the journey quickly. In setup and code: a repository is where code and its history are stored. A branch is a separate line of work. A dependency is a third party library. Frontend is what runs in the browser or app, and backend is what runs on servers. An API is how software parts talk to each other.
+
+In review and testing: a pull request is a request to merge code, with review and checks. A unit test checks a small piece, and an E2E test checks a whole user journey. A regression is when something that used to work breaks. In UAT, business users accept the release.
+
+In build and deploy: CI builds and tests every change automatically. A pipeline is the automated chain of those steps. A feature flag turns a feature on or off without deploying. A canary releases to a small share of users first. Rollback means returning to the previous version.
+
+In hosting: Kubernetes runs containers at large scale. A load balancer spreads traffic across servers. In domain, security and performance: DNS turns a name into a server address, and a CDN caches content close to users.
+
+In mobile: code signing proves the app comes from you. TestFlight is Apple's beta testing service. Phased release and staged rollout give users the release gradually. In operations: observability means understanding the system through logs, metrics and traces. Hypercare is the period of extra support after launch.
+
+Finally, the commonly confused pairs, which are favourite test questions. Deploy and release: deploy means code on servers, release means the feature is available to users. DNS and CDN: one finds the server, the other serves cached content near users. Severity and priority: impact and urgency. SLO and SLA: an internal target and a promise to customers.
+
+The misconception: knowing definitions is enough. It is not. Tests ask where a term fits and why it matters. Make flashcards from the confused pairs, and when you hear a new term at work, add it here.
+
+To recap: a one sentence definition, one example, and its place in the journey. Thank you!

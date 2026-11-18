@@ -1,0 +1,17 @@
+Hello! Today's topic is reading a real architecture, as a review exercise.
+
+A review is where a TPM adds the most technical value. You ask the right questions and you make risks visible to everyone. So for practice, we will use this learning hub itself as the case study.
+
+First, the system. The frontend is Next.js, which gives the pages and the user interface. The backend API is FastAPI, which is Python, and it handles auth, permissions, progress and content. The database is PostgreSQL, which holds users, topics and progress. Locally, Docker Compose runs all three together. And for CI, GitHub Actions runs the tests on every push.
+
+Now the review checklist. There are seven areas. Requirements: what must it do, and for how many users? Data: what is stored, how sensitive is it, and is it backed up? Scale: if users grow ten times, what breaks first? Failure: what happens if the database or the backend is down? Security: are auth, secrets and permissions enforced on the server? Operations: how is it deployed, monitored and rolled back? And cost: what is the monthly running cost, and what drives it?
+
+Now some sample findings. Under availability: there is a single database and no replica. The recommendation is to use a managed database with automated backups. Under operations: there is no monitoring yet. The recommendation is to add uptime checks and error tracking. Under security: secrets are kept in a dot env file. The recommendation is to use the hosting platform's secret store. Under cost: it is small, one small app host and one managed database. It is fine at the current scale, and you should review it if usage grows.
+
+Let me explain cost in simple words. Running cost usually comes from four places. Compute, which means the servers or functions that run the app. The database. Storage and bandwidth. And third party services, such as AI APIs or email. In a small app, the database is often the biggest fixed cost, and AI calls are the biggest variable cost.
+
+A good way to write findings is risk, impact and recommendation. It makes prioritising easy. Also, ask engineers to walk you through one real request from start to end. That teaches more than any diagram.
+
+The most common misconception is that reviews are only for finding faults. They are not. They are for making risks visible and agreed. And do not think cost is only finance's problem. Architecture choices set the cost.
+
+To recap: bring the checklist, look for single points of failure, write findings as risk, impact and recommendation, and explain cost as fixed and variable. Thank you!

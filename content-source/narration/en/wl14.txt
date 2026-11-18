@@ -1,0 +1,25 @@
+Hello! Today's topic is monitoring, launch day and life after go live.
+
+Launch day is where a TPM is most visible. A clear checklist, named owners and a monitoring plan turn a stressful day into a routine one.
+
+First, the go live checklist. Every area has an owner. Readiness: UAT is signed off and no critical bug is open, owned by QA and product. Release: release notes, version and artifact confirmed, owned by the release manager. Infrastructure: production is scaled, environment variables and secrets are set, owned by DevOps. Domain: DNS records are live, the certificate is valid, redirects work. Data: migrations are tested and a backup is taken before release. Monitoring: dashboards and alerts are ready, and the on call person is named. Rollback: steps are written and tested, and the trigger is agreed, owned by the tech lead. Support: the support team is briefed, with an FAQ and known issues. Comms: internal and customer announcements are scheduled, owned by the TPM and marketing.
+
+Now the launch day flow, in six steps.
+First, the go no go meeting. A short meeting where each owner confirms their checks.
+Second, deploy, using the agreed strategy.
+Third, the smoke test. Test the key journeys in production.
+Fourth, open up. Switch the feature flag on or move DNS, and announce.
+Fifth, watch. Look at dashboards for errors, speed, sign ups or orders.
+And sixth, hypercare. Extra support and fast fixes for the first days or weeks.
+
+There are three observability signals. Logs tell you what happened, in detail. Metrics tell you how much and how fast: errors, latency, traffic. Traces tell you where time went across services. Along with these come uptime checks, which ask whether the site is up from outside, error tracking such as Sentry, and product analytics such as Google Analytics, Mixpanel or Amplitude.
+
+Now SEO basics for a new site. Page titles and meta descriptions on every page. A sitemap dot xml that lists pages, and a robots dot txt that says what may be crawled. Staging must be blocked from search engines, and production must not be. If you are replacing an old site, keep old URLs working with 301 redirects. And submit the site to Google Search Console.
+
+Now the incident flow. Declare the incident, assign an incident commander, share status regularly, restore service first, often by rollback, and then find the root cause in a blameless post mortem, with action items.
+
+The biggest misconceptions. First: no alerts means everything is fine. Missing monitoring looks the same as healthy, so check that alerts really fire. Second: post mortems are about blame. They are not. They focus on fixing systems and processes.
+
+In real projects, run a short dress rehearsal of the launch on staging, including the rollback. And name one decision maker for launch day.
+
+To recap: checklist, go no go, smoke test, hypercare, and the three signals: logs, metrics and traces. Thank you!

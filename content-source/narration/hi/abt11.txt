@@ -1,0 +1,16 @@
+नमस्ते! आज का topic है: Postman for API testing.
+Postman एक API client है. मतलब एक tool, जिससे आप बिना code लिखे request बनाते हो, भेजते हो और response देखते हो. पिछले API lessons में आपने methods, status codes और JSON की theory सीखी थी. Postman में वो सब असल में दिखता है.
+Postman यहाँ client का काम करता है, ठीक वैसे जैसे browser या mobile app करता है. इससे आप backend को अकेले test कर सकते हो और देख सकते हो कि वो exactly क्या लौटा रहा है.
+एक request के हिस्से देख लो. Method, जैसे POST. URL, जैसे localhost colon eight thousand, फिर slash api slash auth slash login. Headers, जैसे Content Type application json. Body, जिसमें email और password JSON में होते हैं. और जवाब में status आता है: 200 OK, या password गलत हो तो 401 Unauthorized. Response body में access token आता है.
+अब इस hub की API का worked example लो. छह steps हैं.
+पहला, app start करो. README वाला docker compose up चलाओ, तो backend port eight thousand पर चलता है.
+दूसरा, login करो. Email और password JSON में भेजो, और response से access token copy करो.
+तीसरा, token को variable में रखो. Local नाम का एक environment बनाओ, जिसमें baseUrl और token variables हों.
+चौथा, एक protected endpoint call करो. Slash api slash progress slash me पर GET भेजो, और header में Authorization Bearer और अपना token लगाओ.
+पाँचवाँ, वही call बिना token के करो. आपको 401 आना चाहिए. इससे साबित होता है कि access backend रोकता है, UI नहीं.
+और छठा, एक test जोड़ो, जो check करे कि status 200 है. फिर वही collection बार बार चलाकर quick health check बन जाता है.
+Collection यानी requests का saved और ordered set. जैसे: क्या user login कर सकता है, catalog load कर सकता है और progress save कर सकता है? Environment में base URL जैसे variables रहते हैं, तो एक dropdown बदलकर वही collection local, staging या production पर चल जाता है.
+सबसे बड़ी गलती: ये सोचना कि UI में button छुपा है तो action protected है. नहीं. सिर्फ़ backend data बचाता है, और इसे API सीधे call करके check करो. दूसरी गलती: 200 का मतलब जवाब सही है. नहीं, इसका मतलब सिर्फ़ इतना है कि request सफल रही. Data आपको खुद देखना पड़ेगा.
+Secrets का ध्यान रखो. Tokens और passwords को secret variables में या Postman के Vault में रखो. असली credentials वाला collection export कभी share मत करो.
+TPM के लिए ये क्यों ज़रूरी है? Bug file करने से पहले उसे Postman में reproduce करो. अगर API गलत data दे रही है, तो ये backend bug है. अगर API सही है पर screen गलत है, तो ये frontend का है. बस इस एक step से ticket सही team के पास जाता है और एक दिन बचता है. और हर product के लिए एक smoke test collection रखो: login, main data लाओ, एक key action करो. Release के बाद दो मिनट में चल जाता है.
+तो recap: Postman में request बनाओ, token लगाओ, बिना token के try करो, और bug को सही जगह भेजो.

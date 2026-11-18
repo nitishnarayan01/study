@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: final revision और integration.
+
+Core idea: final revision पूरे path को जोड़ता है. कमज़ोर areas को review करना, अपनी explanations rehearse करना, portfolio polish करना, और अपने capstones और interviews के लिए साफ़ architecture diagrams बनाना, Canva या किसी diagram tool से. Integration बहुत सारे topics को एक ऐसी कहानी में बदलता है जो आप बता सकते हो और defend कर सकते हो. ये learning से role तक का पुल है.
+
+Review plan पाँच steps का है. पहला, हर category को एक से पाँच तक self assess करो. दूसरा, सबसे कम तीन categories के key lessons दोबारा देखो. तीसरा, जो topics एक महीने से पहले Done हुए थे, उनके quizzes फिर से दो. चौथा, दस topics के In an interview answers rehearse करो. और पाँचवाँ, हर gap के लिए एक छोटा hands on exercise करो.
+
+End to end कहानी तीन phases में है. Build: problem और scope, यानी PRD और MVP. Design: HLD, RAG या agents. और Build: API, MCP, prompts. फिर Prove: Evaluate, यानी eval sets और thresholds, और Secure, यानी OWASP और guardrails. फिर Run: Deploy, यानी CI CD और canary. Operate: tracing, cost, incidents. और Communicate: executives और users से.
+
+अब एक example story. एक support team policy questions से परेशान थी, ये problem है. मैंने data से problem frame की, MVP scope किया, और fine tuning की जगह RAG चुना क्योंकि policies अक्सर बदलती हैं, ये decisions हैं. मैंने prototype बनाया, पचास सवालों का eval set लिखा और accuracy बहत्तर percent से छियासी percent की, ये evidence है. मैंने guardrails, monitoring और rollback के साथ phased launch plan किया, ये production है. आगे मैं और sources और cost alerts जोड़ूँगा, ये next steps हैं. यही एक कहानी problem framing, AI fundamentals, evaluation, security और delivery, पूरा path छू लेती है.
+
+Diagrams के लिए चार बातें. हर diagram में एक message: context, containers या data flow. हर box और arrow पर plain labels. अगर colours use किए हैं तो एक legend. और tools: Canva, draw.io, Excalidraw, या Claude से Mermaid code माँगो.
+
+अगले नब्बे दिनों के लिए चार चीज़ें तय करो: कौन सी applications या internal moves, एक नया project, कौन से talks या posts, और कौन सी skills गहरी करनी हैं.
+
+एक final self assessment भी भरो. छह areas हैं: software और APIs, LLMs prompting और RAG, agents और MCP, evals और quality, security और responsible AI, और delivery और stakeholders. हर एक के लिए: क्या मैं explain कर सकता हूँ, क्या मैंने किया है, और evidence क्या है. जिस row में evidence नहीं, वही आपका अगला छोटा project है.
+
+सबसे बड़ी गलती: path ख़त्म करने का मतलब सीखना ख़त्म, ऐसा सोचना. AI लगातार बदलता है, बनाते रहो. दूसरी: breadth, depth से बेहतर है. असल में दो या तीन गहरे projects सबसे ज़्यादा मायने रखते हैं. और diagrams सिर्फ़ decoration नहीं हैं, उन्हीं से leaders systems समझते हैं.
+
+याद रखो: self assess करो, build prove run की एक कहानी बनाओ, और जहाँ evidence नहीं वहाँ project करो. धन्यवाद!

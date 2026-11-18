@@ -1,0 +1,19 @@
+Hello! Today's topic is pitching AI ROI.
+
+Leaders have already seen a lot of AI hype. So a balanced, evidence based pitch stands out and gets funded.
+
+The pitch structure has six parts. First, the problem: the pain, with numbers. Second, the solution: what AI does in the workflow, in simple words. Third, the evidence: pilot results against the baseline. Fourth, value and cost: both the conservative and the expected case. Fifth, risks and limits: what can go wrong and what controls exist. And sixth, the ask: the decision, the budget and the next milestone.
+
+Now a worked example: a five slide AI pitch. Slide one, the problem: support handles thirty thousand order status questions a month, and customers wait six hours on average. Slide two, the proposal: an assistant that answers order questions from live order data, with handover to an agent when needed. Slide three, the evidence: a pilot with two thousand conversations, where seventy two percent were resolved without an agent, and satisfaction did not change. Slide four, cost and return: build and running costs against agent hours saved, and the payback period. Slide five, risks and ask: accuracy safeguards, the privacy review is done, and the budget plus two engineers for one quarter.
+
+Explain the AI limits honestly. It can be confidently wrong, so we use grounding, evals and human review. Quality varies by topic, so we launch where it is strongest. Costs grow with usage, so we monitor and cap. And we will measure and report, and stop if it does not deliver. Anthropic's documentation also notes that models can produce hallucinations, and suggests allowing the model to say it does not know, and grounding answers in quotes.
+
+Now the tough questions. What if it is wrong? Talk about controls, review, a fallback and the error rate from the pilot. Will it replace jobs? Say what changes, talk about redeployment, and be honest about the impact. Why now? The cost of waiting, competitor moves and the pilot evidence. What does it cost at scale? The run cost range and the caps.
+
+Answer the first question in four steps. What if it gets things wrong? First, acknowledge: it will sometimes be wrong. No system is perfect, including people. Second, show the measurement: we test against five hundred real questions before every release, and our target is ninety five percent correct. Third, show the safeguards: it only reads order data, never changes it, and hands over to an agent when unsure. Fourth, show the monitoring: we review flagged answers weekly and can switch it off in minutes.
+
+The top mistakes. Thinking hype gets funding. Evidence and honesty get lasting funding. Skipping the risks to keep it positive. Leaders will ask, so stay ahead of them. And believing ROI must be precise. Credible ranges are better than false precision.
+
+A tip for a TPM: lead with the conservative case, because beating it later builds trust. Rehearse answers to the five hardest questions. And before the big meeting, pre wire the pitch by sharing it one to one with the finance and risk stakeholders.
+
+To recap: the problem, the evidence, honest limits and a clear ask. Thank you!

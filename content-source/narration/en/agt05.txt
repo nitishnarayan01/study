@@ -1,0 +1,17 @@
+Hello! Today's topic is human in the loop approval gates.
+
+An agent can do most of the work by itself. But some moments are so risky that a person should say yes or no. That pause point is called an approval gate.
+
+How does a gate work? Five steps. First, the agent reaches a gated step. For example, issue a refund of four thousand rupees. Second, the system pauses and saves its state. Nothing has been executed yet. Third, a human reviews. They see the proposed action, the agent's reasoning and the evidence. Fourth, the human decides: approve, edit the action, reject, or give new instructions. And fifth, the agent resumes from the saved point with that decision. LangGraph's interrupts work this way. They pause a run and keep the state until someone responds.
+
+Where should you put gates? Look at five factors. Impact: where money, customers, legal or safety are affected. Reversibility: actions that cannot be undone, like sending an email or deleting data. Confidence: when the agent is unsure or the case is unusual. Novelty: a new feature, until you have evidence that it works. And volume: at low volume, review is cheap. At high volume, you need sampling.
+
+A quick example. Drafting an email and sending an email: which one do you gate? The sending, because it cannot be undone.
+
+Now a real problem: approval fatigue. If people approve hundreds of routine actions a day, they stop reading and simply click approve. Gates should be rare enough to get real attention. Use thresholds, like auto approve below a certain amount. Use sampling, like reviewing one case in twenty. And show a clear summary of exactly what will happen and why. Then measure the override rate, which is how often humans change the agent's proposal. If it is almost never, the gate may be loosened. If it is often, the agent is not ready.
+
+The top misconception is that having a human in the loop makes the system safe. It does only if that person has the time, the context and the real authority to say no. And do not assume you can add approval steps later. The system must be designed to pause and resume from the start.
+
+For a TPM: start new agent features with more gates than you think you need, and remove them as evidence builds. It is much easier to relax controls than to restore trust after an incident. Also decide in advance what happens if nobody approves within a set time: cancel, escalate or remind. Unanswered approvals are a common reason for stuck work.
+
+To recap: stop at the risky moment, save the state, ask a human, and then continue. Thank you!

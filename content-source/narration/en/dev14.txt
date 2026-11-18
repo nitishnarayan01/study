@@ -1,0 +1,15 @@
+Hello! Today's topic is auto scaling, storage types and managed services.
+
+First, auto scaling. It means capacity goes up or down automatically, based on demand. You set three numbers: the minimum, which is always running, the desired number, and the maximum, which is the cost cap. Scaling happens on a metric, such as CPU, requests per server, or queue length. If the peak is predictable, like evenings or a sale, scheduled scaling helps. And one condition: the app must be stateless, so that any instance can serve any request.
+
+Now the three storage types. Block storage is like a hard disk attached to one server. On AWS it is EBS. It is good for databases and OS disks. File storage is like a shared network drive. On AWS it is EFS. It is for shared folders across servers. Object storage is a huge bucket you reach through the web. On AWS it is S3. It suits uploads, media, backups and data lakes. The AWS comparison explains that the three differ in how data is organised and accessed. Object storage scales almost without limit and suits unstructured data.
+
+Now managed services. With self managed, you install and patch PostgreSQL on a VM yourself. With managed, you use a managed database such as RDS or Cloud SQL. In the same way, instead of running your own Redis cluster, use a managed cache, and instead of operating Kafka, use a managed streaming service. Managed services cost more per unit, but they save engineering time on patching, backups and failover. Under the shared responsibility model, the provider secures the platform, but you still own data, access and configuration.
+
+Now the misconceptions. First: auto scaling fixes all performance problems. No, databases and slow code still become bottlenecks. Second: managed means no responsibility. No, you still own data and access. Third: object storage is a disk. No, it is accessed over APIs, not mounted like a drive.
+
+For a TPM: ask for scaling limits, and also ask for the cost at maximum scale. Finance should never be surprised by a traffic spike. And review storage lifecycle rules. Old logs and backups often cost more than expected.
+
+Here is a quick check. Which storage suits user uploads? Object storage. What does a maximum instance count protect? Cost. And what do you still own with a managed database? Data, access control and configuration.
+
+To recap: to scale out, the app must be stateless, use object storage for uploads, and with a managed service you still own data and access. Thank you!

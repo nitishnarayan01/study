@@ -1,0 +1,17 @@
+Hello! Today's topic is cross team dependencies and alignment.
+
+Let's start simply. A dependency is work that one team needs from another team. Alignment means all the teams share the same goals, priorities and timelines. Most programme delays come from dependencies. That is why this is core TPM work.
+
+So what does a good dependency agreement look like? It has seven parts. First, What: what is needed. Second, the Provider, who will deliver it. Third, the Consumer, who needs it. Fourth, the date needed. Fifth, Quality, meaning how good and how fast. Sixth, Check ins, meaning how often you meet to review status. And seventh, what happens if it slips.
+
+Here is an example. An order status API. It takes an order ID and returns the status and the delivery date. The provider is the Orders team, with a named lead as owner. The consumer is the AI support assistant team. The date: in staging by 10 March, and in production by 24 March. Quality: it responds within 300 milliseconds for 99 percent of calls, and the error codes are documented. Check ins: a weekly 15 minute sync until production. And if it slips, the provider tells you within one working day, and the fallback is a nightly data export. See how everything is written clearly. Nothing is left to guess.
+
+Now, how do you get alignment? First, tie the dependency to a shared company goal, so the other team gives it priority. Second, get it into the other team's plan, not just a conversation. Third, hold short regular check ins on the riskiest items. Fourth, keep one shared dependency board that every team and leader can see. And agree interfaces, such as API contracts and data formats, early and in writing. Then the teams can build in parallel.
+
+If a dependency slips, follow four steps. First, raise it early with the owner. After that, look at options: partial delivery, a mock, or changing the order of work. Then, if priorities clash, escalate with options. And finally, update everyone who is affected.
+
+One tip for real projects. In your syncs, review only the red and amber dependencies, so the meeting stays short. And during planning, ask: can we design this dependency away?
+
+Now the biggest misconception. People think a verbal yes is a commitment. It is not. Get it into their plan. It is also wrong to think dependencies are only an engineering problem. Coordination is core TPM work. And escalation does not mean conflict. It is a way to resolve priority clashes.
+
+To recap: write the dependency down clearly, get it into their plan, keep it on a visible board, and speak up early if it slips. Thank you!

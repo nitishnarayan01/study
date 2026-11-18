@@ -1,0 +1,17 @@
+Hello! Today's topic is the agent loop, planning and reasoning, also called ReAct.
+
+How an agent really works is easy to see through one loop. The loop has four parts. First, Reason: what do I know, and what should I do next? Then Act: call a tool. Then Observe: look at the tool result, the error or the test output. And then Decide: am I done, should I continue, or should I ask for help?
+
+Each pass through the loop adds the latest observation to the context. So the agent's picture of the situation keeps improving. The loop ends when the goal is met, a limit is reached, or a human steps in.
+
+Now, ReAct. It comes from a paper by researchers at Princeton and Google. The idea is simple. Before each action, the model writes a short reasoning step. Before the next step, it reads the result of that action. Reasoning helps the model plan and handle surprises. Actions let it gather real information instead of guessing. Most modern agents work this way, even when users do not see the reasoning.
+
+There are three planning styles. First, plan as you go: decide one step at a time. This suits short, exploratory tasks. Second, plan first and then execute: write a list of steps, then work through it. This suits longer tasks, and a human can review the plan. Third, plan and revise: update the plan when results are surprising. Most real work looks like this. Claude Code's plan mode is a practical example. The agent explores and proposes a plan, and a human approves it before anything changes.
+
+Now the failure patterns you will meet. Looping: repeating the same search or edit because the agent cannot tell it already tried. Giving up early: declaring success without checking. Drifting: solving a different problem from the one asked. And overconfidence: acting on an assumption it never verified. The fixes are step limits, clear success checks such as tests, better tool feedback, and human checkpoints.
+
+The top misconception is that a plan, once written, should be followed. It should not. Good agents revise their plans when results surprise them. One more point: the agent's reasoning text is not a perfect record of how it thinks. It is only a useful window.
+
+Why does this matter to a TPM? Ask for agent traces in reviews: every step, every tool call and every result. Once you can read the loop, most quality problems become obvious. And define done for every agent task in testable terms. An agent with a clear success check, like a passing test suite, is far more reliable than one that is simply asked to improve something.
+
+To recap: reason, act, observe, decide, and repeat. Make sure done can be verified. Thank you!

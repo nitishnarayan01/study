@@ -1,0 +1,19 @@
+Hello! Today's topic is the self introduction and STAR stories.
+
+Here is the core idea. Your introduction starts every interview and every networking conversation. It is a short story of sixty to ninety seconds: who you are professionally, what you have achieved and where you are going. And STAR stories are structured examples from your experience, used to answer behavioural questions.
+
+First, the introduction. It has four parts. First, present: I am a programme manager with eleven years of delivery experience. Second, one or two achievements from the past, with numbers. Third, the pivot: over the last year I have built AI skills, such as RAG assistants, evals and an MCP server. Fourth, the future: I am looking for an AI enabled TPM role where I can do this work.
+
+Listen to an example. I am a program manager with eleven years of experience, delivering software projects across teams of up to forty people. Recently my focus is AI: a RAG assistant with citations, an MCP server for project data, and an evaluation set to measure quality. What I enjoy most is turning ambiguous goals into plans that engineers trust. And I am looking for a TPM role where I can lead AI products from pilot to production.
+
+Now STAR. Situation, Task, Action, Result. Situation is the context in one or two sentences, about ten percent of your time. Task is your responsibility, ten percent. Action is what you did, in terms of I, with reasons, sixty percent of your time. And Result is the outcome with numbers and what you learned, twenty percent. Amazon's interview guide also describes its interviews as behavioural and recommends this same STAR method.
+
+Example story: a payments migration was three weeks behind, with a fixed regulatory deadline. I was asked to recover the plan without adding headcount. I mapped the dependencies, cut two non essential features with the sponsor, and set up daily cross team checkpoints and an escalation path. Result: we launched two days before the deadline with no critical incidents, and two other programmes adopted the checkpoint format.
+
+Next, build a story bank, with one story for each competency. Delivery under pressure, conflict, failure, technical depth and AI. For AI, use your capstone RAG assistant and its benchmark.
+
+The most common mistake: saying we everywhere, to sound like a team player. The interviewer needs to know what you did. Another mistake is thinking more detail is more convincing. Crisp stories with numbers convince. And one good story can cover several competencies.
+
+One practical tip: practise out loud. Written stories always run long when spoken. Record your introduction and listen back. Most people cut twenty percent after hearing it once.
+
+To recap: the introduction is present, past, pivot and future. In STAR, Action is the longest part, and every Result needs a number and a learning. Thank you!

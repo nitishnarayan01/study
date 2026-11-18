@@ -1,0 +1,14 @@
+Hello! Today's topic is retrieval metrics: Recall at K, MRR and NDCG.
+A RAG system has two halves. The first is retrieval, which means finding the right documents. The second is generation, which means writing the answer. You should measure these two separately. The reason is simple. Most bad RAG answers are bad because the right document was never found. So measure the search first, then the prompt.
+Let's understand four metrics. Each one ranges from zero to one.
+Recall at K asks: of all the relevant documents, how many came in the top K results?
+Precision at K asks: of the top K results, how many were really relevant?
+MRR asks: how high did the first correct result come? You take one divided by its rank.
+NDCG asks: how close is the whole ranking to the ideal order? Higher positions and more relevant documents get more credit.
+Now an example. The question is: what is our refund window? Two documents are relevant: the refund policy and the FAQ. The system returns five results. The FAQ is at rank two, and the policy is at rank six, which is outside the top five.
+So Recall at five is one by two, which is zero point five. Precision at five is one by five, which is zero point two. And the reciprocal rank is one by two, which is zero point five, because the first correct result was at rank two. Now notice this: if the model only sees the top five, it never saw the policy. Then however good your prompt is, that answer will not come out right.
+Which metric when? For RAG, Recall at K is usually the most important, because the model cannot use what it never saw. Keep K equal to the number of chunks you actually pass to the model. Use MRR when everything depends on the first result. Use NDCG when relevance has levels. Use Precision when useless chunks confuse the model or waste tokens.
+Remember one table. Retrieval good and answer good: all fine. Retrieval good but answer bad: the problem is in generation, meaning the prompt or the model. Both bad: the problem is in retrieval, meaning chunking, embeddings or search. And retrieval bad but answer good: either luck, or the model is answering from its own memory, and that is a risk.
+The biggest misconception: good answers prove good retrieval. Not necessarily. It is also wrong that more chunks always help. They add noise, cost and confusion.
+As a TPM, ask the team to report retrieval and answer metrics separately. And build a small labelled set of fifty questions early. It is cheap, and it makes every later decision faster.
+To recap: first check whether the right document came up, which is Recall at K. Then everything else. Thank you!

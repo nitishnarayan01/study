@@ -1,0 +1,14 @@
+नमस्ते! आज का topic है: जब आप code नहीं लिखते, तब AI के साथ safely कैसे build करें.
+पहले मूल बात. AI जो code लिखता है, वो ज़्यादातर ठीक होता है. लेकिन कभी कभी ऐसी गलती करता है जो ठीक दिखती है. Experienced engineers कुछ गलतियाँ पढ़कर पकड़ लेते हैं. आप अभी ज़्यादातर नहीं पकड़ सकते. तो आपका safety net पढ़ने की skill नहीं, process है. ये वही controls हैं जिन पर हर अच्छी engineering team चलती है.
+एक उदाहरण सोचो. किसी supplier का काम approve करते समय आप हर weld नहीं जाँचते. आप test certificates माँगते हो, sign off process रखते हो, और roll back करने की सुविधा रखते हो. यहाँ भी वही करना है.
+अब safe build loop, छह steps में.
+पहला, build करने से पहले plan माँगो. Plain English में: कौन सी files बदलेंगी, क्या टूट सकता है. फिर approve करो या correct करो.
+दूसरा, एक बार में एक छोटा change. जो change आप एक वाक्य में बता सको, उसे आप check भी कर सकते हो.
+तीसरा, हर working step के बाद commit करो. Commit एक save point है. अगला step बिगड़े तो वहाँ लौट सकते हो.
+चौथा, tests और CI को फ़ैसला करने दो. हर behaviour change के साथ एक test माँगो. Red CI पर कभी merge मत करो.
+पाँचवाँ, Claude से पूछो कि क्या गलत हो सकता है. Risks, edge cases और जिस बात पर वो sure नहीं है, सब लिखवाओ.
+और छठा, दूसरी राय लो. नया session, अलग tool या कोई human engineer, असली users तक पहुँचने से पहले review करे.
+अब secrets. API keys, passwords और tokens एक dot env file में रहते हैं, जिसे gitignore बाहर रखती है. कभी code, screenshots या chat में नहीं. Names के साथ एक dot env dot example commit करो, values के बिना. और अगर कोई secret कभी commit हो गया, तो उसे leaked मानो और rotate करो, चाहे आपने वो commit delete कर दिया हो. यही सबसे आम गलतफ़हमी है: key को code से हटा दिया तो leak ठीक हो गया. नहीं. वो Git history में रहती है, और शायद कॉपी भी हो चुकी हो. और जिन AI tools को आपकी company ने approve नहीं किया, उनमें customer का personal data मत डालो.
+एक और risk: AI कभी ऐसी library suggest करता है जो exist ही नहीं करती, या जिसका नाम किसी popular library से मिलता है. Attackers ऐसे नाम register कर लेते हैं. Dependency जोड़ने से पहले check करो कि वो real है, widely used है और maintained है.
+एक TPM के लिए ये क्यों ज़रूरी है? किसी भी AI के लिखे change को merge करने से पहले तीन सवाल पूछो: क्या बदला, क्या टूट सकता है, और कौन सा test साबित करता है कि ये काम करता है? अगर तीसरे का जवाब कोई नहीं दे सकता, तो change अधूरा है. और auth, payments या personal data को छूने वाली हर चीज़ पर एक two keys rule रखो: एक engineer ज़रूर review करे.
+तो recap: छोटे steps, commits, tests और CI, secrets code से बाहर, और independent review. धन्यवाद!

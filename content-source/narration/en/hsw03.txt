@@ -1,0 +1,17 @@
+Hello! Today's topic is frontend frameworks: React, Angular, Vue and Next.js.
+
+First, why do frameworks exist? A large app has hundreds of buttons, lists and forms, and the data keeps changing. With plain JavaScript, keeping everything in sync gets messy very quickly. A framework gives you structure. You build the screen from small reusable pieces called components. And when the data changes, the framework updates the screen by itself.
+
+Remember four names. React comes from Meta, and it is the most widely used. Angular comes from Google. It is a complete and opinionated framework, favoured in large enterprises. Vue is lighter and easy to adopt. And Next.js is built on top of React. It adds routing, server rendering and API routes, which is why it is common in full products.
+
+Now, the words you will hear in stand ups. Components are separate pieces like Header, TaskCard or DatePicker. A page is a tree of components. Props are the data a component receives from its parent, like the arguments of a function. State is the data a component remembers and can change, for example whether a dropdown is open, or what is typed in a search box. When state changes, the component is drawn again. Hooks are React functions that let a component hold state and do things like fetching data. And global state is data that many components need, such as the logged in user or the cart.
+
+Here is an example: a project task board. The board page has Column components, and each Column has TaskCard components. The list of tasks is fetched once and passed down as props. When a user drags a card to Done, the board's state changes, and React redraws only the affected cards. If the change must be saved, a hook calls the API.
+
+Now suppose a developer says, the card does not update after save. What they are really telling you is that the state was not refreshed after the API call. That is a frontend state bug, not a database bug. This vocabulary makes your bug reports precise.
+
+The most common misconception: moving to a new framework will fix our quality problems. It will not. Quality problems usually come from process and architecture, and a rewrite does not change those. Another one: React and Angular are the same. They are not. Angular is a full framework. React is a library that you combine with other tools.
+
+What should a TPM do? Before estimating a redesign, ask for a component inventory. If a screen can be built from existing components, it may take two days. If it needs three new components, each with states, accessibility and tests, it may take two weeks. And treat a framework migration as a programme: gradual, page by page, with measurable goals. Ask for a clear business reason before agreeing to a rewrite.
+
+To recap: components are the pieces, props come from outside, and state lives inside. And when you see stale data, ask where the state lives. Thank you!

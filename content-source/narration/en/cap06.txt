@@ -1,0 +1,17 @@
+Hello! Today's topic is Project six, single agent, multi agent and automation workflows.
+
+First, what it is. You build three versions of one useful workflow. For example: a weekly status report from tickets and notes. The first is a single agent with tools. The second is a multi agent version, with a researcher, a writer and a reviewer. And the third is a no code automation, in n8n, Zapier or Make, that runs on a schedule. Then you compare reliability, cost and effort. Choosing between a simple workflow, a single agent and multiple agents is one of the most common AI design decisions. Building all three gives you evidence, not opinions.
+
+The three builds work like this. Single agent: one model with tools to read the sources and write the report. Use Claude with tools, or the Agent SDK. Multi agent: a researcher gathers, a writer drafts, and a reviewer checks. Use the Agent SDK, LangGraph or CrewAI. Automation: a scheduled trigger, fetch the data, call the model, and post the result for approval. Use n8n, Zapier or Make. Anthropic's guidance recommends starting with the simplest approach, often a workflow, and adding agentic complexity only when it clearly improves results.
+
+Now an example task, the same for all three. Every Monday, collect last week's closed tickets, group them by theme, draft a summary for the product team, and post it to a channel. Build it as a fixed automation workflow, as a single agent with tools, and as two or more agents, a researcher and a writer. Use the same input data each time.
+
+The steps. First, define the inputs, the output template and a quality checklist. Second, build the single agent version, run it five times, and score it. Third, build the multi agent version, run it five times, and score it. Fourth, build the scheduled automation with a human approval step. Fifth, compare quality, consistency, cost per run, latency and the effort to maintain. And sixth, write your recommendation.
+
+Here is how the comparison may look. Build time: shortest for automation, medium for a single agent, longest for multi agent. Predictability: highest for automation, medium for a single agent, lowest for multi agent. Handling unusual weeks: automation does it poorly, single agent and multi agent do it well. Cost per run: lowest for automation, highest for multi agent. Debugging: easy for automation, medium for a single agent, hard for multi agent. Fill in your own observations. Many teams conclude that a workflow with one AI step is enough, and that is a valuable finding.
+
+The biggest misconception: multi agent is always smarter. It is not. It adds cost and failure points. It is also wrong to think automations need no review. AI steps still need checks. And one run does not prove it works. Run it several times to see the consistency.
+
+For acceptance: all three versions run on the same inputs, there is human approval before anything is sent, the comparison table is filled from real runs, and there is a clear, justified recommendation. Human approval is there so that wrong output does not go out. Tips: the simplest version wins more often than you would think. Log every run, because variability between runs is a key finding. And state your recommendation clearly at the end of the write up. Reviewers want to see judgement, not just three builds.
+
+To recap: start simple, run all three on the same input, and recommend with evidence. Thank you!

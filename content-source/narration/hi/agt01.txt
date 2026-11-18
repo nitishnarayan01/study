@@ -1,0 +1,21 @@
+नमस्ते! आज का topic है: AI agents क्या होते हैं और वो कैसे काम करते हैं.
+
+आजकल agent शब्द AI में सबसे ज़्यादा इस्तेमाल होता है. और अक्सर गलत जगह भी. तो पहले साफ़ कर लेते हैं कि फ़र्क़ क्या है.
+
+AI system के तीन levels हैं. पहला, single model call. यहाँ कोई steps तय नहीं करता. एक request, एक answer. जैसे, इस email का summary बना दो.
+
+दूसरा, workflow. यहाँ steps आपका code तय करता है, fixed order में. जैसे, पहले ticket को classify करो, उसके बाद सही template से reply draft करो. हर step में model use हो सकता है, फिर भी ये workflow है.
+
+तीसरा, agent. यहाँ steps model खुद तय करता है, एक एक करके. जैसे, कल रात का job क्यों fail हुआ, ये ढूँढो और fix बताओ. यहाँ steps इस पर depend करते हैं कि आगे क्या मिलता है.
+
+अब agent अंदर से कैसा होता है? उसकी शुरुआत augmented LLM से होती है. यानी model के साथ तीन चीज़ें: tools, जो वो call कर सकता है. Retrieval, यानी information तक access. और memory, यानी जो वो steps के बीच याद रखता है. Agent वही model है जो एक loop में चलता है: सोचो, काम करो, result देखो, फिर तय करो आगे क्या. ये तब तक चलता है जब तक goal पूरा न हो या कोई limit आ जाए.
+
+तो agent कब सही है? जब steps पहले से पता नहीं हो सकते, जैसे debugging या research. जब task इतना valuable हो कि ज़्यादा cost और time ठीक लगे. जब गलतियाँ पकड़ी जा सकें, जैसे tests, reviews या approval gates से. और जब environment साफ़ feedback दे. अगर steps predictable हैं, तो workflow सस्ता, तेज़ और test करने में आसान है.
+
+अब एक example, कि agents चलाना मुश्किल क्यों है. हर step गलत हो सकता है, और गलतियाँ जुड़ती जाती हैं. मान लो दस steps हैं और हर step पिचानवे percent reliable है. तब भी पूरा run सिर्फ़ लगभग साठ percent बार सही होगा. Agents ज़्यादा tokens लेते हैं, ज़्यादा time लेते हैं और कम predictable होते हैं.
+
+सबसे बड़ी misconception: हर AI feature agent होना चाहिए. नहीं. कई features single call या fixed workflow में बेहतर चलते हैं. ज़्यादा autonomy का मतलब ज़्यादा value नहीं होता. Autonomy से cost और risk बढ़ते हैं, इसलिए सिर्फ़ वहाँ use करो जहाँ वो पैसे वसूल करे.
+
+एक TPM के लिए ये क्यों ज़रूरी है? जब कोई team agent propose करे, तो उनसे कहो कि steps draw करके दिखाएँ. अगर draw हो जाते हैं, तो workflow से शुरू करो. Agent सिर्फ़ उन हिस्सों के लिए रखो जो draw नहीं हो सकते. ये एक सवाल कई AI programmes के महीने बचा देता है. और हर agent की requirements में पहले दिन से step limit, cost limit और human escalation path डालो.
+
+याद रखो: workflow में code steps तय करता है, agent में model. सबसे simple solution से शुरू करो, और complexity तभी जोड़ो जब साफ़ फ़ायदा दिखे. धन्यवाद!

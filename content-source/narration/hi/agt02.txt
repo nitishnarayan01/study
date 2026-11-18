@@ -1,0 +1,25 @@
+नमस्ते! आज का topic है: tool और function calling, strict schemas के साथ.
+
+Tools वो जगह हैं जहाँ AI असली systems से मिलता है: orders, tickets, payments, databases. और tool का design तय करता है कि agent accurate, safe और affordable होगा या नहीं. ये ऐसा design decision है जिसे TPM बिना code पढ़े review कर सकता है.
+
+पहले समझो tool call कैसे काम करता है. पाँच steps हैं.
+
+पहला, आप tools describe करते हो. हर tool का एक name, एक description कि कब use करना है, और inputs के लिए एक JSON schema.
+दूसरा, model decide करता है. वो एक structured request भेजता है: tool का नाम और arguments.
+तीसरा, आपका code उसे check करके चलाता है. Arguments validate करता है, permissions देखता है, फिर असली system को call करता है.
+चौथा, result वापस भेजा जाता है. Output, या एक साफ़ error.
+और पाँचवाँ, model आगे बढ़ता है. या तो जवाब देता है, या दूसरा tool call करता है.
+
+सबसे ज़रूरी safety fact ये है: model आपके systems को कभी सीधे touch नहीं करता. वो सिर्फ़ request बनाता है. Gatekeeper आपका code है.
+
+अब schema. Schema एक contract है. उसमें लिखा होता है कि कौन से fields हैं, उनके types क्या हैं और कौन से required हैं. जैसे order id एक string, और reason एक fixed list में से एक. Strict mode में model के arguments हमेशा schema से match करते हैं. इससे parsing bugs की पूरी category ख़त्म हो जाती है. लेकिन values सही होंगी, ये guarantee नहीं है. Model फिर भी गलत order चुन सकता है. इसलिए आपका code meaning भी validate करे, जैसे: क्या ये order इसी customer का है?
+
+एक example लो, support agent. उसके पास तीन tools हैं: search orders, get order और create refund request. पहले दो सिर्फ़ पढ़ते हैं, इसलिए risk कम है. तीसरा data बदलता है, इसलिए उस पर limits चाहिए: amount cap, allowed fields, approval step और पूरी logging. Action जितना risky, model को अकेले उतना कम decide करने दो.
+
+अच्छे tools के principles भी याद रखो. Tools कम और purposeful हों, क्योंकि ज़्यादा या overlapping tools model को confuse करते हैं. Names साफ़ हों, जैसे search orders और search customers. Description बताए कि कब use करना है, क्योंकि description असल में एक prompt है. Results छोटे और relevant हों. और error messages helpful हों, जैसे date must be YYYY MM DD, ताकि model अपनी call ठीक कर सके.
+
+सबसे बड़ी misconception: strict schemas गलत actions रोकते हैं. नहीं. वो malformed requests रोकते हैं, गलत decisions नहीं.
+
+TPM के तौर पर tool list को API review की तरह देखो: हर tool ज़रूरी है? नाम साफ़ है? Worst case में safe है? Overlapping tools हटाने से अक्सर prompt tweaks से ज़्यादा accuracy बढ़ती है. और हर agent demo में tool call log माँगो. कौन सा tool किन arguments के साथ call हुआ, ये देखना reliability परखने का सबसे तेज़ तरीक़ा है.
+
+याद रखो: model request करता है, आपका code चलाता है. Strict schema format guarantee करता है, correctness नहीं. धन्यवाद!

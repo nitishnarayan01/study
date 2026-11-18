@@ -1,0 +1,19 @@
+Hello! Today's topic is resume and impact positioning.
+
+Here is the core idea. A strong TPM resume leads with impact. That means outcomes, scale and numbers, not duties. And if you are moving towards AI enabled roles, the resume should show AI projects, tools and results alongside your programme leadership. Recruiters skim a resume in a few seconds. Impact first bullets and a clear AI story get you interviews.
+
+Remember the bullet formula: an action verb, then what you did, then the scale, then a measurable result. If you do not have exact numbers, use honest estimates and be ready to explain them.
+
+Now look at examples of turning a duty into impact. First: instead of responsible for release management, write: led monthly releases for three mobile apps with four million users, and cut release time from five days to two. Second: instead of managed stakeholders, write: aligned six teams on a payments migration, delivered three weeks early with zero downtime. Third, the AI one: instead of worked on AI tools, write: built a RAG assistant over forty policy documents, and improved answer accuracy from sixty five percent to eighty three percent through hybrid search and reranking.
+
+One more example. Instead of managed AI chatbot project, write: led the launch of an AI support assistant across three teams, and within two months it resolved forty percent of order queries without agents. You can see the change is not just in words. It is a specific result.
+
+Keep the resume structure like this. Headline: Technical Programme Manager, AI enabled delivery. Summary: three lines on experience, strengths and AI skills. Experience: impact bullets, most recent first. Then an AI projects section, with links to capstones and their results. Then skills, grouped. And keep it to two pages at most.
+
+The checklist: most relevant work first. A summary that names the role you want. Every bullet starts with a strong verb and shows a result. Numbers wherever honest: size, time, money, percentages. A link to your portfolio. And keywords from the job description, used only where they are true.
+
+The top mistake: listing every responsibility. Show your most impressive impact instead. Another mistake is thinking AI keywords alone will get interviews. Evidence of real projects does. And one resume does not fit all roles. Change the emphasis for each role.
+
+A few practical tips. Ask Claude to critique each bullet like a sceptical hiring manager. Keep a master resume and tailor a copy for each application. And ask a friend to read your resume for thirty seconds. If they cannot say which role you want, rewrite the summary.
+
+To recap: impact, not duty. Action, work, scale and a measurable result. Thank you!

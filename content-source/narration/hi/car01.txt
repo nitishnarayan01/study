@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: self introduction और STAR stories.
+
+Core idea ये है. आपकी introduction हर interview और networking conversation की शुरुआत होती है. वो साठ से नब्बे सेकंड की एक छोटी कहानी है: आप professionally कौन हो, क्या achieve किया है और कहाँ जा रहे हो. और STAR stories आपके experience के structured examples हैं, जो behavioural questions के काम आते हैं.
+
+पहले introduction. इसके चार हिस्से हैं. पहला, present: मैं एक programme manager हूँ, ग्यारह साल का delivery experience. दूसरा, past की एक या दो achievements, numbers के साथ. तीसरा, pivot: पिछले एक साल में मैंने AI skills बनाई हैं, जैसे RAG assistants, evals और एक MCP server. चौथा, future: मुझे AI enabled TPM role चाहिए जहाँ मैं ये कर सकूँ.
+
+एक example सुनो. मैं एक program manager हूँ, ग्यारह साल के experience के साथ, चालीस लोगों तक की teams में software projects deliver किए हैं. हाल में मेरा focus AI पर है: citations वाला RAG assistant, project data के लिए MCP server, और quality नापने के लिए एक evaluation set. मुझे सबसे अच्छा लगता है ambiguous goals को ऐसे plans में बदलना जिन पर engineers भरोसा करें. और मैं ऐसा TPM role ढूँढ रहा हूँ जहाँ AI products को pilot से production तक ले जा सकूँ.
+
+अब STAR. Situation, Task, Action, Result. Situation में एक या दो sentences में context, करीब दस percent समय. Task में आपकी responsibility, दस percent. Action में आपने क्या किया, मैंने बोलकर, कारण के साथ, साठ percent समय. और Result में numbers के साथ outcome और आपने क्या सीखा, बीस percent. Amazon की interview guide भी behavioural interviews के लिए यही STAR method बताती है.
+
+Example story: एक payments migration तीन हफ़्ते पीछे थी और regulatory deadline fixed थी. मुझे headcount बढ़ाए बिना plan recover करना था. मैंने dependencies map कीं, sponsor के साथ दो non essential features हटाईं, रोज़ cross team checkpoints और एक escalation path बनाया. Result: deadline से दो दिन पहले launch, कोई critical incident नहीं, और checkpoint format दो और programmes ने अपनाया.
+
+अब एक story bank बनाओ, हर competency के लिए एक कहानी. Delivery under pressure, conflict, failure, technical depth और AI. AI के लिए आपका capstone RAG assistant और उसका benchmark.
+
+सबसे आम गलती: हर जगह we बोलना ताकि team player लगें. Interviewer को जानना है कि आपने क्या किया. दूसरी गलती: ज़्यादा detail को ज़्यादा convincing समझना. Numbers वाली crisp stories convince करती हैं. और एक अच्छी story कई competencies cover कर सकती है.
+
+एक practical tip: ज़ोर से बोलकर practise करो. Written stories बोलने में हमेशा लंबी हो जाती हैं. अपनी introduction record करो, सुनो, और ज़्यादातर लोग बीस percent काट देते हैं.
+
+याद रखो: introduction में present, past, pivot, future. STAR में Action सबसे लंबा, और हर Result में एक number और एक सीख. धन्यवाद!

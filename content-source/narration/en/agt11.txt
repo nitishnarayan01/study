@@ -1,0 +1,19 @@
+Hello! Today's topic is LangGraph and LlamaIndex deep dive.
+
+These two are among the most widely used libraries for production agents and RAG. If you know their core ideas, design documents, estimates and failure reports become much easier to follow.
+
+First, LangGraph. Its documentation calls it an orchestration runtime. That means it does not force any prompts or agent architecture on you. You build a graph. It has nodes, which are single steps such as a model call, a tool or plain code. Edges decide which step runs next. And a shared state moves through the whole graph, which is the shared data passed between steps. You can mix hand written steps and model driven steps in the same graph.
+
+Here is an example, a support ticket. First, a model node classifies the ticket. Then, a tool node looks up the customer's account. After that, a model node drafts the reply. Next comes approval. The graph stops here and waits for a human. This is called an interrupt. Once approval arrives, the last tool node sends the reply.
+
+How can it stop and carry on later? Because of persistence. When the graph has a checkpointer, it saves a checkpoint of the state after every step. Each conversation or task is a thread. This gives you human approval, resuming after a failure, conversation memory, and time travel for debugging, which means replaying or forking a run.
+
+Now LlamaIndex. It focuses on connecting models to your data. It has four stages. Load: data comes in from files, APIs and databases. Index: the data is split into chunks and embedded, so it can be searched. Query: the relevant pieces are found and the model answers. And fourth, agents and workflows, which use retrieval as one step in bigger tasks.
+
+The two also work together. LlamaIndex is strong at data and retrieval. LangGraph is strong at controlled, stateful orchestration. A common design uses LlamaIndex to build the retrieval tool, and LangGraph runs the agent around it.
+
+The top misconception is that a graph makes an agent rigid. It does not. A graph can include routing decided by the model. It simply makes control visible. One more point: LangGraph does not need LangChain. It can run on its own.
+
+Two practical points for a TPM. In design reviews, ask the team to show the agent as a graph diagram. It makes approval points, loops and failure handling clear to every non engineer. And check that production checkpoints are stored in a durable database, not in memory. In memory checkpointing is fine for a demo, but everything is lost on restart.
+
+To recap: LangGraph controls steps and state, checkpoints make it resumable, and LlamaIndex brings your data to the model. Thank you!

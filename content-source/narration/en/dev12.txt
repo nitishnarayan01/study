@@ -1,0 +1,17 @@
+Hello! Today's topic is cloud platforms, that is, the core services of AWS, Azure and GCP.
+
+First, the basics. The AWS overview whitepaper describes cloud computing as IT resources delivered over the internet, on demand, where you pay for what you use. Remember three service models. In IaaS, you manage the operating system, the runtime and the app. An example is virtual machines, such as EC2. In PaaS, you look after only the app and the data. Examples are managed app platforms and managed databases. And in SaaS, you simply use the product, like Gmail or Jira.
+
+Now the equivalent services across the three big providers. Virtual machines: EC2 on AWS, Virtual Machines on Azure, Compute Engine on Google Cloud. Object storage: S3, Blob Storage and Cloud Storage. Relational database: RDS, Azure SQL Database and Cloud SQL. Serverless functions: Lambda, Functions and Cloud Run functions. And Kubernetes: EKS, AKS and GKE. The names differ, but the job is almost the same.
+
+Now regions and zones. A region is a geographic area, such as Mumbai. Each region has several availability zones, which are separate data centres with independent power and networking. Running across zones protects you if one data centre fails. And the region you choose affects latency and data residency.
+
+Now the cost basics, because this is where surprises happen. On demand means you pay by the hour or second. It is flexible, but the most expensive. Reserved or savings plans give a discount if you commit for one to three years. Spot or preemptible gives cheap spare capacity, but the provider can take it back. Data leaving the cloud, called egress, often costs more than expected. And tag your resources by team and product, so costs can be shared out.
+
+Now the misconceptions. First: cloud is always cheaper. No. Without management, it can cost more than on premises. Second: one provider is clearly the best. No, they are broadly equivalent. Fit, team skills and contracts decide. Third: serverless has no servers. Servers do exist, the provider just manages them.
+
+What should a TPM do? Insist on cost allocation tags from day one. Untagged spend is impossible to manage later. And ask for the region choice to be documented, along with the data residency reason.
+
+Here is a quick check. What is the AWS equivalent of Azure Blob Storage? S3. Why use multiple availability zones? So the service survives if one data centre fails. And what is egress? Data leaving the cloud, which is often charged.
+
+To recap: names differ, the job is equal. Zones give protection, tags give cost control, and the cloud is not automatically cheaper. Thank you!

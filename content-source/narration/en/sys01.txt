@@ -1,0 +1,21 @@
+Hello! Today's topic is the difference between monolith, microservices and serverless.
+
+Here is the core idea. The architecture style decides how your team is shaped, how fast you release, what it costs, and how things fail. A TPM is often in the room when a team debates splitting a monolith. So let's understand all three styles.
+
+The first style is the monolith. It is one application, deployed as a single unit. Its strengths: development is fast in the early days, debugging is simple, and there is just one deploy. Its costs: it slowly grows tangled, one bug can take everything down, and scaling is all or nothing.
+
+The second is microservices. Here the system is split into small services. Each runs in its own process and is deployed independently. In the words of Lewis and Fowler's article, there is minimal central management. The strengths: independent deploys and scaling, and teams own their services. The costs: network failures, distributed data, and more ops and monitoring work.
+
+The third is serverless. Code runs as functions or managed services, and you do not manage any servers. Scaling is automatic and you pay per request. The costs: cold starts, which means a delay when a function starts from idle, limits on time and memory, and vendor lock in.
+
+Now an important piece of advice: start simple. Many experienced architects say to begin with a well structured monolith, and split out services only when a clear need appears. For example, a part that must scale separately, or a team that is blocked by shared releases. Microservices pay off only when CI CD, monitoring and on call are mature.
+
+Team shape matters too. Conway's law says a system ends up mirroring the communication structure of the organisation that builds it. If you split services but do not split ownership, you end up with coordinated releases across many services. That is the worst of both worlds.
+
+Here is our example: a gradual migration. First, pick one well bounded area, such as notifications. Second, build it as a separate service behind the same interface. Third, route traffic to it bit by bit. Fourth, remove the old code from the monolith. And fifth, repeat only where the benefit is clear. This is called the strangler pattern.
+
+The top misconception: microservices are always more modern and better. In truth, they trade simplicity for flexibility, and many products do not need that. Two more: serverless does not mean no ops, because you still own monitoring, limits, cost and security. And it is wrong that a monolith cannot scale. Many large products run well on well structured monoliths.
+
+For a TPM: when a team proposes microservices, ask which problem it solves today, and how mature their monitoring and deployment are. And map service ownership to teams before splitting, because services with no owner decay fast.
+
+To recap: a monolith is simple, microservices are flexible but costly, and serverless removes servers but adds limits. Start simple, and decide ownership first. Thank you!

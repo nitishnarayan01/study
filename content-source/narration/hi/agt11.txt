@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: LangGraph और LlamaIndex deep dive.
+
+ये दोनों production agents और RAG के लिए सबसे ज़्यादा use होने वाली libraries में से हैं. इनके core ideas पता हों, तो design document, estimate और failure report समझना आसान हो जाता है.
+
+पहले LangGraph. इसकी documentation इसे एक orchestration runtime कहती है. मतलब ये आपके prompts या agent architecture पर कुछ थोपता नहीं है. आप एक graph बनाते हो. उसमें nodes होते हैं, यानी एक एक step, जैसे model call, tool या साधारण code. Edges तय करते हैं कि आगे कौन सा step चलेगा. और एक shared state पूरे graph में घूमती रहती है, यानी steps के बीच का shared data. आप हाथ से लिखे steps और model वाले steps एक ही graph में मिला सकते हो.
+
+एक example लो, support ticket का. First, एक model node ticket को classify करता है. Then, एक tool node customer का account look up करता है. After that, एक model node reply का draft लिखता है. फिर आता है approval, यहाँ graph रुक जाता है और एक इंसान का इंतज़ार करता है. इसे interrupt कहते हैं. Approval मिलने पर आख़िरी tool node reply भेज देता है.
+
+अब ये रुकना और फिर चलना possible कैसे है? Persistence की वजह से. जब graph में checkpointer लगा होता है, तो हर step के बाद state का checkpoint save होता है. हर conversation या task एक thread होता है. इसी से human approval, failure के बाद resume, conversation की memory और debugging के लिए time travel, यानी run को replay या fork करना, सब मिलता है.
+
+अब LlamaIndex. ये models को आपके data से जोड़ने पर focus करता है. चार stages हैं. Load: files, APIs और databases से data आता है. Index: data को chunks में तोड़कर embed किया जाता है, ताकि search हो सके. Query: relevant pieces निकलते हैं और model जवाब देता है. और चौथा, agents और workflows, जो retrieval को बड़े tasks में एक step की तरह use करते हैं.
+
+दोनों साथ भी चलते हैं. LlamaIndex data और retrieval में strong है. LangGraph controlled, stateful orchestration में strong है. आम design में LlamaIndex से retrieval tool बनता है, और LangGraph उसके चारों तरफ़ agent चलाता है.
+
+सबसे common गलती: लोग सोचते हैं कि graph का मतलब agent rigid हो जाएगा. ऐसा नहीं है. Graph में model से routing भी हो सकती है. Graph बस control को साफ़ दिखा देता है. एक और बात: LangGraph को LangChain की ज़रूरत नहीं है, ये अकेले भी चलता है.
+
+TPM के लिए दो practical बातें. Design review में team से कहो कि agent को graph diagram के रूप में दिखाएँ. इससे approval points, loops और failure handling हर non engineer को दिखते हैं. और check करो कि production में checkpoints durable database में store हो रहे हैं, memory में नहीं. Memory वाला checkpointing demo के लिए ठीक है, पर restart पर सब खो जाता है.
+
+याद रखो: LangGraph steps और state को control करता है, checkpoints उसे resumable बनाते हैं, और LlamaIndex आपके data को model तक पहुँचाता है. धन्यवाद!

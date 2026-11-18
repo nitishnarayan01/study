@@ -1,4 +1,5 @@
 import type {
+  AudioLang,
   Catalog,
   Lesson,
   Progress,
@@ -71,12 +72,12 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   return (await res.json()) as T;
 }
 
-/** Downloads a lesson's audio (needs login, so it can't be a plain <audio src>) and returns a playable blob URL. */
-async function audioUrl(topicId: string): Promise<string> {
+/** Downloads a lesson's audio in one language (needs login, so it can't be a plain <audio src>) and returns a playable blob URL. */
+async function audioUrl(topicId: string, lang: AudioLang): Promise<string> {
   const token = getToken();
   let res: Response;
   try {
-    res = await fetch(`${API_URL}/api/topics/${encodeURIComponent(topicId)}/audio`, {
+    res = await fetch(`${API_URL}/api/topics/${encodeURIComponent(topicId)}/audio/${lang}`, {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
   } catch {

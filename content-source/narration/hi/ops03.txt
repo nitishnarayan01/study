@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: latency optimisation और semantic caching.
+
+Latency का मतलब है कि user को कितनी देर wait करना पड़ता है. और सच बोलूँ तो slow AI feature user को टूटा हुआ लगता है. लोग उसे छोड़ देते हैं. इसलिए latency target requirements में ही लिखा होना चाहिए, और TPM को speed, quality और cost तीनों को तौलना पड़ता है.
+
+सबसे पहले दो numbers समझ लो. पहला है time to first token, यानी पहला शब्द दिखने में कितनी देर लगी. दूसरा है total response time, यानी पूरा जवाब कब पूरा हुआ. इसके अलावा p95 latency देखो. इसका मतलब है वो slow experience जो हर बीस में से एक user को मिलता है. सिर्फ़ average मत देखो, क्योंकि average उन slow users को छुपा देता है.
+
+अब practical तरीके. पहला, सबसे छोटा model चुनो जो quality bar पूरा कर दे. दूसरा, prompts और outputs छोटे रखो, और maximum length set करो. तीसरा, response को stream करो, ताकि user को text बनते हुए दिखे. चौथा, जो steps एक दूसरे पर depend नहीं करते, उन्हें parallel चलाओ, जैसे दो sources से retrieval. और पाँचवाँ, लंबे और बार बार आने वाले prefix के लिए prompt caching use करो, जैसे बड़ा system prompt.
+
+अब आता है semantic caching. Normal cache सिर्फ़ बिल्कुल same text को पहचानता है. तो How do I reset my password? और Forgot password, what now? उसके लिए दो अलग सवाल हैं. Semantic cache हर सवाल को embedding में बदलता है. फिर चलता है ऐसे: पहले question embed होता है, उसके बाद cache में सबसे नज़दीकी match खोजा जाता है. अगर similarity threshold से ऊपर है, तो यह hit है, और saved answer बिना model call किए लौट जाता है. अगर नीचे है, तो miss है, model call होता है और नया answer store हो जाता है. Redis के अनुसार threshold आम तौर पर point eight five से point nine five similarity के आसपास रखा जाता है.
+
+इसमें risk भी हैं. Threshold बहुत कम हो, तो किसी दूसरे सवाल का जवाब चला जाता है. Facts बदलें, तो stale answers मिलते हैं, इसलिए expiry time यानी TTL रखो. और personalised answers कभी users के बीच share नहीं होने चाहिए, cache को user या tenant से scope करो. Hit rate और error rate दोनों साथ में measure करो.
+
+एक example लो. आपके पास support assistant है, और password reset जैसे FAQ बार बार आते हैं. वहाँ से शुरू करो. High threshold रखो, और cache hits का sample review करो. साथ में हर step के लिए latency budget माँगो, जैसे retrieval के लिए three hundred milliseconds और model के लिए two seconds. इससे design review में trade offs साफ़ दिखते हैं.
+
+अब सबसे बड़ी गलतफ़हमियाँ. पहली, कि सिर्फ़ तेज़ hardware ही fix है. असल में prompt size, model choice, streaming और caching ज़्यादा फ़र्क डालते हैं. दूसरी, कि caching हमेशा safe है. गलत tune हुआ तो गलत या पुराना answer दे सकता है. और तीसरी, कि streaming model को तेज़ बनाती है. नहीं, वो सिर्फ़ wait को छोटा महसूस कराती है. कुल समय लगभग same रहता है.
+
+याद रखो: time to first token और p95 दोनों देखो, छोटा model और streaming चुनो, और semantic cache को सोच समझकर, high threshold के साथ लगाओ. धन्यवाद!

@@ -1,0 +1,17 @@
+Hello! Today's topic is neural networks and deep learning: just the intuition, with no maths.
+
+A neural network is layers of many small units, connected by weights. Each unit takes some numbers, multiplies them by weights, adds them up, and passes the result forward. When you stack many such layers one on top of another, the network can catch very complex patterns: recognising faces, translating languages, predicting the next word. And deep learning simply means there are a great many layers.
+
+How does it learn? Five steps. First, you give one example, and the network makes its guess. Then a loss function measures how wrong the guess was. After that, backpropagation works out how much each weight contributed to the mistake. Then gradient descent nudges every weight a little in the right direction. And all this is repeated, hundreds of millions or billions of times, over the whole training data.
+
+Here is an analogy. Imagine a sound engineer in front of a mixing desk with a billion dials. Every song must sound right. After each song, a meter shows how wrong it was, and an assistant tells which dial to move in which direction. After enough songs, the dials settle where most music sounds fine. That is training. Only, the maths does the nudging.
+
+What does this mean for a TPM? Billions of weights mean large memory and a need for GPUs. Learning from examples means the quality and quantity of data decide the quality of the model. Knowledge is spread across billions of numbers, so explaining any one decision is hard. And training is repeated and expensive, so retraining is a project, not a button.
+
+There is a common question linked to this. Executives ask: why can't the AI explain its decision? The honest and simple answer: the knowledge is not in written rules. It is spread across billions of learned numbers. What helps is showing citations and sources. And where the law demands explanation, choose simple models.
+
+Misconceptions. First: neural networks work like the human brain. No, they are only slightly inspired by neurons, and work very differently. Second: training happens just once. No, when needs change, models are trained again or fine tuned. Third: a bigger network always generalises better. Without good data, a big model just memorises.
+
+So what should you do as a TPM? When the team talks about training or fine tuning, use the dials analogy to ask data questions. Where are the examples coming from, how were labels applied, and how is quality checked? Before accepting any custom model, ask about the quality of the training data. You do not need maths, just focus on the consequences. Explain the worries about cost and the black box to stakeholders with this same intuition.
+
+To recap: a neural network is billions of dials, set by examples. Good data means a good model, and retraining is not a button. Thank you!

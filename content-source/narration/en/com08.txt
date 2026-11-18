@@ -1,0 +1,19 @@
+Hello! Today's topic is clear engineering requirements and effective standups.
+
+First, the big point. Unclear requirements cause rework. And bloated standups waste hours. The good news is that both are habits, and both can be fixed.
+
+Let's start with requirements. A clear requirement states the problem, the behaviour, the constraints and the acceptance criteria. See the difference between vague and clear. Vague: make search better. Clear: search returns results within 500 milliseconds at p ninety five, and catches spelling mistakes of up to one character. Vague: support large files. Clear: files up to 200 MB can be uploaded, progress is shown, and the upload can resume after the network drops.
+
+Ask five questions for a good requirement. Who is the user and what is the goal? What exactly should happen, with examples? What must not happen? What are the limits: performance, size, security, accessibility? And how will we test it?
+
+Now a worked example. The vague version: the assistant should give good answers about refunds. A little better: the assistant answers refund questions using the current refund policy page. And the version that is ready to build: for questions about refund eligibility, timing or method, the assistant answers only from the refund policy page, tells which section it used, and hands over to an agent if the order is over 90 days old or above 500 in value. The target is 95 percent correct on a refund test set of 120 questions. See, the scope, the source, the rules for edge cases and a measurable target are all there.
+
+One tip. Ask an engineer to read your requirement back to you. Gaps show up immediately.
+
+Now standups. The Scrum Guide describes the daily scrum as a 15 minute event, where the team checks progress toward the sprint goal and adjusts the plan. Remember five points. Fifteen minutes, at the same time every day. Walk the board from right to left, so the work closest to done comes first. Focus on blockers and the sprint goal. Take problem solving to a follow up with only the people needed. And record the blockers and owners.
+
+There are three formats. The classic three questions, for new teams. Walk the board, when there are many parallel tasks. And async written updates, for teams in different time zones. End on time. Put leftover topics in the parking lot.
+
+The biggest misconception: engineers will figure out the details. They will not, and that causes rework. Also, a standup is not a status report for managers. It is for the team to plan its day. A longer standup does not solve more. It wastes more.
+
+To recap: keep requirements specific and testable, and finish the standup in fifteen minutes. Thank you!

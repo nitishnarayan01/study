@@ -1,0 +1,19 @@
+Hello! Today's topic is background tasks and device features.
+
+Features like upload in the background, or track the delivery, often fail because of OS limits. A TPM needs to know what is realistically possible.
+
+First, the options for background work. On Android there is WorkManager, which is for deferrable, guaranteed work that survives restarts. Also on Android there is the foreground service, which is for long work that the user can see, with a notification, like navigation. On iOS there are background tasks, which are short, system scheduled work. And on iOS there are background modes, for specific cases: audio, location and VoIP.
+
+Android's background work guide helps you choose between asynchronous work, WorkManager and foreground services, and it stresses working within the device's power limits.
+
+Now device features. Camera: capture photos or scan documents, and it needs permission. Photo picker: modern pickers let users share selected photos without giving full gallery access. Location: approximate and precise are different. Background location is heavily restricted and reviewed by the stores. And each feature should be requested when the user needs it.
+
+Now battery and trust. Heavy background use drains batteries, and the OS flags such apps, or users uninstall them. Store reviewers also question background location without a clear user benefit. So design for the minimum.
+
+Think of an example: delivery tracking. The team says the app should keep sending location in the background. But background location is a sensitive permission, and the stores ask for a clear justification. If the work is like navigation, a foreground service with a notification can run.
+
+The lesson here is that the OS is the boss, not your app. Before promising a feature to the business, ask the engineers which tool they will use, and what the OS will allow on a real phone. That one question can save weeks. Common misconceptions. First, that background tasks run whenever we want. They do not. The OS schedules and restricts them. Second, that location is just location. Precise access and background access are separate, sensitive permissions. Third, that features behave the same on all phones. Manufacturers add their own battery restrictions.
+
+Tips for a TPM. Prototype background features early, on real devices, because emulators hide OS restrictions. And prepare a clear justification before asking for background location. The stores will ask.
+
+To recap: the OS decides what runs in the background. Test early on real devices, and ask for the minimum permissions. Thank you!

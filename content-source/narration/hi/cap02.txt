@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: Project two, structured output वाला Model API application.
+
+सबसे पहले, ये क्या है. आप एक छोटा application बनाते हो, जो किसी model API को call करता है, Claude या कोई और provider. वो एक prompt भेजता है और structured JSON वापस पाता है. आपका app उस JSON को validate करता है और दिखाता है. इसमें error handling, retries, cost tracking और एक simple interface भी होता है. API apps हर AI product की building block हैं. इसे end to end बनाने से समझ आता है कि engineers क्या झेलते हैं: keys, errors, rate limits, latency और cost.
+
+क्या बनाना है? एक command line tool या छोटा web page, जो text लेता है, जैसे meeting notes, और JSON लौटाता है जिसमें action items, owners और due dates हों, एक schema के against validated.
+
+अब steps. पहला, API key लो और उसे .env file में रखो. उसे कभी commit मत करो. दूसरा, Claude Code से app और एक JSON schema का scaffold बनवाओ. तीसरा, पहली call करो और raw response print करो. चौथा, JSON validate करो. अगर fail हो, तो error message के साथ एक बार retry करो. पाँचवाँ, errors संभालो: rate limits में रुककर retry, timeouts, और bad input. छठा, हर call का input tokens, output tokens और estimated cost log करो. और सातवाँ, एक simple UI और README जोड़ो.
+
+एक example schema. Meeting notes extractor के लिए model से fixed fields वाला JSON माँगो. Decisions, यानी text की list. Actions, यानी objects की list, जिसमें owner, task और due date हों. Risks, यानी text की list. और open questions, यानी text की list. Fixed fields से output table में दिखाना, database में save करना या task tool को भेजना आसान होता है. और उसे अपने आप check भी किया जा सकता है.
+
+आम problems और उनके fixes. Output valid JSON नहीं है: provider का structured output या tool use feature इस्तेमाल करो, और save करने से पहले validate करो. Fields गायब हैं: schema में उन्हें required करो, और छोटे या messy inputs से test करो. Model ने owners या dates बना दिए: उसे बोलो कि source में न हो तो field खाली छोड़े, और इसे test करो. लंबे inputs से cost बढ़ती है: tokens per call track करो और input को ज़रूरत भर छोटा करो. API key बाहर आ गई: keys को environment variables में रखो, code या screenshots में कभी नहीं.
+
+सबसे बड़ी गलतफ़हमी: models हमेशा valid JSON लौटाते हैं. नहीं. Validate करो और failures संभालो. ये भी गलत है कि errors rare हैं. Rate limits और timeouts normal हैं. और cost इतनी छोटी नहीं कि track न करो. Tracking वो आदत बनाती है जो scale पर काम आएगी.
+
+Acceptance के लिए: key environment variable में हो और .env, .gitignore में. दस में से कम से कम नौ sample inputs पर valid JSON. API errors पर साफ़ message. हर call की cost logged. और setup और limits समझाने वाला README.
+
+Real projects के लिए: messy real inputs पर चलाओ, सिर्फ़ साफ़ samples पर नहीं. शुरू करने से पहले API account पर spending limit लगाओ. और demo में एक जानबूझकर messy input रखो. Graceful handling perfect happy path से ज़्यादा impress करती है.
+
+याद रखो: fixed schema, validation, retries, cost tracking, और key की सुरक्षा. धन्यवाद!

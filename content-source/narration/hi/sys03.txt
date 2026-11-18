@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: Low level design, यानी LLD.
+
+Core idea. LLD एक single component के अंदर zoom करता है: उसके modules, data models, API contracts, database tables, error handling और important algorithms. इतना detail कि engineers उससे build कर सकें. TPM LLD नहीं लिखता, लेकिन उसे पढ़ने से hidden scope, edge cases और dependencies दिखते हैं, जो estimates और plans को बदल देते हैं.
+
+पहले HLD और LLD का फ़र्क. Scope में, HLD पूरा system है और LLD एक service या feature. Detail में, HLD में boxes और arrows होते हैं, और LLD में tables, fields, endpoints और error codes. Audience में, HLD wide है और LLD उन engineers के लिए जो उसे बना रहे हैं. और सवाल: HLD पूछता है कि parts कौन से हैं, LLD पूछता है कि ये part exactly कैसे काम करेगा.
+
+LLD में आम तौर पर क्या होता है? Entity relationship diagram और table definitions. API endpoints, request और response examples के साथ. Main flow का sequence diagram. Validation rules और error responses. Concurrency, idempotency और retry behaviour. Logging, metrics और feature flags. और migration व rollout plan.
+
+अब हमारा example: coupon लगाना. पहला, app slash cart slash coupon पर POST request भेजता है. दूसरा, cart service code को validate करती है. तीसरा, coupon service rules और usage check करती है. चौथा, cart service total दोबारा calculate करती है. और पाँचवाँ, app नया total या error दिखाता है.
+
+अब TPM इसमें क्या देखे? Edge cases: coupon expire हो गया, coupon पहले ही use हो चुका, या apply करने के बाद cart बदल गया. दूसरी teams की APIs पर dependencies. ऐसे data migrations जिनमें downtime या backfills चाहिए. और missing non functional काम: monitoring, load, security.
+
+Top misconception: LLD code है. सच ये है कि वो एक plan है जो code से पहले आता है और उसे guide करता है. दो और: edge cases QA के लिए छोड़ देना गलत है, वो design में सबसे सस्ते पड़ते हैं. और हर feature को लंबा LLD नहीं चाहिए, document का size risk के हिसाब से रखो.
+
+Practical टिप्स: LLD reviews में पूछो, अगर ये दो बार call हो जाए तो क्या होगा? Idempotency के gaps आम हैं और महँगे पड़ते हैं. Idempotency यानी दोबारा चलाने पर double effect न हो. और LLD के edge cases को acceptance criteria और test cases में बदल दो.
+
+छोटा सा term: backfill यानी पहले से मौजूद data में नए fields भरना. ये अक्सर छुपा हुआ काम होता है.
+
+Recap: LLD एक component का detailed plan है. TPM उसमें edge cases, dependencies, migrations और missing non functional काम ढूँढता है. और सबसे अच्छा सवाल: दो बार call हुआ तो क्या होगा? धन्यवाद!

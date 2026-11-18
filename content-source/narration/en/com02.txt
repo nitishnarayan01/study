@@ -1,0 +1,19 @@
+Hello! Today's topic is executive updates and BLUF.
+
+Executives skim. They do not read everything. Updates that lead with what matters get read, acted on and trusted.
+
+BLUF means bottom line up front. That is, the result goes in the first line. In Harvard Business Review, Kabir Sehgal describes how military professionals open emails with a short BLUF that states the purpose and the action required. The structure is this. First, the bottom line: for example, on track for the fifteenth of March launch, and we need approval for extra eval budget by Friday. Second, the key changes since the last update. Third, the risks and what you are doing about them. Fourth, details or links for those who want them.
+
+Status must also mean something. Green means on track, no help needed. Amber means at risk, a plan is in place, and help may be needed. Red means the date will be missed without a decision or resources. And always say why a status changed. Long periods of green followed by a sudden red destroy trust.
+
+Now a worked example: rewriting a status update. The before version said: this week the team worked on the payment integration and had several discussions with the vendor about the API changes, and there were some issues with the test environment which... and it goes on and on. After BLUF it becomes: Bottom line: payments launch moves from the third to the seventeenth of March. Cause: the vendor changed their API last week. Ask: approve two extra contractor weeks, with cost in the appendix, to protect the new date. Everything else is on track. In three sentences, the decision maker gets the outcome, the reason and the ask. Details go below or in an attachment.
+
+Four tips to speak concisely. Lead with the answer, then one reason. Then stop and invite questions. Use numbers instead of adjectives. And prepare your first sentence before the meeting.
+
+Keep a one page executive update template too. Headline: one sentence on overall status and the most important change. Status: green, amber or red, with one line on why. Progress: three bullets, in outcomes rather than activities. Risks: the top two, each with impact, likelihood and owner. Decisions or help needed: specific, with a deadline. And next milestones: dates for the next two or three.
+
+The common mistakes. More detail seems to show more work, but it hides the message. Green is not always good news, because stale green hides risk. And BLUF is not rude. It respects busy readers.
+
+A tip for a TPM: before sending, ask Claude to rewrite the update as BLUF in under one hundred twenty words. Keep the same template every week, so leaders know where to look. And before sending, delete your first paragraph and see if the update still works. Often it reads better.
+
+To recap: result first, then the reason, and a clear ask. Thank you!

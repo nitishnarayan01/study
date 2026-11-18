@@ -1,0 +1,24 @@
+Hello! Today's topic is pull requests, code review and merging.
+
+How does finished code reach the main codebase? You need to know this, because review is a common hidden bottleneck. When you know the flow, you can track work that is waiting for review, and you can agree service levels for reviews.
+
+There are seven steps.
+First, commit. The developer saves the changes with a message. For example, Add wishlist API.
+Second, push. The commits are uploaded to a branch in the shared repo.
+Third, open a pull request. A PR asks to merge the branch into main. It says what changed and how it was tested.
+Fourth, automated checks. CI runs linting, tests and builds, and the results show on the PR.
+Fifth, review. One or more developers read the code, leave comments, and approve or ask for changes.
+Sixth, fix and update. The author addresses the comments and pushes again.
+And seventh, merge. Once the PR is approved and the checks are green, the branch is merged into main.
+
+What does a reviewer look for? Does the code do what the story asks, including edge cases? Is it readable and in line with team standards? Are there tests? Are there any security risks, such as unchecked input or exposed secrets? Are there performance problems, such as slow database queries? And will it be easy to change later?
+
+Now, merge conflicts. When two branches change the same lines, Git cannot decide which to keep. A developer must resolve it by hand. The older the branch, the more conflicts. Small and frequent merges keep conflicts rare.
+
+There are three merge options. A merge commit keeps all the commits plus a merge record. Squash and merge combines the whole branch into one commit on main. And rebase and merge replays the commits on top of main, so the history stays straight.
+
+Here is an example. Add an In review column on the board and watch its age. If cards have been sitting there for days, the bottleneck is visible at once. And smaller PRs get reviewed faster and more carefully.
+
+The top misconceptions. One, code review is mainly about finding bugs. No. It also spreads knowledge, keeps standards and improves design. Two, a big PR is efficient. No. Big PRs are reviewed slowly and less carefully.
+
+To recap: commit, push, PR, checks, review, merge. And small PRs are the path to faster delivery. Thank you!

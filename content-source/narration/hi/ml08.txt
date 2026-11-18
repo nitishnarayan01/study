@@ -1,0 +1,22 @@
+नमस्ते! आज का topic है: release, staged rollout और updates.
+
+सबसे पहले मुख्य बात. Mobile पर update सबको एक साथ नहीं देना चाहिए. कौन सा user update पाएगा, और कितनी तेज़ी से, यही mobile की सबसे बड़ी safety है. और ये फ़ैसले आप TPM के तौर पर लोगे, खासकर जब release में कुछ गड़बड़ हो जाए.
+
+पहले Apple और Google का फ़र्क़ समझ लो. Apple में इसे phased release कहते हैं. ये सिर्फ़ updates के लिए है, और schedule fixed है, सात दिन का. पहले एक percent users, फिर दो, पाँच, दस, बीस, पचास, और आख़िर में सौ percent. ये उन users के लिए है जिनका automatic update चालू है. चाहो तो तीस दिन तक कुल मिलाकर pause कर सकते हो. फिर भी कोई user store से manually update कर सकता है.
+
+Google Play में इसे staged rollout कहते हैं. यहाँ percentage आप खुद चुनते हो और खुद हाथ से बढ़ाते हो. ये भी सिर्फ़ updates के लिए है, पहली publication के लिए नहीं. आप rollout को halt कर सकते हो, और बाद में resume भी.
+
+अब एक typical rollout plan देखते हैं. पाँच steps हैं.
+पहला, release छोटे हिस्से को दो, जैसे एक से पाँच percent.
+दूसरा, चौबीस से अड़तालीस घंटे देखो: crash free users, ANRs, ज़रूरी business metrics और reviews.
+तीसरा, सब ठीक हो तो बढ़ाओ: दस, पच्चीस, पचास, फिर सौ percent.
+चौथा, ज़रूरत हो तो halt करो, अगर halt criteria पूरे हो जाएँ.
+और पाँचवाँ, fix बनाकर भेजो, और उसका build number पहले से ज़्यादा होना चाहिए.
+
+Example: release से पहले team तय कर ले कि अगर crash free users ninety nine point five percent से नीचे गए, तो rollout halt होगा. ये बात पहले से agree करना बहुत ज़रूरी है, वरना incident के बीच बहस होती है. साथ में API changes ऐसे plan करो कि कम से कम पिछले कुछ app versions चलते रहें.
+
+और भी tools हैं. Feature flag या remote config से feature बिना release के on या off होता है, पर code पहले से app में होना चाहिए. Forced update में पुराना version चलना बंद हो जाता है और user store भेजा जाता है. इसे कम इस्तेमाल करो, users को चिढ़ होती है. कुछ React Native या Expo apps में OTA update से JavaScript code बदल सकता है, पर सिर्फ़ non native code, और store के rules के अंदर.
+
+सबसे बड़ा misconception: लोग सोचते हैं कि rollout halt करने से version phones से हट जाता है. ऐसा नहीं होता. Halt सिर्फ़ नए users को रोकता है. जिनके phone में version आ चुका है, उनके पास रहेगा. दूसरा misconception: OTA से सब कुछ बदल सकते हैं. नहीं, सिर्फ़ कुछ code.
+
+याद रखो: छोटे से शुरू करो, देखो, फिर बढ़ाओ. Halt criteria पहले तय करो. Halt से installed version वापस नहीं आता. धन्यवाद!

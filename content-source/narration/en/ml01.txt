@@ -1,0 +1,17 @@
+Hello! Today's topic is the mobile journey, from the first line of code to the app stores.
+
+Mobile releases have gates that the web does not: signing, store review, and users who update slowly. Managers often test whether you understand these differences.
+
+The whole journey has three parts. First, Build it. Set up means Xcode, Android Studio and accounts. Code means screens, APIs and device features. And Test means unit tests, UI tests and real devices.
+Second, Package it. Build and sign, which is a release build with certificates. Then Beta, such as TestFlight and the Play testing tracks.
+Third, Ship it. The store listing has text, screenshots and privacy details. Then Review, where Apple and Google check the app. Then Rollout, which is a phased or staged release. And finally Monitor: crashes, ratings and analytics.
+
+Now a comparison of web and mobile release. Who approves: on the web, your team. On mobile, your team plus a review by Apple or Google. Time to users: on the web, minutes after deploy. On mobile, hours to days, because there is a review and then users must update. Rollback: on the web, redeploy the old version. On mobile there is no true rollback. You release a new version or halt the rollout. Versions in use: on the web, one, the latest. On mobile, many, because users stay on old versions. Signing: the web does not need it. Mobile builds must be signed with your certificates. Testing: on the web, browsers. On mobile, many devices, screen sizes and OS versions.
+
+What this means for planning. Keep a buffer for store review in release dates. Keep the backend compatible with older app versions. Use feature flags or remote config to switch features without a new release. Agree a minimum supported app version and a forced update approach for critical fixes. And many teams run a fixed release train, for example every two weeks.
+
+The biggest misconceptions. First: mobile apps update for everyone instantly. No. Updates roll out over days and many users delay. Second: a web fix is enough for an app bug. Only if the bug is in the backend. App code needs a new release.
+
+The most important point for a TPM: add store review time to every mobile release plan, and never promise a same day mobile fix. Also track the share of users on each app version, so you know when old versions can be retired.
+
+To recap: Build it, Package it, Ship it. And on mobile, review, signing and slow updates are the extra gates the web does not have. Thank you!

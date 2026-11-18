@@ -1,0 +1,19 @@
+Hello! Today's topic is builds, versions and code signing.
+
+Signing and versioning problems often block a release at the last minute. If you know these terms, you can check readiness and ask the right questions.
+
+First, debug and release builds. A debug build is for development and testing. It has extra logging, it is slower, and it is signed with a development certificate. A release build is for the store or beta distribution. It is optimised, signed for distribution, and points to the production backend.
+
+Now the two version numbers. The version users see, and the internal build number. On iOS, there is the Version, for example three point four point zero, and the Build, which increases with every upload. On Android, there is the versionName, for example three point four point zero, and the versionCode, an integer that must increase with every release. If the build number is not higher than the last one, the store rejects the upload.
+
+Now code signing. It proves that the app comes from you and has not been changed. On iOS, you need a distribution certificate and a provisioning profile, which links the app ID, the certificate and the allowed devices or store distribution. On Android, the app is signed with a key stored in a keystore. With Play App Signing, Google holds the app signing key and you sign uploads with an upload key. Note this: iOS certificates expire and need renewing. If an Android upload key is lost, it needs a reset with Google, so protect keys carefully.
+
+Now the release files. An IPA is the iOS package, uploaded to App Store Connect. An AAB, the Android App Bundle, is the required format for new apps on Google Play, and Google builds optimised APKs for each device. An APK is an installable package, used for direct installs and testing.
+
+In mobile CI and CD, teams automate building, signing and uploading, using tools such as Fastlane, Xcode Cloud, Bitrise, Codemagic or GitHub Actions. This removes the risk that only one person can build the release.
+
+The biggest misconceptions. First: the version name and the build number are the same thing. They are not. The version is for users, and the build number is internal and must always increase. Second: anyone can build the release on their laptop. No. Release builds need protected signing keys, so use CI.
+
+In real projects, keep signing keys in a secure shared store with at least two owners. And put certificate expiry dates on the team calendar.
+
+To recap: version and build are different, no release without signing, two owners for keys, and builds through CI. Thank you!

@@ -1,0 +1,22 @@
+Hello! Today's topic is performance: CDN, caching and Core Web Vitals.
+
+Let's start with why a website is fast or slow. Speed directly affects conversion, SEO and user trust. As a TPM, you will set performance targets, read Lighthouse reports and decide trade offs with engineers.
+
+In one page load, time goes into three places. First, the network. That is DNS and connecting, and then TTFB, which is the time to the first byte from the server. Second, the download. HTML, CSS and JavaScript arrive, and images and fonts are often the heaviest. Third, the render. First the content is painted, and then the page starts responding to taps.
+
+Now, Google's three Core Web Vitals. They measure real user experience, on mobile and desktop, at the 75th percentile of visits.
+First, LCP, Largest Contentful Paint. It tells how fast the main content appears. Good means two point five seconds or less.
+Second, INP, Interaction to Next Paint. It tells how quickly the page responds to a click or a tap. Good means two hundred milliseconds or less.
+Third, CLS, Cumulative Layout Shift. It tells how much the content jumps around while loading. Good means zero point one or less.
+
+Now the common fixes. If the server is far from users, a CDN serves files from locations near them. If images are large, use modern formats like WebP or AVIF, the right sizes and compression. If there is too much JavaScript, use code splitting and remove unused libraries. Content that is below the fold can be loaded later with lazy loading. If the server is slow, use Redis caching, faster queries and database indexes. If files are downloaded again and again, add cache headers. If the layout jumps, set image sizes and reserve space for ads and banners. For big text files, use Gzip or Brotli compression.
+
+Caching happens in four layers. The browser cache, on the user's device. The CDN cache, at edge locations around the world. The server or application cache, such as Redis. And the database cache and indexes. The hardest part is invalidation: making sure users see updates when content changes.
+
+Remember load testing too. It simulates many users to check speed and stability before a big event. A stress test finds the breaking point, and a soak test runs for hours to find slow leaks. Tools include k6, JMeter and Gatling. Agree the target first, for example one thousand concurrent users with ninety five percent of pages under two seconds.
+
+The biggest misconception: if the site is fast on the office connection, all is well. It is not. Many users are on mid range phones and slower networks. A second one: adding a CDN fixes everything. Slow APIs, heavy JavaScript and large images still need work.
+
+In real projects, make a performance budget part of the acceptance criteria, for example LCP under two point five seconds on mobile. And look at field data from real users, not only lab tests on fast laptops.
+
+To recap: there are three Core Web Vitals, LCP, INP and CLS. CDN and caching improve speed, and the target must be agreed first. Thank you!

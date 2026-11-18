@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: thought leadership, यानी जो आप सीख रहे हो उसे share करना.
+
+Core idea: thought leadership का मतलब है अपने experience से useful insight share करना. छोटे posts, write ups, talks या internal brown bags, इस बारे में कि आपने क्या बनाया, क्या measure किया और AI enabled बनते हुए क्या सीखा. Sharing से आपकी learning पक्की होती है, credibility बनती है और opportunities आती हैं. Learning in public career बदलने वालों के लिए ख़ास तौर पर असरदार है.
+
+क्या share करें? चार formats हैं. Lesson learned: जैसे, hybrid search ने मेरे RAG की accuracy को prompt tweaks से ज़्यादा सुधारा. Before and after: AI ने मेरा weekly status process कैसे बदला. Mini case study: मेरा MCP server, क्या चला और क्या नहीं. और Explainer: PMs के लिए evals, पाँच points में. इसके अलावा आप comparison भी लिख सकते हो, जैसे local versus hosted models, मेरे measured results. या एक checklist, जैसे मेरी AI launch readiness checklist.
+
+एक post का simple structure पाँच हिस्सों में है. पहला, hook: एक specific insight या number. दूसरा, context: आप क्या करने की कोशिश कर रहे थे. तीसरा, क्या हुआ. चौथा, सीख. और पाँचवाँ, एक invitation: कोई सवाल या link.
+
+अब एक example post. Opening line: मैंने अपने RAG assistant को पचास real questions पर test किया. उसने छत्तीस सही दिए. यहाँ बताता हूँ कि क्या करने से तैंतालीस हुए. Body में तीन छोटे points: क्या बदला, यानी छोटे chunks, ज़्यादा results और rewritten queries, और एक चीज़ जिससे फ़र्क नहीं पड़ा. आख़िर में readers से एक सवाल, उनके experience के बारे में.
+
+Credible कैसे रहें? जो आपने सच में किया है वही share करो. Sources cite करो और overclaim मत करो. Confidential details से बचो. और uncertainty admit करो. जो काम नहीं किया वो भी बताओ, क्योंकि उससे credibility बढ़ती है और readers को ज़्यादा फ़ायदा होता है.
+
+सबसे बड़ी गलती: सोचना कि share करने के लिए expert होना ज़रूरी है. Honest learning journeys भी valuable हैं. दूसरी: रोज़ post करने से growth होती है. नहीं. Consistent और useful posts, volume से बेहतर हैं. और तीसरी: hype से attention मिलता है. Specific और measured insights से trust मिलता है.
+
+Practical tips: building के दौरान जो बातें चौंकाएँ, उनका एक running note रखो. वही आपके सबसे अच्छे post ideas हैं. पहले एक internal talk दो, उसमें pressure कम होता है और office में visibility बढ़ती है. और हफ़्ते में एक बार batch में posts लिखकर schedule करो.
+
+TPM के लिए ये ज़रूरी है क्योंकि लोग आपकी सोच देखकर आपको याद रखते हैं.
+
+याद रखो: hook, context, क्या हुआ, सीख, invitation. और सिर्फ़ वही बोलो जो आपने किया है. धन्यवाद!

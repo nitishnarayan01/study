@@ -1,0 +1,19 @@
+Hello! Today's topic is thought leadership, which means sharing what you learn.
+
+The core idea: thought leadership means sharing useful insight from your experience. These can be short posts, write ups, talks or internal brown bags, about what you built, measured and learned while becoming AI enabled. Sharing makes your learning firm, builds credibility and brings opportunities. Learning in public is especially effective for career changers.
+
+What should you share? There are four formats. Lesson learned: for example, hybrid search improved my RAG accuracy more than prompt tweaks. Before and after: how AI changed my weekly status process. Mini case study: my MCP server, what worked and what did not. And explainer: evals for PMs, in five points. You can also write a comparison, such as local versus hosted models, with my measured results. Or a checklist, such as my AI launch readiness checklist.
+
+A simple post has five parts. First, the hook: a specific insight or number. Second, context: what you were trying to do. Third, what happened. Fourth, the lesson. And fifth, an invitation: a question or a link.
+
+Now an example post. Opening line: I tested our RAG assistant on fifty real questions. It got thirty six right. Here is what took it to forty three. In the body, three short points on what changed, namely smaller chunks, more results and rewritten queries, and one thing that did not help. At the end, a question to readers about their own experience.
+
+How do you stay credible? Share only what you have actually done. Cite sources and do not overclaim. Avoid confidential details. And admit uncertainty. Share what did not work too, because it builds credibility and is more useful to readers.
+
+The top mistake: thinking you must be an expert to share. Honest learning journeys are valuable. Another: posting daily to grow. No. Consistent, useful posts beat volume. And a third: thinking hype gets attention. Specific, measured insights earn trust.
+
+Practical tips: keep a running note of surprises while building. Those are your best post ideas. Give an internal talk first. It has less pressure and builds visibility at work. And write posts in a batch once a week and schedule them.
+
+Why does this matter to a TPM? Because people remember you for the way you think. Sharing also proves that you can learn, test and explain new things clearly.
+
+To recap: hook, context, what happened, lesson, invitation. And say only what you have really done. Thank you!

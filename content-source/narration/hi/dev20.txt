@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Incident management, RCA, MTTR और MTBF.
+
+सबसे पहले core idea समझ लो. Incident यानी service में कोई disruption. Incident management वो process है जिसमें हम तीन काम करते हैं: problem को detect करते हैं, उस पर respond करते हैं, और बाद में उससे सीखते हैं. एक TPM के लिए ये इसलिए ज़रूरी है क्योंकि incident के समय communication और बाद के follow up actions अक्सर TPM के पास ही आते हैं. Calm और structured process outage को छोटा करता है और trust बनाता है.
+
+अब देखो incident के दौरान roles कौन से होते हैं. Incident commander सब coordinate करता है, decision लेता है और सबका focus बनाए रखता है. Technical lead investigate करता है और fix करता है. Communications lead stakeholders और customers को fixed cadence पर update देता है. और scribe पूरी timeline लिखता रहता है.
+
+अब steps देखो, इसी को हम अपना example मानेंगे. पहला, incident declare करो और severity set करो. दूसरा, roles assign करो. तीसरा, पहले mitigate करो. यानी पहले service वापस लाओ, root cause बाद में ढूँढो. चौथा, stakeholders को हर 30 minutes में update दो, चाहे कुछ बदला न हो. और पाँचवाँ, incident resolved declare करो और postmortem की date तय करो.
+
+उसके बाद आता है postmortem. Google की SRE book कहती है कि postmortem blameless होना चाहिए. मतलब contributing causes पर focus करो, किसी व्यक्ति या team को blame मत करो. वजह सीधी है: अगर लोगों को सज़ा का डर होगा, तो वो information छिपाएँगे. अच्छे postmortem में timeline होती है, impact, causes, क्या अच्छा गया, और ऐसे action items जिनका owner और date हो.
+
+अब तीन metrics. MTTA यानी mean time to acknowledge: alert आने से लेकर किसी के respond करने तक का time. MTTR यानी mean time to recover: total downtime को incidents की संख्या से divide करो. MTBF यानी mean time between failures: total uptime को failures की संख्या से divide करो. Atlassian कहता है कि availability का अंदाज़ा ऐसे लगाया जा सकता है: MTBF divided by, MTBF plus MTTR. और एक सलाह: team को ये साफ़ तय करना चाहिए कि MTTR में R का मतलब क्या है, क्योंकि वो repair, recovery, respond या resolve, कुछ भी हो सकता है.
+
+अब सबसे बड़ी misconception. लोग सोचते हैं कि RCA से एक single root cause मिलता है. सच ये है कि incidents में usually कई contributing factors होते हैं. दो और गलतफ़हमियाँ: blameless का मतलब no accountability नहीं है, team को systems fix करने और actions पूरे करने की ज़िम्मेदारी रहती है. और सिर्फ़ MTTR से reliability नहीं दिखती, उसके साथ incident की frequency और impact भी देखो.
+
+TPM के लिए क्या करना है? Postmortem के action items को किसी भी backlog की तरह track करो, क्योंकि अधूरे actions की वजह से ही incidents दोबारा होते हैं. और communications lead बनने के लिए volunteer करो. Incident में TPM सबसे ज़्यादा value वहीं जोड़ता है.
+
+याद रखो: पहले mitigation, फिर root cause. हर 30 minutes में update. Blameless postmortem, owned actions, और MTTR व MTBF साथ में देखना. धन्यवाद!

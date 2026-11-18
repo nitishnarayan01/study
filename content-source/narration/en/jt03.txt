@@ -1,0 +1,23 @@
+Hello! Today's topic is explaining the journey to your manager.
+
+A manager's test often checks exactly this: can you explain the whole journey clearly, in order, and with the right terms. For this there is a five minute talk track with nine steps. You can say each one in your own words.
+
+First, setup. Code lives in a Git repository. Developers run it locally, work on feature branches, and keep secrets in environment variables.
+Second, code. A feature usually touches the frontend in the browser, an API, the backend logic and the database, sometimes with a migration.
+Third, review. A developer opens a pull request. CI runs linting and tests, and a colleague reviews before merging to main.
+Fourth, build. The CI pipeline builds an artifact, often a Docker image, with a version number.
+Fifth, test. The same artifact goes to QA and staging for regression and UAT.
+Sixth, deploy. With a safe strategy, such as blue green or canary, often behind a feature flag, with a tested rollback plan.
+Seventh, reachable. DNS points the domain to the hosting platform, and a TLS certificate gives us HTTPS.
+Eighth, fast and safe. A CDN and caching keep it fast, we track Core Web Vitals, and security includes OWASP risks, scans and backups.
+Ninth, launch and run. A go no go meeting, smoke tests, then monitoring with logs, metrics and traces, alerts, on call and hypercare.
+
+For mobile, give the two minute difference. Builds must be signed. Every upload needs a higher build number. Beta testing is through TestFlight and Play testing tracks. Store listing and app review are a release gate. Release is gradual, with Apple's seven day phased release and Google's staged rollout. You can halt, but you cannot pull back installed versions. And the backend must support older app versions.
+
+On a whiteboard, draw one line: Laptop, Git, CI, Artifact, Staging, Production, Users. Above Production, draw DNS and CDN. Below it, write Monitoring.
+
+Follow up questions will come. For example, how do you know a release is ready? Agreed exit criteria: tests green, no critical bugs, UAT signed off, rollback ready, monitoring in place. For scenarios, use five steps: clarify, contain, communicate, fix, learn.
+
+The misconception: using a lot of jargon sounds expert. In fact, a clear order and simple explanations with the right terms impress more. Use your own product's names.
+
+To recap: nine steps, the mobile difference, and one line on the whiteboard. Thank you!

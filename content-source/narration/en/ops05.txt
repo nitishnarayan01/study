@@ -1,0 +1,17 @@
+Hello! Today's topic is guardrails for inputs and outputs.
+
+Guardrails are checks placed around a model, to keep the AI within safe and intended behaviour. Imagine a banking chatbot. You would not want it to talk about anything at all, or to show someone's card number.
+
+First, see where guardrails sit. The flow is like this: first the user's message arrives. After that, input rails run, which check topic, abuse, injection and PII. Then the LLM call happens, with the system prompt. After that, output rails run, which check safety, grounding and format. Alongside them are action rails, which approve tools. And finally the user gets a safe response.
+
+Now the types of checks. Topic check: refuse questions outside banking. This uses a classifier or a small model. Abuse check: block harassment, using a moderation model. PII check: mask card numbers, using pattern rules or a PII detector. Grounding check: the answer must cite the retrieved policy, using a model based check. Format check: valid JSON that matches the schema, using code validation. And action check: transfers above a limit need human approval. That is a business rule.
+
+Among frameworks, NVIDIA's NeMo Guardrails is an open source toolkit that gives input, output, dialogue and retrieval rails. Many teams combine a framework with simple code checks and the provider's own safety features. Anthropic's guidance suggests layered defences.
+
+Now the balance. Every guardrail has false positives, which means something fine also gets blocked. Measure them. Instead of a blank error, give a helpful fallback, like I can't help with that, here is who can. Log every trigger, because they show attack patterns and gaps in the product. And keep hard rules for high stakes actions. Do not expect the model to police itself.
+
+As a TPM, get the guardrail policy table signed off by legal, security and support. This turns a vague policy into testable rules. And add guardrail cases to the eval suite, so no change can quietly weaken them.
+
+Now the misconceptions. One, that the model's built in safety is enough. It is not. Business specific policies need your own checks. Two, that more guardrails are always better. Each one adds latency and false positives. Three, that it is a one time setup. Attacks and usage change, so review the triggers regularly.
+
+To recap: put checks on input, on output and on actions, measure false positives, give a fallback, and review the policy from time to time. Thank you!

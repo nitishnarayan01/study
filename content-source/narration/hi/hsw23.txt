@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: HTTPS, TLS और certificates.
+
+Browser में जो padlock दिखता है, उसका मतलब है कि browser और server के बीच का connection TLS से encrypted है. बीच में कोई, जैसे public Wi Fi या ISP, उसे पढ़ या बदल नहीं सकता. TLS ने पुराने SSL की जगह ली है, पर लोग अब भी SSL certificate बोलते हैं. और plain HTTP sites को browsers Not secure दिखाते हैं.
+
+ये काम कैसे करता है, ऊँचे स्तर पर. पहला, certificate. Server एक certificate दिखाता है जो साबित करता है कि domain उसी का है. इस पर किसी भरोसेमंद certificate authority का sign होता है, जैसे Let's Encrypt या DigiCert. दूसरा, handshake. Browser और server public key cryptography से encryption keys पर सहमत होते हैं. तीसरा, encrypted session. सारा data उन keys से encrypted चलता है. और चौथा, expiry. Certificates की उम्र होती है, अक्सर नब्बे दिन से एक साल, और उन्हें renew करना पड़ता है, बेहतर है अपने आप.
+
+अब worked example: expired certificate वाला outage. आधी रात को api dot example dot com का certificate expire हो जाता है. Browsers में पूरे page का security warning आता है. Mobile apps connect होने से मना कर देते हैं. Partner integrations fail हो जाते हैं. Code में कुछ नहीं बदला, फिर भी सब कुछ down. इससे बचने के लिए: automatic renewal, जैसे Let's Encrypt या cloud managed certificates. हर certificate और उसकी expiry का inventory. और expiry से तीस, चौदह और सात दिन पहले alerts.
+
+Client के security questionnaires में ये सवाल आते हैं. Encryption in transit? अच्छा जवाब: हर जगह TLS 1.2 या उससे ऊपर, और HTTP का HTTPS पर redirect. Certificate management? Issuance और renewal automated, और monitored. Internal traffic? वो भी encrypted, जहाँ ज़रूरत हो वहाँ mutual TLS के साथ.
+
+गलतफहमियाँ. पहली: HTTPS का मतलब site भरोसेमंद है. नहीं. इसका मतलब सिर्फ़ इतना है कि connection encrypted है. Scam sites के पास भी certificates हो सकते हैं. दूसरी: certificates सालों चलते हैं. अब कई सिर्फ़ नब्बे दिन के होते हैं, और industry और भी छोटी अवधि की तरफ़ जा रही है. तीसरी: internal traffic को encryption नहीं चाहिए. Zero Trust और compliance अक्सर networks के अंदर भी encryption माँगते हैं.
+
+TPM के लिए ये क्यों ज़रूरी है? Expired certificates सबसे ज़्यादा टाले जा सकने वाले outages में से हैं. एक shared inventory रखो: domain, certificate का प्रकार, issuer, expiry, renewal का तरीका और owner. साथ में automated monitoring और alerts. Cloud managed certificates अपने आप renew होते हैं. असली risk वो हैं जो servers या third party devices पर हाथ से install किए गए हों. और security questionnaires के लिए security team के साथ एक standard जवाब तय रखो, ताकि sales और delivery अपनी तरफ़ से कुछ न गढ़ें.
+
+याद रखो: HTTPS मतलब encrypted connection, भरोसेमंद site नहीं. Certificate expire होते हैं, इसलिए renewal automatic रखो और inventory बनाओ. धन्यवाद!

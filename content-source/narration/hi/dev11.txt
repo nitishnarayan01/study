@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: Infrastructure as code और configuration management.
+
+पहले मूल बात. IaC का मतलब है infrastructure को versioned code से manage करना. यानी servers और networks को हाथ से click करके नहीं बनाते, बल्कि files में लिखते हैं. इसका example है Terraform. HashiCorp इसे declarative बताता है. मतलब files में आप end state लिखते हो, और steps Terraform खुद निकालता है. वो एक state file रखता है, जो असली infrastructure का source of truth है.
+
+Terraform का flow चार कदम का है. पहले, आप configuration files में लिखते हो कि कौन से resources चाहिए. उसके बाद, plan चलता है, जिसमें Terraform दिखाता है कि वो क्या create करेगा, क्या change करेगा और क्या destroy करेगा. फिर review होता है, अक्सर pull request में. और आखिर में apply होता है: Terraform बदलाव करता है और state file में दर्ज कर देता है.
+
+ये फायदेमंद क्यों है? चार वजहें. Repeatable: dev, staging और production बिल्कुल एक जैसे बन सकते हैं. Reviewable: बदलाव pull request से गुज़रते हैं. Recoverable: disaster के बाद environment को code से दोबारा बना सकते हो. और Auditable: history बताती है कि किसने क्या कब बदला.
+
+एक और फर्क समझो. Provisioning infrastructure बनाता है. इसके examples हैं Terraform, AWS CloudFormation और Pulumi. Configuration management servers पर software और settings लगाता है. इसके examples हैं Ansible, Chef और Puppet.
+
+अब सबसे बड़ा खतरा: drift. मान लो किसी ने production में console खोलकर हाथ से एक fix कर दिया. अब असली infrastructure और code मेल नहीं खाते. यही drift है. अगली बार apply चलेगा, तो हो सकता है वो manual fix मिट जाए, या apply fail हो जाए. इसलिए teams drift को नियमित रूप से check करती हैं और बदलाव के लिए console access सीमित रखती हैं.
+
+अब गलतफ़हमियाँ. पहली: IaC सिर्फ़ बड़ी companies के लिए है. नहीं, छोटी teams को भी repeatable environments से फायदा होता है. दूसरी: IaC एक बार लिख दिया तो काम खत्म. नहीं, code और reality धीरे धीरे अलग होते हैं, इसलिए regularly check करो. तीसरी: Terraform apps को configure करता है. नहीं, वो infrastructure provision करता है. App config अलग चीज़ है.
+
+TPM के लिए इसका मतलब? Production infrastructure के change review में Terraform plan का output माँगो. वो असर को सीधी भाषा में दिखा देता है. और production में हुए manual console बदलाव को ऐसे incident की तरह लो जिससे सीखना है.
+
+एक छोटा सा check करो. Plan क्या दिखाता है? क्या create, change या destroy होगा. और disaster recovery में IaC अच्छा क्यों है? क्योंकि environments code से दोबारा बन सकते हैं. यही दो जवाब meeting में काम आते हैं.
+
+याद रखो: code में end state लिखो, plan देखो, review करो, फिर apply करो. और drift पर नज़र रखो. धन्यवाद!

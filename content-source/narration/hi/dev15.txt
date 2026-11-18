@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: Deployment strategies, यानी blue green, canary, rolling और zero downtime.
+
+पहले मूल बात. Deployment strategy तय करती है कि नया version पुराने की जगह कैसे लेगा. तीन मुख्य तरीके हैं. Rolling में servers को कुछ कुछ करके बदला जाता है. Rollback के लिए आप आगे बढ़कर fix डालते हो या पुराना version दोबारा deploy करते हो. Cost कम रहती है. Blue green में दो एक जैसे environments होते हैं. नया तैयार करके सारा traffic एक साथ switch कर देते हो. Rollback instant है, बस traffic वापस switch करो. पर switch के दौरान double capacity लगती है. Canary में पहले 1 percent, फिर 10, फिर 50 और फिर 100 percent users नए version पर जाते हैं. Rollback के लिए traffic वापस route कर देते हो. Cost moderate है, और अच्छी monitoring चाहिए. Martin Fowler blue green को दो production environments बताते हैं, जिनमें एक live होता है, इसलिए cut over और rollback तेज़ होते हैं. उनका canary release का लेख बताता है कि पहले users के छोटे हिस्से को रोल आउट करो, फिर सबको.
+
+अब एक canary plan का example. पहला कदम, नया version पुराने के साथ deploy करो. उसके बाद, 1 percent traffic भेजो, और तीस मिनट तक errors, latency और business metrics देखो. फिर 10 percent, फिर 50 percent, वही signals देखते हुए. जब metrics thresholds के अंदर रहें, तब 100 percent पर जाओ. और अगर कोई भी threshold टूटे, तो तुरंत rollback करो.
+
+अब database का पेच. Zero downtime release तब टूट जाती है जब database change दोनों versions के साथ compatible न हो, क्योंकि कुछ देर दोनों साथ चलते हैं. आम pattern है expand and contract. पहले नए columns जोड़ो, फिर उन्हें use करने वाला code deploy करो, और पुराने columns अगली release में हटाओ.
+
+Feature flags भी जानो. Flags code deploy करने और feature release करने को अलग कर देते हैं. आप सब कुछ deploy कर सकते हो, फिर feature पहले staff के लिए चालू करो, फिर 5 percent users के लिए, बिना दोबारा deploy किए. पर उनकी सफ़ाई करनी पड़ती है, वरना पुराने flags technical debt बन जाते हैं.
+
+अब गलतफ़हमियाँ. पहली: cloud में zero downtime अपने आप मिलता है. नहीं, सही strategy और compatible changes चाहिए. दूसरी: canary मतलब beta testers. नहीं, ये असली production traffic का एक हिस्सा है. तीसरी: rollback हमेशा संभव है. नहीं, जो data changes पलटे नहीं जा सकते, वो इसे रोक सकते हैं. पहले से plan करो.
+
+TPM के लिए: go या no go की thresholds release से पहले लिखो, release के दौरान नहीं. दबाव में फ़ैसले खराब होते हैं. और release checklist में जोड़ो: क्या database पुराने version के साथ compatible है?
+
+याद रखो: rolling सस्ता, blue green में तेज़ rollback, canary में सावधानी, और database हमेशा दोनों versions के साथ चलना चाहिए. धन्यवाद!

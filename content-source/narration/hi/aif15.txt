@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: Machine learning की बुनियाद. Supervised, unsupervised, classification, regression और clustering.
+
+LLMs से पहले भी machine learning था, और आज भी है. Classical machine learning data से patterns सीखकर predictions करता है. Fraud detection, demand forecasting, recommendations और churn prediction आज भी इसी से चलते हैं. और narrow, बार बार होने वाले, high volume कामों में एक classic model LLM से सस्ता, तेज़ और ज़्यादा accurate हो सकता है.
+
+मुख्य प्रकार चार हैं. पहला, supervised classification. यहाँ labelled examples होते हैं और काम होता है category predict करना. जैसे spam या not spam, या ticket किस team का है. दूसरा, supervised regression. यहाँ भी labelled examples हैं, पर predict एक number करना है, जैसे delivery time या घर की कीमत. तीसरा, unsupervised clustering. यहाँ labels नहीं होते, और model खुद groups ढूँढता है, जैसे customer segments. चौथा, reinforcement learning, जहाँ rewards से actions सीखे जाते हैं. Games में और LLMs की RLHF में यही इस्तेमाल होता है.
+
+एक supervised model बनता कैसे है? पहले, labelled data इकट्ठा करो, जैसे हज़ारों पुराने tickets और वो team जिसने उन्हें हल किया. फिर data को तीन हिस्सों में बाँटो: training, जिससे model सीखे. validation, जिससे tuning हो. और test, जो आखिर में ईमानदार score दे. उसके बाद train करो, logistic regression, decision trees या random forests जैसे algorithms से. फिर accuracy, precision और recall test set पर नापो. और आखिर में deploy करके monitor करो, क्योंकि दुनिया बदलती है और accuracy धीरे धीरे गिरती है. इसे drift कहते हैं.
+
+Worked example: support tickets की routing. LLM से करो तो शुरू में data नहीं चाहिए, पहला version दिनों में बन जाता है, और categories बदलनी हों तो बस prompt बदलो. पर हर ticket की cost ज़्यादा है. Classic classifier के लिए हज़ारों labelled tickets चाहिए, पहला version हफ़्तों में बनता है, और categories बदलने पर दोबारा label और retrain करना पड़ता है. पर cost per ticket बहुत कम है, और stable categories पर accuracy अक्सर बेहतर. आम रास्ता: LLM से जल्दी launch करो और साथ में labelled data जमा करो. फिर volume और data बढ़े तो classifier train करो.
+
+Misconceptions. पहली: AI यानी LLM. नहीं, LLM एक बड़े field की सिर्फ़ एक शाखा है. दूसरी: ज़्यादा data हमेशा बेहतर data से जीतता है. अक्सर labels की quality मात्रा से ज़्यादा मायने रखती है. तीसरी: unsupervised में इंसान की ज़रूरत नहीं. नहीं, results को समझना और जाँचना इंसान ही करता है.
+
+TPM के लिए: LLM चुनने से पहले पूछो, क्या हमें generation चाहिए या सिर्फ़ prediction? चेक करो कि पुराना labelled data मौजूद है या नहीं, ये अक्सर फ़ैसला तय करता है. अगर कोई team churn, fraud या ticket routing के लिए सीधे LLM पर कूदे, तो data science team और labelled data के बारे में पूछो. Production के हर model के लिए monitoring की योजना रखो: accuracy कैसे track होगी और retraining कब शुरू होगी. Drift धीमी और चुपचाप होने वाली विफलता है.
+
+याद रखो: हर समस्या LLM की नहीं होती. Labelled data हो और काम narrow हो, तो classic model बेहतर हो सकता है. धन्यवाद!

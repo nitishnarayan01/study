@@ -1,0 +1,15 @@
+Hello! Today's topic is private networks: subnets, NAT, gateways and VPN.
+These words come up again and again in security reviews and cloud cost discussions. So today we will understand them in simple language, so you can follow infrastructure design and client connectivity requests with confidence.
+In the cloud, you create your own private network. AWS calls it a VPC and Azure calls it a VNet. Inside it, you create subnets. A public subnet can be reached from the internet. A private subnet cannot. And the golden rule is this: keep only the front door, the load balancer, in the public subnet. Keep the application servers, and especially the database, private.
+Now let's look at five pieces.
+First, route tables. They tell the subnet where its traffic should go.
+Second, the internet gateway. It connects public subnets to the internet.
+Third, the NAT gateway. It lets private servers call outside, for updates or third party APIs, but nobody outside can reach them.
+Fourth, security groups. These are firewall rules for each resource. For example, the database listens only to app servers, on port 5432.
+Fifth, VPN. It is an encrypted tunnel, so that staff or a partner network can reach private resources.
+So the picture is this. The public subnet has the internet gateway, the load balancer and the NAT gateway. The private subnets have the app servers, which have no public IP, and the database, which can be reached only from the app servers.
+Here is an example. A big client wants to reach your platform without going over the public internet. Look at the options with engineering: a site to site VPN, the cloud's private connectivity, such as AWS PrivateLink or Azure Private Link, or dedicated links. Each option has a different cost, lead time and support effort. So this is a commercial decision as well as a technical one. Also, many companies are replacing VPN for staff access with Zero Trust. It checks identity and device for every application, instead of opening the whole network.
+Three questions are common in a security questionnaire. Can the database be reached from the internet? A good answer: no, it is in a private subnet, and only the app tier can access it. How do engineers get into production? Through a bastion with SSO, or Zero Trust, with audit logs. And outbound control? A NAT gateway and egress rules.
+Now the misconceptions. First, a private subnet means no internet at all. Wrong. Private servers can go out through NAT. Nobody can come in. Second, a VPN means full security. Wrong. A VPN opens network access, and you still need controls for each app. Third, networking in the cloud is free. Not at all. NAT and data transfer charges can be big, and often appear in the top five lines of the bill.
+As a TPM, ask for a network diagram that shows public and private placement. If the database appears in a public subnet, or with a public IP, raise it immediately. Treat private connectivity requests as a scoped deal with cost and lead time. And ask about the hidden costs of NAT and data transfer.
+To recap: the front door is public, everything else is private, and NAT is for going out. Thank you!

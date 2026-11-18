@@ -1,0 +1,25 @@
+Hello! Today's topic is tool and function calling with strict schemas.
+
+Tools are where AI meets real systems: orders, tickets, payments, databases. Tool design decides whether an agent is accurate, safe and affordable. It is a design decision that a TPM can review without reading any code.
+
+First, how does a tool call work? There are five steps.
+
+First, you describe the tools. Each one has a name, a description of when to use it, and a JSON schema for its inputs.
+Second, the model decides. It returns a structured request: the tool name plus arguments.
+Third, your code checks the request and runs it. It validates the arguments, checks permissions, and then calls the real system.
+Fourth, the result goes back. Either the output, or a clear error.
+And fifth, the model continues. It either answers, or calls another tool.
+
+Here is the most important safety fact: the model never touches your systems directly. It only produces a request. Your code is the gatekeeper.
+
+Now, the schema. The schema is the contract. It says which fields exist, their types, and which ones are required. For example, order id is a string, and reason is one of a fixed list. In strict mode, the model's arguments always match the schema. This removes a whole class of parsing bugs. But it does not guarantee that the values are correct. The model can still pick the wrong order. So your code must also validate meaning, such as: does this order belong to this customer?
+
+Take an example, a support agent. It has three tools: search orders, get order, and create refund request. The first two only read, so the risk is low. The third one changes data, so it needs limits: an amount cap, allowed fields, an approval step and full logging. The riskier the action, the less the model should decide alone.
+
+Remember the principles of good tools too. Keep tools few and purposeful, because too many or overlapping tools confuse the model. Use clear names, like search orders and search customers. Let the description say when to use the tool, because the description is effectively a prompt. Keep results short and relevant. And write helpful error messages, like date must be year, month, day, so the model can fix its own call.
+
+The top misconception is that strict schemas prevent wrong actions. They do not. They prevent malformed requests, not wrong decisions.
+
+As a TPM, review the tool list like an API review. Is each tool needed? Is the name clear? Is it safe in the worst case? Removing overlapping tools often improves accuracy more than prompt tweaks. And ask for a tool call log in every agent demo. Seeing which tool was called with which arguments is the fastest way to judge reliability.
+
+To recap: the model requests, your code executes. A strict schema guarantees the format, not the correctness. Thank you!

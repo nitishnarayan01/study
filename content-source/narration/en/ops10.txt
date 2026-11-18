@@ -1,0 +1,17 @@
+Hello! Today's topic is audit logs for AI systems.
+
+An audit log is a tamper resistant record of who did what, when, and with what result. In AI systems, it also records what the AI did on someone's behalf: which tools it called, which data it accessed, and which actions were approved and by whom. When something goes wrong, or a regulator or customer asks questions, audit logs are the evidence. Many security standards ask for them, and so do AI regulations for higher risk systems.
+
+First, understand how audit logs differ from other logs. Debug and app logs are for fixing bugs, and engineers use them. Traces are for following the steps of a request, for engineers and the AI team. And audit logs are for proving who did what, and they are read by security, compliance and auditors.
+
+Now, what to record. Who: the user, and the AI agent acting for them. What: the action, such as updated address on customer one two three. When: a timestamp in a standard time zone. Where: the system, the environment, and the IP or device where relevant. Outcome: success or failure, and why. And approval: who approved the action, if approval was needed. The OWASP Logging Cheat Sheet lists events that should always be logged, including authentication successes and failures, and access control failures. It also warns against logging too much or too little.
+
+What not to record. Passwords, tokens and keys. Full card or ID numbers. And no more personal data than is needed to explain the event. Mask where possible.
+
+How do you make logs trustworthy? Write them to a separate store that the application can append to but not edit. Restrict who can read and export the logs. Set retention by policy and regulation. And alert on unusual patterns, such as many failed actions or mass data access.
+
+A practical point for a TPM: ask compliance which questions they would need to answer after an incident, and design the audit log fields from those questions. And for any AI feature that changes data, include audit log review in the launch checklist.
+
+Now the misconceptions. One, that traces are audit logs. They are not. Traces are for debugging and may be sampled, while audit logs must be complete. Two, that you should just log everything. Over logging creates privacy risk and noise. Three, that audit logs are only for regulated industries. Any system that changes data benefits from them.
+
+To recap: an audit log says who did what, when, where and with what result. Keep it complete, protected, and free of sensitive data. Thank you!

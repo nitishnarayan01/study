@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: sandboxing, access control और secrets.
+
+तीन चीज़ें हैं, और तीनों का सवाल एक ही है: अगर AI से कुछ गलत हो जाए, तो नुकसान कितना दूर तक जाएगा?
+
+पहले sandboxing. जब AI code लिखकर चलाता है या browse करता है, तो उसे ऐसी जगह चलाओ जहाँ वो कुछ बिगाड़ न सके. यानी container या VM, जिसमें production systems का access न हो, network limited हो, CPU और time limited हो, और बाद में कुछ बचा कर न रखा जा सके. अगर agent को धोखे से harmful code चलाने पर मजबूर कर दिया गया, तो नुकसान sandbox के अंदर ही रहता है.
+
+अब role based access control, यानी RBAC. Example देखो. Human support agent अपने customers के tickets पढ़ सकता है, और reply और escalate कर सकता है. Support के लिए AI assistant वही tickets पढ़ सकता है जो उसे use करने वाला human पढ़ सकता है, और सिर्फ़ replies का draft बना सकता है. और Admin सारे tickets पढ़ सकता है और settings बदल सकता है. एक key rule: AI को उसी user की permissions से काम करना चाहिए जिसकी वो सेवा कर रहा है, उससे ज़्यादा कभी नहीं. अगर वो powerful service account use करता है, तो कोई भी user AI के ज़रिए वो data छू सकता है जो उसे नहीं छूना चाहिए.
+
+अब secrets. Keys को secrets manager या environment variables में रखो, code या prompts में कभी नहीं. हर environment और service के लिए अलग keys रखो, ताकि एक leak से सब कुछ न खुले. लंबी उम्र वाली master keys की जगह short lived, scoped tokens चुनो. Keys को regularly rotate करो, और leak का शक हो तो तुरंत. Repositories में secret scanning चालू करो. GitHub की secret scanning committed credentials पकड़ लेती है.
+
+MCP और tool security भी देखो. Model Context Protocol की security guidance confused deputy attacks और token passthrough जैसे risks बताती है, और कहती है कि servers अपने लिए जारी tokens validate करें और least privilege लागू करें. Agents को tools से जोड़ते समय हर server की permissions उसी तरह review करो जैसे किसी third party integration की करते हो.
+
+TPM के लिए practical बात: हर design review में पूछो, agent किसकी identity use कर रहा है? इस एक जवाब से ज़्यादातर access control risks दिख जाते हैं. और secret rotation को एक operational task की तरह track करो, जिसका owner और तारीख हो.
+
+अब गलतफ़हमियाँ. पहली, कि admin rights वाला service account आसान है. हाँ आसान है, पर वो किसी भी user को AI के ज़रिए किसी भी data तक पहुँचा देता है. दूसरी, कि sandboxing सिर्फ़ security team का काम है. जिस भी feature में AI का लिखा code चलता है, उसे sandbox चाहिए. तीसरी, कि private repos secrets के लिए safe हैं. Repos clone होते हैं, share होते हैं और leak होते हैं. Secrets manager use करो.
+
+याद रखो: AI code को sandbox में चलाओ, AI को user जितनी ही permission दो, और secrets को secrets manager में रखकर rotate करते रहो. धन्यवाद!

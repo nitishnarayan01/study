@@ -1,0 +1,19 @@
+Hello! Today's topic is data work for TPMs: reading SQL with the help of AI.
+
+First, look at the problem. Waiting days for a data request slows down decisions. If you have basic SQL and AI together, you can answer many questions on your own, and you can discuss performance issues better.
+
+Remember the core clauses of SQL. SELECT picks the columns, like show the name and signup date. FROM picks the table. WHERE filters the rows, like only users from India. GROUP BY makes groups for totals, like a count for each month. JOIN combines tables, like users with their orders. And ORDER BY sorts, like newest first.
+
+Now a worked example, a query you can read. The query says: SELECT plan, COUNT of all rows as customers, AVG of monthly spend as avg spend, FROM customers, WHERE the signup date is after the start of this year, GROUP BY plan, ORDER BY customers with the largest first. In plain English: for customers who signed up this year, count how many are on each plan and their average monthly spend, then list the plans from most to fewest customers. See, SELECT says what to show, FROM customers says which table to read, WHERE says which rows to keep, GROUP BY plan makes one row per plan, and ORDER BY sorts it from large to small.
+
+Here is how to work with AI. First, describe the question in plain words, and give the table and column names. Then ask for the query and a line by line explanation. After that, run it on a small date range first. Then check the totals against a number you already know. And save the query with a note on what question it answers.
+
+How do you check SQL written by AI? Ask the AI to explain every line in plain English. Check that the row count makes sense, for example total customers matches a known figure. Watch the joins, because a wrong join can count rows twice. Check date filters and time zones. And ask an analyst to review any query that drives a decision.
+
+Why do queries get slow? There is no index on the columns used to filter or join. Far more data is selected than needed. Functions are used on indexed columns in the WHERE clause. Or huge tables are joined without filters. An index is a structure that makes lookups faster.
+
+The top mistake is running queries on the production database. Do not do that, because real users can slow down. Ask for read only access to a read replica or an analytics warehouse. A read replica is a copy of the database that is safe for analysis queries. Another wrong belief is that AI written SQL is always right. Small mistakes in joins and filters change the answer.
+
+This matters to a TPM because reading basic SQL helps every TPM, not only analysts. Keep a shared file of trusted queries with explanations. And keep a few known numbers, like total customers and last month's revenue, so you can sanity check any result.
+
+To recap: ask in plain words, read the query, run it on a small range, and match the numbers. Thank you!

@@ -1,0 +1,24 @@
+नमस्ते! आज का topic है: pull requests, code review और merging.
+
+तैयार code main codebase में कैसे पहुँचता है? ये जानना ज़रूरी है, क्योंकि review एक hidden bottleneck होता है. जब आपको flow पता हो, तो आप waiting for review वाला काम track कर सकते हो, और review के लिए service levels भी तय कर सकते हो.
+
+सात steps हैं.
+पहला, commit. Developer अपने changes एक message के साथ save करता है. जैसे Add wishlist API.
+दूसरा, push. Commits shared repo की एक branch पर upload होते हैं.
+तीसरा, pull request खोलना. PR माँगता है कि branch को main में merge किया जाए. उसमें लिखा होता है कि क्या बदला और कैसे test हुआ.
+चौथा, automated checks. CI linting, tests और builds चलाता है, और नतीजे PR पर दिखते हैं.
+पाँचवाँ, review. एक या ज़्यादा developers code पढ़ते हैं, comments देते हैं, और approve करते हैं या changes माँगते हैं.
+छठा, fix और update. Author comments ठीक करके फिर push करता है.
+और सातवाँ, merge. Approval मिल जाए और checks green हों, तब branch main में merge होती है.
+
+Reviewer क्या देखता है? क्या code वही करता है जो story माँगती है, edge cases समेत? क्या वो readable है और team standards के हिसाब से है? क्या tests हैं? कोई security risk, जैसे unchecked input या खुले secrets? Performance की दिक्कत, जैसे slow database queries? और क्या आगे उसे बदलना आसान होगा?
+
+अब merge conflict. जब दो branches एक ही lines बदलती हैं, Git तय नहीं कर पाता कि कौन सी रखे. तब developer को हाथ से resolve करना पड़ता है. Branch जितनी पुरानी, conflicts उतने ज़्यादा. छोटे और बार बार merges से conflicts कम रहते हैं.
+
+Merge के तीन options हैं. Merge commit सारे commits और एक merge record रखता है. Squash and merge पूरी branch को main पर एक commit बना देता है. और Rebase and merge commits को main के ऊपर दोबारा चलाता है, ताकि history सीधी रहे.
+
+एक example लो. Board पर एक In review column जोड़ो और उसकी age देखो. अगर वहाँ कार्ड कई दिन से पड़े हैं, तो bottleneck तुरंत दिख जाता है. और छोटे PRs जल्दी और ज़्यादा ध्यान से review होते हैं.
+
+टॉप गलतफ़हमियाँ. एक, code review का मुख्य काम bugs ढूँढना है. नहीं. वो knowledge फैलाता है, standards बनाए रखता है और design सुधारता है. दो, बड़ा PR efficient है. नहीं. बड़े PRs धीरे और कम ध्यान से review होते हैं.
+
+याद रखो: commit, push, PR, checks, review, merge. और छोटे PRs ही तेज़ delivery का रास्ता हैं. धन्यवाद!

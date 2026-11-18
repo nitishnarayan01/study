@@ -1,0 +1,19 @@
+Hello! Today's topic is explaining technology simply.
+
+Leaders decide based on what they understand. So a clear explanation speeds up approvals and prevents costly misunderstandings. A big part of a TPM's job is this: turning technical things into business language.
+
+Remember a simple structure with four parts. First, what it is, in one sentence. Second, an analogy from their own world. Third, why it matters to them: money, time, risk or customers. And fourth, what we need from them: a decision, budget or patience.
+
+Keep some ready made explanations too. An API is like a waiter between systems: one system asks for something in an agreed format, and the API brings back the answer. App cost is like running a shop: fixed rent, which is servers and database, plus costs that grow with customers, like AI calls and bandwidth. A database change is like changing the shelves in a warehouse: every picker who knows the old layout must be updated, or orders go wrong. Cloud means renting computers by the hour instead of buying a whole building full of them. Scaling means more trucks for more deliveries, with a dispatcher to share the load. And an automation workflow is a recipe that runs itself: when this happens, do these steps, in order, every time.
+
+Now match your words to the audience. Executives want impact, cost, risk and the decision needed. Business teams want to know what changes for them and when. Engineers want details, trade offs and constraints.
+
+Here is a worked example: explaining an API to a sales director. Step one, start with what they care about: this is how our app will pull delivery dates from the shipping company automatically. Step two, use an analogy: an API is like a restaurant menu and waiter. You order from a fixed list, and the kitchen sends back exactly what you asked for. Step three, say what it means for them: customers will see accurate delivery dates, so fewer will call to ask. Step four, name the limit: if the shipping company's system is down, we fall back to estimated dates. And step five, check understanding: how would you explain this to a customer who asks?
+
+Explain AI terms simply too. A large language model is software trained on huge amounts of text that predicts useful next words. A hallucination is when the AI states something wrong with confidence. RAG means giving the AI the right documents to read before it answers. Fine tuning means extra training on examples so it behaves a particular way. And evaluation means testing the AI on a fixed set of questions with known good answers.
+
+The top mistake is thinking that simplifying is dumbing down. In fact, it respects the audience's time. Technical detail does not build credibility. Clarity builds more. And one explanation does not fit everyone.
+
+Check understanding: ask them to summarise what they will tell their team. Do not stop at nods. Probe gently. And follow up in writing with the key points. Keep a personal file of analogies that worked.
+
+To recap: one sentence, one analogy, what it means for them, and what we need. Thank you!

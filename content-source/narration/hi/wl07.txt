@@ -1,0 +1,22 @@
+नमस्ते! आज का topic है: build और CI, यानी code को deployable package में बदलना.
+
+The build is broken और pipeline is red, ये रोज़ सुनने वाले वाक्य हैं. जब आपको पता हो कि CI क्या करता है, तो आप delays समझ पाते हो, और ये भी कि release के लिए green pipeline क्यों ज़रूरी है.
+
+CI यानी continuous integration का मतलब है कि हर change push होते ही अपने आप build और test हो जाता है. एक CI server, जैसे GitHub Actions, GitLab CI, Jenkins या CircleCI, एक pipeline चलाता है. Pipeline कुछ steps की series है, जो repo की एक file में लिखी होती है.
+
+एक typical pipeline में तीन हिस्से हैं. Push या merge से ये शुरू होती है.
+पहला, prepare. Code checkout होता है, फिर dependencies download होती हैं.
+दूसरा, check. Lint style और छोटी गलतियाँ देखता है. Tests, यानी unit और integration. और scan, यानी security और dependency checks.
+तीसरा, package. Build code को compile और bundle और minify करता है. फिर Docker image बनती है. और आख़िर में version tag के साथ registry में push होती है.
+
+Website के लिए build का क्या मतलब है? Transpile: TypeScript या modern JavaScript को ऐसे code में बदलना जो सारे browsers समझें. Bundle: कई files को कुछ optimised files में जोड़ना. Minify: spaces हटाना और नाम छोटे करना, ताकि files छोटी हों. Assets optimise: images compress करना. और package: artifact बनाना, यानी static files का folder या Docker image.
+
+Versioning. हर build को एक पहचान मिलती है, ताकि पता रहे कि exactly क्या deploy है. कई teams semantic versioning चलाती हैं: major, minor, patch, जैसे दो पॉइंट चार पॉइंट एक. Major change compatibility तोड़ता है, minor features जोड़ता है, और patch bugs ठीक करता है. Git tag उस commit को चिह्नित करता है जो release में गया.
+
+Build क्यों fail होता है? Test fail हुआ, असली bug या flaky test की वजह से. Code compile नहीं हुआ. Dependency version बदल गया या download fail हुआ. Linting rules पूरे नहीं हुए. या CI में कोई secret या environment variable नहीं है.
+
+एक example लो. Pipeline का समय developer के इंतज़ार का समय है. इसलिए दस मिनट का target आम है. और staging से production में वही artifact promote करवाओ, दोबारा build नहीं. दोबारा build करने से फ़र्क आ सकते हैं.
+
+टॉप गलतफ़हमियाँ. एक, CI और CD एक ही हैं. नहीं. CI build और test करता है. CD, यानी continuous delivery या deployment, artifact को environments तक ले जाता है. दो, green build का मतलब feature ready है. नहीं. मतलब बस इतना कि automated checks pass हुए. UAT और दूसरे checks अब भी चाहिए हो सकते हैं.
+
+याद रखो: CI हर change को automatically build और test करता है, और output एक versioned artifact होता है. धन्यवाद!

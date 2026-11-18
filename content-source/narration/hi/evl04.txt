@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: precision, recall और F1.
+
+Precision पूछती है: system ने जितना flag किया, उसमें से कितना सही था? Recall पूछती है: जितना flag होना चाहिए था, उसमें से कितना मिला? F1 एक single score है जो दोनों को balance करता है. ये classification tasks के standard metrics हैं, जैसे spam detection, fraud flags या ticket routing. ये उन trade offs को दिखाते हैं जो accuracy छुपा देती है. और precision या recall में से क्या ज़्यादा ज़रूरी है, ये एक business decision है. TPM को अक्सर इसे साफ़ बोलना चाहिए.
+
+पहले चार outcomes. True positive: system ने yes कहा और सच में yes था. False positive: system ने yes कहा पर था नहीं, यानी false alarm. False negative: system ने no कहा पर था yes, यानी एक चूका हुआ case. True negative: no कहा और सच में no था.
+
+अब formulas, शब्दों में. Precision है true positives को, true positives और false positives के योग से भाग देना. सवाल: जब ये yes कहता है, कितनी बार सही होता है? Recall है true positives को, true positives और false negatives के योग से भाग देना. सवाल: असली yeses में से कितने पकड़े? F1 है दोनों का balance, यानी 2 गुना precision गुना recall, भाग precision जमा recall. और accuracy है कुल मिलाकर कितनी बार सही.
+
+Worked example: 50 flagged, 40 सही, 20 छूटे. Precision है 40 भाग 50, यानी 0.80. Recall है 40 भाग 60, यानी लगभग 0.67. F1 है 2 गुना 0.80 गुना 0.67 भाग 1.47, यानी लगभग 0.73.
+
+अब trade off. Google के Machine Learning Crash Course के अनुसार precision और recall अक्सर खिंचाव में रहते हैं. Yes कहने की threshold बढ़ाओ, तो आम तौर पर precision बढ़ती है और recall घटती है. Threshold घटाओ, तो उल्टा होता है. आप चुनते हो कि कौन सी गलती महँगी है. Cancer screening में recall ज़्यादा ज़रूरी है, क्योंकि case चूकना false alarm से कहीं बुरा है. Spam filter में precision, क्योंकि असली email खोना कुछ spam देखने से बुरा है. Fraud alerts में balance, क्योंकि चूका fraud पैसे खाता है और false alarms customers को परेशान करते हैं.
+
+सबसे बड़ी मुसीबत: accuracy गुमराह क्यों करती है. मान लो 1 percent transactions fraud हैं. जो model हमेशा fraud नहीं कहे, वो 99 percent accurate है और पूरी तरह बेकार है. Imbalanced data में accuracy नहीं, precision, recall और F1 देखो.
+
+Common misconceptions. High accuracy का मतलब अच्छा model: imbalanced data में नहीं. Precision और recall दोनों साथ maximise हो सकते हैं: आम तौर पर एक सुधारो तो दूसरी घटती है. और F1 हमेशा सही single metric है: नहीं, इस आधार पर चुनो कि कौन सी गलतियाँ महँगी हैं.
+
+TPM के लिए: हर classification review में सिर्फ़ accuracy नहीं, confusion matrix माँगो. चार numbers कहीं ज़्यादा कहानी बताते हैं. और हर तरह की गलती की cost, पैसे या customer impact में, लिख लो. इससे threshold का चुनाव technical default नहीं, business decision बन जाता है.
+
+याद रखो: precision बताती है जब yes कहा तो कितना सही, recall बताती है कितना पकड़ा, F1 दोनों का balance है, और accuracy पर अकेले भरोसा मत करो. धन्यवाद!

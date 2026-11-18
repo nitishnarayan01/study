@@ -1,0 +1,15 @@
+Hello! Today's topic is deployment strategies, that is, blue green, canary, rolling and zero downtime.
+
+First, the basic idea. A deployment strategy decides how the new version replaces the old one. There are three main ways. In rolling, servers are replaced a few at a time. For rollback, you roll forward with a fix or redeploy the old version. Cost is low. In blue green, you have two identical environments. You prepare the new one and switch all the traffic at once. Rollback is instant, you just switch traffic back. But it needs double capacity during the switch. In canary, first 1 percent of users go to the new version, then 10, then 50, then 100 percent. For rollback, you route traffic back. Cost is moderate, and you need good monitoring. Martin Fowler describes blue green as two production environments, one of them live, so the cut over and rollback are quick. His canary release article describes rolling out to a small subset of users first, before everyone.
+
+Now a canary plan as an example. First step, deploy the new version alongside the old one. After that, route 1 percent of traffic, and for thirty minutes watch errors, latency and business metrics. Then 10 percent, then 50 percent, checking the same signals. When the metrics stay within thresholds, go to 100 percent. And if any threshold is breached, roll back immediately.
+
+Now the database catch. A zero downtime release breaks if a database change is not compatible with both versions, because both run together for a while. The common pattern is expand and contract. First add the new columns, then deploy code that uses them, and remove the old columns in a later release.
+
+Also know feature flags. Flags separate deploying code from releasing a feature. You can deploy everything, then turn the feature on for staff, then for 5 percent of users, without redeploying. But they need cleanup, or old flags pile up as technical debt.
+
+Now the misconceptions. First: zero downtime is automatic in the cloud. No, it needs the right strategy and compatible changes. Second: canary means beta testers. No, it is a share of real production traffic. Third: rollback is always possible. No, irreversible data changes can block it. Plan ahead.
+
+For a TPM: write the go or no go thresholds before the release, not during it. Decisions under pressure are worse. And add to the release checklist: is the database compatible with the old version?
+
+To recap: rolling is cheap, blue green gives fast rollback, canary needs care, and the database must always work with both versions. Thank you!

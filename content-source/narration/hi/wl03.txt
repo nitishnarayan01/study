@@ -1,0 +1,24 @@
+नमस्ते! आज का topic है: code setup, यानी repository, branches और local environment.
+
+कोई भी feature बनने से पहले team code के लिए एक घर बनाती है. और हर developer के लिए एक तरीका, ताकि वो app अपने computer पर चला सके. यही foundation है. अगर ये गड़बड़ है, तो आगे हर stage slow हो जाता है. इसलिए TPM के लिए ये समझना ज़रूरी है.
+
+Setup के आठ steps हैं.
+पहला, repository बनाओ. GitHub, GitLab या Bitbucket पर Git repo code और उसकी पूरी history रखता है.
+दूसरा, structure चुनो. Monorepo में frontend, backend और shared code एक ही repo में होते हैं. या हर service का अलग repo.
+तीसरा, stack चुनो. जैसे frontend के लिए Next.js, और backend के लिए Node.js या Python.
+चौथा, dependencies जोड़ो. ये libraries package manager से install होती हैं, जैसे npm या pip. Lock file exact versions पक्के कर देती है.
+पाँचवाँ, environment variables set करो. Database का address और API keys जैसी settings local में .env file में रहती हैं. और इन्हें कभी commit नहीं करते.
+छठा, branching rules तय करो. जैसे main protected रहे, काम feature branches पर हो, और merge से पहले review हो.
+सातवाँ, README लिखो. App चलाने के exact steps, अक्सर एक command, जैसे docker compose up.
+और आठवाँ, local में चलाओ. App developer की machine पर localhost तीन हज़ार पर खुल जाता है.
+
+अब branching strategies.
+Trunk based में छोटी branches रोज़ main में merge होती हैं, और अधूरा काम feature flags के पीछे छिपा रहता है. ये उन teams के लिए है जो अक्सर deploy करती हैं.
+GitHub flow में main से branch बनाओ, pull request खोलो, review कराओ, merge करो और deploy करो. ज़्यादातर web teams यही करती हैं.
+GitFlow में develop, release और hotfix branches अलग होती हैं. ये scheduled releases, mobile apps और regulated products के लिए ठीक है.
+
+एक example लो. नया developer जुड़ा. README सही है, एक command से app चल गया, और वो उसी दिन काम में लग गया. ये healthy setup है. अब सोचो कि README पुराना हो, तो हफ़्ता निकल जाता है. इसलिए नए joiners का time to first run track करो. और पूछो: क्या main हमेशा deployable है? अगर नहीं, तो releases में तनाव रहेगा.
+
+सबसे बड़ी गलतफ़हमियाँ. एक, Git और GitHub एक ही हैं. नहीं. Git version control tool है, और GitHub उन repos की hosting service है. दो, ज़्यादा branches का मतलब ज़्यादा control. नहीं. लंबे समय तक चलने वाली branches से merge में बहुत दर्द होता है. छोटी branches ज़्यादा safe हैं.
+
+याद रखो: अच्छा setup मतलब नया developer एक दिन में app चला ले, secrets repo में न हों, और main हमेशा deployable हो. धन्यवाद!

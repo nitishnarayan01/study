@@ -188,7 +188,7 @@ export default function TopicPage() {
 
           {tab === "lesson" && topic.lesson && (
             <article className="lesson-card">
-              {topic.has_audio && <AudioPlayer key={topic.id} topicId={topic.id} />}
+              {topic.audio_langs.length > 0 && <AudioPlayer key={topic.id} topicId={topic.id} langs={topic.audio_langs} />}
               {topic.summary && <p className="lesson-intro">{topic.summary}</p>}
               <LessonView lesson={topic.lesson} resources={topic.resources} />
               <div className="next-step">

@@ -1,0 +1,15 @@
+Hello! Today's topic is cloud networking and security, that is, VPC, security groups and IAM.
+
+First, the big picture. A VPC is your own isolated network inside the cloud. It is divided into subnets. Look at a typical three tier layout. First, users come in from the internet, over HTTPS on port four four three. They reach the load balancer, which sits in a public subnet. This is the only public entry point. After that, traffic goes to app servers in private subnets, and the app servers accept only the traffic that comes from the load balancer. Finally there is the database, which talks only to the app.
+
+Now the pieces. A VPC is your private network. A public subnet can be reached from the internet, and is meant for load balancers. A private subnet cannot be reached directly, and is meant for apps and databases. A security group is an allow list of what traffic can reach a resource. A load balancer spreads traffic and checks server health. And a NAT gateway lets private servers reach out, without making them reachable from outside.
+
+Now IAM. The AWS IAM guide explains that an account starts with a root user with full access, and strongly recommends not using it for everyday tasks. Instead, people and applications get identities with policies that allow only the actions they need. Users are people or long lived identities. Roles are temporary permissions, assumed by services or people. Policies are JSON rules that allow or deny actions on resources. And least privilege means: start with nothing, and add only what is needed.
+
+Ask these review questions. Is the database in a private subnet, with no public IP? Which security group rules allow traffic from zero point zero point zero point zero slash zero, which means anywhere on the internet? Is multi factor authentication on for the root and admin accounts? And do apps use roles instead of stored access keys?
+
+Now the misconceptions. First: cloud resources are private by default everywhere. No, a wrong configuration can expose them publicly. Second: IAM is only for people. No, applications and services need identities too. Third: a firewall at the edge is enough. No, defence in depth means rules around each tier.
+
+For a TPM: ask for a network diagram in every architecture review. Exposure problems are visible at a glance. And track resources open to anywhere as a security metric.
+
+To recap: database in private, only needed traffic in security groups, and least privilege in IAM. Thank you!

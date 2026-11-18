@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: Executives को technical debt समझाना.
+
+Executives उसी को fund करते हैं जो वो समझते हैं. इसलिए tech debt को business की भाषा में रखो: speed, risk और cost. तब वो prioritise होता है.
+
+पहले analogy. Martin Fowler का technical debt वाला metaphor design shortcuts को उधार लेने से जोड़ता है. हर आगे के change पर जो extra मेहनत लगती है, वो interest है. और design को सुधारना principal चुकाना है.
+
+अब देखो कि business में इसके लक्षण क्या दिखते हैं. Features हर quarter ज़्यादा समय लेते हैं, यानी time to market slow होता है. वही areas बार बार incidents करते हैं, यानी customer impact और support cost बढ़ता है. नए engineers को productive होने में महीनों लगते हैं, यानी hiring का ROI गिरता है. और पुरानी libraries में जानी हुई vulnerabilities हैं, यानी security और compliance का risk.
+
+Case बनाने के पाँच steps. पहला, ऐसा debt चुनो जो business goals को रोकता हो. दूसरा, interest को number में बदलो: हर sprint में कितने घंटे जाते हैं, महीने में कितने incidents. तीसरा, paydown का cost estimate करो. चौथा, payback दिखाओ, जैसे: छह हफ़्ते के काम से हर sprint में दो दिन बचते हैं और हमारा सबसे बड़ा incident cause हट जाता है. और पाँचवाँ, capacity allocation का proposal दो, जैसे हर sprint में पंद्रह से बीस percent.
+
+अब एक worked example: numbers में case बनाना. पहला symptom, slow releases. Evidence: हर release में तीन दिन का manual testing लगता है. Business effect: features customers तक competitors से दो हफ़्ते देर से पहुँचते हैं. दूसरा, frequent incidents. Evidence: पिछली quarter में पुराने billing module में छह incidents हुए. Business effect: लगभग चालीस घंटे engineering समय और customer credits. तीसरा, slow onboarding. Evidence: पुराने code में नए engineers को productive होने में आठ हफ़्ते लगते हैं. Business effect: hiring महँगी पड़ती है और delivery देर से होती है. Proposal: दो quarters तक capacity का बीस percent billing module और test automation पर लगाओ. उम्मीद है कि release testing आधे दिन पर आ जाएगा और billing incidents आधे रह जाएँगे, जिसे आप track करके report करोगे.
+
+Debt पर काम fund करने के तरीके. हर sprint का एक fixed हिस्सा, अक्सर पंद्रह से बीस percent. उसी code को छूने वाले feature के साथ fix को bundle करना. एक छोटा dedicated project, साफ़ before और after metric के साथ. या बड़ी releases के बीच fix it weeks.
+
+सबसे बड़ी गलतियाँ. ये मानना कि सारा debt बुरा है. सोच समझकर लिया गया और managed debt कभी कभी समझदारी होती है. ये मानना कि executives को code की परवाह नहीं. उन्हें speed और risk की परवाह है, इसलिए translate करो. और ये सोचना कि सारा debt ठीक करने के लिए features रोक दो. Steady allocation बेहतर काम करती है.
+
+TPM के लिए tip: एक debt interest metric track करो, जैसे हर sprint में खोए घंटे, ताकि debt दिखे. Debt paydown को उसी area के feature काम के साथ bundle करो. और debt का काम ख़त्म हो तो before और after numbers report करो. इससे अगली request approve कराना बहुत आसान हो जाता है.
+
+याद रखो: debt को interest में बदलो, numbers दिखाओ, और steady allocation माँगो. धन्यवाद!

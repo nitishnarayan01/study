@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: OWASP Top 10 for LLMs और AI vulnerability assessment.
+
+OWASP Top 10 for LLM Applications उन security risks की list है जो AI apps के लिए सबसे ज़रूरी हैं. TPM को इसकी भाषा आनी चाहिए, ताकि security team के साथ बात आसान हो और testing का plan बन सके.
+
+पहले दस risks आसान शब्दों में. Prompt injection: inputs model के instructions hijack कर लेते हैं. Sensitive information disclosure: model private data बता देता है. Supply chain: risky models, datasets, plugins या packages. Data और model poisoning: training या retrieval data के साथ छेड़छाड़. Improper output handling: model के output का असुरक्षित इस्तेमाल, जैसे उसे code की तरह चला देना. Excessive agency: AI के पास ज़रूरत से ज़्यादा permissions या autonomy. System prompt leakage: prompt से secrets या logic बाहर आ जाना. Vector और embedding weaknesses: retrieval stores का leak होना या manipulate होना. Misinformation: आत्मविश्वास से बोले गए गलत जवाब. और Unbounded consumption: cost का बेकाबू होना या denial of service. ये 2025 की categories हैं.
+
+अब standard testing types. SAST source code में insecure patterns खोजता है, हर pull request पर, जैसे CodeQL और Semgrep. SCA third party packages में known vulnerabilities देखता है, हर build पर, जैसे Dependabot और Snyk. DAST चलते हुए app पर attack करके जाँचता है, release से पहले staging में, जैसे ZAP. और secret scanning committed credentials पकड़ता है, हर push पर. GitHub के अनुसार CodeQL code को data की तरह treat करता है, ताकि उसमें vulnerabilities query की जा सकें.
+
+AI specific testing भी चाहिए. Injection, jailbreaks और data leakage के लिए red team prompts. Tool permissions test करो: क्या agent उन चीज़ों तक पहुँच सकता है जहाँ उसे नहीं जाना चाहिए? Output handling देखो: क्या model output कभी code या SQL की तरह चलता है? और cost limits test करो: क्या कोई user unbounded loops trigger कर सकता है?
+
+Process ऐसे चलाओ. पहले security के साथ severity levels और fix timelines तय करो. फिर findings अपने आप owners तक पहुँचाओ. Critical और high findings को release blockers की तरह track करो. और fix के बाद दोबारा test करो और evidence रखो.
+
+Example: AI design doc में OWASP LLM mapping का एक section जोड़ो, जिसमें हर risk के सामने लिखा हो कि कौन सा control है. Reviewer को एक नज़र में coverage दिख जाता है. और critical scan finding को failing test की तरह लो: वो तब तक release रोकता है जब तक fix न हो या formally accept न किया जाए.
+
+अब गलतफ़हमियाँ. पहली, कि AI apps को सिर्फ़ AI specific testing चाहिए. नहीं, normal web risks भी हैं, इसलिए SAST, SCA और DAST भी चलाओ. दूसरी, कि scanners सब कुछ पकड़ लेते हैं. Logic flaws और injection paths के लिए human review और red teaming चाहिए. तीसरी, कि security सिर्फ़ security team का काम है. वो सलाह देते हैं, पर fixes और timelines की ज़िम्मेदारी delivery team की है.
+
+याद रखो: OWASP list से risks का नक्शा बनाओ, SAST, SCA, DAST के साथ AI red teaming करो, और critical findings को release blocker मानो. धन्यवाद!

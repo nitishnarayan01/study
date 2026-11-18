@@ -1,0 +1,19 @@
+Hello! Today's topic is escalations, delays and bad news.
+
+Late bad news is far worse than early bad news. How you deliver it decides whether you keep trust.
+
+First, when to escalate. When a decision is beyond your authority. When teams cannot agree even after a genuine attempt. When a risk threatens a committed date, budget or customer. And when you need resources you cannot get yourself. Escalation is a tool, not a failure. Do it early, and do it with options.
+
+The escalation format has five parts. Issue, which is what the problem is. Impact, which is what will be affected. Options, which are the paths. Recommendation, which is your preferred option. And ask, which is exactly what you need. For example: Issue: vendor API rate limits block load testing. Impact: launch at risk by two weeks. Options: A, pay for a higher tier. B, reduce scope. C, delay. Recommendation: A, which costs X rupees and keeps the date. Ask: approve the spend by Wednesday.
+
+Now a worked example: escalating a blocked dependency. Subject: decision needed by Thursday: data platform access is blocking the AI pilot. Bottom line: the pilot will slip two weeks unless the data team grants read access to the support database by Thursday. Impact: launch moves from the first to the fifteenth of April, and the support cost savings start later. Tried so far: a ticket raised on the third of March, two follow ups, and a meeting with the data team lead, who needs approval from their director. Options: one, the director approves read only access this week. Two, we use last month's exported data for the pilot, which lowers accuracy. Three, accept the slip. Recommendation: option one. Ask: can you raise this with the data director today?
+
+When you deliver a delay, follow this order. Tell people as soon as you know, not when it is certain. Lead with the new expected date and how confident you are. Explain the cause briefly and own it. Give options and your recommendation. Say what you are changing to prevent repeats. And follow up with written detail.
+
+Do's and don'ts. Escalate early, while options still exist, not after the deadline has passed. Bring facts, options and a recommendation, not only the problem. Tell the other team that you are escalating, and do not go over someone's head without warning. Describe the issue, not the person, and do not blame. And follow up with the outcome, so the escalation is not left open.
+
+The top mistake is waiting until you are sure. Early warning gives more options. The fear that escalation damages relationships is also wrong. Surprises damage them more. And do not explain every detail of the cause. Focus on impact and options.
+
+A tip for a TPM: before big bad news, talk to the key stakeholders one to one. And never present a problem without at least one option. Say we need a decision, not they are blocking us. It gets faster and less defensive responses.
+
+To recap: tell early, bring options, and make a clear ask. Thank you!

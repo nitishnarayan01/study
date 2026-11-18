@@ -1,0 +1,19 @@
+Hello! Today's topic is Project three, a fully local AI app with Ollama.
+
+First, what it is. You build an AI app that runs entirely on your own computer. It uses Ollama, or LM Studio, with an open weight model. No data leaves your machine. Then you compare its quality, speed and cost with a hosted model, on the same tasks. This matters because local models help with privacy, offline use and cost control. And running one teaches you the real trade offs you will discuss with security and finance teams.
+
+What do you build? A local tool, such as a private document summariser or a notes question answerer, that calls Ollama's local API. Then run the same tasks through a hosted model and compare.
+
+Now the steps. First, install Ollama and pull a small model that fits your RAM. Second, test in the terminal with a few prompts. Third, ask Claude Code to build a small app that calls the local API. Fourth, prepare ten tasks from your work. For the hosted comparison, they must be non confidential. Fifth, run both local and hosted, score quality from one to five, and time each one. And sixth, write the comparison and a recommendation.
+
+Here is an example. Task: summarise meeting notes. Local quality is three, hosted quality is five. Local took twelve seconds, hosted took three seconds. Note: the local model missed one action item. Second task: classify a ticket. Local is four, hosted is five. Local took two seconds, hosted took one second. Note: good enough locally. So this comparison shows where local can work.
+
+The overall comparison will look like this. For setup, local takes about an hour, plus the model download. Hosted takes minutes, with an API key. For speed on a laptop, local is slower and depends on hardware. Hosted is usually faster. For cost, local is free per call, but it uses your hardware. Hosted has per token charges. For privacy, local data stays on the machine. With hosted, data goes to the provider under their terms. And you score quality yourself. The point of the project is the evidence, not the conclusion.
+
+When do local models make sense? When data must not leave the device or network. When you are offline or connectivity is unreliable. When there are very high volumes of simple tasks, where per token cost adds up. And for experiments and learning without spending money. They are less suitable when you need the strongest reasoning or a long context.
+
+The biggest misconception: local models are free. They are not. Hardware, power and maintenance cost money. It is also wrong to think local quality equals hosted. Smaller models usually trail on hard tasks. And local does not mean secure by default. The device and the app still need protection.
+
+For acceptance: the app runs with the network disconnected, the comparison covers at least ten tasks, the hardware and model size are recorded, and there is a clear recommendation on where local fits. Two tips: pick the smallest model that is good enough, because bigger is slower. And note your laptop's specs in the write up, because local speed depends heavily on hardware.
+
+To recap: the main output of this project is a measured comparison you can explain, not just a working app. Thank you!

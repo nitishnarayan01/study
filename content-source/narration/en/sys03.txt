@@ -1,0 +1,19 @@
+Hello! Today's topic is low level design, also called LLD.
+
+Here is the core idea. An LLD zooms into one single component: its modules, data models, API contracts, database tables, error handling and important algorithms. It has enough detail for engineers to build from. A TPM does not write an LLD, but reading one reveals hidden scope, edge cases and dependencies, and these change estimates and plans.
+
+First, the difference between HLD and LLD. In scope, an HLD covers the whole system and an LLD covers one service or feature. In detail, an HLD has boxes and arrows, and an LLD has tables, fields, endpoints and error codes. In audience, an HLD is for everyone and an LLD is for the engineers building it. And the question: an HLD asks what the parts are, and an LLD asks how exactly this part will work.
+
+What does an LLD usually contain? An entity relationship diagram and table definitions. API endpoints with request and response examples. A sequence diagram for the main flow. Validation rules and error responses. Concurrency, idempotency and retry behaviour. Logging, metrics and feature flags. And a migration and rollout plan.
+
+Here is our example: applying a coupon. First, the app sends a POST request to slash cart slash coupon. Second, the cart service validates the code. Third, the coupon service checks the rules and usage. Fourth, the cart service recalculates the total. And fifth, the app shows the new total or an error.
+
+Now, what should a TPM look for? Edge cases: the coupon has expired, the coupon was already used, or the cart changed after the coupon was applied. Dependencies on other teams' APIs. Data migrations that need downtime or backfills. And missing non functional work: monitoring, load and security.
+
+The top misconception: LLD is code. In truth, it is a plan that comes before the code and guides it. Two more: leaving edge cases for QA is wrong, because they are cheapest to handle in design. And not every feature needs a long LLD. Size the document to the risk.
+
+Practical tips: in LLD reviews, ask what happens if this is called twice. Idempotency gaps are common and costly. Idempotency means that repeating an action has no double effect. And turn the LLD's edge cases into acceptance criteria and test cases.
+
+One small term: a backfill means filling new fields for data that already exists. It is often hidden work.
+
+To recap: an LLD is the detailed plan for one component. A TPM looks in it for edge cases, dependencies, migrations and missing non functional work. And the best question to ask: what happens if this is called twice? Thank you!

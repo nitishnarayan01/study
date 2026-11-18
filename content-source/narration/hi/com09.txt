@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: technical leads के साथ authority कैसे बनाएँ.
+
+सबसे पहले एक सच. TPM के पास आमतौर पर engineers पर direct authority नहीं होती. इसलिए influence कमानी पड़ती है. और authority title से नहीं आती. वो credibility से आती है. Engineers उन लोगों पर भरोसा करते हैं जो उनकी constraints समझते हैं और उनका काम आसान बनाते हैं.
+
+Credibility पाँच जगह से बनती है. पहली, Understanding: architecture सीखो, designs पढ़ो, product खुद use करो. दूसरी, अच्छे सवाल: trade offs, risks और assumptions के बारे में पूछो. तीसरी, Usefulness: blockers हटाओ, decisions दिलवाओ, requirements साफ़ करो. चौथी, Reliability: जो बोला, वो समय पर करो. और पाँचवीं, Respect: engineering के estimates और judgement पर भरोसा रखो.
+
+अच्छे सवाल कैसे होते हैं? जैसे: इस design का सबसे risky हिस्सा कौन सा है? दुगना समय मिलता तो हम क्या अलग करते? अगर ये dependency fail हो जाए तो क्या होगा? Production में हमें कैसे पता चलेगा कि ये काम कर रहा है? और: आपके लिए क्या चीज़ आसान बना सकती है?
+
+अब एक worked example: tech lead के साथ पहली one to one. पहले, purpose बताओ: मैं समझना चाहता हूँ कि आप कैसे काम करना पसंद करते हो और मैं कैसे सबसे ज़्यादा useful हो सकता हूँ. उसके बाद उनका view पूछो: सबसे बड़े technical risks क्या हैं, और team को क्या slow करता है. फिर history पूछो: पिछले PMs के साथ क्या चला और क्या नहीं. उसके बाद working agreement बनाओ: decisions कैसे होंगे, concerns कैसे उठाओगे, और कितनी बार मिलोगे. और आख़िर में follow up: उन्होंने जो एक चीज़ बताई, उस पर एक हफ़्ते के अंदर action लो.
+
+अगर असहमति हो, तो चार steps. पहले, उनकी reasoning पूरी तरह समझो. फिर, जिस business constraint को पूरा करना है, वो बताओ. उसके बाद, साथ मिलकर options देखो. और ज़रूरत हो तो साथ मिलकर escalate करो, दोनों views fairly रखते हुए.
+
+Trust कैसे बनता है और कैसे टूटता है? Trust बनता है जब आप team को बदलती priorities से बचाते हो, जब मानते हो कि आपको क्या नहीं पता, जब clear problems और priorities लाते हो, जब सबके सामने credit देते हो, और जब छोटे से छोटा commitment भी निभाते हो. Trust टूटता है जब बिना पूछे नया scope मान लेते हो, technical detail समझने का नाटक करते हो, engineers को solutions dictate करते हो, team का credit खुद लेते हो, या follow ups भूल जाते हो.
+
+सबसे बड़ी गलतफ़हमी: authority title से आती है. नहीं. वो credibility और मदद से आती है. ये भी गलत है कि credible बनने के लिए code लिखना ज़रूरी है. Understanding और अच्छे सवाल ज़्यादा मायने रखते हैं. और हमेशा हाँ बोलने से trust नहीं बनता. Honest और respectful असहमति से भी बनता है.
+
+एक tip: engineers से सवाल batch करके पूछो, दिन भर बीच में टोको मत. उनका focus time बचाओ.
+
+याद रखो: समझो, अच्छे सवाल पूछो, मदद करो, और जो बोला वो निभाओ. धन्यवाद!

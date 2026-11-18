@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Latency, throughput और load testing.
+
+Core idea. Latency यानी एक request में कितना समय लगता है. Throughput यानी system एक second में कितनी requests सँभालता है. Load testing में traffic simulate करके दोनों नापते हैं और limits ढूँढते हैं. Tools हैं JMeter, k6, Gatling और Locust. Production में मिली performance problems महँगी और public होती हैं. इसलिए TPM launch से पहले load tests plan करता है और results पढ़ता है.
+
+अब numbers समझो. p fifty latency: आधी requests इससे तेज़ हैं, जैसे 200 milliseconds. p ninety five: 95 percent requests इससे तेज़ हैं, जैसे 600 milliseconds. p ninety nine: 99 percent इससे तेज़ हैं, ये tail है, जैसे 1.5 seconds. Throughput: जैसे 800 requests per second. और error rate: कितना हिस्सा fail हो रहा है, जैसे zero point two percent. Load बढ़ने पर latency usually flat रहती है, फिर capacity के पास तेज़ी से चढ़ती है. ये knee वो जगह है जहाँ आपको headroom चाहिए.
+
+Test के types. Smoke: minimal load पर check करो कि script और system काम करते हैं. Average load: normal expected traffic. Stress: average से ऊपर, limits पर behaviour देखने के लिए. Spike: अचानक बहुत बड़ा उछाल. Soak: लंबे समय तक, leaks और slow degradation ढूँढने के लिए. Breakpoint: तब तक बढ़ाओ जब तक टूट न जाए, ताकि capacity पता चले. Grafana के k6 documentation में यही types हैं, और वो smoke test से शुरू करने की सलाह देते हैं.
+
+अब हमारा example: load test कैसे plan करें. पहला, real user journeys और traffic mix से scenarios बनाओ. दूसरा, targets तय करो: peak requests per second, p ninety five latency और max error rate. तीसरा, production जैसा environment और data volume इस्तेमाल करो. चौथा, पहले smoke, फिर load, फिर stress या spike चलाओ. पाँचवाँ, test के दौरान servers और databases monitor करो. और छठा, bottlenecks ठीक करके दोबारा test करो.
+
+Tool चुनना: JMeter पुराना और GUI based है, Java में. k6 में scripts JavaScript में होते हैं, developer friendly है और CI integration है. Gatling और Locust code based विकल्प हैं. वही चुनो जो आपकी team maintain कर सके.
+
+Top misconception: average latency काफ़ी है. सच ये है कि tail latency बहुत से real users को प्रभावित करती है. दो और: एक load test काफ़ी नहीं, fixes के बाद और हर बड़े event से पहले दोबारा करो. और production में load testing हमेशा गलत नहीं है, कुछ teams सावधानी से controlled tests करती हैं.
+
+TPM के लिए: बड़े event से दो से तीन हफ़्ते पहले plan में load testing का समय रखो, क्योंकि fixes को समय चाहिए. और capacity को headroom की तरह report करो, जैसे: expected sale traffic का 2.5 गुना सँभालता है.
+
+Recap: latency समय है, throughput मात्रा है. Tail देखो, smoke से शुरू करो, production जैसे environment में test करो, और headroom report करो. धन्यवाद!

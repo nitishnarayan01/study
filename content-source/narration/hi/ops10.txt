@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: audit logs for AI systems.
+
+Audit log एक tamper resistant record होता है कि किसने क्या किया, कब किया और उसका नतीजा क्या रहा. AI systems में इसमें ये भी दर्ज होता है कि AI ने किसी की तरफ़ से क्या किया: कौन से tools call किए, कौन सा data access किया, और कौन से actions किसने approve किए. जब कुछ गलत होता है, या कोई regulator या customer सवाल पूछता है, तो audit logs ही सबूत होते हैं. कई security standards और higher risk AI systems के लिए कई regulations इन्हें माँगते भी हैं.
+
+पहले audit logs और बाकी logs का फ़र्क समझो. Debug और app logs bugs ठीक करने के लिए हैं, और engineers के काम आते हैं. Traces किसी request के steps को follow करने के लिए हैं, engineers और AI team के लिए. और audit logs ये साबित करने के लिए हैं कि किसने क्या किया, और इन्हें security, compliance और auditors देखते हैं.
+
+अब क्या record करें. Who: user, और उसकी तरफ़ से काम करने वाला AI agent. What: action, जैसे customer one two three का address update हुआ. When: standard time zone में timestamp. Where: system, environment, और ज़रूरत हो तो IP या device. Outcome: success या failure, और क्यों. और Approval: अगर approval चाहिए था, तो किसने दिया. OWASP Logging Cheat Sheet उन events की list देती है जो हमेशा log होने चाहिए, जैसे authentication की success और failure और access control failures. और साथ में चेताती है कि बहुत ज़्यादा या बहुत कम log मत करो.
+
+क्या record नहीं करना है. Passwords, tokens और keys. पूरे card या ID numbers. और event समझाने के लिए ज़रूरी से ज़्यादा personal data नहीं. जहाँ हो सके, mask करो.
+
+Logs को भरोसेमंद कैसे बनाएँ. उन्हें अलग store में लिखो, जिसमें application जोड़ तो सके पर edit न कर सके. कौन पढ़ और export कर सकता है, ये सीमित रखो. Retention policy और regulation के हिसाब से तय करो. और unusual patterns पर alert लगाओ, जैसे बहुत सारे failed actions या mass data access.
+
+एक TPM के लिए practical बात: compliance से पूछो कि incident के बाद उन्हें कौन से सवालों के जवाब देने पड़ेंगे, और उन्हीं सवालों से audit log के fields design करो. और जो भी AI feature data बदलता है, उसके launch checklist में audit log review शामिल करो.
+
+अब गलतफ़हमियाँ. पहली, कि traces ही audit logs हैं. नहीं, traces debugging के लिए हैं और sampled हो सकते हैं, जबकि audit logs complete होने चाहिए. दूसरी, कि बस सब कुछ log कर लो. Over logging privacy risk और शोर बढ़ाती है. तीसरी, कि audit logs सिर्फ़ regulated industries के लिए हैं. जो भी system data बदलता है, उसे इनसे फ़ायदा होता है.
+
+याद रखो: audit log बताता है कि किसने क्या, कब, कहाँ और किस नतीजे के साथ किया. उसे complete, सुरक्षित और बिना sensitive data के रखो. धन्यवाद!

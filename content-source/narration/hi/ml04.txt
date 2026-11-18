@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: Mobile apps की testing.
+
+Mobile testing web से मुश्किल होती है. TPM के तौर पर आपको पता होना चाहिए कि कौन सा test क्या check करता है और coverage कैसे बढ़ती है.
+
+पहले test levels. Unit tests, जैसे XCTest और JUnit, logic को अलग से check करते हैं. UI tests, जैसे iOS का XCUITest, Android का Espresso, और Appium या Maestro, screens और flows check करते हैं. Manual और exploratory testing real devices पर होती है, और usability और edge cases देखती है. और Beta, जैसे TestFlight और Play testing tracks, जिसमें real users और real devices होते हैं.
+
+अब mobile testing मुश्किल क्यों है. सैकड़ों device models और screen sizes हैं, ख़ासकर Android पर. एक साथ कई OS versions इस्तेमाल में होते हैं. Interruptions आते हैं: calls, notifications, दूसरे app पर जाना, कम battery. Network बदलता है: Wi Fi से mobile data, airplane mode, slow connection. Permissions granted या denied हो सकती हैं. और upgrade testing: नए version को पुराने version और मौजूदा data के ऊपर install करके देखना.
+
+अब एक example. Device farm. Firebase Test Lab, AWS Device Farm और BrowserStack जैसी services teams को cloud में कई real devices पर tests चलाने देती हैं. हर phone ख़रीदे बिना coverage बढ़ जाती है.
+
+सबसे बड़ी गलतफ़हमियाँ. पहली: latest phones पर testing काफ़ी है. नहीं. कई users के पास पुराने या सस्ते devices हैं, और problems वहीं दिखती हैं. दूसरी: simulators phones जैसे ही चलते हैं. नहीं. वे असली performance, sensors और network behaviour चूक जाते हैं.
+
+TPM के लिए दो practical बातें. Test devices अपने real user data से चुनो, team के अपने phones से नहीं. और हमेशा एक पुराना, कम memory वाला Android device शामिल करो.
+
+याद रखो: चार levels, unit, UI, manual और beta. Fragmentation सबसे बड़ी मुश्किल है. Device farms मदद करते हैं, और devices user data से चुनो. धन्यवाद!

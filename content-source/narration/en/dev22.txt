@@ -1,0 +1,17 @@
+Hello! Today's topic is DevSecOps and security scanning.
+
+Here is the core idea. In DevSecOps, security is built into every stage of delivery, instead of being checked at the end. Automated scans run in the pipeline. They look at code, which is called SAST. They look at dependencies, which is called SCA. They look at secrets, containers and infrastructure code. And they look at the running app, which is called DAST. The findings go to the team that owns them. A late security review delays the release and also misses issues. So we shift checks left, which means we move them earlier in the lifecycle.
+
+Let's see what runs where in the pipeline. In the plan stage: threat model and design review. In the code stage: SAST, which checks code patterns, and a secret scan, which looks for credentials. In the build stage: SCA, a container scan that checks the image for CVEs, and an IaC scan that looks for misconfigurations. And finally, test and run: DAST in staging and monitoring at runtime.
+
+Here is our example: how to handle one scan finding. First, the scanner raises a finding with a severity. Second, it is routed to the owning team's backlog. Third, fix it within the agreed timeline, for example critical in 7 days. Fourth, if it cannot be fixed, record an exception with a risk owner and an expiry. And fifth, scan again to confirm. The expiry matters so that an accepted risk gets looked at again.
+
+Look at the supply chain too. Most of the code in an app comes from open source packages, and SCA tracks their known vulnerabilities. Pin versions and use lockfiles. Keep an SBOM, which is a software bill of materials listing all components. And verify third party CI actions and container base images.
+
+To keep scans fast: run quick scans on pull requests and deeper scans every night. Tune the rules to cut false positives. And at first, block only on high confidence, high severity findings.
+
+Now the top misconception. Some people think DevSecOps means developers do security alone. In truth, security teams provide tools, guidance and review. Two more: more scanners do not mean more security, because untriaged findings are just noise. And security does not slow delivery. Late surprises slow it more.
+
+For a TPM: agree fix timelines by severity with the security team up front, then report against them like any SLA. Start scanners in report only mode, tune them, and then turn on blocking.
+
+To recap: shift security left, give every finding an owner and a deadline, give exceptions an expiry, and keep the noise low. Thank you!

@@ -1,0 +1,13 @@
+Hello! Today's topic is NotebookLM for research and learning.
+A general chatbot answers from what it learned in training, plus whatever you paste. NotebookLM answers only from the sources you add to a notebook. And every claim links back to the passage it came from. This is really retrieval augmented generation, packaged as a product.
+What can you do with it? You can add sources: PDFs, Google Docs and Slides, websites, YouTube videos, or pasted text. You can chat with citations: ask a question, click a citation, and see the exact source passage. You can save useful answers as notes. You can generate study guides, briefings, FAQs and timelines. And you can listen to an audio overview, which is a podcast style discussion of your sources.
+Now an example: learning a new domain fast. Five steps.
+First, gather five to ten strong sources. Official docs and well regarded guides, not random blogs.
+Second, ask for the map: what are the five key concepts, and how do they relate?
+Third, click the citations and confirm that each claim really comes from the source.
+Fourth, probe the gaps. Ask: what do the sources disagree on? What is not covered?
+And fifth, test yourself. Ask for ten quiz questions, answer them, then check.
+Now the biggest mistake: believing that citations make an answer trustworthy. They do not. A citation shows where a claim came from, not that the source is right. Citations make answers checkable. Judging the source is still your job. Two more misconceptions: NotebookLM does not know everything Gemini knows. Its answers are grounded in your sources, by design. And it is not just a summariser. It also supports questioning, comparison, study guides and audio.
+Remember its limits. It only knows your sources, so bad sources give confident bad answers. Summaries lose nuance, so for decisions that matter, read the original. And check your company's policy before uploading internal documents.
+Why does this matter to a TPM? Before a new programme kicks off, build a notebook from the contracts, architecture docs and previous post mortems. Ask it for risks, dependencies and open questions, then verify the citations. It is a fast way to arrive well informed. And for learning, use NotebookLM on official docs rather than random articles. The quality of your sources is the quality of your answers.
+So, to recap: add good sources, ask for the key concepts, check the citations yourself, and treat the answer as only as reliable as your sources.

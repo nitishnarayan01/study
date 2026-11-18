@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: LLM as a judge rubrics.
+
+LLM as a judge में एक model, दूसरे model के output को rubric के against grade करता है. जैसे: क्या जवाब ने customer का सवाल हल किया? Pass या fail, reasoning के साथ. इससे evaluation हज़ारों cases तक scale होता है, पर तभी जब judge को पहले human expert के judgement से check कर लिया गया हो. ये इसलिए मायने रखता है कि helpfulness, tone और faithfulness जैसी कई ज़रूरी चीज़ें simple code से check नहीं होतीं. एक calibrated judge इन्हें रोज़ measurable बना देता है.
+
+पहले ये सवाल: 1 से 5 के scale की जगह pass या fail क्यों? Scores सुनने में precise लगते हैं, पर समझना मुश्किल है कि 3 और 4 में फ़र्क़ क्या है. Hamel Husain का widely cited approach, जिसे वो critique shadowing कहते हैं, ये है: एक principal domain expert pass या fail decide करता है, और साथ में लिखता है कि क्यों. वही critiques फिर judge के prompt में examples बन जाती हैं. Pass या fail ज़्यादा साफ़ है, ज़्यादा consistent है, और बताता है कि क्या ठीक करना है.
+
+अब judge कैसे बनाएँ. First, domain expert ढूँढो, एक भरोसेमंद इंसान, ताकि judgements consistent रहें. Then, ऐसे असली या realistic outputs इकट्ठा करो जो अलग अलग cases cover करें. After that, expert हर output को pass या fail label करता है, critique के साथ, इतनी detail में कि नया employee भी समझ जाए. फिर judge prompt लिखो: rubric और expert के कुछ labelled examples. फिर agreement नापो: judge और expert की तुलना उन cases पर करो जो judge ने नहीं देखे. और आख़िर में iterate करो, जब तक agreement acceptable न हो जाए, उसके बाद monitor करो.
+
+अब judge के known biases. Position bias: comparisons में पहला या दूसरा option पसंद करता है. उपाय: order बदलो और average लो. Length bias: लंबे जवाब पसंद करता है. उपाय: rubric में concision को साफ़ तौर पर reward करो. Self preference: अपनी style को ज़्यादा rate करता है. उपाय: judge के लिए दूसरा model use करो, या calibrate करो. Leniency: लगभग सब कुछ pass कर देता है. उपाय: साफ़ fail examples डालो और humans से मिलाकर देखो.
+
+Practical rules. हर specific failure mode के लिए एक judge, एक बड़े quality judge से बेहतर है. Verdict से पहले reasoning माँगो, इससे consistency बढ़ती है और debugging आसान होती है. जब evidence कम हो, तो unknown की छूट दो. जब भी product, prompt या judge model बदले, agreement दोबारा check करो. और जहाँ भी हो सके, code checks use करो, वो सस्ते हैं और deterministic.
+
+Example सोचो: judge एक reply को pass कर देता है, जबकि expert fail कहता है. ये agreement rate में गिरावट है, और संकेत है कि prompt में fail examples जोड़ने हैं. इसी लिए trust करने से पहले unseen cases पर agreement नापना ज़रूरी है.
+
+TPM के लिए: जब कोई team कहे कि judge score 90 है, तो पूछो, expert से agreement कितना है, कितने cases पर नापा, और किसने label किए. बिना calibration का judge सिर्फ़ एक confident राय है.
+
+याद रखो: pass या fail critique के साथ, पहले expert से agreement नापो, biases पर नज़र रखो, और जो code से check हो सके, उसके लिए code use करो. धन्यवाद!

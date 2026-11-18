@@ -1,0 +1,22 @@
+नमस्ते! आज का topic है: Performance, यानी CDN, caching और Core Web Vitals.
+
+सबसे पहले ये समझो कि website fast या slow क्यों होती है. Speed का सीधा असर conversion, SEO और user के भरोसे पर पड़ता है. और TPM के तौर पर आप performance के targets set करोगे, Lighthouse report पढ़ोगे और engineers के साथ trade offs तय करोगे.
+
+एक page load में समय तीन जगह जाता है. पहला, network. यहाँ DNS और connect होता है, फिर TTFB आता है, यानी server से पहला byte आने में लगा समय. दूसरा, download. HTML, CSS और JavaScript आती हैं, और images और fonts अक्सर सबसे भारी होते हैं. तीसरा, render. पहले content paint होता है, फिर page tap पर respond करने लगता है.
+
+अब Google के तीन Core Web Vitals. ये असली users का experience नापते हैं, mobile और desktop दोनों पर, 75th percentile of visits पर.
+पहला, LCP, Largest Contentful Paint. ये बताता है कि main content कितनी जल्दी दिखा. अच्छा मतलब दो point पाँच seconds या उससे कम.
+दूसरा, INP, Interaction to Next Paint. Click या tap पर page कितनी जल्दी respond करता है. अच्छा मतलब दो सौ milliseconds या कम.
+तीसरा, CLS, Cumulative Layout Shift. Loading के दौरान content कितना इधर उधर कूदता है. अच्छा मतलब zero point one या कम.
+
+अब common fixes. अगर server users से दूर है, तो CDN पास की locations से files देता है. Images बड़ी हैं, तो WebP या AVIF जैसे modern formats, सही size और compression लगाओ. JavaScript ज़्यादा है, तो code splitting और unused libraries हटाओ. जो content नीचे है, उसे lazy loading से बाद में लोड करो. Server slow है, तो Redis caching, तेज़ queries और database indexes. बार बार download हो रहा है, तो cache headers लगाओ. Layout कूद रहा है, तो image sizes set करो और ads और banners के लिए जगह reserve करो. बड़ी text files के लिए Gzip या Brotli compression.
+
+Caching चार layers में होती है. Browser cache, यानी user के device पर. CDN cache, यानी दुनिया भर के edge locations पर. Server या application cache, जैसे Redis. और database cache और indexes. सबसे मुश्किल हिस्सा है invalidation: content बदले तो users को update दिखे.
+
+Load testing भी याद रखो. ये बहुत सारे users simulate करके बड़े event से पहले speed और stability check करती है. Stress test breaking point ढूँढता है, और soak test घंटों चलकर slow leaks पकड़ता है. Tools हैं k6, JMeter और Gatling. पहले target agree करो, जैसे एक हज़ार concurrent users और पंचानवे percent pages दो seconds के अंदर.
+
+सबसे बड़ी गलतफ़हमी: office की fast connection पर site चल गई, तो सब ठीक है. ऐसा नहीं है. कई users mid range phones और slow network पर होते हैं. दूसरी गलतफ़हमी: CDN लगा दिया तो सब fix. Slow APIs, भारी JavaScript और बड़ी images पर फिर भी काम करना पड़ता है.
+
+असली projects में performance budget को acceptance criteria बनाओ, जैसे mobile पर LCP दो point पाँच seconds से कम. और सिर्फ़ fast laptop के lab tests नहीं, असली users का field data देखो.
+
+याद रखो: Core Web Vitals तीन हैं, LCP, INP और CLS. CDN और caching speed बढ़ाते हैं, और target पहले तय होना चाहिए. धन्यवाद!

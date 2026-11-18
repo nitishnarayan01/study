@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: आपका AI enabled PM operating system.
+
+पहले समझ लो कि PM operating system क्या है. ये आपके routines, templates, tools और prompts का set है, जिससे आप अपना काम चलाते हो: planning, documentation, status, meetings, decisions और learning. इसे AI enabled बनाने का मतलब है कि आप अपने real workflows के आसपास reusable prompts, Claude Projects और automations बनाओ. फ़ायदा क्या? Consistent system से आप तेज़ और ज़्यादा reliable होते हो. Drafting और summarising AI करता है, और आप judgement और लोगों पर समय देते हो.
+
+शुरुआत अपने routines को map करने से करो. Status update, हर हफ़्ते, AI board और notes से draft बनाए. Meeting notes, रोज़, AI summary और actions निकाले. PRD और specs, हर feature पर, AI draft करे और critique करे. Risk review, हर दो हफ़्ते, AI updates से नए risks पकड़े. और Stakeholder updates, महीने में एक बार, AI एक update को कई audiences के लिए tailor करे.
+
+अब building blocks. हर product के लिए एक Claude Project, जिसमें PRDs, glossaries और decisions context की तरह हों. एक prompt library: status, critique, edge cases, BLUF rewrite, risk scan. बार बार होने वाले multi step tasks के लिए Skills. PRDs, decisions और retros के templates. और inputs जमा करने के लिए automations, जैसे n8n या Zapier.
+
+और एक quality loop भी चाहिए. पहले, AI से draft बनाओ. उसके बाद facts और numbers को sources से check करो. फिर key messages को अपनी voice में लिखो. उसके बाद भेजो, और note करो कि क्या ठीक करना पड़ा. और आख़िर में prompt या template को बेहतर करो.
+
+अब एक worked example: एक PM का weekly AI routine. सोमवार को week plan होता है. AI पिछले हफ़्ते के notes से open actions summarise करता है, और आप तीन priorities चुनते हो. रोज़ meetings में AI transcribe करके actions list करता है, और आप decisions और owners confirm करते हो. बुधवार को backlog refinement: AI acceptance criteria और edge cases draft करता है, और आप उन्हें edit करके team के साथ agree करते हो. गुरुवार को risk review: AI board और threads में blockers scan करता है, और आप तय करते हो कि क्या escalate करना है. शुक्रवार को status report: AI sources और links के साथ draft बनाता है, और आप headline और asks लिखते हो. देखो, हर जगह AI draft करता है और फ़ैसला आपका रहता है.
+
+Prompt library कैसे बनाएँ? पहले, Capture: जो prompt अच्छा result दे, उसे example input और output के साथ save करो. फिर Name: साफ़ नाम दो, जैसे PRD critic. उसके बाद Template: जो हिस्से बदलने हैं, जैसे project का नाम या audience, उन्हें mark करो. फिर Share: team space में रखो. और आख़िर में Review: model या tool बदलने के बाद जो prompts ख़राब चलने लगें, उन्हें हटा दो.
+
+सबसे बड़ी गलती: एक बार setup करके भूल जाना. Systems को regular tuning चाहिए. और ये भी गलत है कि जितनी ज़्यादा automation उतना अच्छा. सिर्फ़ stable और बार बार होने वाले tasks automate करो. और AI आपका judgement replace नहीं करता, उसके लिए आपको समय देता है.
+
+एक TPM के लिए practical tip: हफ़्ते में तीस मिनट एक prompt या template सुधारने में लगाओ. ये तेज़ी से compound होता है. अपने best prompts team को दो. और हर quarter अपना routine review करो.
+
+याद रखो: routines map करो, blocks बनाओ, quality loop चलाओ, और system को tune करते रहो. धन्यवाद!

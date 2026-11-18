@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: MCP, यानी Model Context Protocol, और उसकी architecture.
+
+पहले problem समझो. MCP से पहले हर AI app को हर system से जुड़ने के लिए अलग custom code चाहिए था. दस apps और दस systems का मतलब था सौ integrations तक. MCP एक protocol तय करता है. तो system को सिर्फ़ एक MCP server चाहिए और app को सिर्फ़ एक MCP client implementation. लोग इसे AI applications के लिए USB C कहते हैं.
+
+अब architecture. सबसे ऊपर host है, यानी AI app जिसे user चलाता है. जैसे Claude Desktop, Claude Code या कोई IDE. Host हर server के लिए एक MCP client बनाता है. और servers के पास tools, resources और prompts होते हैं. जैसे GitHub server, Database server और आपकी company का internal API server. Servers आपकी मशीन पर local चल सकते हैं, आम तौर पर standard input output से और एक client को serve करते हुए. या remote चल सकते हैं, HTTP पर, और कई clients को serve कर सकते हैं. Messages JSON RPC two point zero format में चलते हैं.
+
+Servers क्या offer करते हैं? तीन primitives. Tools: वो actions जिन्हें model call कर सकता है, जैसे create issue. इन्हें model control करता है, आम तौर पर user approval के साथ. Resources: वो data जिसे app पढ़ सकता है, जैसे कोई file या record. इन्हें application control करती है. और Prompts: reusable templates जिन्हें user चुन सकता है. इन्हें user control करता है.
+
+अब एक request step by step. पहला, connect: client और server अपनी capabilities बाँटते हैं और protocol version पर सहमत होते हैं. दूसरा, discover: client server के tools की list लेता है, names, descriptions और schemas के साथ. तीसरा, decide: model user की request के लिए एक tool चुनता है. चौथा, call: client call भेजता है और server उसे असली system पर चलाता है. और पाँचवाँ, return: result model के पास जाता है और model user को जवाब देता है.
+
+सबसे बड़ी misconception: MCP server install करना browser extension install करने जैसा है. नहीं. वो systems तक सच में access दे सकता है. उसे permissions वाले integration जोड़ने जैसा मानो. और ये भी गलत है कि MCP सिर्फ़ Anthropic की technology है. ये open standard है और कई AI apps और tools इसे support करते हैं. MCP servers models को smarter नहीं बनाते. वो access देते हैं. Quality फिर भी tool design और model पर निर्भर है.
+
+TPM के लिए: जैसे SaaS apps का inventory रखते हो, वैसे ही teams में use हो रहे MCP servers का inventory रखो: owner, कौन से systems तक पहुँच, कौन सा data, और approval status. Shadow MCP servers नई shadow IT हैं. और internal MCP servers की priority तय करते समय, write actions से पहले high value knowledge, जैसे docs और tickets, की read only access से शुरू करो.
+
+याद रखो: host हर server के लिए एक client बनाता है, और server tools, resources और prompts देता है. धन्यवाद!

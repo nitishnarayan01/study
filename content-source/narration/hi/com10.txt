@@ -1,0 +1,21 @@
+नमस्ते! आज का topic है: architecture और अपना capstone present करना.
+
+सबसे पहले, ये क्यों ज़रूरी है. आपका capstone presentation आपकी skills का proof है. और executive walkthroughs और leadership pitches का structure भी यही होता है. Story साफ़ होनी चाहिए: problem, solution, proof, और ask.
+
+दस मिनट का structure ऐसे रखो. पहले मिनट में problem और वो क्यों मायने रखती है. मिनट एक से तीन में solution और architecture diagram. मिनट तीन से छह में main flow का live demo. मिनट छह से आठ में results: evals, metrics, cost. मिनट आठ से नौ में risks, limits और next steps. और आख़िरी मिनट में ask या एक key takeaway.
+
+अब worked example, capstone के लिए. पहले मिनट में बताओ कि problem किसकी है, और एक data point दो. फिर अपना solution और एक simple architecture diagram. उसके बाद main path का live demo, recorded backup के साथ. फिर बताओ कि quality कैसे measure की: eval set, results और एक failure जो तुमने ठीक की. उसके बाद cost, risks और आगे क्या करोगे. और आख़िर में summary और questions.
+
+Diagrams के लिए चार बातें. Leaders के लिए C4 का context या container view रखो. हर box और arrow को सादे शब्दों में label करो. AI वाले हिस्से और human checkpoints को highlight करो. और हर slide पर एक ही idea.
+
+Demo safely कैसे करें? पहले, demo का path script करो. फिर, realistic पर safe data use करो. उसके बाद, backup video record करो. Screenshots भी तैयार रखो, अगर सब fail हो जाए. और demo के दौरान बताते चलो कि audience को क्या notice करना है.
+
+Speaking के basics. कम से कम तीन बार ज़ोर से rehearse करो. Key points के बाद रुको. Slides को नहीं, लोगों को देखो. सवाल का जवाब छोटा दो, फिर पूछो: क्या इससे जवाब मिल गया? और ये बोलना ठीक है: मुझे नहीं पता, मैं पता करके बताता हूँ.
+
+Questions कैसे संभालें? रुको, सवाल छोटे में दोहराओ, और जो हिस्सा पता है उसका जवाब दो. अगर नहीं पता, तो साफ़ बोलो और एक specific तारीख़ तक follow up का वादा करो. जवाब को वापस problem और evidence पर लाओ. सबसे मुश्किल तीन सवालों के जवाब पहले से तैयार रखो. और details वाली backup slides रखो.
+
+सबसे बड़ी गलतफ़हमी: ज़्यादा slides मतलब ज़्यादा काम. नहीं. कम और साफ़ slides ज़्यादा असर करती हैं. ये भी गलत है कि live demo बहुत risky है. Backup के साथ वो बहुत असरदार होता है. और Q and A unpredictable नहीं है. सबसे likely पाँच सवालों की तैयारी करो.
+
+दो tips. पहली rehearsal में आमतौर पर तीस percent ज़्यादा समय लगता है, इसलिए timer लगाकर कम से कम दो बार ज़ोर से बोलो. और किसी non technical व्यक्ति के सामने rehearse करो. अगर वो समझ गया, तो leaders भी समझेंगे.
+
+याद रखो: problem, solution, proof, ask. Backup demo रखो, और आख़िर में एक clear takeaway दो. धन्यवाद!

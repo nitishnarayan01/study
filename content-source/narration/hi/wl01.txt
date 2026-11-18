@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: web journey, यानी code की पहली line से live website तक.
+
+Core idea: हर website, छोटे blog से लेकर bank तक, एक ही journey से गुज़रती है. Code developer के laptop पर लिखा जाता है, दूसरे लोग check करते हैं, test होता है, package बनता है, servers पर जाता है, एक web address से जुड़ता है, और real users आने के बाद उसे watch किया जाता है. Engineers इसे software delivery lifecycle, यानी SDLC, या path to production कहते हैं. TPM के लिए stages का क्रम जानना सबसे useful चीज़ है, क्योंकि हर status update, risk और delay इन्हीं में से किसी एक stage का होता है.
+
+अब बारह stages, तीन group में. पहला group, Build it. Plan: stories, design और estimates. Set up: repo, tools और local environment. Code: frontend, backend और database. Review: pull request और code review. दूसरा group, Prove it. Test: unit, integration, QA और UAT. Build: CI pipeline एक artifact बनाती है. Stage: staging copy पर deploy. तीसरा group, Go live. Deploy: production servers पर release. Domain: DNS और HTTPS certificate. Speed: CDN और caching. Launch: go live checklist. और Monitor: logs, alerts और analytics.
+
+हर stage का मुख्य owner भी जानो. Plan में PM, tech lead और designer. Set up में tech lead और DevOps. Code में frontend और backend developers. Review में developers. Test में developers और QA. Build CI pipeline करती है, जिसे DevOps own करता है. Stage में QA और business users, और output sign off है. Deploy में DevOps या developers, CD के ज़रिए. Domain और HTTPS में DevOps. Launch में TPM और release manager. और Monitor में SRE और on call developers.
+
+एक ज़रूरी बात: projects आमतौर पर कहाँ slip होते हैं. Set up में, जब environments या access ready नहीं होते और developers इंतज़ार करते हैं. Review में, जब pull requests कई दिन बिना reviewer के पड़े रहते हैं. Test में, जब सारा coding ख़त्म होने के बाद testing शुरू होती है और bugs देर से मिलते हैं. Stage में, जब staging production से अलग होती है, इसलिए staging में तो चल रहा था live में fail हो जाता है. Domain और HTTPS में, जब DNS changes फैलने में समय लेते हैं और certificates expire हो जाते हैं. और Launch में, जब rollback plan नहीं होता और खराब release ज़रूरत से ज़्यादा देर live रहता है.
+
+सबसे बड़ी misconception: deploy और release एक ही चीज़ है. नहीं. Deploy का मतलब है code servers पर रखना. Release का मतलब है उसे users के लिए available करना, जो अक्सर बाद में feature flags से होता है. और testing आख़िर में एक step नहीं है, वो पूरे रास्ते में होती है. और live होने के बाद काम ख़त्म नहीं होता, monitoring और fixes चलते रहते हैं.
+
+TPM के लिए practical tip: status reports में अस्पष्ट percentage की जगह stage का नाम लिखो, जैसे in review या on staging. और शुरू में ही पूछो कि हर stage का owner कौन है. Ownership के gaps सबसे आम छिपा हुआ risk हैं.
+
+याद रखो: plan, set up, code, review, test, build, stage, deploy, domain, speed, launch और monitor. इस map से आप कोई भी jargon सही stage पर रख सकते हो. धन्यवाद!

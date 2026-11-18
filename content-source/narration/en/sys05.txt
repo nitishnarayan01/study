@@ -1,0 +1,17 @@
+Hello! Today's topic is availability, fault tolerance and circuit breakers.
+
+Here is the core idea. Availability is the share of time that a system works for users. Fault tolerance means the system keeps working even when some parts fail. Every dependency fails sometime. Designs that expect failure keep serving customers. A TPM should check before launch that these patterns exist.
+
+These are the main patterns. Redundancy: run several copies, so one failure is not fatal. Failover: switch to a standby when the primary fails. Timeout: stop waiting for a slow dependency. Retry with backoff: try again after increasing waits. Circuit breaker: stop calling a failing service for a while. Fallback: return a simpler result, such as cached data. And bulkhead: isolate resources, so one failure cannot drain everything.
+
+Now, how a circuit breaker works. This is our example. It has three states. The first is Closed: calls flow and failures are counted. The second is Open: calls fail fast, and no load goes to the dependency. The third is Half open: a few test calls are sent, and if they succeed, the breaker closes again. Martin Fowler describes wrapping a protected call in a circuit breaker object. Once failures reach a threshold, the breaker trips, and further calls return an error immediately.
+
+Understand graceful degradation too. If the recommendations service is down, show bestsellers instead. If reviews are slow, load the product page without reviews. If the payment provider is down, queue the order and confirm later, or offer another method. And decide these fallbacks with product, not just with engineering.
+
+Retrying safely matters as well. If every client retries at the same moment, an outage can get worse. So use exponential backoff with jitter, which means a random delay. Limit the attempts. And make operations idempotent, so a retry does not charge a card twice.
+
+The top misconception: retries always help. In truth, uncontrolled retries can amplify outages. Two more: high availability does not mean no failures. It means failures do not stop the service. And circuit breakers are not only for microservices. Any remote dependency benefits.
+
+For a TPM: before launch, run a session for each critical dependency: what if X is down? And let product own the fallback behaviour, because it is a user experience decision.
+
+To recap: design expecting failure. Timeouts, careful retries and circuit breakers stop failures from spreading. And product should decide the fallbacks. Thank you!

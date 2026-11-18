@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: Incidents, rollbacks और post mortems.
+
+Incident में TPM अक्सर communications lead होता है, और बाद में post mortem का facilitator. शांत और साफ़ communication से घबराहट घटती है और भरोसा बनता है.
+
+पहले incident update का template. चार बातें. क्या हो रहा है और कौन affected है. अभी हम क्या कर रहे हैं. कोई workaround हो तो वो. और अगले update का समय, चाहे कुछ बदला न हो. Example: दस बजकर बीस मिनट से लगभग दस percent card payments fail हो रहे हैं. Engineers आज सुबह की release को rollback कर रहे हैं. UPI पर असर नहीं है. अगला update ग्यारह बजे. और याद रखो, कुछ न बदला हो तब भी अगले update का समय दो. चुप्पी से अफ़वाहें फैलती हैं.
+
+Rollback कैसे समझाएँ? ऐसे: हमने app को कल के version पर लौटा दिया है, जो ठीक चल रहा था. इससे payments बहाल हो जाते हैं. आज की release के नए features कुछ समय के लिए बंद हैं, जब तक हम issue ठीक करके दोबारा test न कर लें. छोटा रखो, user impact पर ध्यान दो, और blame से बचो.
+
+अब एक worked example: incident की timeline. चौदह बजकर दो मिनट पर checkout पर error rate zero point five percent से बढ़कर अठारह percent हो गया. चौदह छह पर alert बजा और on call engineer ने जाँच शुरू की. चौदह बारह पर incident declare हुआ, और incident commander और comms lead तय हुए. चौदह पंद्रह पर पहला customer status update post हुआ. चौदह चौबीस पर कारण तेरह पचपन की deployment से जुड़ा मिला और rollback शुरू हुआ. चौदह इकतीस पर rollback पूरा हुआ, और error rate normal हो गया. चौदह पैंतालीस पर incident resolved हुआ, और गुरुवार के लिए post mortem तय हुआ. साफ़ timeline से post mortem तथ्यों पर चलता है. यहाँ key measures हैं: पकड़ने में चार मिनट, और पकड़ने से recovery तक बाईस मिनट.
+
+अब post mortem कैसे चलाएँ. पहला, draft timeline पहले ही share करो. दूसरा, tone तय करो: blameless, और systems पर focus. Google की SRE book बताती है कि blameless post mortem contributing causes पर ध्यान देता है, किसी व्यक्ति पर उँगली नहीं उठाता, और इससे लोग खुलकर बताते हैं. तीसरा, timeline पर चलो: क्या हुआ, लोगों को तब क्या पता था, और उस समय वो decisions क्यों समझदारी के थे. चौथा, contributing factors पहचानो. पाँचवाँ, कुछ high value actions चुनो, owners और dates के साथ. और छठा, publish करो और actions पूरे होने तक track करो.
+
+Post mortem document में ये रखो: summary, यानी क्या हुआ, impact और अभी की स्थिति. Timeline. Root causes और contributing factors, बिना blame. जो अच्छा रहा, ताकि वो बना रहे. Action items, हर एक owner और due date के साथ. और दूसरी teams के लिए lessons.
+
+सबसे बड़ी गलती: fix का इंतज़ार करके तब बताना. Communicate जल्दी और regularly करो. Rollback failure नहीं है, ये एक safe और planned response है. और post mortem ये ढूँढने के लिए नहीं कि ज़िम्मेदार कौन है, ये ढूँढने के लिए कि क्या सुधारना है.
+
+TPM के लिए ज़रूरी बात: post mortem actions को feature work वाले backlog में ही track करो. अधूरे actions ही वजह हैं कि वही incidents दोहराते हैं.
+
+याद रखो: जल्दी बताओ, अगला update time दो, blameless रहो, और actions पूरे करो. धन्यवाद!

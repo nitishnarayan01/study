@@ -1,0 +1,29 @@
+नमस्ते! आज का topic है: deployment और release strategies.
+
+Tested build production तक कैसे पहुँचता है? Release का risk TPM की मुख्य चिंता है. जब आपको strategies पता हों, तो आप सही level की safety चुन सकते हो. और हर launch से पहले पूछ सकते हो: हम rollback कैसे करेंगे?
+
+पहले CD के दो मतलब. Continuous delivery में हर change deploy के लिए तैयार रहता है, और बटन कोई इंसान दबाता है. Continuous deployment में जो भी change checks पास करता है, वो अपने आप production में जाता है.
+
+अब deployment strategies.
+All at once, यानी big bang: पुराना version हर जगह एक साथ बदल देते हैं. Risk ज़्यादा, downtime हो सकता है. Rollback के लिए पुराना version दोबारा deploy करो.
+Rolling: servers थोड़े थोड़े करके बदलते हैं. Risk medium. रुक कर धीरे धीरे rollback.
+Blue green: नया version, यानी green, पुराने blue के बगल में चलता है, फिर traffic switch होता है. Risk कम. Rollback तुरंत, traffic वापस switch करो.
+Canary: traffic का छोटा हिस्सा, जैसे पाँच प्रतिशत, नए version पर भेजते हैं, देखते हैं, फिर बढ़ाते हैं. Risk कम. Rollback में सारा traffic पुराने version पर लौटा दो.
+और feature flag release: code dark deploy करो, फिर चुने हुए users के लिए feature on करो. Risk कम. Rollback में flag off कर दो.
+
+एक typical production release सात steps में होती है.
+पहला, freeze: release की contents तय करो और scope जोड़ना बंद.
+दूसरा, final checks: staging sign off, और ज़रूरत हो तो change approval.
+तीसरा, deploy: pipeline वही artifact deploy करती है जो staging में पास हुआ.
+चौथा, migrate: database migrations चलाओ, जो पुराने और नए दोनों code के साथ चलें.
+पाँचवाँ, smoke test: key journeys देखो, login, search, checkout.
+छठा, watch: errors, speed और business metrics को तय समय तक monitor करो.
+और सातवाँ, communicate: support और stakeholders को release notes.
+
+जब कुछ गलत हो. Rollback यानी पिछले version पर लौटना. ये तेज़ है अगर पुराना artifact रखा हो और database change backward compatible हो. Roll forward यानी जल्दी fix करके नया version deploy करना, जब rollback मुमकिन न हो, जैसे data change के बाद. Hotfix एक urgent छोटा fix है जो normal release train को छोड़ देता है, पर फिर भी review और test होता है. और rollback triggers पहले से तय करो, जैसे error rate दो प्रतिशत से ऊपर पाँच मिनट तक.
+
+एक example लो. बड़ी release शुक्रवार शाम को लगाई, और weekend में support cover नहीं था. इसलिए weekend या छुट्टी से ठीक पहले बड़ी release कभी नहीं. और rollback steps runbook में लिखो और उनका अभ्यास करो, क्योंकि बिना test किए rollbacks अक्सर fail होते हैं.
+
+टॉप गलतफ़हमियाँ. एक, rollback हमेशा मुमकिन है. नहीं. Data या schema changes से rollback मुश्किल हो सकता है, इसलिए backward compatible changes plan करो. दो, कम बार deploy करना ज़्यादा safe है. नहीं. छोटी और बार बार releases में आम तौर पर risk कम और fix आसान होता है.
+
+याद रखो: strategy चुनो, rollback trigger पहले तय करो, और rollback का अभ्यास करो. धन्यवाद!

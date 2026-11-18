@@ -1,0 +1,20 @@
+Hello! Today's topic is environments, configuration and secrets.
+
+Many release problems come from differences between environments, or from missing configuration. And you often coordinate who tests in which environment, and when. So this is useful to understand.
+
+First, the environment ladder. A change climbs the ladder, and it is checked at each step.
+The first part is build: Local, which is the developer's laptop, and Dev, a shared environment with the latest merged code.
+The second part is check: QA, where testers verify features. And Staging or UAT, which is production like, and where the business gives sign off.
+The third part is live: Production, with real users and real data.
+
+Now, what differs between environments. Web address: in staging it is staging dot example dot com, and in production it is www dot example dot com. Database: in staging, a copy with masked or fake data. In production, real customer data. Payment gateway: sandbox or test mode in staging, live mode in production. Scale: one small server in staging, several servers with autoscaling in production. Secrets: test keys in staging, and live keys in production, which are tightly restricted. And monitoring: basic in staging, full alerts and on call in production.
+
+Configuration and secrets. The same code runs everywhere. Only the configuration changes. This idea comes from the twelve factor app guidelines. Configuration is passed in as environment variables, such as DATABASE underscore URL. Secrets, meaning passwords, API keys and certificates, live in a secrets manager, such as AWS Secrets Manager, Azure Key Vault or the secret store of the CI CD tool. Never in code. And access to production secrets is limited and audited.
+
+Feature flags. A feature flag is a switch in configuration. It turns a feature on or off without a new deployment. The team deploys the code with the flag off. Then they switch it on for internal users, then for a small percentage of customers, then for everyone. If something goes wrong, they switch it off in seconds. So flags separate deploy from release.
+
+Here is an example. Keep a shared calendar of who uses staging and when, because contention for staging is a common delay. And list new environment variables in each release's notes, so DevOps can set them before the deploy.
+
+The top misconceptions. One, staging is just a smaller production. If it differs too much in data, configuration or scale, it will not catch production issues. Two, feature flags are only for experiments. No. They are also a safety switch for risky launches.
+
+To recap: keep environments similar, keep secrets in a secrets manager, and use feature flags to separate deploy from release. Thank you!

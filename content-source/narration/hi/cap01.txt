@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Project one, AI Requirement Analyzer POC.
+
+सबसे पहले, ये क्या है. आप एक proof of concept बनाते हो, यानी एक छोटा build जो feasibility test करे. Tool में आप कोई raw requirement या PRD paste करते हो, और वो एक structured review लौटाता है. इसमें user stories होती हैं, Gherkin acceptance criteria, missing edge cases, open questions, risks और एक rough effort signal. आप इसे Claude से बनाते हो, Claude Project या Claude Code में. ये आपके काम में सीधा काम आता है. और ये दिखाता है कि आप एक AI product को scope, build, evaluate और present कर सकते हो.
+
+Build कैसे शुरू करें? पहले एक Claude Project बनाओ, जिसमें strong system prompt हो. बाद में चाहो तो Claude Code से एक छोटा web app बना लो, जो API call करे और JSON लौटाए.
+
+अब आठ steps. पहला, Scope: POC brief और success criteria लिखो. दूसरा, Data: दस से पंद्रह real या realistic requirements इकट्ठा करो, और confidential details हटा दो. तीसरा, Golden answers: उनमें से पाँच के लिए लिखो कि एक strong PM क्या flag करता. चौथा, Prompt और schema: instructions और JSON output format design करो. पाँचवाँ, Build: पहले Claude Project, फिर समय हो तो simple app. छठा, Test: सारे samples चलाओ, और edge cases की coverage और stories की quality score करो. सातवाँ, Iterate: एक बार में एक ही चीज़ बदलो, और eval दोबारा चलाओ. और आठवाँ, Present: demo, results, limits और next steps.
+
+अब एक example. Input requirement: Users को reports जल्दी export करने की सुविधा मिलनी चाहिए. Analyzer का output कुछ ऐसा होगा. Ambiguous: quickly का कोई target नहीं है, export format नहीं बताया, और कौन से users, ये भी नहीं. Suggested rewrite: Admins किसी भी report को CSV या PDF में दस seconds के अंदर export कर सकें, पचास हज़ार rows तक. Missing: permissions, बड़ी file का behaviour और error handling. यही shape रखो: problems, rewrite और पूछने वाले सवाल. पुराने projects की दस real requirements एक अच्छा test set बनाती हैं.
+
+अपना POC कैसे judge करें? दस से बीस real requirements लो, कुछ ऐसी भी जो problematic थीं. Tool चलाने से पहले लिखो कि एक senior PM हर एक में क्या flag करता. फिर analyzer चलाओ और score करो: कितने issues मिले, कितने false alarms, और rewrites कितने useful. फिर prompt बदलकर वही set दोबारा चलाओ और scores compare करो. Before और after के numbers अपने write up में लिखो.
+
+सबसे बड़ी गलतफ़हमी: एक बार चल गया demo POC है. नहीं. POC को कई samples पर measured results चाहिए. ज़्यादा features भी बेहतर POC नहीं बनाते. एक अच्छी तरह measure की हुई capability ज़्यादा मज़बूत है. और write up मत छोड़ो. दूसरे लोग वही पढ़ते हैं.
+
+Acceptance के लिए: measurable success criteria वाला brief, before और after scores वाली eval sheet, हर sample पर consistent structured output, honestly लिखे known limits, और एक recorded demo या live presentation. Demo में एक failure case भी दिखाओ. इससे साबित होता है कि आपने honestly evaluate किया.
+
+याद रखो: scope करो, golden answers लिखो, एक बार में एक चीज़ बदलो, और numbers के साथ present करो. धन्यवाद!

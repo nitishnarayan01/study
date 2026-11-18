@@ -1,0 +1,26 @@
+नमस्ते! आज का topic है: code लिखना, यानी frontend, backend, APIs और database.
+
+एक web feature असल में कैसे बनता है? चार layers से. Frontend browser में चलता है. Backend servers पर चलता है. API दोनों को जोड़ती है. और database data रखता है. ज़्यादातर estimates, bugs और dependencies इन्हीं layers के fit होने से आते हैं. इसलिए हर change पर पूछो: ये frontend change है, backend change है, या data change?
+
+एक example से flow समझो: user एक form save करता है.
+पहले, browser में frontend है: form, validation और button.
+उसके बाद, network पर API call जाती है: POST slash api slash wishlist, JSON के साथ.
+फिर server पर backend login check करता है और rules लगाता है, और database row store करता है.
+आख़िर में, browser को response आता है: 200 OK और updated data. UI में Saved दिख जाता है.
+
+अब हर layer का काम.
+Frontend screens, interaction, input checks और API calls संभालता है. React, Next.js, Angular या Vue जैसे tools.
+API एक agreed contract है कि request और response कैसे होंगे. जैसे REST with JSON, या GraphQL.
+Backend में business rules, security checks और integrations होते हैं. Node.js, Python, Java या .NET में.
+Database data store और query करता है. PostgreSQL या MySQL, MongoDB, और Redis cache के लिए.
+और integrations यानी बाहरी services: payment gateway, email, SMS, maps.
+
+अब database को safely बदलना. जब feature को नया column या table चाहिए, developers एक migration लिखते हैं. ये एक छोटी script है जो database की structure को controlled और repeatable तरीके से बदलती है. Migrations हर environment में क्रम से चलती हैं, ताकि dev, staging और production साथ रहें. Risky migrations, जैसे बड़ी tables में column का नाम बदलना या हटाना, ध्यान से plan करते हैं. क्योंकि वो table lock कर सकती हैं, या deployment के दौरान पुराने version को तोड़ सकती हैं.
+
+Login और permissions. Authentication का मतलब है कि आप कौन हो. Authorisation का मतलब है कि आप क्या कर सकते हो, जैसे admin या viewer. Sessions या tokens, अक्सर JWT, आपको login रखते हैं. और सबसे ज़रूरी: permissions backend में check होनी चाहिए. Button छिपा देना security नहीं है.
+
+Real projects में, estimate करते समय पूछो कि क्या change API contract को छूता है. Contract बदले तो frontend, backend और mobile teams को साथ चाहिए. और contracts जल्दी तय करो, ताकि frontend और backend mock data से parallel में काम कर सकें.
+
+टॉप गलतफ़हमियाँ. एक, frontend बस styling है. नहीं. उसमें state, validation, accessibility, performance और API integration भी है. दो, database में column जोड़ना आसान है. बड़ी tables में schema change data lock कर सकता है या पुराने code को तोड़ सकता है. उसकी planning चाहिए.
+
+याद रखो: frontend, API, backend, database. हर change को उसकी layer से पहचानो. धन्यवाद!

@@ -1,0 +1,14 @@
+Hello! Today's topic is advanced prompting techniques.
+Basic prompting gives you a good answer once. Advanced techniques make the output reliable and repeatable enough to run inside products and automations. Product prompts and agents are built from these.
+There are six techniques.
+First, system prompts and roles. These are standing instructions that set behaviour, tone and limits in every turn. For example: you are the support assistant for Acme payroll. Answer only from the given policy.
+Second, structure with XML tags. You clearly separate the parts, for example notes and instructions in different tags. Models handle clearly separated inputs better, and you can refer to the parts by name.
+Third, let it think. For analysis, maths and decisions with many steps, ask the model to think step by step, or use a model that already has extended thinking.
+Fourth, prompt chaining. Break a complex job into steps, where each step's output goes into the next. Each step is easier to test and fix.
+Fifth, structured output. Ask for JSON that matches a schema, so software can use it directly. Many APIs can also enforce the schema.
+Sixth, templates with variables. Reusable prompts with placeholders, for example a name for meeting notes, which are stored and versioned.
+Now a worked example: user stories from notes. The output of step one is a numbered list of requirements and open questions. Step two turns each requirement into a story: As a, I want, so that. Step three adds acceptance criteria in Gherkin. Now if the stories come out weak, you can see whether the mistake happened in extraction or in writing, and fix only that step.
+Which need, which technique? You need consistent behaviour in a product: a system prompt. Long inputs with many documents: XML tags. Hard reasoning: thinking, or step by step. Work with many stages: chaining. When code will use the output: structured JSON.
+Now the misconceptions. First, one master prompt will handle everything. No. Complex jobs are more reliable as a chain of focused steps. Second, asking it to think step by step always helps. No. It helps reasoning tasks, but on simple tasks it adds cost and delay. Third, structured output means correct data. No. It guarantees the format, not the truth. Validate the content too.
+As a TPM, ask how product prompts are versioned, reviewed and tested. Wherever needed, choose a chain of simple steps over one complex prompt. And keep your best chains as reusable templates or Claude skills.
+To recap: a system prompt, clear structure, small steps and JSON. These turn a chat into a workflow. Thank you!

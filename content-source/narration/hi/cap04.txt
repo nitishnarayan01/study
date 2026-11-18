@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Project four, citations और benchmark के साथ RAG assistant.
+
+सबसे पहले, ये क्या है. RAG यानी retrieval augmented generation. आप documents के एक set पर, जैसे company policies या product docs, एक assistant बनाते हो जो सवालों के जवाब citations के साथ देता है. इसके लिए vector database इस्तेमाल होता है, Chroma, FAISS, Qdrant या Milvus. आप chunking, hybrid search और reranking आज़माते हो, और answer quality को benchmark करते हो. RAG सबसे common enterprise AI pattern है. इसे बनाने और measure करने से पहले हाथ से समझ आता है कि assistants गलत जवाब क्यों देते हैं और उन्हें कैसे ठीक करें.
+
+Pipeline के दो हिस्से हैं. पहला, Index. पहले documents load करो, PDF, web या text. उसके बाद overlap के साथ chunks में split करो. फिर embed करो, यानी vectors बनाओ. और आख़िर में Chroma जैसे store में रखो. दूसरा हिस्सा, Answer. पहले retrieve करो, vector या hybrid से. उसके बाद rerank करो, यानी सबसे अच्छे कुछ chunks चुनो. और आख़िर में citations के साथ answer generate करो.
+
+अब steps. पहला, documents इकट्ठा करो और बीस test questions लिखो, जवाब और source के साथ. दूसरा, Claude Code से एक baseline बनवाओ: chunk, embed, Chroma में store, top five retrieve, और citations के साथ answer. तीसरा, measure करो: क्या सही chunk top five में आया? इसे recall at five कहते हैं. और क्या answer सही और grounded है? चौथा, Variant A: chunk size और overlap बदलो. पाँचवाँ, Variant B: hybrid search जोड़ो, यानी keyword और vector दोनों. छठा, Variant C: reranker जोड़ो. सातवाँ, results table में लिखो और best configuration चुनो. और आठवाँ, एक refusal जोड़ो: मुझे documents में ये नहीं मिला.
+
+एक example benchmark. Baseline, पाँच सौ token chunks: recall at five सत्तर percent, answer correct पैंसठ percent, grounded अस्सी percent, average latency दो point एक seconds. Hybrid search: बयासी, चौहत्तर, पचासी, और दो point तीन seconds. Hybrid के साथ rerank: नब्बे, तिरासी, बयानवे, और दो point नौ seconds. ये numbers सिर्फ़ illustration हैं. आपके अलग होंगे. असली बात हर बदलाव को measure करना है. देखो, हर सुधार के साथ latency थोड़ी बढ़ी. ये trade off भी दिखाना ज़रूरी है.
+
+गलत answer को debug कैसे करें? पहले retrieval check करो: क्या सही passages आए? अगर नहीं, तो chunking, search या सवाल के शब्द ठीक करो. फिर generation देखो: अगर सही passages थे, तो instructions सुधारो, जैसे: सिर्फ़ sources से जवाब दो. उसके बाद source देखो. कभी document खुद पुराना होता है या दूसरे document से टकराता है. और आख़िर में हर bug को test set में नया benchmark सवाल बना दो. एक tip: ज़्यादातर RAG failures retrieval failures होती हैं. Prompts tune करने से पहले retrieval measure करो.
+
+सबसे बड़ी गलतफ़हमी: RAG hallucinations खत्म कर देता है. नहीं. वो उन्हें कम करता है. Grounding checks फिर भी चाहिए. बड़े chunks हमेशा बेहतर नहीं होते. वो relevance कमज़ोर कर देते हैं, इसलिए sizes test करो. और एक ही configuration सब documents पर नहीं चलती. अपने data पर measure करो.
+
+Acceptance के लिए: answers source document और section cite करें, जवाब documents में न हो तो assistant मना करे, कम से कम तीन configurations का benchmark हो, और write up बताए कि कौन सा बदलाव सबसे ज़्यादा काम आया और क्यों. Benchmark questions versions के बीच fixed रखो. और एक no retrieval baseline भी रखो, ताकि दिखे कि RAG ने कितना सुधारा.
+
+याद रखो: पहले retrieval check करो, हर बदलाव measure करो, और जवाब न मिले तो साफ़ बोलना सिखाओ. धन्यवाद!

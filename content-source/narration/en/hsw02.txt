@@ -1,0 +1,21 @@
+Hello! Today's topic is frontend basics: HTML, CSS, JavaScript and TypeScript.
+
+First, think of a web page as a building. HTML is the structure. That means the walls, rooms and doors: headings, paragraphs, buttons and form fields. CSS is the interior design: colours, fonts, spacing and layout. And JavaScript is the electricity and plumbing. What happens when you click, type or scroll is decided by JavaScript.
+
+What is TypeScript? It is JavaScript with a label added to every piece of data. This one is a number, this one is text, this one is a list. The computer checks those labels before the code runs. So a lot of bugs are caught early.
+
+Now, how does the browser build a page? There are four steps.
+
+First, the browser reads the HTML and builds a tree of elements. This tree is called the DOM. Second, it applies the CSS rules, to decide how each element looks and where it sits. Third, JavaScript runs. It can read and change the DOM, respond to clicks, and fetch data from APIs. And fourth, whenever JavaScript changes something, the browser works out the layout again and redraws the page. That is why heavy scripts make a page feel sluggish.
+
+Here is an example: a Submit button. HTML puts the button on the page. CSS makes it blue and rounded, and places it on the right on desktop but full width on mobile. JavaScript does its work when the user clicks. It validates the form, shows a spinner, calls the API, and shows a success or an error message.
+
+Now think about estimates. If someone says, make the button green, that is CSS. It is a few minutes of work. But if someone says, make the button also save a draft, that is JavaScript, and probably a new API as well. That means days. Same button, very different estimate. So when you estimate UI tickets, split them into structure, style and behaviour.
+
+Next, the biggest misconception. Many people think frontend validation is enough. It is not. A user can bypass the browser. So any rule about security or money must also be enforced on the backend. As a TPM, ask whether validation for important things is also done in the backend.
+
+Another misconception: that TypeScript makes the app faster. It does not. It makes development safer. The speed at run time is the same, because in the end it is still JavaScript that runs. If a team wants to move to TypeScript, ask for an incremental plan. It can be adopted one file at a time. And agree to measure the defect rate before and after.
+
+One more point. When a designer shows a new card style, ask: is this only CSS, or does it also need new behaviour, like expand and collapse? The first is a style ticket. The second needs JavaScript, state and maybe an API. Writing separate stories keeps estimates honest.
+
+To recap: HTML is structure, CSS is look, JavaScript is behaviour. And rules about money or security always belong on the backend. Thank you!

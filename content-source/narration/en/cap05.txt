@@ -1,0 +1,19 @@
+Hello! Today's topic is Project five, your own MCP server.
+
+First, what it is. MCP means Model Context Protocol. You build an MCP server that exposes a few of your own tools or data, so that Claude can use them. For example, reading a local task list, searching your notes, or querying a small SQLite database. You connect it to Claude Desktop or Claude Code and test it. MCP is the standard way to connect AI to tools and data. Building a server shows you how agents, tool design and the security questions they raise really work.
+
+What do you build? A small MCP server, scaffolded with Claude Code using an official MCP SDK. It has tools such as list tasks, add task and search notes, over a local folder or a SQLite file.
+
+Now the steps. First, pick a safe local data source that you own. Second, design tools with clear names, descriptions and input schemas. Third, ask Claude Code to scaffold the server with the MCP SDK. Fourth, run it locally and connect it to Claude Desktop or Claude Code. Fifth, test: ask Claude for tasks that need each tool, and check the calls and results. Sixth, add input validation, and a read only mode where possible. And seventh, write the README and a security note.
+
+Four tool design tips. Descriptions are prompts: say when to use the tool and what it returns. Return concise, useful results, not huge dumps. Prefer specific tools over one do everything tool. And for destructive actions, require confirmation, or leave them out.
+
+Now an example: tools for a project tracker MCP server. The first tool: list open risks. The input is the project name. It returns risks with owner, impact and due date. Safety: read only. The second tool: get milestones. The input is the project name. It returns milestones with dates and status. Also read only. The third tool: add risk. Inputs: project, description, owner and impact. It returns the new risk's ID. Safety: ask the user to confirm before writing. Remember, start with read only tools. Add write tools only with clear names, validation and user confirmation.
+
+How do you test the server? Before connecting an AI client, use the MCP Inspector to call each tool directly. Try bad inputs: an unknown project, empty fields, very long text. Then connect it to Claude, ask natural questions, and check that it picks the right tool. Check the tool descriptions, because unclear descriptions are the most common reason the model picks the wrong tool. And log every call, so you can see what the model actually did.
+
+The biggest misconception: MCP is only for developers. It is not. Understanding it helps TPMs plan integrations and security. It is also wrong to think more tools make an agent smarter. Too many tools confuse the model. And it is wrong to think local servers need no security thinking. They can still read or change your files.
+
+For acceptance: three working tools used successfully by Claude, input validation and clear error messages, least privilege access documented, and a README with setup steps and a demo recording. Least privilege means only the access that is strictly needed. A short screen capture of Claude using your server is the most convincing item for your portfolio.
+
+To recap: start read only, write clear descriptions, and always write a security note. Thank you!

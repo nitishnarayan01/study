@@ -1,0 +1,21 @@
+Hello! Today's topic is what AI agents are and how they act.
+
+These days, agent is the most overused word in AI. Often it is used in the wrong place. So let's first be clear about the difference.
+
+There are three levels of AI systems. First, a single model call. Nobody decides any steps here. One request, one answer. For example, summarise this email.
+
+Second, a workflow. Here your code decides the steps, in a fixed order. For example, first classify a ticket, then draft a reply using the right template. Each step may use a model, but it is still a workflow.
+
+Third, an agent. Here the model decides the steps itself, one by one. For example, find out why last night's job failed and propose a fix. The steps depend on what it finds along the way.
+
+Now, what is inside an agent? It starts with an augmented LLM. That is a model with three extra things: tools, which it can call. Retrieval, which is access to information. And memory, which is what it carries between steps. An agent is that same model running in a loop: think, act, look at the result, then decide what to do next. This continues until the goal is met or a limit is hit.
+
+So when is an agent worth it? When the steps cannot be known in advance, like debugging or research. When the task is valuable enough to justify more cost and time. When mistakes can be caught, for example by tests, reviews or approval gates. And when the environment gives clear feedback. If the steps are predictable, a workflow is cheaper, faster and easier to test.
+
+Here is an example of why agents are harder to run. Every step can go wrong, and errors add up. Say a run has ten steps, and each step is ninety five percent reliable. The whole run still succeeds only about sixty percent of the time. Agents also use more tokens, take longer and behave less predictably.
+
+The top misconception is that every AI feature should be an agent. It should not. Many features work better as a single call or a fixed workflow. More autonomy does not mean more value. Autonomy adds cost and risk, so use it only where it pays off.
+
+Why does this matter to a TPM? When a team proposes an agent, ask them to draw the steps. If they can draw them, start with a workflow. Keep the agent only for the parts they cannot draw. This one question saves months in many AI programmes. And put a step limit, a cost limit and a human escalation path into every agent's requirements from day one.
+
+To recap: in a workflow, code decides the steps. In an agent, the model decides. Start with the simplest solution, and add complexity only when it clearly helps. Thank you!

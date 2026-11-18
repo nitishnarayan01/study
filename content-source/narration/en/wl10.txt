@@ -1,0 +1,29 @@
+Hello! Today's topic is deployment and release strategies.
+
+How does a tested build reach production? Release risk is a core TPM concern. When you know the strategies, you can choose the right level of safety. And before every launch, you can ask: how will we roll back?
+
+First, the two meanings of CD. In continuous delivery, every change is ready to deploy, and a person presses the button. In continuous deployment, every change that passes the checks goes to production automatically.
+
+Now, the deployment strategies.
+All at once, also called big bang: the old version is replaced everywhere together. The risk is high, and there may be downtime. To roll back, you redeploy the old version.
+Rolling: servers are replaced a few at a time. The risk is medium. You stop and roll back gradually.
+Blue green: the new version, green, runs next to the old one, blue, and then traffic is switched. The risk is low. To roll back, switch the traffic back at once.
+Canary: a small share of traffic, for example five percent, goes to the new version. You watch, then increase it. The risk is low. To roll back, send all the traffic back to the old version.
+And feature flag release: deploy the code dark, then turn the feature on for chosen users. The risk is low. To roll back, turn the flag off.
+
+A typical production release has seven steps.
+First, freeze: agree the release contents and stop adding scope.
+Second, final checks: staging sign off, and change approval if required.
+Third, deploy: the pipeline deploys the same artifact that passed staging.
+Fourth, migrate: run database migrations that work with both old and new code.
+Fifth, smoke test: check the key journeys, login, search and checkout.
+Sixth, watch: monitor errors, speed and business metrics for a set period.
+And seventh, communicate: send release notes to support and stakeholders.
+
+When things go wrong. Rollback means returning to the previous version. It is fast if the old artifact is kept and the database change is backward compatible. Roll forward means fixing quickly and deploying a new version. It is used when rollback is impossible, for example after a data change. A hotfix is an urgent small fix that skips the normal release train, but is still reviewed and tested. And agree rollback triggers in advance, for example an error rate above two percent for five minutes.
+
+Here is an example. A big release is scheduled on Friday evening, and there is no support cover over the weekend. So never schedule a big release just before a weekend or holiday. And write the rollback steps in the runbook and practise them, because untested rollbacks often fail.
+
+The top misconceptions. One, rollback is always possible. No. Data or schema changes can make rollback hard, so plan backward compatible changes. Two, deploying less often is safer. No. Smaller, frequent releases usually carry lower risk and are easier to fix.
+
+To recap: choose a strategy, agree the rollback trigger in advance, and practise the rollback. Thank you!

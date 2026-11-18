@@ -1,0 +1,33 @@
+नमस्ते! आज का topic है: web और mobile team में कौन क्या करता है.
+
+एक TPM के तौर पर आप इन सभी लोगों को coordinate करते हो. तो ये जानना ज़रूरी है कि हर role किस चीज़ का owner है. फिर आपको पता रहता है कि किससे पूछना है, किसे escalate करना है, और कौन से handoffs पर नज़र रखनी है.
+
+पहले core roles देख लो.
+Product manager तय करता है कि क्या बनाना है और क्यों बनाना है. Priorities और acceptance भी वही देखता है.
+Designer user flows, screens और design system बनाता है.
+Frontend developer वो सब बनाता है जो user browser में देखता है: pages, buttons और forms.
+Backend developer server logic, APIs, database और integrations संभालता है.
+Full stack developer दोनों करता है.
+Mobile developer iOS और Android apps बनाता है.
+QA engineer test plans बनाता है, manual और automated tests चलाता है और bugs report करता है.
+DevOps या platform engineer C I C D pipelines, cloud, environments और infrastructure संभालता है.
+SRE का काम है uptime, monitoring, incident response और SLOs.
+Security engineer threat reviews, scans और penetration tests करता है.
+Tech lead technical design और standards देखता है, और developers के blockers हटाता है.
+और release manager release का schedule, go या no go decision और coordination देखता है.
+
+अब सबसे ज़रूरी हिस्सा: handoffs. यहीं काम अटकता है.
+पहला, product से design: problem, users और goals, flows और screens बन जाते हैं.
+दूसरा, design से developers: approved screens मिलती हैं, और developers edge cases पूछते हैं.
+तीसरा, developers से QA: feature test environment पर आता है, साथ में notes कि क्या बदला.
+चौथा, QA से business users: staging पर UAT, test scripts के साथ.
+पाँचवाँ, developers से DevOps: नई services, environment variables और secrets की ज़रूरत.
+और छठा, सबसे support team को: launch से पहले release notes और known issues.
+
+एक example लो. Feature में नई service चाहिए, और DevOps को बात आख़िरी हफ़्ते में पता चली. Environment तैयार नहीं, और release slip हो गई. इसलिए जिस feature को नया infrastructure चाहिए, उसकी planning में DevOps को पहले दिन बुलाओ. और coding शुरू होने से पहले QA से acceptance criteria review करवाओ.
+
+छोटी teams में एक आदमी कई roles करता है. Startup में full stack developer deployment भी चला सकता है, और PM QA भी कर सकता है. इसलिए job title मत मानो. पूछो कि हर responsibility कौन संभाल रहा है.
+
+सबसे बड़ी गलतफ़हमी: DevOps बस एक आदमी है जो deploy करता है. ऐसा नहीं है. DevOps काम करने का तरीका है. उस role का काम pipelines और platforms बनाना है, ताकि teams खुद safely deploy कर सकें. और दूसरी गलतफ़हमी: quality सिर्फ़ QA की ज़िम्मेदारी है. नहीं. Quality सबकी है. QA checks बनाता और चलाता है, और risk दिखाता है.
+
+याद रखो: हर role का एक owner है, और हर handoff पर काम अटक सकता है. आप उन्हीं handoffs पर नज़र रखो. धन्यवाद!

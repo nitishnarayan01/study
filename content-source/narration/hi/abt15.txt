@@ -1,0 +1,13 @@
+नमस्ते! आज का topic है: NotebookLM, research और learning के लिए.
+एक general chatbot उस से जवाब देता है जो उसने training में सीखा, और जो आप paste करते हो. NotebookLM सिर्फ़ उन sources से जवाब देता है जो आपने notebook में जोड़े हैं. और हर claim उस passage से link होता है जहाँ से वो आया. ये असल में retrieval augmented generation है, जिसे एक product की शक्ल दी गई है.
+आप इसमें क्या कर सकते हो? Sources जोड़ सकते हो: PDFs, Google Docs और Slides, websites, YouTube videos, या pasted text. Citations के साथ chat कर सकते हो: सवाल पूछो, citation click करो और exact source passage देखो. Useful जवाब notes में save कर सकते हो. Study guides, briefings, FAQs और timelines बनवा सकते हो. और audio overview सुन सकते हो, यानी आपके sources पर podcast जैसी बातचीत.
+अब एक example: कोई नया domain जल्दी सीखना. पाँच steps.
+पहला, पाँच से दस अच्छे sources इकट्ठे करो. Official docs और जाने माने guides, कोई random blogs नहीं.
+दूसरा, नक्शा माँगो: पाँच key concepts कौन से हैं और वो आपस में कैसे जुड़े हैं?
+तीसरा, citations click करो और confirm करो कि हर claim सच में source से आया है.
+चौथा, gaps ढूँढो. पूछो: sources किस बात पर असहमत हैं? क्या cover नहीं हुआ?
+और पाँचवाँ, खुद को test करो. दस quiz questions माँगो, जवाब दो, फिर check करो.
+अब सबसे बड़ी गलती: ये मान लेना कि citations का मतलब जवाब भरोसेमंद है. नहीं. Citation दिखाता है कि claim कहाँ से आया, ये नहीं कि source सही है. Citations जवाब को checkable बनाते हैं. Source को परखना आपका काम है. दो और गलतफ़हमियाँ: NotebookLM वो सब नहीं जानता जो Gemini जानता है, इसके जवाब design से ही आपके sources पर टिके होते हैं. और ये सिर्फ़ summariser नहीं है. ये questioning, comparison, study guides और audio भी देता है.
+इसकी limits याद रखो. ये सिर्फ़ आपके sources जानता है, इसलिए खराब sources पर ये पूरे भरोसे से खराब जवाब देगा. Summaries में nuance खो जाता है, इसलिए जो फ़ैसले मायने रखते हैं, उनके लिए original पढ़ो. और internal documents upload करने से पहले अपनी company की policy देखो.
+TPM के लिए क्यों ज़रूरी? नया programme शुरू होने से पहले contracts, architecture docs और पिछले post mortems से एक notebook बनाओ. उससे risks, dependencies और open questions पूछो, फिर citations verify करो. पूरी जानकारी के साथ पहुँचने का ये तेज़ तरीका है. और सीखने के लिए random articles की जगह official docs पर NotebookLM चलाओ. आपके sources की quality ही आपके जवाबों की quality है.
+तो recap: अच्छे sources जोड़ो, key concepts पूछो, citations खुद check करो, और जवाब को sources जितना ही भरोसेमंद समझो.

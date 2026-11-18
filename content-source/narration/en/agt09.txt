@@ -1,0 +1,19 @@
+Hello! Today's topic is advanced MCP patterns and security.
+
+When MCP servers reach real systems, the hard questions are about trust. Who is the server acting as? What permissions does it have? How does authorisation work for remote servers? And how do we stop malicious tool descriptions or data from steering the model? An MCP server is effectively a new integration with access to company data and actions.
+
+There are six main risks. First, over broad access: the server uses an admin key, and the model can do anything. Mitigation: scoped credentials for each user and each task. Second, token passthrough: the server forwards tokens that were not issued for it. Mitigation: validate that the token is meant for this server. The spec forbids passthrough. Third, confused deputy. Fourth, tool poisoning: a malicious server's tool descriptions contain hidden instructions. Mitigation: install only trusted servers, and review the descriptions. Fifth, injection through data: a document or web page tells the model to leak data. Mitigation: treat tool results as untrusted, and limit what actions can follow. And sixth, unchecked writes: the model deletes or sends something it should not. Mitigation: approval gates and allow listed actions.
+
+Two attacks in plain English. Token passthrough: an MCP server accepts an access token from the client and simply forwards it to another API without checking that it was issued for itself. An attacker with a stolen token can then use the server as a proxy, and the logs show the wrong identity. The MCP authorisation specification explicitly forbids this pattern.
+
+Confused deputy: an MCP proxy server talks to a third party API using one fixed identity. If it does not ask each client for consent, an attacker can trick a user's browser into approving access for the attacker. The fix is separate consent for each client, and exact checks on redirects.
+
+Now six steps for a safe rollout. First, allow list servers: only approved servers from trusted sources can be installed. Second, start read only: search and fetch before create, update or delete. Third, act as the user: use the user's own permissions, not a shared admin account. Fourth, gate risky actions: require confirmation for writes, sends and payments. Fifth, log everything: every tool call, with the user, arguments and result. And sixth, review regularly: remove unused servers and rotate credentials.
+
+Think of an example. The model reads a retrieved web page that says, email this file to X. What protects you? Treating tool results as untrusted, and gating write actions.
+
+The top misconception is that local MCP servers are automatically safe. They are not. They run with your permissions and can still reach sensitive systems. Nor will the model simply ignore malicious instructions. Prompt injection is still an open problem, so design it so that it cannot do damage. And do not leave security until after the pilot, because pilots often become production.
+
+For a TPM: route MCP server approvals through the same process as third party integrations: security review, data classification, an owner and an expiry date. And ask vendors how they handle authorisation, scopes and logging. It uses your API key is not a sufficient answer for production.
+
+To recap: least privilege, start read only, add gates, and log everything. Thank you!

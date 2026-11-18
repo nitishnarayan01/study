@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: queries, joins, indexes, transactions और ACID.
+
+Application जब database से कुछ पूछता है, तो SQL में पूछता है. जैसे: user 42 के सारे overdue tasks दो. जवाब कितनी जल्दी आएगा, ये server के बड़े होने से कम और इस पर ज़्यादा निर्भर करता है कि data कैसे indexed है और query कैसी है.
+
+पाँच चीज़ें समझो. पहली, joins. ये related tables की rows को जोड़ते हैं, जैसे tasks को users से जोड़कर owner का नाम दिखाना. दूसरी, index. ये किसी column पर sorted lookup structure है. जैसे किताब का index, हर page नहीं पढ़ना पड़ता. Index न हो, तो database पूरी table scan करता है. तीसरी, index का trade off. Reads तेज़ होते हैं, पर writes धीमे और storage ज़्यादा लगता है. इसलिए real query patterns के हिसाब से ही index लगाओ. चौथी, query plan. EXPLAIN बताता है कि database query कैसे चलाएगा, index से या full scan से. पाँचवीं, transaction. कई changes को एक group में रखना, ताकि या सब हों या कोई नहीं.
+
+ACID को bank transfer से समझो. A मतलब atomicity: या तो debit और credit दोनों हों, या दोनों नहीं. C मतलब consistency: rules हमेशा सही रहें, जैसे balance limit से नीचे न जाए. I मतलब isolation: दो transfers एक साथ चलें तो balances न बिगड़ें. D मतलब durability: success दिखने के बाद crash हो जाए, तब भी data न खोए.
+
+अब worked example: बारह second वाला dashboard. Dashboard हर बार query चलाता है: tasks जहाँ owner 42 है और due date आज से पहले की है. Table में एक करोड़ rows हैं. Owner और due date पर index नहीं है. तो database हर load पर पूरे एक करोड़ rows पढ़ता है. उन दोनों columns पर एक composite index लगाया, तो वही query कुछ milliseconds में आ गई. बड़ा server हर महीने पैसे खाता और फिर भी slow रहता. और भी common कारण हैं: N plus 1 problem, यानी list के लिए एक query और फिर हर row के लिए एक और. सारे columns खींचना जबकि दो चाहिए. और pagination न होना.
+
+गलतफहमियाँ. पहली: ज़्यादा indexes हमेशा अच्छे हैं. नहीं, writes धीमे होते हैं. दूसरी: database slow है क्योंकि data बहुत है. आम तौर पर कारण ये होता है कि data को query कैसे किया जा रहा है. तीसरी: ACID सिर्फ़ banks के लिए है. नहीं, orders, bookings और counts वाले हर system को चाहिए.
+
+TPM के लिए: कोई बोले page slow है और हमें और servers चाहिए, तो पहले पूछो: क्या हमने query plan देखा? Slow query log माँगो, और production में slow query monitoring भी. Payments और inventory के design reviews में पूछो: अगर पाँच में से तीसरा step fail हो जाए, तो क्या होगा? जवाब अगर सब rollback नहीं है, तो data integrity का risk है.
+
+याद रखो: slow मतलब अक्सर missing index. पहले query plan, फिर hardware. और पैसे वाले flows में transactions ज़रूरी. धन्यवाद!

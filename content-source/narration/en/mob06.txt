@@ -1,0 +1,19 @@
+Hello! Today's topic is mobile state management.
+
+State means the data that decides what the screen shows. For example, whether the user is logged in, or what is in the cart. Handling it well is very important.
+
+First, understand the three kinds of state. The first is local state. For example, whether a dropdown is open. It lives inside the screen. The second is app wide state. For example, the logged in user, or the cart contents. It lives in a shared store. And the third is server state. For example, order history that came from the API. It lives in a cache that syncs with the server.
+
+Flutter's documentation lists built in approaches. For example setState, which is for state that belongs to one widget and is short lived, also called ephemeral state. And for shared state, packages like Provider and Bloc.
+
+Here is the list of libraries. In Flutter: setState, Provider, Riverpod and Bloc. In React Native: React hooks and Context, Redux Toolkit, Zustand, and React Query for server data.
+
+Now why this matters. With one source of truth, the header and the cart page always agree. When updates are predictable, bugs are easier to reproduce. When the state logic is testable, fewer UI tests are needed. And when the whole team uses the same approach, new people learn faster.
+
+Here is an example. A user adds one item to the cart. The cart number in the header should change, and the cart page should show the same item. If both places keep separate copies of the state and they are not in sync, the header says one item, and the page says the cart is empty. This is the most common sync bug. The cure is one shared store, where both read the same data.
+
+Now the common misconceptions. First, that every app needs a heavy state library. It does not. Small apps can use the built in tools. Second, that state management is only a UI concern. In fact it shapes data flow and testing across the whole app. Third, that changing libraries is easy. A migration touches most screens, so plan it.
+
+Tips for a TPM. Let the team pick one approach and document it. Mixed approaches are the real problem. And whenever sync bugs appear, ask: where is the single source of truth for this data?
+
+To recap: there are three kinds of state, local, app wide and server. Keep one source of truth, and stay with one approach. Thank you!

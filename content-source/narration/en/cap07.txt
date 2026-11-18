@@ -1,0 +1,17 @@
+Hello! Today's topic is Project 7, the production readiness package.
+
+Let's start with the core idea. Your AI prototype runs well in a demo. But before launch, a real team needs a full package. This package is the signature deliverable of a TPM. It shows that you can take an AI prototype to production responsibly. You pick one of your capstone apps, ideally the RAG assistant, and build this package for it.
+
+The package has nine items. First, the architecture document, with C4 diagrams, data flow and key decisions. Second, API documentation: endpoints, schemas, errors and limits. Third, the evaluation framework: eval sets, metrics, thresholds and how often you run them. Fourth, the LLMOps dashboard: traces, cost, latency, quality and alerts. Fifth, the security assessment, mapped to the OWASP LLM Top 10. Sixth, the test strategy. Seventh, the deployment plan, with environments, canary steps and a go or no go decision. Eighth, the rollback plan, with triggers, steps, an owner and the time it takes to roll back. And ninth, the readiness checklist, which holds all of the above plus the sign offs.
+
+The order of work is simple. First, choose the app and freeze its scope. Then draft the architecture and API docs. After that, build the eval framework from your benchmark. Then design the dashboard and alerts. After that, run the security assessment. Then write the test, deployment and rollback plans. Finally, compile the checklist, get it reviewed, and present to a mock launch board.
+
+Now an example: the risk register. It has five columns: risk, likelihood, impact, mitigation and owner. Take wrong answers about refunds. Likelihood is medium and impact is high. The mitigation is an eval set gate before release, and a human handover when the assistant is not sure. The owner is the PM. Second entry: prompt injection through customer messages. The mitigation is input filtering, and the assistant cannot take actions. Third: personal data in logs. The mitigation is to redact before logging, and keep data for thirty days.
+
+The launch runbook is also straightforward. Before launch, eval scores must be above target, the security review passed, dashboards and alerts live, and support briefed. At launch, enable it for five percent of users behind a feature flag, and watch errors, cost and feedback for forty eight hours. Then expand to twenty five percent, and then one hundred percent, if the metrics hold. For rollback, switch the flag off within minutes. After launch, review flagged answers and costs every week for the first month.
+
+The top misconception: a good demo means the app is ready to launch. It does not. Readiness is about operations, risk and evidence. And it is not only engineering's job. The TPM collects the evidence and drives the sign off. Some people also think documents slow down a launch. In fact, they prevent a painful launch.
+
+Why does this matter to a TPM? Because in the launch review, one question will come: why should I approve this feature? This package is your answer. Do get one honest technical reviewer. Their questions are the real exam.
+
+To recap: nine documents, a launch to a small percentage first, a tested rollback, and recorded sign offs on everything. That is production readiness. Thank you!

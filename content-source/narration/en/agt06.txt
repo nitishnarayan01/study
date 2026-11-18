@@ -1,0 +1,22 @@
+Hello! Today's topic is multi agent patterns: supervisor, sequential, parallel and handoffs.
+
+Sometimes several agents work together instead of one. There are six common patterns.
+
+First, prompt chaining. The output of step A feeds step B. For example, first an outline, then a draft, then a tone check.
+Second, routing. Classify the input and send it to the right specialist. For example, billing, technical and sales questions.
+Third, parallelisation. Split the work, or run several attempts at once, and then combine. For example, reviewing a contract's clauses in parallel, or three reviewers voting.
+Fourth, orchestrator workers. A lead agent breaks down the task and delegates. For example, in market research, one worker for each competitor.
+Fifth, evaluator optimizer. One agent generates, another critiques, and this repeats. For example, draft, score against a rubric, then improve.
+And sixth, handoff. One agent transfers control to a specialist. For example, a triage agent hands a refund case to the refunds agent.
+
+Why split the work? Four reasons. Focus: a specialist with only the tools it needs performs better. Parallel speed: independent subtasks finish sooner. Separation of concerns: it is easier to test and improve one part. And independent checking: a reviewer catches what the author missed.
+
+But there is a cost too. More model calls, which means higher cost and often higher latency. Information can be lost in handoffs, because the specialist may not see what mattered. Debugging is harder, because a failure spans several agents. There are coordination failures, such as duplicated work, contradictions and loops between agents. And testing grows with every connection.
+
+Now a worked example, a research brief. You want a brief on three competitors. First, the orchestrator plans and splits the job into three research tasks. After that, the workers run in parallel, each researching one competitor with web search. Then the orchestrator combines the findings into one draft. After that, the evaluator scores the draft for citations and gaps. And finally, a human approves it before it goes to leadership.
+
+The top misconception is that more agents mean a smarter system. They do not. They mean more moving parts. Value comes from good decomposition. Agents also do not talk to each other like people. They pass text or structured data, and context is easily lost. And multi agent is not required for complex tasks. Many complex tasks work well with one agent and good tools.
+
+For a TPM: when a design has many agents, ask what each one adds that a single well prompted agent could not. Removing unnecessary agents is often the biggest reliability gain available. And require end to end traces across agents. Without them, multi agent bugs turn into week long investigations.
+
+To recap: start simple, and split the work only when it clearly helps. Thank you!

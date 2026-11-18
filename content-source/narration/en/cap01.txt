@@ -1,0 +1,17 @@
+Hello! Today's topic is Project one, the AI Requirement Analyzer POC.
+
+First, what it is. You build a proof of concept, which is a small build to test feasibility. In the tool, you paste a raw requirement or a PRD, and it returns a structured review. It has user stories, Gherkin acceptance criteria, missing edge cases, open questions, risks and a rough effort signal. You build it with Claude, in a Claude Project or in Claude Code. It is directly useful in your job. And it shows that you can scope, build, evaluate and present an AI product.
+
+How do you start building? First, make a Claude Project with a strong system prompt. Later, if you like, use Claude Code to grow it into a small web app that calls the API and returns JSON.
+
+Now the eight steps. First, Scope: write the POC brief and the success criteria. Second, Data: collect ten to fifteen real or realistic requirements, and remove confidential details. Third, Golden answers: for five of them, write what a strong PM would flag. Fourth, Prompt and schema: design the instructions and a JSON output format. Fifth, Build: a Claude Project first, then a simple app if time allows. Sixth, Test: run all the samples, and score the coverage of edge cases and the quality of the stories. Seventh, Iterate: change one thing at a time, and run the eval again. And eighth, Present: the demo, results, limits and next steps.
+
+Now an example. The input requirement: users should be able to export reports quickly. The analyzer output will look like this. Ambiguous: quickly has no target, the export format is not stated, and which users is not stated. Suggested rewrite: admins can export any report as CSV or PDF within ten seconds, for up to fifty thousand rows. Missing: permissions, large file behaviour and error handling. Aim for this shape: problems found, a suggested rewrite, and questions to ask. Ten real requirements from past projects make a good test set.
+
+How do you judge your POC? Take ten to twenty real requirements, including some you know were problematic. Before running the tool, write down what a senior PM would flag for each. Then run the analyzer and score it: issues found, false alarms, and how useful the rewrites are. Then change the prompt, run the same set again, and compare the scores. Record the before and after numbers in your write up.
+
+The biggest misconception: a demo that works once is a POC. It is not. A POC needs measured results on several samples. More features also do not make a better POC. One well measured capability is stronger. And do not skip the write up. That is what other people read.
+
+For acceptance, you need: a brief with measurable success criteria, an eval sheet with scores before and after, consistent structured output on every sample, known limits written honestly, and a recorded demo or live presentation. Show one failure case in your demo. It proves you evaluated honestly.
+
+To recap: scope it, write golden answers, change one thing at a time, and present with numbers. Thank you!

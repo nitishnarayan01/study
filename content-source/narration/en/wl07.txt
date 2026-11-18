@@ -1,0 +1,22 @@
+Hello! Today's topic is build and CI: turning code into a deployable package.
+
+The build is broken, and the pipeline is red. You hear these lines every day. When you know what CI does, you understand delays, and you understand why a green pipeline matters for a release.
+
+CI, continuous integration, means every change is built and tested automatically as soon as it is pushed. A CI server, such as GitHub Actions, GitLab CI, Jenkins or CircleCI, runs a pipeline. A pipeline is a series of steps written in a file in the repo.
+
+A typical pipeline has three parts. A push or a merge starts it.
+First, prepare. The code is checked out, then the dependencies are downloaded.
+Second, check. Lint looks at style and simple errors. Tests, meaning unit and integration tests. And a scan, meaning security and dependency checks.
+Third, package. The build compiles, bundles and minifies the code. Then a Docker image is created. And finally it is pushed to a registry with a version tag.
+
+What does build mean for a website? Transpile: convert TypeScript or modern JavaScript into code that all browsers understand. Bundle: combine many files into a few optimised files. Minify: remove spaces and shorten names, so the files are smaller. Optimise assets: compress images. And package: create the artifact, which is a folder of static files or a Docker image.
+
+Versioning. Each build gets an identity, so you know exactly what is deployed. Many teams use semantic versioning: major, minor, patch, for example two point four point one. A major change breaks compatibility, a minor change adds features, and a patch fixes bugs. A Git tag marks the commit used for the release.
+
+Why do builds fail? A test fails, because of a real bug or a flaky test. The code does not compile. A dependency version changed, or a download failed. The linting rules are not met. Or a secret or environment variable is missing in CI.
+
+Here is an example. Pipeline time is developer waiting time. So a ten minute target is common. And ask for the same artifact to be promoted from staging to production, not rebuilt. A rebuild can introduce differences.
+
+The top misconceptions. One, CI is the same as CD. It is not. CI builds and tests. CD, continuous delivery or deployment, takes the artifact to the environments. Two, a green build means the feature is ready. No. It only means the automated checks passed. UAT and other checks may still be needed.
+
+To recap: CI builds and tests every change automatically, and the output is a versioned artifact. Thank you!

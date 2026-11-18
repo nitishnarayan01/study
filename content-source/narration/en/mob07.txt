@@ -1,0 +1,19 @@
+Hello! Today's topic is local storage and offline first design.
+
+Mobile users do not always have a good network. So the app must know where to keep data, and what to do when there is no network.
+
+First, the storage options. Key value storage is for settings and flags, such as SharedPreferences, DataStore or UserDefaults. Secure storage is for tokens and keys: the Keychain and the Keystore. Files are for images and documents, in the app's sandbox folders. And a local database is for structured data and offline content: SQLite, Room, Core Data or Realm.
+
+Now the offline first pattern. According to Android's guide, an offline first app is one that can perform all, or a critical subset, of its core functions without internet, with at least one data source that does not need the network.
+
+The read flow: first, the screen reads from the local database. After that, it refreshes from the server in the background. The write flow: first, the change is saved locally, instantly. Then, the pending changes go into a queue. After that, they upload when the phone is online, and retry if they fail. So in offline first, the local database is the source of truth, the one the UI trusts.
+
+What about conflicts? A conflict is when there are two different changes to the same data. There are four ways. Last write wins: simplest, but it can lose changes. Server wins: safe for authoritative data like prices. Merge field by field: better, but more complex. And ask the user: for important conflicts, show both versions.
+
+Think of an example: a field app, where an agent fills a form in a village with no network. The form is saved locally at once, goes into the queue, and uploads as soon as the network returns. The user should clearly see that the app is offline and what is pending. The user's input should never be lost silently, and sync progress and failures should be shown.
+
+Common misconceptions. First, that offline support can be added later. It is hard to add later, because it changes the data architecture, so plan early. Second, that caching responses is offline first. Offline first also handles writes and sync. Third, that local data is safe. Sensitive data should be encrypted.
+
+Tips for a TPM. For field apps, write offline behaviour into the acceptance criteria of every screen. And test on a throttled or flaky network, not just on and off.
+
+To recap: the local database is the source of truth, tokens go in secure storage, and offline must be designed from the start. Thank you!

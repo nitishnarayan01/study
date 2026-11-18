@@ -1,0 +1,17 @@
+Hello! Today's topic is latency, throughput and load testing.
+
+Here is the core idea. Latency is how long one request takes. Throughput is how many requests the system handles each second. Load testing simulates traffic to measure both and to find the limits. The tools include JMeter, k6, Gatling and Locust. Performance problems found in production are expensive and public. So a TPM plans load tests before launches and reads the results.
+
+Now let's understand the numbers. p fifty latency: half of the requests are faster than this, for example 200 milliseconds. p ninety five: 95 percent of requests are faster, for example 600 milliseconds. p ninety nine: 99 percent are faster. This is the tail, for example 1.5 seconds. Throughput: for example 800 requests per second. And the error rate: the share of requests failing, for example zero point two percent. As load rises, latency usually stays flat, and then climbs sharply near capacity. That knee is where you want headroom.
+
+The test types. Smoke: check that the script and the system work under minimal load. Average load: the normal expected traffic. Stress: above average load, to see behaviour at the limits. Spike: a sudden massive increase. Soak: a long duration, to find leaks and slow degradation. Breakpoint: ramp up until it breaks, to find the capacity. Grafana's k6 documentation describes these types, and recommends starting with a smoke test.
+
+Here is our example: how to plan a load test. First, define scenarios from real user journeys and the traffic mix. Second, set targets: peak requests per second, p ninety five latency and the maximum error rate. Third, use a production like environment and data volume. Fourth, run smoke first, then load, then stress or spike. Fifth, monitor the servers and databases during the test. And sixth, fix the bottlenecks and test again.
+
+Choosing a tool: JMeter is long established and GUI based, in Java. In k6, scripts are written in JavaScript, it is developer friendly, and it integrates with CI. Gatling and Locust are code based alternatives. Choose what your team can maintain.
+
+The top misconception: average latency is enough. In truth, tail latency affects many real users. Two more: one load test is not enough, so test again after fixes and before each big event. And load testing in production is not always wrong. Some teams run carefully controlled tests there.
+
+For a TPM: book load testing time in the plan two to three weeks before a big event, because fixes need time. And report capacity as headroom over the forecast peak, such as: handles 2.5 times the expected sale traffic.
+
+To recap: latency is time, throughput is volume. Watch the tail, start with a smoke test, test in a production like environment, and report headroom. Thank you!

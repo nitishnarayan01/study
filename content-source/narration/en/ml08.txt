@@ -1,0 +1,22 @@
+Hello! Today's topic is release, staged rollout and updates.
+
+Here is the main point first. On mobile, you should not give an update to everyone at once. Deciding who gets an update, and how fast, is the biggest safety tool you have. And as a TPM, you will make these decisions, especially when a release goes wrong.
+
+First, the difference between Apple and Google. Apple calls it a phased release. It is only for updates, and the schedule is fixed at seven days. First one percent of users, then two, five, ten, twenty, fifty, and finally one hundred percent. This applies to users who have automatic updates turned on. You can pause for up to thirty days in total. Even so, any user can still update manually from the store.
+
+Google Play calls it a staged rollout. Here you choose the percentage yourself and raise it by hand. It is also only for updates, not for the first publication of an app. You can halt the rollout, and resume it later.
+
+Now a typical rollout plan. There are five steps.
+First, release to a small share, such as one to five percent.
+Second, watch for twenty four to forty eight hours: crash free users, ANRs, key business metrics and reviews.
+Third, if everything is healthy, increase to ten, twenty five, fifty and then one hundred percent.
+Fourth, halt if needed, when your halt criteria are met.
+And fifth, ship a fixed version, with a build number higher than before.
+
+Here is the example. Before release, the team agrees that if crash free users fall below ninety nine point five percent, the rollout will be halted. Agreeing this early is very important, otherwise people argue in the middle of an incident. Also plan your API changes so that at least the last few app versions keep working.
+
+There are other tools too. A feature flag or remote config turns a feature on or off without a release, but the code must already be inside the app. A forced update blocks old versions and sends users to the store. Use it rarely, because users get annoyed. Some React Native or Expo apps can use an OTA update to change JavaScript code, but only non native code, and only within store rules.
+
+The biggest misconception: people think halting a rollout removes the version from phones. It does not. A halt only stops new users from getting it. Phones that already have it keep it. The second misconception is that OTA lets you change anything. It does not. Only certain code can be updated.
+
+To recap: start small, watch, then increase. Agree halt criteria first. And a halt never pulls back an installed version. Thank you!

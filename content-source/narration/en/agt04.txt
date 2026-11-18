@@ -1,0 +1,22 @@
+Hello! Today's topic is agent memory and state management.
+
+Let's start with one point. Models do not remember users automatically. Memory is built by the application, by design. So what is an agent's memory really? There are four types.
+
+First, working memory. This lives in the context window of the current request. For example, the last ten messages and tool results.
+Second, short term or thread memory. This is stored for each conversation or task. For example, a refund case in progress, which the agent can resume.
+Third, long term memory. This lives in a database or files, across sessions. For example, this user prefers summaries in bullet points.
+And fourth, knowledge. These are documents retrieved when needed, which is RAG. For example, policy manuals and product docs.
+
+Now, keeping working memory manageable. Model APIs are stateless, so the application decides what to send each time. Long tasks fill the context window quickly. So systems trim old messages, summarise earlier steps, or move details into stored state and bring them back only when relevant. Claude Code is an example. It compacts long sessions and reads project memory from files.
+
+Next, state and checkpoints. Agents that run for minutes or hours save their state as they go: the plan, the completed steps and the intermediate results. Frameworks such as LangGraph save a checkpoint after each step. This gives three benefits. You can pause for human approval, resume after a crash, and replay a run to debug it.
+
+Take an example. An agent is working on a refund case, and the process crashes at step seven. If there is a checkpoint, it continues from step seven. If there is not, it starts again and repeats actions. That is why you should require resumability for long running agents.
+
+Now privacy and correctness. Decide what may be stored: never more personal data than the feature needs. Set retention periods, and give users a way to view and delete their memories. Memories can be wrong or outdated, so users should be able to correct them. Keep every user's memory separate, so one customer's data never appears in another's session. And treat memory content as untrusted input, because it can carry injected instructions.
+
+The top misconception is that more memory always helps. It does not. Irrelevant or stale memory lowers quality and adds risk. Also, memory is not just chat history. It includes state, checkpoints, preferences and retrieved knowledge.
+
+For a TPM: add memory to your privacy review checklist. What is stored, where, for how long, and how does deletion work? Memory features often slip past data protection reviews because they look like UX.
+
+To recap: the application builds memory, and checkpoints let an agent continue from where it stopped. Thank you!

@@ -1,0 +1,17 @@
+Hello! Today's topic is how to estimate AI work in project plans.
+
+Let's start with a simple truth. Many teams plan AI work like a normal feature, and then they miss their dates. The reason is that AI has more uncertainty. You do not know if the quality target can be met, how much data work is needed, or how many rounds of improvement it will take. If you build a realistic plan, your credibility stays safe.
+
+So how do you build the plan? Split the work into phases, and put a gate at the end of each phase. A gate is a measured threshold. You pass it before you move ahead. There are five phases. Explore takes one to two weeks, and the gate is that the prototype reaches a minimum score on a small eval set. Build takes two to six weeks, and the gate is that it is integrated with real data and tools. Evaluate and iterate takes two to four weeks, and the gate is that it meets quality thresholds on the full eval set. Harden takes one to three weeks, which means guardrails, monitoring, and cost and latency within budget. And Launch takes one to two weeks, where the staged rollout must stay healthy.
+
+Now a worked example: estimating a RAG assistant. First, discovery and data audit, one to two weeks. Sources, owners and access must be confirmed. After that, the prototype, two to three weeks. It answers fifty sample questions, and the team agrees it looks promising. Then the eval set and baseline, one to two weeks, with one hundred fifty to three hundred questions and their expected answers. Next, quality iterations, three to six weeks, until the eval score is above the target. Then hardening, two to four weeks: security review, monitoring, cost limits and a fallback. And finally the pilot, two to four weeks, with real users, where adoption and satisfaction targets must be met. These ranges are wide, and that is the honest way. Quality iteration is the hardest phase to predict. Plan it as time boxed rounds, with a decision after each round.
+
+Some work is often missed. Writing and labelling eval cases. Cleaning and preparing data or documents. Prompt and retrieval improvement cycles. Security and legal reviews. Human review tools and process. And monitoring and cost dashboards. Write all of these into the plan.
+
+How do you talk about uncertainty? Give a range, like six to ten weeks, and narrow it after each gate. Make the explore gate a go or no go decision. And report the quality trend, not only how many tasks are done. When you present the estimate, say what drives the range, such as data quality, the accuracy target and integrations. List your assumptions, like access to data by a certain date. And commit firmly only to the next phase. Update the rest after each gate.
+
+The top mistake is thinking evals come at the end. They do not. Start them early, in the first sprint. They are the backbone of every later estimate. Another wrong belief is that AI features are faster to build. Prototypes are fast, but production quality needs iteration.
+
+This matters to a TPM because leadership can stop or change direction at every gate, before the whole budget is spent. Also, keep a log of actual versus estimated time. After two or three projects, your ranges become much tighter.
+
+To recap: build phases, set gates, speak in ranges, and start evals from day one. Thank you!

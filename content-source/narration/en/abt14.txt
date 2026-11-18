@@ -1,0 +1,14 @@
+Hello! Today's topic is a deep dive into Google AI Studio.
+Google AI Studio is a web workspace where you experiment with Gemini models. This is where you find out whether a model can do your task. Here you tune the instructions and settings, and then hand over the result to engineering as an API key and a code snippet.
+Let us look at the main controls. Model: which Gemini model answers. Tip: try a fast, cheap model first, and move up only if quality demands it. System instructions: standing rules for every answer, that is the role, the task, the format, and what to do when it is not sure. Temperature: the randomness of the output. Low for classification and extraction, a little higher for ideas. Files and media: add PDFs, images, audio and video, and test with real, anonymised inputs, not toy ones. Structured output: force a JSON shape, so results are easy to score and feed into software. And Get code: it exports the prompt and settings as code. Give this to engineering along with your test results.
+Now an example of a feasibility test. Six steps.
+First, pick a real task: classify support tickets by product area.
+Second, collect twenty real examples. Remove personal data, and note the right answer for each.
+Third, write the instruction. Give each category a one line definition, and keep unknown as an allowed answer.
+Fourth, run it and score it. Count the correct answers, and look at the wrong ones for patterns.
+Fifth, adjust and run again. Clarify the confusing categories, add two examples, and lower the temperature.
+And sixth, decide. Record the accuracy, the cost per call and the failure types. That is your pilot decision.
+Now the biggest mistake: seeing one great demo and believing the feature works. A few hand picked examples prove very little. Test on twenty or more real cases. Two more misconceptions: AI Studio is not the production platform. It is for prototyping. For production, companies use the Gemini API with proper key management, or Google Cloud's Vertex AI for enterprise controls. And the most powerful model is not always the best. Smaller models are often good enough, faster and much cheaper.
+One warning: free tier usage may be used to improve Google's products. So before you use real customer data, check your company's data policy.
+Why does this matter to a TPM? Bring evidence, not opinions, to AI feature discussions. A scored test set run in AI Studio, with accuracy, typical errors and cost per call, ends most debates. And save the exact prompt, model and settings with your results. If any of them change, the results change, and engineering needs them to reproduce your test.
+So, to recap: run a scored test on twenty real cases in AI Studio, decide with evidence, and save the settings for engineering.
