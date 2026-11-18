@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: JSON और data formats.
+
+JSON एक plain text है, जो structured data दिखाता है. लगभग हर modern API, configuration file, automation tool और AI का structured output इसी में होता है. अगर आप JSON पढ़ना जानते हो, तो systems के बीच बहने वाली ज़्यादातर चीज़ें पढ़ सकते हो.
+
+JSON के पाँच building blocks हैं. Object: curly brackets में key और value के जोड़े. जैसे name की value Asha और role की value PM. Array: square brackets में एक list. जैसे P0, P1, P2. Values: text double quotes में, numbers, true या false, null, या अंदर और objects और arrays. Nesting: objects के अंदर objects. जैसे एक project में tasks की list, और हर task में एक owner object. और Schema: ये बताता है कि JSON की shape क्या होनी चाहिए. कौन से fields ज़रूरी हैं, उनके types क्या हैं और कौन सी values allowed हैं.
+
+एक example लो: risk record. उसमें id है RSK बारह, title है Vendor API rate limit, severity है high, एक nested owner है जिसमें नाम Ravi और team Integrations है, mitigations की list है जिसमें दो चीज़ें हैं, Request higher tier और Add caching, और closed का flag false है. इसे form की तरह पढ़ो: एक risk, जिसका id, title, severity, owner, mitigations की list और हाँ या ना वाला closed flag है. और schema बताएगा कि severity सिर्फ़ low, medium या high हो सकती है, और id ज़रूरी है.
+
+अब आम errors. पहली, single quotes. JSON में double quotes चाहिए. दूसरी, trailing comma, यानी list के आखिर में फ़ालतू comma. उसे हटाओ. तीसरी, गलत type. जैसे count की value पाँच को quotes में लिख दिया, जबकि वो number होना चाहिए. चौथी, missing field. जैसे id ही नहीं है. इसका इलाज है schema के against validate करना.
+
+गलत धारणाएँ. पहली: JSON सिर्फ़ JavaScript के लिए है. नहीं. वो language neutral है और हर जगह चलता है. दूसरी: keys का order मायने रखता है. आमतौर पर object में keys का order कोई मतलब नहीं रखता. तीसरी: खाली string और null एक ही चीज़ हैं. नहीं. उनके मतलब अलग हैं, और अक्सर उन्हें अलग तरह से handle किया जाता है.
+
+TPM के लिए क्यों ज़रूरी? जब release के बाद कोई integration टूटे, तो वजह अक्सर JSON की shape बदलना होती है. कोई field का नाम बदल गया, कोई number text बनकर आया, या जहाँ object होना था वहाँ null आ गया. इसलिए bug reports में असली sample payloads माँगो और उन्हें agreed schema से मिलाओ. Claude दो JSON payloads का फ़र्क कुछ seconds में बता सकता है. हर integration spec में example request और response JSON माँगो. Integrations और AI outputs के acceptance criteria में schema validation डालो.
+
+AI में भी JSON का बड़ा रोल है. जब model को ऐसा data लौटाना हो जिसे software इस्तेमाल करे, तो engineering से कहो कि structured outputs से schema लागू करे और save करने से पहले validate करे. अगर कभी सुनो कि model ने खराब JSON लौटाया, तो इसे बदकिस्मती मत मानो. ये design की कमी है.
+
+याद रखो: JSON में object, array और values होते हैं, और schema उसकी shape तय करता है. Integration टूटे तो पहले JSON की shape देखो. धन्यवाद!

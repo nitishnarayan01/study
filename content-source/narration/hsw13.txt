@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: OAuth 2.0, OpenID Connect और SSO.
+
+सबसे पहले एक सीन सोचो. कोई app पूछता है: क्या Calendly आपका Google Calendar देख सकता है? यही है OAuth 2.0. इसमें एक app दूसरे app में आपका limited access पाता है, और आपका password कभी नहीं देखता. OpenID Connect, यानी OIDC, इसके ऊपर login का standard तरीका जोड़ता है. और SSO का मतलब है, कंपनी का एक login और बहुत सारे work apps. इसे चलाता है identity provider, जैसे Okta, Microsoft Entra ID या Google Workspace.
+
+अब OAuth का flow समझो. इसमें चार roles होते हैं. आप, यानी resource owner. वो app, यानी client. Google का login, यानी authorization server. और Calendar का API, यानी resource server.
+
+पहले app आपको provider के पास भेजता है. फिर आप वहाँ login करते हो. उसके बाद आप consent देते हो, यानी बताते हो कि कौन से scopes मंज़ूर हैं. Scope मतलब एक specific permission, जैसे सिर्फ़ calendar पढ़ना. अच्छे apps minimum scope माँगते हैं. फिर app को एक code मिलता है, और वो code के बदले token लेता है. आख़िर में app उस token से API को call करता है.
+
+Token दो तरह के होते हैं. Access token छोटी उम्र का होता है, और API call के लिए चलता है. Refresh token नया access token लेने के काम आता है. और आप कभी भी access वापस ले सकते हो, password बदले बिना.
+
+अब enterprise की बात. बड़े customers चाहते हैं कि employees कंपनी के credentials से login करें. ताकि IT MFA लगा सके, और कोई कंपनी छोड़े तो access तुरंत बंद हो जाए. यहाँ दो protocols चलते हैं: SAML, जो पुराना है और enterprises में बहुत common है, और OIDC, जो modern है. कई बार sales के लिए दोनों चाहिए. साथ में SCIM आता है, जो company directory से user accounts अपने आप बनाता और हटाता है.
+
+एक example लो. Customer बोलता है कि Okta login के बिना sign नहीं करेंगे. ये छोटा काम नहीं है. इसमें SAML और OIDC support, हर customer की configuration screen, user creation या SCIM, जाने वाले users का handling, और हर customer के अपने identity provider के साथ testing आती है. और customer की IT team slow चलती है, तो onboarding का समय भी रखो.
+
+सबसे बड़ी गलतफहमी: OAuth login protocol है. नहीं. OAuth delegated access के लिए है. Login OIDC करता है. दूसरी गलतफहमी: SSO से security कम होती है. असल में आम तौर पर बढ़ती है, क्योंकि MFA और offboarding एक जगह से होते हैं.
+
+TPM के लिए ये क्यों ज़रूरी है? Claude को Google Drive या CRM से जोड़ते हो, तो वो OAuth scopes ही देते हो. इसे नए contractor को system access देने जैसा सोचो: कम से कम permission, वापस लेने लायक, और log के साथ. और जब token बीच में revoke हो जाए, तो workflow का क्या होगा, ये पहले से plan करो.
+
+याद रखो: OAuth मतलब limited access देना. OIDC मतलब login. SSO मतलब एक login सब apps के लिए. SSO को अलग epic की तरह scope करो. धन्यवाद!

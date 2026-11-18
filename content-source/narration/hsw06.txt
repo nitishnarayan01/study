@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Backend basics. Server side असल में क्या करता है.
+
+Backend वो जगह है जहाँ rules रहते हैं. वो apps से request लेता है, देखता है कि पूछने वाला कौन है, तय करता है कि उसे इजाज़त है या नहीं, business logic लगाता है, जैसे prices, approvals और workflows, फिर database पढ़ता या लिखता है, दूसरे systems से बात करता है और response लौटाता है. आसान भाषा में: frontend चीज़ें दिखाता है, और backend फ़ैसले करता है.
+
+Backend code आमतौर पर layers में बँटा होता है. Request पहले आती है API gateway पर. ये front door है. ये request को सही service तक पहुँचाता है, tokens check करता है और rate limits लगाता है. फिर आता है controller. वो request पढ़ता है, input validate करता है, सही service को बुलाता है और response तैयार करता है. उसके बाद service, जहाँ business logic है. जैसे: पचास हज़ार रुपये से ऊपर के order को manager की approval चाहिए. फिर data layer, जो database पढ़ती और लिखती है, अक्सर ORM के ज़रिए. और एक पाँचवाँ हिस्सा है background jobs. धीमा काम, जैसे emails, reports या AI calls, queue में डाल दिया जाता है और बाद में होता है, ताकि user को इंतज़ार न करना पड़े.
+
+एक example लो: order लगाना. Controller को items और address के साथ POST request मिलती है, और वो देखता है कि fields मौजूद हैं. Service stock check करती है, price और tax निकालती है, discount लगाती है, inventory reserve करती है और payment provider को call करती है. Data layer order को एक transaction में save करती है. और एक background job confirmation email भेजता है.
+
+अब failures साफ़ बँट जाते हैं. Card decline हुआ, तो वो payment integration से आया. Out of stock, तो वो service के rules से. Timeout, तो slow database या provider से. हर एक का owner और fix अलग है.
+
+Synchronous और asynchronous का फ़र्क समझो. Synchronous में user इंतज़ार करता है. ये quick reads और validation के लिए ठीक है, पर risk है slow pages और timeouts का. Asynchronous, यानी queue में, user इंतज़ार नहीं करता. ये emails, reports, AI processing और integrations के लिए है. पर इसमें delays, retries और मुश्किल debugging का risk है. और इसका असर failure पर पड़ता है. अगर emails queue में हैं, तो email provider बंद होने पर भी checkout नहीं टूटता. Mails देर से जाते हैं और दोबारा try होते हैं. अगर emails synchronous भेजे जाएँ, तो checkout fail हो जाता है. इसलिए design review में पूछो: ये synchronous है या queue में?
+
+अब गलत धारणाएँ. पहली: business logic database में रहती है. ज़्यादातर नहीं. वो service layer में रहती है, database सिर्फ़ data रखता है. दूसरी: background jobs optional extras हैं. नहीं. ज़्यादातर systems में reliability और speed के लिए ये ज़रूरी हैं. तीसरी: API gateway बस एक proxy है. अक्सर वो सबके लिए authentication, rate limits और routing संभालता है.
+
+TPM के लिए क्या सीख है? जब कोई छोटा feature बड़ा estimate माँगे, तो पूछो कि वो किन layers को छूता है. जैसे orders पर approval step जोड़ना: service के rules, database में नया status, notification job, frontend के लिए API changes और reporting. हर layer में क्या बदलता है, ये पूछने से तीन sprints का रहस्यमय estimate एक list बन जाता है, जिसे आप priority या phases में बाँट सकते हो. और business rules एक ही जगह documented हों, service layer में, बिखरे हुए नहीं.
+
+याद रखो: gateway, controller, service, data layer. और धीमा काम queue में. धन्यवाद!

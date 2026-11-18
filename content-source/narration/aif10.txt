@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Embeddings, यानी text के मतलब को numbers में बदलना.
+
+Embedding क्या है? ये किसी भी text को numbers की एक लंबी list में बदल देता है. इस list को vector कहते हैं, और ये सैकड़ों या हज़ारों numbers लंबी हो सकती है. जिन texts का मतलब मिलता जुलता हो, उनके numbers भी पास पास होते हैं. जैसे cheap flights to Goa और low cost airfare to Goa. इनमें शब्द लगभग अलग हैं, फिर भी ये एक दूसरे के बहुत करीब आते हैं. वहीं Python programming और python snake में एक शब्द common है, फिर भी ये बहुत दूर रहते हैं.
+
+इसे एक छोटे नक्शे से समझो. सोचो नक्शे में सिर्फ़ दो दिशाएँ हैं: एक royalty की और एक फल होने की. King और queen royalty की तरफ़ साथ बैठते हैं. Apple और banana फल की तरफ़ साथ बैठते हैं. असली embeddings में सैकड़ों दिशाएँ होती हैं, जिन्हें नाम देना मुश्किल है. पर सिद्धांत वही है: पास होना यानी मतलब में समान होना.
+
+अब इसका इस्तेमाल कैसे होता है? चार steps हैं. पहले, हर document के chunk को embedding model से गुज़ारकर vectors store कर लेते हैं. फिर, user के सवाल को भी उसी model से vector बनाते हैं. उसके बाद, दोनों की closeness नापते हैं, आम तौर पर cosine similarity से. और आखिर में, जो सबसे करीब निकलें, वही search results, RAG या recommendations में जाते हैं. ध्यान दो: query और documents दोनों के लिए model एक ही होना चाहिए.
+
+Model चुनते समय पाँच बातें देखो. अपने domain पर quality, क्योंकि legal, medical या code के text के लिए special models लगते हैं. Languages, खासकर भारतीय भाषाओं के लिए multilingual model. Dimensions, यानी ज़्यादा dimensions से quality बेहतर हो सकती है पर storage बढ़ता है. Cost और hosting, यानी API या खुद का server. और lock in, क्योंकि model बदला तो सारे documents दोबारा embed करने पड़ेंगे.
+
+यही सबसे बड़ा जोखिम है. मान लो आपके पास लाखों documents हैं और एक साल बाद टीम model बदलना चाहती है. तब सब कुछ re embed करना पड़ेगा. इसमें समय भी जाता है और पैसा भी. इसलिए इसे एक architecture decision की तरह लो.
+
+कुछ गलतफ़हमियाँ भी हैं. Embeddings text store नहीं करते, वो सिर्फ़ मतलब के numbers हैं. Text अलग जगह रखा जाता है. और हर model हर language में अच्छा नहीं होता. साथ ही, exact codes या IDs पर embeddings कमज़ोर हैं, वहाँ keyword search भी जोड़ो.
+
+TPM के नाते design review में पूछो: कौन सा embedding model, किन queries पर test हुआ, किन languages में, और बदलना पड़ा तो plan क्या है? अपने users के असली सवालों से candidate models test करवाओ और re embedding का budget रखो. एक फ़ायदा भी है: embeddings हों तो duplicate ticket पहचानना या customer feedback को themes में बाँटना सस्ता हो जाता है.
+
+याद रखो: embedding यानी मतलब के numbers. पास मतलब समान, और model बदलना महँगा. धन्यवाद!

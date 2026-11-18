@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Authentication और authorization, sessions और JWT.
+
+दो अलग सवाल हैं. Authentication, यानी AuthN, पूछता है: तुम कौन हो? Authorization, यानी AuthZ, पूछता है: तुम्हें क्या करने की इजाज़त है? Office की तरह सोचो. आपका badge साबित करता है कि आप कौन हो. और access list तय करती है कि वो badge कौन से floors खोलेगा. बहुत से गंभीर breaches authorization की गलतियाँ हैं. जैसे login किया हुआ user URL में एक ID बदलकर किसी और का data देख लेता है.
+
+अब logged in कैसे रहते हैं. पाँच steps. पहले Login: user अपनी पहचान साबित करता है, password, one time code, passkey या SSO से. फिर Session: server याद रखता है कि ये session Asha का है, और browser को session ID वाली cookie देता है. या दूसरा तरीका, Token, यानी JWT: server एक signed token देता है, जिसमें user ID, role और expiry जैसे claims होते हैं. कोई भी server database देखे बिना signature verify कर सकता है. फिर हर request के साथ cookie या token जाता है, server उसे check करता है और फिर permissions check करता है. और आखिर में Expiry और refresh: छोटी उम्र वाले access tokens को लंबी उम्र वाले refresh token से नया किया जाता है, ताकि कोई leak हो तो नुकसान कम रहे.
+
+JWT के अंदर तीन हिस्से होते हैं, बिंदु से जुड़े हुए. Header, जिसमें algorithm होता है. Payload, जिसमें claims होते हैं, जैसे user, role manager और expiry का समय. और Signature. ध्यान रखो: payload सिर्फ़ encode होता है, encrypt नहीं. कोई भी उसे पढ़ सकता है. इसलिए JWT में कभी secrets मत डालो. Signature उसे छेड़छाड़ से बचाता है.
+
+Permissions के तीन models हैं. RBAC, यानी roles से जुड़ी permissions. जैसे manager expenses approve कर सकता है. ABAC, यानी attributes पर rules. जैसे सिर्फ़ अपने region के records देख सकते हो. और Record level, यानी हर item पर ownership की जाँच. जैसे सिर्फ़ अपने tasks edit कर सकते हो.
+
+एक example. URL में invoices एक हज़ार एक है. कोई user उसे बदलकर एक हज़ार दो कर देता है और किसी और का invoice दिख जाता है. Login बिल्कुल ठीक था, पर authorization टूटी हुई थी. इसे IDOR कहते हैं, यानी insecure direct object reference. Multi tenant products में ये ख़ास तौर पर खतरनाक है, जहाँ एक customer को दूसरे का data कभी नहीं दिखना चाहिए.
+
+गलत धारणाएँ. पहली: अगर login secure है, तो app secure है. नहीं. ज़्यादातर data leaks login के बाद authorization की खामियों से होते हैं. दूसरी: JWT encrypted होते हैं. नहीं, signed होते हैं, और payload कोई भी पढ़ सकता है. तीसरी: लंबे sessions user के लिए अच्छे और बेनुकसान हैं. लंबे समय वाले tokens चोरी हों तो नुकसान बढ़ाते हैं.
+
+TPM के लिए क्या करना है? Security reviews और enterprise questionnaires पूछते हैं कि access कैसे control होता है. सबसे साफ़ चीज़ जो आप own कर सकते हो, वो है role और permission matrix. Rows में roles, columns में actions और cells में allowed या denied. यही test cases का आधार बनता है, negative tests समेत, जो मना किए गए काम करने की कोशिश करते हैं. QA और security से IDOR test साफ़ तौर पर कराओ, यानी दूसरे user का record खोलने की कोशिश. और AI agents के लिए तय करो कि agent किसकी permissions से काम करेगा. ये security का एक बड़ा सवाल है.
+
+याद रखो: authentication पहचान है, authorization इजाज़त है. ज़्यादातर breaches दूसरे वाले में होते हैं. धन्यवाद!

@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: AI कहाँ host और serve होता है, यानी API based AI systems.
+
+जब आपका product कहता है कि वो AI इस्तेमाल करता है, तो कहीं न कहीं GPUs पर एक model चल रहा होता है. ज़्यादातर products खुद model host नहीं करते, वो किसी provider की API बुलाते हैं. Model कहाँ चलता है, ये चुनाव data privacy, cost, speed, reliability और lock in, सब पर असर डालता है.
+
+तीन hosting options हैं. पहला, provider API, जैसे Anthropic, OpenAI या Google. फ़ायदे: सबसे अच्छे models, कोई ops नहीं, जल्दी शुरू. नुकसान: data आपके environment से बाहर जाता है, भले ही contract के तहत, और provider पर निर्भरता. दूसरा, cloud platform, जैसे AWS Bedrock, Google Vertex AI या Azure AI. फ़ायदे: आपके अपने cloud account के अंदर, enterprise controls, regional hosting और एक ही बिल. नुकसान: नए models और features यहाँ देर से आ सकते हैं. तीसरा, self hosted open model, जैसे Llama, Gemma या Qwen, आपके अपने GPUs पर. फ़ायदे: पूरा control, data घर में. नुकसान: GPU की cost, ops की skills, और आम तौर पर frontier models से कमज़ोर.
+
+एक request में क्या होता है? पहले, user आपके app में सवाल पूछता है. फिर, आपका backend prompt, context और API key जोड़ता है. उसके बाद, model API GPUs पर inference चलाता है. फिर, जवाब tokens के रूप में stream होकर वापस आता है. और आखिर में आपका backend जाँचता है, log करता है और user को लौटाता है. ध्यान दो कि backend बीच में बैठा है. वो API key सुरक्षित रखता है, context जोड़ता है, permissions लागू करता है, usage log करता है, और ज़रूरत पड़े तो provider बदल सकता है. Browser या mobile app से अपनी key के साथ सीधे model API कभी मत बुलाओ.
+
+Worked example: बैंक का सवाल. एक बैंक पूछता है कि हमारा data कहाँ जाता है. अच्छे जवाब में ये सब होना चाहिए: कौन सा provider और region data process करता है. Data store होता है या training में इस्तेमाल होता है, enterprise API terms में आम तौर पर training नहीं और retention सीमित होता है. Encryption, transit में भी और store होने पर भी. Logs कौन देख सकता है. और बैंक की पसंद के cloud region से चलाने का विकल्प. ये सब सवाल आने से पहले लिखकर तैयार रखो.
+
+Misconceptions. पहली: API इस्तेमाल करने का मतलब हमारा data उनके models को train करता है. Enterprise terms आम तौर पर training से बाहर रखती हैं, पर अपना specific agreement पढ़ो. दूसरी: self hosting हमेशा सस्ता है. मध्यम volume पर GPU और operations की cost अक्सर API से ज़्यादा निकलती है. तीसरी: cloud platforms पर नए models सबसे पहले आते हैं. उपलब्धता और features direct APIs से अलग हो सकते हैं.
+
+TPM के लिए तीन काम. पहला, security reviews के लिए एक पन्ने का AI data flow और data handling summary बनाओ: कौन से providers और models, regions, retention, training use, encryption, subprocessors, logging और human access. Security और legal टीमें खुश होंगी और sales तेज़ होगी. दूसरा, हर model call अपनी service layer से गुज़ारो, ताकि cost या quality के लिए model बदल सको, और outage में fallback हो. तीसरा, provider का uptime track करो और critical features के लिए fallback model रखो.
+
+याद रखो: model कहाँ चलता है, ये फ़ैसला privacy, cost और lock in तय करता है. Backend बीच में रखो, data handling पहले से लिखो. धन्यवाद!

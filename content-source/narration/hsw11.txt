@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Webhooks, events और idempotency.
+
+Normal API में आपका system दूसरे system से पूछता है कि कुछ नया हुआ क्या. Webhook में दूसरा system खुद बताता है, जिस पल कुछ होता है. वो आपके दिए हुए URL पर एक HTTP request भेज देता है. Payment providers, CRMs, GitHub और form tools सब यही करते हैं. फ़र्क ऐसा है जैसे हर दस minute में mailbox देखना, या doorbell बजने पर पता चल जाना.
+
+Webhook के पाँच steps हैं. पहले, Register: आप provider को एक URL देते हो और events चुनते हो. फिर Event: कुछ होता है, जैसे payment succeed, और provider JSON payload के साथ POST भेजता है. उसके बाद Verify: आपका system signature check करता है कि message असली है. फिर Acknowledge: आप जल्दी से दो सौ का reply देते हो, और भारी काम queue में जाता है. और आखिर में Retry: अगर आपने reply नहीं दिया, तो provider दोबारा भेजता है. यानी वही event आपको एक से ज़्यादा बार मिल सकता है.
+
+अब सबसे ज़रूरी idea: idempotency. Retries की वजह से वही payment succeeded message दो बार आ सकता है. अगर आपका system order दो बार ship कर दे, या account में दो बार पैसे जोड़ दे, तो असली नुकसान है. Idempotent handler का मतलब है कि message एक बार process हो या पाँच बार, नतीजा वही रहे. आम तरीका: हर event का ID store करो और जो पहले देखा जा चुका है उसे छोड़ दो. HTTP में GET, PUT और DELETE अपने design से idempotent हैं, POST नहीं. इसीलिए payment APIs idempotency keys देती हैं, ताकि retry हुआ POST दोबारा charge न करे.
+
+एक example. Customer ने payment किया. Provider का webhook आया, आपके endpoint ने signature verify किया, event ID record किया, तुरंत दो सौ भेजा और order का काम queue में डाल दिया. अगर वही webhook दोबारा आया, तो आपने ID देखकर उसे छोड़ दिया. Customer से एक ही बार charge हुआ और order एक ही बार गया.
+
+अब क्या गलत हो सकता है. Double processing, जब retries हों पर idempotency न हो. इलाज: event IDs store और check करो. Missed events, जब endpoint बंद हो और retries खत्म हो जाएँ. इलाज: monitoring और reconciliation job. Fake events, जब signature check न हो. इलाज: signatures verify करो और सिर्फ़ HTTPS. और Timeouts, जब reply से पहले भारी काम करो. इलाज: जल्दी reply दो, काम queue में डालो.
+
+गलत धारणाएँ. पहली: webhooks ठीक एक बार deliver होते हैं. नहीं. ज़्यादातर providers कम से कम एक बार deliver करते हैं, इसलिए duplicates होते हैं. दूसरी: webhooks क्रम से आते हैं. क्रम की गारंटी नहीं है, इसलिए out of order events संभालो. तीसरी: मेरे webhook URL को कोई call नहीं कर सकता. बिना signature check के, जिसे URL मिल गया वो कर सकता है.
+
+TPM के लिए क्या करना है? किसी भी payment या financial integration में पूछो: अगर ये event दो बार आए तो क्या होगा? पहले दिन से reconciliation माँगो, यानी रोज़ रात चलने वाला job जो provider के records को आपके records से मिलाता है. Webhook की समस्याएँ data mismatch की तरह दिखती हैं. जैसे order unpaid दिख रहा है जबकि provider में paid है. Reconciliation चुपचाप होने वाली गड़बड़ को दिखने वाली, ठीक होने लायक queue बना देता है. Webhook monitoring और alerting को definition of done में रखो. और Zapier या n8n में खुद webhook बनाओ, तो तीन tests करो: वही event दो बार भेजो, endpoint बंद रखो, और payloads उल्टे क्रम में भेजो.
+
+याद रखो: webhook doorbell है, retries होंगे, इसलिए हर handler idempotent रखो. धन्यवाद!

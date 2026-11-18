@@ -1,0 +1,20 @@
+नमस्ते! आज का topic है: web कैसे काम करता है. Client, server, request और response.
+
+सबसे पहले बड़ी picture समझ लो. आप जो भी app manage करते हो, वो एक ही basic तरीके से चलता है. एक तरफ client होता है, यानी browser या phone का app. वो server से कुछ माँगता है. Server, यानी cloud या data centre में रखा एक computer, जवाब तैयार करता है और वापस भेज देता है. इस आने-जाने को कहते हैं request और response. और ये हर बार होता है जब कोई user एक page खोलता है, दिन में सैकड़ों बार.
+
+एक ज़रूरी बात. Client कभी सीधे database को touch नहीं करता. वो सिर्फ़ server से बात करता है. इसी वजह से teams frontend और backend में बँटी होती हैं. और इसी वजह से कई incidents में एक side दूसरी side का wait कर रही होती है.
+
+अब देखते हैं कि Enter दबाने पर क्या होता है. छह steps हैं.
+
+पहला, browser URL को तोड़ता है: protocol, domain, path और query.
+दूसरा, DNS domain का नाम एक IP address में बदलता है. जैसे phone book में नाम देखकर number निकालते हैं.
+तीसरा, browser उस IP से secure connection खोलता है. इसे TLS कहते हैं, ताकि बीच में कोई traffic पढ़ न सके.
+चौथा, browser एक HTTP request भेजता है. उसमें method होता है, जैसे GET, फिर path, headers और कभी-कभी body.
+पाँचवाँ, server काम करता है. वो check करता है कि आप कौन हो, database पढ़ता है, business rules लगाता है और response बनाता है.
+और छठा, browser को HTML, CSS, JavaScript और data मिलता है, और वो page draw कर देता है.
+
+एक example लो. User login करता है. Browser, HTTPS के ज़रिए, /api/login पर email और password के साथ POST request भेजता है. Backend user ढूँढता है, password hash match करता है, और सही हो तो token बनाता है. Response में status 200 आता है. अगर password गलत हो, तो 401 आता है. उसके बाद हर request के साथ browser वो token भेजता रहता है, ताकि server को पता रहे कि कौन पूछ रहा है.
+
+तो अगली बार कोई बोले कि login slow है, तो आप पूछ सकते हो: DNS में देर हो रही है? Server काम में slow है? या database में? यही सवाल एक TPM को सही जगह पर ले जाते हैं.
+
+याद रखो: client माँगता है, server जवाब देता है, और database server के पीछे रहता है. बस इतना mental model आधी engineering conversations समझने के लिए काफ़ी है. धन्यवाद!

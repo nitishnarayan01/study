@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: email deliverability. SPF, DKIM और DMARC.
+
+पहले समझो कि product के emails गायब क्यों होते हैं. Email बनाते समय ये नहीं सोचा गया था कि भेजने वाले का proof चाहिए. इसलिए spammers किसी का भी नाम लेकर email भेज सकते हैं. अब Gmail और Outlook जैसे बड़े inbox providers तीन DNS records जाँचते हैं, ये तय करने के लिए कि आपका mail असली है या नहीं. ये records न हों या गलत हों, तो password reset और invoices spam में चले जाते हैं या गायब हो जाते हैं. और Gmail और Yahoo अब bulk senders के लिए इन्हें ज़रूरी भी मानते हैं.
+
+तीन records. पहला, SPF. सवाल: क्या ये server इस domain की तरफ़ से mail भेजने के लिए allowed है? ये एक TXT record होता है, जिसमें approved senders की list रहती है. दूसरा, DKIM. सवाल: क्या ये message सच में इस domain ने sign किया था, और बीच में बदला तो नहीं? ये cryptographic signature है, जिसे DNS में रखी public key से जाँचा जाता है. तीसरा, DMARC. सवाल: अगर SPF या DKIM fail हो, तो receiver क्या करे, और reports किसको मिलें? इसकी policy तीन तरह की होती है: none, quarantine या reject.
+
+अब एक example. Marketing newsletters को नए provider पर ले जाती है. और product team transactional email, यानी resets और invoices, किसी और provider पर ले जाती है. SPF में अभी भी सिर्फ़ पुराना provider लिखा है, और नए providers के लिए DKIM set नहीं हुआ. तो messages checks में fail होंगे. DMARC अगर reject पर है, तो वो पूरी तरह block हो जाएँगे.
+
+Fix ये है. हर provider को SPF में जोड़ो. उनकी DKIM keys publish करो. DMARC को पहले none पर शुरू करो, ताकि सिर्फ़ reports आएँ और कुछ block न हो. जब सब pass होने लगे, तब धीरे धीरे quarantine और फिर reject पर ले जाओ.
+
+Check कैसे करें? Gmail में message खोलो और Show original चुनो. वहाँ दिखेगा SPF pass, DKIM pass, DMARC pass, या कोई failure. जब कोई बोले कि customers को हमारे emails नहीं मिल रहे, तो सबसे तेज़ पहला कदम यही है.
+
+गलतफहमियाँ. पहली: spam folder मतलब content खराब है. अक्सर कारण failed authentication होता है, content नहीं. दूसरी: SPF अकेला काफ़ी है. आज भरोसेमंद delivery के लिए DKIM और DMARC भी चाहिए. तीसरी: DMARC तुरंत reject पर रखो. नहीं, पहले monitoring, वरना असली mail भी block हो सकता है.
+
+TPM के लिए ये क्यों ज़रूरी है? Ownership अक्सर बँटा होता है. Domain IT के पास, newsletter tools marketing के पास, और transactional email engineering के पास. हर कोई एक टुकड़ा संभालता है, इसलिए कोई पूरा नहीं देखता. TPM एक व्यक्ति को email authentication का accountable बना सकता है. और हर नए email-sending tool के लिए launch checklist में रखो: SPF update हुआ, DKIM publish हुआ, DMARC reports देखीं, और Gmail और Outlook में test emails check किए. वरना problem customers की शिकायत से हफ़्तों बाद पता चलती है.
+
+याद रखो: SPF बताता है कौन भेज सकता है, DKIM साबित करता है message असली है, DMARC बताता है fail होने पर क्या करना है. शुरुआत none से. धन्यवाद!

@@ -1,0 +1,23 @@
+नमस्ते! आज का topic है: LLMs कैसे बनते हैं. Pre-training, fine-tuning और RLHF.
+
+इसे समझ लोगे तो तीन बातें साफ़ हो जाएँगी. Models का knowledge cut-off क्यों होता है. वो इतने helpful क्यों लगते हैं. और अपना ChatGPT खुद बनाने का idea अक्सर ठीक क्यों नहीं होता.
+
+एक assistant model कई stages में बनता है. चार stages देखो.
+
+पहला, pre-training. Model खरबों tokens पढ़ता है: web pages, books, code. और बस अगला token predict करना सीखता है. इसमें महीनों लगते हैं, हज़ारों GPUs लगते हैं और खर्च दसियों से सैकड़ों millions of dollars तक जाता है. नतीजा एक base model होता है. उसे बहुत कुछ पता है, पर वो अभी helpful assistant नहीं है. वो बस text को आगे बढ़ाता है.
+
+दूसरा, supervised fine-tuning, यानी SFT. Trainers ideal जवाबों वाली example बातचीत लिखते हैं. Model सीखता है कि assistant की तरह कैसे जवाब देना है.
+
+तीसरा, RLHF, यानी reinforcement learning from human feedback. लोग दो जवाबों की तुलना करके बेहतर वाला चुनते हैं. Model को ऐसे tune किया जाता है कि वो ज़्यादा helpful, honest और safe जवाब दे. कुछ versions में इंसान की जगह AI feedback या लिखे हुए principles इस्तेमाल होते हैं.
+
+चौथा, evaluation और release. Safety testing, benchmarks, red-teaming, और फिर deployment.
+
+एक और बात. Researchers ने पाया कि ज़्यादा parameters, ज़्यादा data और ज़्यादा compute से model की quality अनुमान के मुताबिक बढ़ती है. इसीलिए सिर्फ़ मुट्ठी भर organisations frontier models बना पाती हैं. बाकी companies की असली ताकत इसमें है कि वो models को कैसे इस्तेमाल करती हैं: prompting, retrieval, tools और evaluation.
+
+अब worked example. आपका boss बोलता है: चलो हम अपना ChatGPT train करें. तीन options रखो. Scratch से pre-train: करोड़ों का खर्च, महीने, और दुर्लभ skills. ये typical company के लिए लगभग कभी सही नहीं. Existing model को fine-tune करना: हज़ारों का खर्च, कुछ हफ़्ते. ये तब ठीक है जब consistent format, tone या कोई narrow task चाहिए. और frontier model पर prompting के साथ RAG: कम खर्च, कुछ दिन से कुछ हफ़्ते. ज़्यादातर business use cases के लिए यही काफ़ी है.
+
+अब misconceptions. पहली, models हर बातचीत से सीखते रहते हैं. नहीं. Deployed model आपकी chats से नहीं सीखता, जब तक provider बाद में अपनी data policy के तहत retrain न करे. दूसरी, RLHF से model हमेशा सच बोलता है. नहीं. इससे helpfulness और safety बेहतर होती है, पर गलतियाँ खत्म नहीं होतीं. तीसरी, training data का cut-off ही release की तारीख है. नहीं. Cut-off आमतौर पर release से महीनों पहले का होता है.
+
+TPM के तौर पर model का knowledge cut-off जानो, और उससे नई चीज़ों के लिए retrieval या search का plan बनाओ. जब कोई कहे कि अपना model train करें, तो पूछो: कौन सी problem है, कौन सा data है, और सबसे सस्ता तरीका कौन सा है जो target पूरा करे? और जब model का नया version आए, तो behaviour बदल सकता है, इसलिए regression tests रखो.
+
+याद रखो: pre-train, फिर SFT, फिर RLHF. और ज़्यादातर companies को model बनाना नहीं, इस्तेमाल करना है. धन्यवाद!

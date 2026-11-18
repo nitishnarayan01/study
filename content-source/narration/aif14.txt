@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: RAG, fine tuning और prompting में फ़र्क, और कब क्या चुनें.
+
+एक general model को अपने काम के लिए ढालने के तीन तरीके हैं. Prompting में आप instructions बदलते हो. RAG में आप बदलते हो कि सवाल के समय model को कौन सा knowledge दिखे. और fine tuning में आप model को ही अपने examples पर और train करके बदल देते हो. ये तीनों अलग समस्याएँ सुलझाते हैं. ज़्यादातर teams पहले दो इस्तेमाल करती हैं, तीसरा बहुत बाद में.
+
+सबसे काम का सवाल: ये knowledge की कमी है या behaviour की कमी? अगर model के पास facts ही नहीं हैं, जैसे आपकी pricing, policies या product docs, तो RAG चुनो. अगर model task ठीक से नहीं कर रहा, जैसे format गलत है या steps छूट रहे हैं, तो पहले बेहतर prompting. अगर एक consistent style या narrow skill बड़े पैमाने पर सस्ते में चाहिए, जैसे दस लाख tickets को अपनी taxonomy में बाँटना, तो fine tuning. और दोनों की ज़रूरत हो, तो RAG के साथ हल्का fine tuning.
+
+Fine tuning के भी प्रकार हैं. Full fine tuning सारे weights बदलता है, सबसे ताकतवर और सबसे महँगा. LoRA छोटे add on matrices ही train करता है, इसलिए बहुत सस्ता है और adapters बदले जा सकते हैं. QLoRA उसी को compressed model पर चलाता है, ताकि छोटे GPUs में भी fit हो जाए. और hosted fine tuning में provider आपके examples लेकर API से fine tune कर देता है, GPUs आपको नहीं संभालने पड़ते.
+
+अब एक example. कोई engineer बोलता है: चलो company wiki पर model को fine tune कर देते हैं, फिर वो सब जान लेगा. समस्याएँ देखो. Wiki हर हफ़्ते बदलती है, तो model पुराना पड़ जाता है. Model facts मिला भी दे और फिर भी hallucinate कर सकता है. Sources cite करना और permissions लागू करना मुश्किल है. और हर update पर दोबारा training. बेहतर रास्ता: wiki पर RAG, citations और permission filtering के साथ. फिर भी अगर किसी खास tone या format की ज़रूरत हो जो prompting से नहीं आ रहा, तब ऊपर से छोटा fine tune सोचो.
+
+Misconceptions. पहली: fine tuning model को नए facts भरोसे से सिखा देता है. नहीं. वो behaviour और format सिखाने में बेहतर है, facts के लिए retrieval बेहतर है. दूसरी: fine tuning एक बार का काम है. नहीं, data, models और requirements बदलते हैं, तो maintenance लगता है. तीसरी: लाखों examples चाहिए. कुछ tasks में सैकड़ों से कुछ हज़ार अच्छे examples भी काफ़ी होते हैं.
+
+TPM के लिए नियम. हर adaptation चर्चा में पूछो: knowledge gap है या behaviour gap? Fine tuning मंज़ूर करने से पहले prompting और RAG का baseline, evaluation के साथ, माँगो. और पूरी cost गिनो: data तैयार करना, training, evaluation, hosting और दोबारा training. जब भी fine tuning प्रस्तावित हो, एक पन्ने का decision record बनवाओ. उसमें समस्या, gap का type, baseline results, अपेक्षित सुधार, उपलब्ध data, कुल cost और success कैसे नापेंगे, ये सब हो. और fine tuning को सिरे से मत नकारो. High volume classification या extraction में छोटा fine tuned model बड़े general model की जगह ले सकता है, और cost और latency घटा देता है.
+
+याद रखो: facts की कमी तो RAG, behaviour की कमी तो prompting, और बड़े पैमाने पर style या skill के लिए fine tuning. धन्यवाद!

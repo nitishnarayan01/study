@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: Grounding, यानी AI के जवाब को भरोसेमंद sources से बाँधना.
+
+सबसे पहले मूल बात. Grounding का मतलब है कि model अपनी पुरानी training memory से नहीं, बल्कि आपके दिए हुए trusted sources से जवाब दे. ये आपके documents हो सकते हैं, कोई database हो सकता है, या live search के results. इसे ऐसे समझो: closed book exam को open book exam बना दिया. और अच्छा तब, जब student ये भी बताए कि उसने कौन सा page देखा. यही citation है.
+
+Grounding के चार तरीके हैं. पहला, document grounding. जवाब आपकी files से आता है, RAG या upload के ज़रिए. जैसे HR policy वाला assistant. दूसरा, data grounding. जवाब database या API से आता है. जैसे user पूछे कि मेरा order status क्या है. तीसरा, search grounding. यहाँ live web search से जवाब आता है, जैसे news या आज की pricing. और चौथा, tool grounding. यहाँ calculator या code चलाकर जवाब निकलता है, ताकि maths बिल्कुल exact रहे.
+
+अब एक example लो, NotebookLM का. वो सिर्फ़ वही sources देखता है जो आपने upload किए हैं. हर जवाब के साथ numbered citations आते हैं. उन पर click करो तो exact passage खुल जाता है. आप तीन project documents upload करो, दस सवाल पूछो, और हर citation check करो. आप देखोगे कि जो बात sources में नहीं है, वो उसे साफ़ बोल देता है कि ये नहीं मिला. और ये भी दिखेगा कि जवाब की quality इस पर टिकी है कि आपने क्या upload किया.
+
+इसे नापते कैसे हैं? इसके लिए एक measure है, faithfulness या groundedness. मतलब जवाब की कितनी बातें दिए गए sources से support होती हैं. Evaluation tools ये automatically check कर सकते हैं. लेकिन ध्यान रखो, faithful होना और सही होना अलग चीज़ें हैं. जवाब किसी पुराने document के हिसाब से faithful हो सकता है और फिर भी गलत हो सकता है.
+
+यही सबसे बड़ी misconception है. लोग सोचते हैं कि grounding से accuracy की guarantee मिल जाती है. नहीं मिलती. Grounding जवाब को sources से बाँधती है, पर sources का सही होना आपकी ज़िम्मेदारी है. दूसरी गलतफ़हमी: document upload किया तो model ने उसे सीख लिया. नहीं. वो उसे सिर्फ़ उस समय context में पढ़ता है, कुछ permanently नहीं सीखता.
+
+एक TPM के लिए ये क्यों ज़रूरी है? पहला, requirement में लिखवाओ कि enterprise assistant के जवाब approved sources से cite होने चाहिए. दूसरा, हर source document का एक owner तय करो. कौन से sources approved हैं, कितनी बार review होते हैं, और पुराने documents कौन हटाता है. ये content governance अक्सर AI projects में छूट जाता है. तीसरा, groundedness को user satisfaction के साथ track करो. और stakeholders को demo दो, तो citations पर click करके दिखाओ. कोई भी accuracy का आँकड़ा उतना भरोसा नहीं बनाता जितना ये बनाता है.
+
+याद रखो: grounding यानी जवाब के साथ सबूत. Sources सही हों तो जवाब पर भरोसा किया जा सकता है. धन्यवाद!

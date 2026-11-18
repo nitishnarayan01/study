@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: Backend stacks. Node.js, Python, PHP और उनके frameworks.
+
+काम एक ही है, पर tools अलग अलग. Backend कई languages में लिखा जा सकता है. तीन सबसे ज़्यादा मिलेंगी: Node.js पर JavaScript या TypeScript, Python, और PHP. हर एक के frameworks structure देते हैं, जैसे ईंटों को घर का नक्शा structure देता है.
+
+पहले Node.js. इसके frameworks हैं Express, जो minimal है, और NestJS, जो structured है और enterprise में चलता है. Node.js की खासियत ये है कि frontend वाली ही language है, और real time चीज़ों और APIs के लिए बहुत अच्छा है. दूसरा, Python. इसके frameworks हैं Django, जिसमें सब कुछ built in आता है, Flask, जो minimal है, और FastAPI, जो modern और तेज़ APIs के लिए है. Python AI, data और ML में सबसे आगे है. तीसरा, PHP. इसका framework है Laravel. Web पर इसका footprint बहुत बड़ा है, और CRUD apps इसमें जल्दी बन जाते हैं.
+
+अब एक example. मान लो आपके product का backend PHP और Laravel में है. AI team Python माँगती है, क्योंकि सबसे अच्छी AI libraries पहले Python में आती हैं. आम तरीका ये है: मुख्य app जैसा है वैसा रखो, और एक छोटी Python FastAPI service जोड़ो, जिसे Laravel app एक internal API से call करे. लेकिन ध्यान दो. इससे एक नया deployment, नया monitoring और नई on call ज़िम्मेदारी जुड़ती है. ये सब आपके plan में आना चाहिए. इसे एक असली service की तरह plan करो: अपना repository, CI pipeline, monitoring, मुख्य app के साथ API contract और एक owner. Teams अक्सर इसे एक side script समझ लेती हैं और production में पछताती हैं.
+
+Sync और async का भी एक फ़र्क है. Node.js बहुत सारे इंतज़ार करते connections को आराम से संभालता है. Python और PHP पारंपरिक रूप से हर worker पर एक बार में एक request चलाते हैं, पर FastAPI और modern setups async भी करते हैं. AI features ज़्यादातर model APIs का इंतज़ार करते हैं, इसलिए cost और throughput के लिए async मायने रखता है.
+
+अब गलत धारणाएँ. पहली: Python production के लिए बहुत slow है. नहीं. वो बड़े production systems चला रही है. Speed design पर ज़्यादा निर्भर करती है. दूसरी: PHP पुराना हो चुका है. नहीं. Modern PHP और Laravel कई चालू products चलाते हैं. तीसरी: सबसे अच्छी language चुनना सबसे ज़रूरी है. आमतौर पर team की skills और ecosystem का fit ज़्यादा मायने रखता है.
+
+TPM के लिए ये क्यों ज़रूरी है? Stack का फ़ैसला सिर्फ़ technical नहीं है, वो hiring और operations का फ़ैसला भी है. जब engineering नई language सुझाए, तो पूरा lifecycle पूछो. कौन बनाएगा? रात दो बजे on call कौन होगा? Deploy और monitoring कैसे होगा? Security patches कैसे लगेंगे? दूसरी language operational बोझ दोगुना कर सकती है. नई language का मतलब है नया CI, monitoring और skills. इनका budget रखो. और endorse करने से पहले पूछो: मौजूदा team को क्या अच्छी तरह आता है?
+
+याद रखो: language से ज़्यादा team और operations मायने रखते हैं. AI के लिए Python service आम है, बस उसे असली service की तरह plan करो. धन्यवाद!

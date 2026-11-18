@@ -1,0 +1,26 @@
+नमस्ते! आज का topic है: prompting की बुनियाद.
+
+AI के साथ आप रोज़ PRDs, user stories, analysis और code लिखोगे. और आपकी टीम जो prompts products में डालती है, उन्हें review भी करोगे. तो ये skill सबसे ज़्यादा काम आएगी.
+
+Prompt असल में एक brief है. ऐसे बहुत काबिल colleague को brief, जिसे आपके बारे में, आपके project के बारे में या आपके audience के बारे में कुछ भी पता नहीं. Output की quality ज़्यादातर brief की quality जैसी होती है. और अच्छी बात ये है कि साफ़ brief लिखना PM की वो skill है जो आपके पास पहले से है.
+
+अच्छे prompt के छह हिस्से देखो.
+
+पहला, role और goal. आप क्या चाहते हो और क्यों. जैसे: steering committee के लिए status update लिखो, ताकि वो तय कर सकें कि extra budget मंज़ूर करें या नहीं.
+दूसरा, context. Audience, background और constraints. ज़रूरी notes या data paste करो.
+तीसरा, instructions. क्रम से साफ़ माँगें. सिर्फ़ ये मत बताओ कि क्या नहीं करना, ये भी बताओ कि क्या करना है.
+चौथा, examples. एक से पाँच examples, ये format और tone को काबू करने का सबसे भरोसेमंद तरीका है.
+पाँचवाँ, output format. Length, structure, headings, table या JSON.
+छठा, criteria. आप उसे कैसे जाँचोगे. जैसे: दो सौ words से कम, पहले risks, सरल भाषा.
+
+अब worked example, weekly status report. कमज़ोर prompt: मेरे project का status update लिखो. मज़बूत prompt: मैं executives के लिए weekly status update लिख रहा हूँ जो दो मिनट में पढ़ते हैं. BLUF इस्तेमाल करो, यानी पहली line में overall status, green, amber या red, और क्यों. फिर तीन points: progress, owner के साथ risks, और decisions चाहिए. सरल भाषा, डेढ़ सौ words से कम. Notes ये हैं.
+
+फिर उसे तीन बार चलाओ. हर output को अपने criteria पर score करो. Prompt में बदलाव करो, और जो version सबसे अच्छा score करे, उसे रखो. यही prompt engineering है: brief दो, test करो, सुधारो.
+
+आम गलतियाँ और उनके fix. Goal धुंधला है? Purpose और audience बताओ. Context नहीं दिया? Source material paste करो. सिर्फ़ मत करो वाले rules हैं? बताओ कि क्या चाहिए. एक बहुत बड़ा request है? उसे steps में तोड़ो. और सबसे बड़ी गलती: एक ही run देखकर फ़ैसला कर लेना. कई runs को criteria पर परखो.
+
+कुछ misconceptions. Prompt engineering जादुई शब्दों का खेल नहीं है. ये साफ़ goal, context, examples और testing है. लंबा prompt हमेशा बेहतर नहीं होता. Clarity लंबाई से ज़्यादा मायने रखती है, और फ़ालतू details ध्यान भटका सकती हैं. और जो prompt एक बार चल गया, वो पूरा नहीं हुआ. उसे कई inputs पर test करो, और model बदले तो दोबारा test करो.
+
+TPM के तौर पर अपनी एक personal prompt library बनाओ: status, RAID log, PRD review, stakeholder email. Product prompts के लिए tuning से पहले लिखे हुए success criteria और test set माँगो. और prompts को code की तरह version करो, क्योंकि छोटा सा बदलाव भी behaviour बदल देता है.
+
+याद रखो: prompt एक brief है, और brief लिखो, test करो, सुधारो. धन्यवाद!

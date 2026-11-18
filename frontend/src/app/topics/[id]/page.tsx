@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Curriculum from "@/components/Curriculum";
+import AudioPlayer from "@/components/AudioPlayer";
 import LessonView, { readingMinutes } from "@/components/LessonView";
 import TopBar from "@/components/TopBar";
 import { Meter } from "@/components/ui";
@@ -187,6 +188,7 @@ export default function TopicPage() {
 
           {tab === "lesson" && topic.lesson && (
             <article className="lesson-card">
+              {topic.has_audio && <AudioPlayer key={topic.id} topicId={topic.id} />}
               {topic.summary && <p className="lesson-intro">{topic.summary}</p>}
               <LessonView lesson={topic.lesson} resources={topic.resources} />
               <div className="next-step">

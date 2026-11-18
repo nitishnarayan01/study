@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: databases, यानी SQL और NoSQL. MySQL, PostgreSQL, MongoDB और Redis.
+
+लगभग हर product की सबसे कीमती चीज़ उसका data होता है. और data कहाँ और कैसे रखा है, उसी से तय होता है कि क्या आसान है और क्या मुश्किल.
+
+पहले SQL, यानी relational database. PostgreSQL और MySQL इसके examples हैं. इनमें data tables में रहता है, columns fixed होते हैं, जैसे अच्छे से govern की गई spreadsheets जो आपस में जुड़ी हों. इनकी ताकत है integrity, transactions और reporting. Orders, payments और users के लिए यही चलता है.
+
+NoSQL एक पूरा family है. MongoDB जैसे document stores में flexible JSON जैसे documents होते हैं. इनमें schema आसानी से बदल सकता है. इसलिए content, catalogue और profiles के लिए ठीक रहते हैं. Redis एक key-value store है. वो memory में चलता है, इसलिए बहुत fast है. Caching, sessions और rate limits के लिए काम आता है. इनके अलावा graph, time-series और vector databases भी होते हैं, specific workloads के लिए.
+
+अब एक example. Projects और tasks का data. SQL में दो tables होंगे: projects और tasks. हर task में project का id होगा. सारे projects के overdue tasks का report एक query में निकल जाता है. पर structure बदलना हो, तो migration चाहिए.
+
+MongoDB में एक project का एक document होगा, और उसके अंदर tasks की list. Project को tasks के साथ पढ़ना एक fast lookup है. नया field जोड़ने के लिए migration नहीं चाहिए. पर सारे projects पर report बनाना मुश्किल है, और duplicate data आपस में out of sync हो सकता है.
+
+तो कब क्या चुनें? पैसा, inventory और strict consistency चाहिए, तो SQL. Data की shape बार बार बदलती है, तो document. Millisecond में lookup या caching चाहिए, तो key-value. Analytics और reporting के लिए फिर SQL या data warehouse. ज़्यादातर कंपनियाँ दोनों इस्तेमाल करती हैं: PostgreSQL source of truth की तरह, और Redis cache की तरह. और आजकल PostgreSQL JSON और vectors भी रख लेता है, इसलिए कई teams उसे default बनाती हैं.
+
+अब गलतफहमियाँ. पहली: NoSQL का मतलब बिना structure. नहीं. Structure होता है, बस database की जगह application enforce करता है. दूसरी: SQL scale नहीं होता. होता है, replicas और partitioning से बहुत दूर तक. तीसरी: Redis database की जगह ले लेता है. नहीं, वो ज़्यादातर primary database के साथ fast cache की तरह चलता है.
+
+TPM के लिए ये क्यों ज़रूरी है? Architecture reviews में कोई बोले कि हम MongoDB लेंगे क्योंकि वो flexible है, और system payments या inventory का हो, तो रुककर पूछो. Flexibility सच है, पर payments और ledgers को strong consistency और constraints चाहिए. और तीन सवाल हमेशा पूछो: हर important चीज़ का source of truth क्या है, finance और analytics team उसे कैसे query करेंगी, और कितनी stale data चल सकती है.
+
+याद रखो: पैसे वाला data SQL में, तेज़ lookup Redis में, flexible shapes document में. और source of truth साफ़ रखो. धन्यवाद!

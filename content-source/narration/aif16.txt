@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Neural networks और deep learning, सिर्फ़ intuition, बिना maths के.
+
+Neural network बहुत सारे छोटे units की layers है, जो weights से जुड़े होते हैं. हर unit कुछ numbers लेता है, उन्हें weights से गुणा करता है, जोड़ता है, और नतीजा आगे भेज देता है. जब ऐसी बहुत सारी layers एक के ऊपर एक रखो, तो network बहुत जटिल patterns पकड़ सकता है: चेहरे पहचानना, भाषाएँ translate करना, अगला शब्द predict करना. और deep learning का मतलब बस इतना है कि layers बहुत सारी हैं.
+
+ये सीखता कैसे है? पाँच steps. पहले, एक example दो, और network अपना अंदाज़ा देता है. फिर, एक loss function नापता है कि अंदाज़ा कितना गलत था. उसके बाद, backpropagation पता लगाता है कि गलती में हर weight का कितना हिस्सा था. फिर, gradient descent हर weight को थोड़ा सा सही दिशा में खिसकाता है. और ये सब दोहराया जाता है, करोड़ों या अरबों बार, पूरे training data पर.
+
+एक analogy लो. सोचो एक sound engineer के सामने एक अरब dials वाला mixing desk है. उसे हर गाना सही सुनाई देना चाहिए. हर गाने के बाद एक meter दिखाता है कि कितना गलत था, और एक assistant बताता है कि कौन सा dial किधर खिसकाओ. काफ़ी गानों के बाद dials ऐसी जगह आ जाते हैं जहाँ ज़्यादातर संगीत ठीक लगता है. Training यही है, बस खिसकाने का काम maths करता है.
+
+एक TPM के लिए इसके नतीजे क्या हैं? अरबों weights का मतलब बड़ी memory और GPUs की ज़रूरत. Examples से सीखने का मतलब data की quality और मात्रा ही model की quality तय करती है. ज्ञान अरबों numbers में बिखरा है, इसलिए किसी एक फ़ैसले को समझाना मुश्किल है. और training बार बार होने वाली और महँगी प्रक्रिया है, इसलिए retraining एक project है, कोई button नहीं.
+
+इसी से जुड़ा एक आम सवाल है. Executives पूछते हैं: AI अपना फ़ैसला समझा क्यों नहीं सकता? ईमानदार और सरल जवाब: ज्ञान लिखे हुए नियमों में नहीं, अरबों सीखे हुए numbers में फैला है. इसके लिए मदद मिलती है citations और sources दिखाने से. और जहाँ कानून explanation माँगता है, वहाँ simple models चुनने से.
+
+Misconceptions. पहली: neural networks इंसानी दिमाग़ की तरह काम करते हैं. नहीं, वो neurons से थोड़े प्रेरित हैं, पर काम बहुत अलग तरह से करते हैं. दूसरी: training बस एक बार होती है. नहीं, ज़रूरतें बदलती हैं तो models दोबारा train या fine tune होते हैं. तीसरी: बड़ा network हमेशा बेहतर generalise करता है. अच्छे data के बिना बड़ा model बस याद कर लेता है.
+
+अब TPM की तरह क्या करें? जब टीम training या fine tuning की बात करे, तो dials वाली analogy से data के सवाल पूछो. Examples कहाँ से आ रहे हैं, labels कैसे लगे, और quality की जाँच कैसे होती है? कोई भी custom model मानने से पहले training data की quality पूछो. Maths की ज़रूरत नहीं, बस नतीजों पर ध्यान दो. Cost और black box वाली चिंताएँ stakeholders को इसी intuition से समझाओ.
+
+याद रखो: neural network यानी अरबों dials, जो examples से सेट होते हैं. Data अच्छा तो model अच्छा, और retraining कोई button नहीं. धन्यवाद!

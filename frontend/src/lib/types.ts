@@ -84,6 +84,7 @@ export interface TopicDetail extends Omit<TopicSummary, "has_lesson" | "concept_
   interview: string;
   covers: string[];
   lesson: Lesson | null;
+  has_audio: boolean;
   updated_at: string | null;
 }
 

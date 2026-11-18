@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -16,6 +17,9 @@ class Settings(BaseSettings):
 
     # Comma-separated list of frontend origins allowed to call the API (CORS)
     cors_origins: str = "http://localhost:3000"
+
+    # Folder holding the Hinglish lesson audio (<topic id>.mp3). Made by content-source/scripts/make_audio.py.
+    audio_dir: str = str(Path(__file__).resolve().parents[2] / "audio")
 
     # First admin account, created by the seed script if it doesn't exist
     admin_email: str = "admin@learninghub.dev"

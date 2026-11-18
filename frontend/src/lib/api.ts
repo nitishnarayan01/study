@@ -71,6 +71,21 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   return (await res.json()) as T;
 }
 
+/** Downloads a lesson's audio (needs login, so it can't be a plain <audio src>) and returns a playable blob URL. */
+async function audioUrl(topicId: string): Promise<string> {
+  const token = getToken();
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}/api/topics/${encodeURIComponent(topicId)}/audio`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+  } catch {
+    throw new ApiError(0, "Can't reach the server. Check your internet connection.");
+  }
+  if (!res.ok) throw new ApiError(res.status, "Audio is not available for this topic yet.");
+  return URL.createObjectURL(await res.blob());
+}
+
 const json = (body: unknown) => JSON.stringify(body);
 
 export const api = {
@@ -84,6 +99,7 @@ export const api = {
 
   catalog: () => request<Catalog>("/api/catalog"),
   resources: () => request<Resource[]>("/api/resources"),
+  topicAudio: audioUrl,
   topic: (id: string) => request<TopicDetail>(`/api/topics/${encodeURIComponent(id)}`),
   createTopic: (body: Record<string, unknown>) =>
     request<TopicDetail>("/api/topics", { method: "POST", body: json(body) }),

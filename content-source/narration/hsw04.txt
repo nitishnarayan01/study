@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: Rendering strategies. SPA, MPA, CSR, SSR, SSG और ISR.
+
+Rendering का मतलब है वो HTML बनाना, जो user को दिखता है. ये तीन जगह हो सकता है. User के browser में, हर visit पर server पर, या पहले से एक बार. हर choice में speed, freshness, SEO और cost का सौदा होता है.
+
+छह शब्द सुनो. MPA, यानी multi page app. हर click पर server से पूरा नया page आता है. Simple है और SEO के लिए अच्छा, पर थोड़ा धीमा लगता है. SPA with CSR, यानी client side rendering. Server लगभग खाली page और JavaScript भेजता है, और browser सब कुछ बनाता है. Load के बाद app जैसा तेज़ लगता है, पर पहला load धीमा होता है और search engines को कम दिखता है. SSR, यानी server side rendering. Server हर request पर पूरा HTML बनाता है. पहला view तेज़ और SEO अच्छा, पर server का काम बढ़ता है. SSG, यानी static site generation. Pages deploy के समय एक बार बनते हैं और CDN से files की तरह मिलते हैं. सबसे तेज़ और सस्ता, पर content उतना ही ताज़ा है जितना आखिरी build. ISR, यानी incremental static regeneration. Static pages जो हर कुछ minutes में background में खुद rebuild होते हैं. बीच का रास्ता. और Hydration: server का HTML आने के बाद JavaScript उसे जगाकर interactive बना देती है.
+
+अब एक online store का example. Home और marketing pages के लिए SSG, क्योंकि वो कम बदलते हैं और तेज़ व indexable होने चाहिए. Product page के लिए ISR या SSR, क्योंकि SEO चाहिए और price व stock बदलते हैं. Cart और checkout के लिए CSR, क्योंकि वो personal हैं, interactive हैं और index नहीं होते. Account dashboard के लिए CSR या SSR. अगर पहले load की speed मायने रखे, तो SSR. और Next.js जैसे frameworks में आज हर page के लिए अलग strategy चुन सकते हो.
+
+Trade off संक्षेप में. CSR में interactivity अच्छी और servers सस्ते, पर पहला load धीमा और SEO कमज़ोर. SSR में पहला view तेज़ और SEO अच्छा, पर server cost और complexity. SSG में speed और कम cost, पर rebuild होने तक content पुराना.
+
+अब गलत धारणाएँ. पहली: SPA हमेशा तेज़ होता है. नहीं. Load के बाद तेज़ लगता है, पर पहला load अक्सर धीमा होता है. दूसरी: SSR SEO के लिए बेहतर है, तो हर जगह लगा दो. नहीं. उससे server cost बढ़ता है, और जो content कम बदलता है उसके लिए static बेहतर है. तीसरी: पूरे app के लिए एक ही strategy चुननी पड़ती है. ऐसा नहीं है.
+
+TPM के लिए ये क्यों ज़रूरी है? जब marketing SEO की शिकायत करे या product load time की, तब data लाओ. Google Search Console indexing की दिक्कतें दिखाता है और Lighthouse load metrics. फिर बात इस पर होती है कि किन pages को server rendering चाहिए, पूरे app की rewrite पर नहीं. और पूछो कि content बदलने के बाद कितनी देर में दिखना चाहिए. Blog पर दस minute की देरी चलेगी, flash sale में नहीं. यही freshness requirement तय करती है कि static, incremental या server rendering.
+
+याद रखो: rendering कहाँ और कब होती है, यही सब कुछ तय करता है. और अपनी requirements में freshness लिखो. धन्यवाद!

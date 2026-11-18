@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: APIs और HTTP. Methods, status codes और REST.
+
+API एक वादा है, जो एक system दूसरों से करता है: मुझे इस address पर, इस shape में request भेजो, और मैं इस shape में जवाब दूँगा. आपका mobile app, partners, AI agents और automations, सब इन्हीं वादों पर टिके हैं. वादा बिना बताए तोड़ दो, तो कहीं और चीज़ें टूट जाती हैं. ज़्यादातर web APIs REST होती हैं, HTTP के ऊपर. वो data को resources की तरह देखती हैं, जिनका address होता है, जैसे orders और एक सौ तेईस. और उन पर काम करने के लिए standard verbs इस्तेमाल करती हैं.
+
+एक API call के छह हिस्से हैं. Endpoint, यानी address. Method, यानी क्या करना है: GET पढ़ने के लिए, POST नया बनाने के लिए, PUT पूरा बदलने के लिए, PATCH थोड़ा बदलने के लिए और DELETE हटाने के लिए. Headers, जिनमें API key या token और data का format जैसी extra जानकारी होती है. Body, यानी जो data आप भेजते हो, आमतौर पर JSON. Status code, जो response में सबसे पहले पढ़ना चाहिए. और response body, यानी लौटा data या error message.
+
+Status codes याद कर लो. दो सौ और दो सौ एक का मतलब success. चार सौ, यानी Bad Request: request गलत या invalid है, caller ठीक करेगा. चार सौ एक: login नहीं है या key गलत है. चार सौ तीन, Forbidden: login है पर इजाज़त नहीं, permissions का मामला है. चार सौ चार: address गलत है या resource नहीं मिला. चार सौ उनतीस: rate limit पार हो गई, caller धीमा हो या limit बढ़े. पाँच सौ: server में bug, API owner ठीक करेगा. पाँच सौ तीन: server overloaded या बंद. Rule of thumb: चार सौ वाले caller की समस्या हैं, पाँच सौ वाले provider की.
+
+अब एक example. Partner बोलता है कि आपकी API टूट गई. पहला सवाल: कौन सा status code, और कब से? सुबह से चार सौ एक आ रहे हैं, तो उनकी key expire या rotate हुई. चार सौ उनतीस, तो वो अपने plan से ज़्यादा भेज रहे हैं. सबको पाँच सौ, तो वो हमारा incident है. कल के release के बाद चार सौ, तो शायद हमने breaking change किया, जैसे किसी field का नाम बदल दिया. Breaking changes में, यानी fields हटाना, नाम बदलना या types बदलना, versioning चाहिए, जैसे v2, और deprecation period. Optional field जोड़ना breaking नहीं है.
+
+गलत धारणाएँ. पहली: दो सौ का मतलब सब ठीक चला. नहीं. कुछ APIs दो सौ के साथ body में error भेजती हैं, इसलिए response पढ़ो. दूसरी: REST का मतलब कोई भी HTTP API. नहीं. REST एक खास resource वाली style है, और कई REST APIs उसे बस ढीले ढंग से follow करती हैं. तीसरी: rate limits सिर्फ़ provider की चिंता हैं. नहीं. वो capacity limits हैं, जिनके हिसाब से आपको plan करना है, अपनी भी और vendors की भी.
+
+TPM के लिए क्या करना है? ज़्यादातर integration delays अस्पष्ट contracts से आते हैं. Frontend, backend या partner teams के build शुरू करने से पहले OpenAPI spec माँगो, example requests, responses, error formats और status codes के साथ. उससे mock servers बन जाते हैं, तो teams साथ साथ काम करती हैं और integration week बस औपचारिकता रह जाता है. और API change policy लिखित रखो: breaking क्या है, partners को कितना notice मिलेगा, versions के नाम और पुराने versions कितने दिन चलेंगे. साथ में dashboard पर status code families के हिसाब से error rates देखो.
+
+याद रखो: API एक contract है. चार सौ caller का, पाँच सौ provider का. धन्यवाद!

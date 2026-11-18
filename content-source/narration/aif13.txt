@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: RAG, यानी retrieval augmented generation.
+
+पहले समस्या समझो. Language model वही जानता है जो उसके training data में था. उसने आपकी HR policy, product docs या पिछले हफ़्ते के release notes कभी देखे ही नहीं. उससे पूछो तो या तो बोलेगा पता नहीं, या उससे भी बुरा, आत्मविश्वास से ऐसा जवाब देगा जो सही लगता है पर गलत है. पूरा handbook हर prompt में डालना महँगा और धीमा है. और retrain करना भी महँगा है और update करना मुश्किल.
+
+RAG सीधा रास्ता लेता है. सवाल आते ही उन कुछ passages को ढूँढो जिनमें जवाब होने की सबसे ज़्यादा संभावना है. उन्हें सवाल के साथ model को दो, और बोलो कि सिर्फ़ इन्हीं से जवाब दे. यानी closed book exam को open book बना दो, जहाँ कोई student को सही तीन पन्ने पकड़ा देता है.
+
+Pipeline के दो हिस्से हैं. पहला हिस्सा पहले से चलता है, जब documents जुड़ते या बदलते हैं. पहले, documents को chunks में काटते हैं, कुछ सौ शब्दों के टुकड़े. बहुत छोटे हों तो मतलब खो जाता है, बहुत बड़े हों तो सही वाक्य शोर में दब जाता है. फिर हर chunk को embedding में बदलते हैं. उसके बाद उन्हें vector database में रखते हैं, साथ में original text और metadata, जैसे document का नाम, तारीख और कौन देख सकता है.
+
+दूसरा हिस्सा हर सवाल पर चलता है. पहले, सवाल को भी embed करके सबसे करीब के chunks निकालते हैं, आम तौर पर तीन से दस. कई teams साथ में keyword search भी जोड़ती हैं, ताकि policy numbers न छूटें. फिर, optional तौर पर, एक reranker इन्हें दोबारा क्रम में लगाता है. और आखिर में model को सवाल, passages और निर्देश मिलते हैं: सिर्फ़ इन sources से जवाब दो, cite करो, और न मिले तो बोल दो.
+
+Example: HR policy assistant. कर्मचारी पूछता है: क्या मैं बची हुई leave अगले साल ले जा सकता हूँ? Retrieval चार सौ पन्नों में से तीन chunks निकालता है: leave policy का carry over वाला हिस्सा, 2025 का policy update जिसने limit बदली, और एक FAQ. Model को बोला जाता है कि sources conflict करें तो सबसे नया लो और बताओ. जवाब आता है: हाँ, दस दिन तक, इकत्तीस मार्च तक इस्तेमाल करने होंगे, और पुराना handbook पाँच दिन कहता है पर update ने उसे बदल दिया. कर्मचारी citation पर click करके जाँच सकता है. ध्यान दो, जवाब की quality लगभग पूरी तरह retrieval पर टिकी थी. अगर 2025 का update retrieve न होता, तो model पुरानी गलत limit बता देता.
+
+RAG कहाँ फेल होता है? Right document retrieve ही नहीं हुआ, तो chunking सुधारो, hybrid search और reranking लगाओ. Chunk में context नहीं है, तो हर chunk में document का छोटा summary जोड़ो. Anthropic ने बताया कि इससे failed retrievals करीब आधे हो गए. पुराने या conflicting documents हों, तो superseded वाले हटाओ और तारीख metadata में रखो. गलत आदमी को document दिख जाए, तो ये data leak है, इसलिए retrieval में ही user की permissions से filter करो. मोटी बात: RAG की ज़्यादातर quality का काम search का काम है, prompt का नहीं.
+
+TPM को क्या तय और track करना है? Corpus का scope और हर document का owner. Permissions शुरू से. Build या buy. लॉन्च से पहले पचास से सौ असली सवाल, जिनके सही जवाब पता हों, और हर release पर उन्हें नापना. Cost: documents एक बार embed करना सस्ता है, पर model बदला तो दोबारा, और हर सवाल की cost भेजे गए chunks के साथ बढ़ती है. और जब assistant को जवाब न पता हो तो वो क्या बोले, और गलत जवाब कौन ठीक करेगा. अक्सर ये content owner होता है, engineer नहीं.
+
+याद रखो: RAG यानी पहले ढूँढो, फिर जवाब दो. Retrieval ठीक तो जवाब ठीक. धन्यवाद!

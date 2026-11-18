@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: API styles. REST, GraphQL, WebSockets और gRPC.
+
+REST default है, पर इकलौता API style नहीं. हर style एक अलग ज़रूरत के लिए है, और सही चुनने से महीनों का rework बचता है.
+
+चार styles सुनो. REST: resources URLs पर होते हैं और HTTP verbs से काम होता है. Public और partner APIs और ज़्यादातर CRUD के लिए बढ़िया. Watch out ये कि एक screen के लिए कई calls लग सकती हैं. GraphQL: एक ही endpoint होता है, और client ठीक वही fields माँगता है जो उसे चाहिए. Complex UIs और slow network वाले mobile के लिए अच्छा. पर caching, security और cost controls मुश्किल हो जाते हैं. WebSockets: एक लगातार खुला दो तरफ़ा connection. Chat, live dashboards और collaboration के लिए. Scale पर connections संभालना चुनौती है. और gRPC: एक strict contract से बनी binary messages, जिन्हें protocol buffers कहते हैं. Internal services के बीच तेज़ calls के लिए. पर browser के लिए सुविधाजनक नहीं और debug करना मुश्किल.
+
+अब चार examples. Public partner API: REST, क्योंकि सब उसे समझते हैं और tooling हर जगह है. Live chat: WebSockets, क्योंकि हर second polling करना resources बर्बाद करता है और फिर भी lag लगता है. चालीस microservices के बीच internal calls: gRPC, speed और strict contracts के लिए. और ऐसा mobile app जिसकी screens कई sources का data मिलाती हैं: GraphQL, ताकि एक request में screen को ठीक वही मिले जो चाहिए.
+
+AI में streaming भी इसी का हिस्सा है. जब AI chat में शब्द धीरे धीरे आते हैं, तो वो streaming है, अक्सर HTTP पर Server Sent Events से. इससे perceived speed बढ़ती है. पूरा जवाब दस seconds में आए, तब भी user को पहले शब्द एक second से कम में दिखते हैं.
+
+अब गलत धारणाएँ. पहली: GraphQL REST की जगह ले लेता है. नहीं. दोनों साथ चलते हैं, हर एक अलग ज़रूरत के लिए. दूसरी: कोई भी live feature हो तो WebSockets चाहिए. नहीं. धीरे बदलने वाले data के लिए हर तीस seconds में polling ठीक हो सकती है. तीसरी: gRPC सिर्फ़ बड़ी tech companies के लिए है. नहीं. जहाँ भी microservices में तेज़ internal calls चाहिए, वहाँ आम है.
+
+TPM के लिए क्या करना है? API style की बहसें हफ़्तों खा सकती हैं. इसलिए structure लाओ. Consumers की list बनाओ: public partners, internal services, mobile, browser. Traffic pattern देखो: request और response, या live updates. और team की skills. फिर फ़ैसला और उसके trade offs एक architecture decision record में लिखो, ताकि हर quarter बहस दोबारा न शुरू हो. GraphQL हो, तो पूछो कि query cost और abuse कैसे control होगा. Real time features हों, जैसे live order tracking या collaborative editing, तो पहले ही scale के बारे में पूछो: कितने एक साथ connections, updates कितनी बार, और reconnect पर क्या होगा. ये infrastructure cost तय करते हैं और इन्हें कम आँकना आसान है.
+
+याद रखो: REST default, GraphQL लचीले screens के लिए, WebSockets live के लिए, gRPC internal speed के लिए. और फ़ैसला लिखकर रखो. धन्यवाद!

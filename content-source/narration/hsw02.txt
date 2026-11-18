@@ -1,0 +1,21 @@
+नमस्ते! आज का topic है: Frontend basics. HTML, CSS, JavaScript और TypeScript.
+
+सबसे पहले एक web page को building की तरह सोचो. HTML उसका structure है, यानी दीवारें, कमरे और दरवाज़े. मतलब headings, paragraphs, buttons और form fields. CSS interior design है. Colours, fonts, spacing और layout. और JavaScript बिजली और plumbing है. यानी click करने पर, type करने पर या scroll करने पर क्या होगा, वो सब JavaScript तय करता है.
+
+TypeScript क्या है? ये JavaScript ही है, बस हर data पर एक label लगा होता है. जैसे ये number है, ये text है, ये list है. Code चलने से पहले computer इन labels को check करता है. इससे बहुत सारे bugs पहले ही पकड़ में आ जाते हैं.
+
+अब देखते हैं कि browser page कैसे बनाता है. चार steps हैं.
+
+पहले, browser HTML पढ़कर elements का एक tree बनाता है. इसे DOM कहते हैं. फिर वो CSS के rules लगाता है, ताकि हर चीज़ का look और जगह तय हो जाए. उसके बाद JavaScript चलती है. वो DOM को पढ़ और बदल सकती है, clicks का जवाब देती है और APIs से data लाती है. और आखिर में, JavaScript जब भी कुछ बदलती है, browser layout दोबारा calculate करके page फिर से draw करता है. इसीलिए भारी scripts से page सुस्त हो जाता है.
+
+एक example लो. एक Submit button. HTML उसे page पर रखता है. CSS उसे नीला और गोल बनाती है, और desktop पर दाईं तरफ़, mobile पर पूरी चौड़ाई में रखती है. JavaScript तब काम करती है जब user click करे. वो form validate करती है, spinner दिखाती है, API call करती है और success या error message दिखाती है.
+
+अब estimate की बात. अगर कोई बोले कि button को green कर दो, तो वो CSS है, कुछ minutes का काम. लेकिन अगर बोले कि button draft भी save करे, तो वो JavaScript है और शायद नई API भी चाहिए. मतलब कई दिन. Button वही है, पर estimate बहुत अलग. इसलिए UI tickets को structure, style और behaviour में बाँटकर estimate करो.
+
+अब सबसे बड़ी गलत धारणा. लोग सोचते हैं कि frontend validation काफ़ी है. नहीं है. User browser को bypass कर सकता है. इसलिए security या पैसे से जुड़ा कोई भी rule backend पर भी लगना चाहिए. ये पूछना TPM का काम है कि important चीज़ों की validation backend में भी है या नहीं.
+
+एक और गलत धारणा: TypeScript app को तेज़ बना देता है. नहीं. वो development को सुरक्षित बनाता है. Runtime speed वही रहती है, क्योंकि आखिर में चलती तो JavaScript ही है. अगर team TypeScript पर जाना चाहे, तो incremental plan माँगो. ये एक एक file करके अपनाया जा सकता है. और पहले और बाद में defect rate नापने पर सहमत हो जाओ.
+
+एक और बात. Designer का नया card style आए, तो पूछो: ये सिर्फ़ CSS है, या इसमें expand और collapse जैसा नया behaviour भी है? पहला style ticket है. दूसरे में JavaScript, state और शायद API चाहिए. अलग stories लिखने से estimates ईमानदार रहते हैं.
+
+याद रखो: HTML structure, CSS look, JavaScript behaviour. और पैसे या security का rule हमेशा backend पर. धन्यवाद!

@@ -13,6 +13,8 @@ All course content is written here, then exported to `backend/app/seed/content.j
 | `scripts/build.js` | Combines `src/` files in a fixed order |
 | `scripts/check.js` | Checks for mistakes: missing fields, unknown links, duplicate ids |
 | `scripts/export.js` | Writes `backend/app/seed/content.json` |
+| `scripts/make_audio.py` | Turns `narration/<topic id>.txt` into `audio/<topic id>.mp3` (free voice, see below) |
+| `narration/` | Spoken Hinglish script for each lesson (Hindi in Devanagari, English terms in Latin letters) |
 | `dist/` | Build output (dashboard.html); not stored in Git |
 
 ## Which file holds which course
@@ -53,3 +55,10 @@ Each topic is one `addTopic(topic, lesson, extras)` call:
 - `extras`: `prac` (real-project tips), `mis` (`[myth, reality]` pairs)
 
 Headings have no numbers; the app numbers them. Links must be real and checked.
+
+## Hinglish audio (listen while travelling)
+Each lesson can have a spoken version. Phase 1 is done as a trial.
+1. Write `narration/<topic id>.txt`. It is a talking version of the lesson, not a copy: no tables or bullets. See `narration/hsw01.txt`.
+2. `pip install edge-tts`, then `python content-source/scripts/make_audio.py` (or pass topic ids). It uses free Microsoft Hindi voices, needs internet, and only redoes scripts that changed.
+3. MP3 files land in `audio/` (not stored in Git, too big). Docker mounts that folder into the backend. A topic with a file there shows a "Listen in Hinglish" player.
+4. On a hosted site (Render) the `audio/` folder is not included yet. Audio works on your own computer for now.

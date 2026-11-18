@@ -1,0 +1,21 @@
+नमस्ते! आज का topic है: LLM क्या है, और आपकी पहली API call.
+
+हर AI product decision इसी mental model पर टिका है. तो पहले समझो कि LLM असल में क्या चीज़ है.
+
+LLM यानी large language model एक neural network है, जिसे बहुत सारे text पर train किया गया है, सिर्फ़ एक काम के लिए: अगला token predict करना. Token मतलब word का एक छोटा टुकड़ा. बस इतना ही. लेकिन जब ये बहुत बड़े scale पर होता है, तो model summarise कर लेता है, translate कर लेता है, code लिख देता है और instructions follow करता है.
+
+Physically model क्या है? अरबों numbers की एक बहुत बड़ी file, जिन्हें parameters या weights कहते हैं, और उसे चलाने वाला code. Model facts को look up नहीं करता. वो वही बनाता है जो सबसे plausible लगे. इसी वजह से उसकी ताकत भी है और कमज़ोरी भी: वो आत्मविश्वास से भरे, बहुत अच्छे लगने वाले, लेकिन गलत जवाब दे सकता है.
+
+इसे इस्तेमाल करने के चार तरीके हैं. Chat app, जैसे Claude.ai, ChatGPT या Gemini, अपने काम के लिए: drafting, analysis, सीखना. API, जिसमें आपका software text भेजता है और text वापस पाता है, product में feature बनाने के लिए. Cloud platform, जैसे AWS Bedrock, Google Vertex AI या Azure, enterprise controls, billing और data residency के लिए. और open model, जैसे Llama या Gemma, जिन्हें आप खुद चलाते हो, privacy और customisation के लिए.
+
+API call कोई जादू नहीं है. ये एक साधारण HTTPS request है. आप API key, model का नाम, अपनी instructions और बातचीत भेजते हो, और जवाब JSON में आता है.
+
+एक worked example. पहली API call चार steps में करो. पहला, Google AI Studio में Get API key दबाओ. इस key को password की तरह मानो. इसे documents, chats या share होने वाले code में कभी मत डालो. दूसरा, playground में एक prompt लिखो, temperature जैसी settings बदलो और जवाब देखो. तीसरा, Get code दबाओ, और वही request कुछ lines के Python या curl command में दिखेगी. चौथा, वो code, key हटाकर, Claude को दो और कहो कि हर line समझाए.
+
+इससे आपने देखा कि AI feature असल में एक साधारण API integration है, बस उसका behaviour अलग है. Output हर बार बदल सकता है, price token के हिसाब से लगती है, और जवाब गलत हो सकता है.
+
+अब तीन misconceptions. पहली, model internet से ढूँढता है. नहीं. जब तक app उसे search tool न दे, वो training और दिए गए context से जवाब देता है. दूसरी, वही prompt हमेशा वही जवाब देगा. नहीं, output बदलता है. तीसरी, बड़ा model हमेशा बेहतर होता है. नहीं. सरल steps के लिए छोटा model अक्सर तेज़, सस्ता और काफ़ी अच्छा होता है.
+
+TPM के तौर पर AI feature को ऐसे integration की तरह देखो जिसका output probabilistic है. Evaluation, fallbacks और human review का plan बनाओ. API keys secrets manager में रखो, rotate करो और code में कभी commit मत करो. और data, cost और compliance देखकर तय करो कि सीधी API, cloud platform या open model में से क्या चुनना है.
+
+याद रखो: LLM अगला token predict करता है, API उसका दरवाज़ा है, और जवाब गलत भी हो सकता है. धन्यवाद!

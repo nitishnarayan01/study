@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: Vector databases, यानी मतलब ढूँढने वाला database.
+
+जब आपके पास लाखों embeddings हो जाएँ, तो query के सबसे करीब वाले जल्दी कैसे ढूँढोगे? इसी के लिए vector database है. वो vectors के साथ उनका original text और metadata भी रखता है. और वो ANN index इस्तेमाल करता है, यानी approximate nearest neighbour. इससे लाखों vectors में कुछ milliseconds में search हो जाती है. बदले में थोड़ी सी accuracy कम होती है, पर speed बहुत मिलती है.
+
+Market में कौन से options हैं? Pinecone fully managed service है, जिन्हें zero ops चाहिए उनके लिए. Weaviate, Qdrant और Milvus open source हैं, खुद host करो या managed लो. Chroma हल्का है, prototypes और छोटे apps के लिए. FAISS database नहीं, एक library है, जिससे engineers custom search बनाते हैं. और pgvector PostgreSQL का extension है, उन teams के लिए जो पहले से Postgres पर हैं. इनके अलावा OpenSearch, MongoDB Atlas और Redis जैसे cloud platforms में भी ये सुविधा मिलती है.
+
+सिर्फ़ speed काफ़ी नहीं है. पाँच और चीज़ें देखो. पहली, metadata filtering. जैसे सिर्फ़ 2025 के documents, या सिर्फ़ इस customer के documents में ढूँढना. दूसरी, access control, ताकि user वही देखे जो उसे देखने की अनुमति है. तीसरी, hybrid search, यानी keyword और vector दोनों साथ. चौथी, updates और deletes, ताकि document बदले तो index भी बदले. और पाँचवीं, backup और scaling, यानी production की तैयारी.
+
+अब एक example. मान लो एक company में दस हज़ार documents हैं, यानी करीब दो लाख chunks. और company पहले से PostgreSQL चलाती है. ऐसे में pgvector अक्सर सबसे practical choice है. कोई नया system नहीं, पुराने backups और access control वही, और इतने scale पर performance काफ़ी है. लेकिन अगर सैकड़ों करोड़ vectors हों, traffic भारी हो, और कोई database team न हो, तब managed vector database बेहतर लगता है.
+
+सबसे बड़ी misconception: RAG के लिए अलग से vector database ज़रूरी है. ऐसा नहीं है. मौजूदा database में vector support अक्सर काफ़ी होता है. दूसरी: vector search exact match देता है. नहीं, वो approximately सबसे करीबी results देता है. और तीसरी: permissions अपने आप संभल जाती हैं. नहीं, permission filtering आपको design करनी पड़ती है.
+
+TPM के लिए तीन बातें. पहली, नया system जोड़ने से पहले पूछो: क्या हमारा मौजूदा database ये कर सकता है? दूसरी, enterprise data के लिए permission filtering को launch requirement बनाओ. तीसरी, deletion मत भूलो. जब कोई document हटे या customer अपना data delete करने को कहे, तो उसके chunks और embeddings भी हटने चाहिए. पूछो कि delete पूरी pipeline में कैसे पहुँचता है. और vendor चुनते समय benchmarks पर नहीं, अपने असली data पर छोटा proof of concept चलाओ.
+
+याद रखो: vector database मतलब से ढूँढता है, approximately. पहले देखो मौजूदा database काफ़ी है या नहीं, और permissions और deletion शुरू से सोचो. धन्यवाद!

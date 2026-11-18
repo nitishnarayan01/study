@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: data modelling और ER diagrams कैसे पढ़ें.
+
+पहले ये समझो कि data model क्यों मायने रखता है. Data model तय करता है कि product क्या कर सकता है और क्या नहीं. मान लो model में हर task का एक ही owner है. अब कोई बोले कि multiple owners support कर दो. ये UI का बदलाव नहीं है. ये structure का बदलाव है, जो data, APIs, reports और migrations सबको छूता है. ER diagram पढ़ना आता हो, तो वादा करने से पहले ये constraint दिख जाता है.
+
+ER diagram में पाँच चीज़ें देखो. पहली, entities. ये boxes होते हैं, आम तौर पर हर box एक table, जैसे Customer, Order, Product. दूसरी, attributes. यानी box के अंदर के fields, जैसे name, email. तीसरी, primary key. यानी हर row की unique ID, जैसे order id. चौथी, foreign key. ये किसी दूसरे table की primary key की तरफ़ इशारा करती है, जैसे order में customer id. यही relationship बनाती है. और पाँचवीं, cardinality. Lines के सिरे बताते हैं कि one है या many.
+
+अब तीन तरह के relationships. पहला, one to one. जैसे एक user और उसकी एक profile. Foreign key किसी एक तरफ़ रहती है. दूसरा, one to many. जैसे एक customer के कई orders. Foreign key many वाले table में रहती है. तीसरा, many to many. जैसे students और courses. इसे रखने के लिए बीच में एक junction table बनता है, जैसे enrolments.
+
+अब worked example. आज tasks table में owner id है, जो users की तरफ़ जाती है. यानी एक user के कई tasks, पर एक task का एक owner. ये one to many है. नई requirement आई कि एक task के कई owners हों. अब ये many to many हो गया. तो चाहिए एक नया task owners junction table, जिसमें task id और user id हों. फिर पुराने owners को उसमें copy करने की migration. फिर API में owner की जगह owners की list. UI बदलना. और reports update करना. इसीलिए estimate तीन दिन का नहीं, तीन sprints का होता है.
+
+इसके पीछे principle है normalisation: हर fact एक ही जगह रखो और उससे link करो, ताकि inconsistent duplicates न बनें.
+
+अब गलतफहमियाँ. पहली: ERD सिर्फ़ database designers के लिए है. नहीं. ये बताता है कि product क्या represent कर सकता है और क्या नहीं. दूसरी: many to many को एक column में list बनाकर रख लो. इससे querying और integrity टूटती है. Junction table ही सही तरीका है. तीसरी: primary key meaningful होनी चाहिए, जैसे email. नहीं. Stable और meaningless ID बेहतर है, क्योंकि values बदल सकती हैं.
+
+TPM के लिए practical बात: design reviews और refinement sessions में ERD साथ रखो. कोई पूछे कि क्या एक project दो programmes में हो सकता है, तो वहीं cardinality check करो और बड़ा structural बदलाव वादे से पहले flag करो. और ERD बनाने के लिए Claude को schema दे दो, वो Mermaid diagram और आसान explanation दे देगा.
+
+याद रखो: one to one, one to many, many to many. Many to many के लिए junction table. और cardinality बदलना बड़ा काम है. धन्यवाद!

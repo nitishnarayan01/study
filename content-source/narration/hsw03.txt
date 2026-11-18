@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: Frontend frameworks. React, Angular, Vue और Next.js.
+
+पहले ये समझो कि frameworks होते क्यों हैं. बड़े app में सैकड़ों buttons, lists और forms होते हैं, और data बदलता रहता है. Plain JavaScript में सब कुछ sync रखना जल्दी गड़बड़ हो जाता है. Frameworks एक structure देते हैं. UI को छोटे reusable टुकड़ों से बनाओ, जिन्हें components कहते हैं. और data बदलते ही framework खुद screen update कर देता है.
+
+चार नाम याद रखो. React, Meta का है और सबसे ज़्यादा इस्तेमाल होता है. Angular, Google का है. ये पूरा और opinionated framework है, बड़ी enterprise companies में पसंद किया जाता है. Vue हल्का है और अपनाना आसान है. और Next.js, React के ऊपर बना है. उसमें routing, server rendering और API routes मिलते हैं, इसलिए पूरे products में आम है.
+
+अब stand up में जो शब्द सुनोगे. Components, यानी Header, TaskCard या DatePicker जैसे अलग टुकड़े. एक page इन components का tree होता है. Props, यानी parent से component को मिलने वाला data, जैसे function के arguments. State, यानी वो data जो component याद रखता है और बदल सकता है. जैसे dropdown खुला है या नहीं, या search box में क्या लिखा है. State बदलते ही component फिर से draw होता है. Hooks, React के functions हैं जिनसे component state रखता है और data fetch जैसे काम करता है. और Global state, यानी वो data जो कई components को चाहिए, जैसे logged in user या cart.
+
+एक example लो: project task board. Board page में Column components हैं, और हर Column में TaskCard components. Tasks की list एक बार आती है और props के ज़रिए नीचे जाती है. User किसी card को Done में drag करे, तो board की state बदलती है और React सिर्फ़ वही cards दोबारा draw करता है. बदलाव save करना हो, तो hook API को call करता है.
+
+अब मान लो developer बोले कि save के बाद card update नहीं होता. वो असल में बता रहा है कि API call के बाद state refresh नहीं हुई. ये frontend state का bug है, database का नहीं. ये vocabulary आपकी bug reports को सटीक बनाती है.
+
+सबसे आम गलत धारणा: framework बदलने से quality की problems ठीक हो जाएँगी. नहीं होंगी. Quality की दिक्कतें आमतौर पर process और architecture से आती हैं, और rewrite उन्हें नहीं बदलता. दूसरी धारणा: React और Angular एक जैसे हैं. नहीं. Angular पूरा framework है, जबकि React एक library है जिसे आप दूसरे tools के साथ जोड़ते हो.
+
+TPM के लिए क्या मायने रखता है? Redesign estimate करने से पहले component inventory माँगो. अगर screen existing components से बन सकती है, तो शायद दो दिन. अगर तीन नए components चाहिए, जिनमें states, accessibility और tests हों, तो दो हफ़्ते भी लग सकते हैं. और framework migration को programme की तरह चलाओ: धीरे धीरे, page by page, नापने लायक goals के साथ. Rewrite के लिए साफ़ business reason माँगो.
+
+याद रखो: components टुकड़े हैं, props बाहर से आते हैं, state अंदर रहती है. और stale data के bug में पूछो कि state कहाँ रहती है. धन्यवाद!

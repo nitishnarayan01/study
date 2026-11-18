@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: ORMs, migrations, backups, और database changes app को कैसे प्रभावित करते हैं.
+
+पहले एक बात. Database का change कभी सिर्फ़ database का change नहीं होता. Applications अपने data की shape से कसकर जुड़े होते हैं. एक column का नाम बदलो, तो उसे पढ़ने वाला हर code, report और integration टूट सकता है. और कई services अलग अलग समय पर deploy होती हैं. इसीलिए database changes को सोच समझकर sequence करना और rollback plan रखना पड़ता है.
+
+अब toolkit. पहला, ORM. ये एक library है जो database rows को code के objects से जोड़ती है. Developers raw SQL की जगह code लिखते हैं. दूसरा, migrations. ये versioned scripts हैं जो schema को step by step बदलती हैं, और हर एक के साथ वापस जाने का तरीका होता है. तीसरा, connection pooling. Database के connections का एक fixed set बार बार इस्तेमाल होता है. नहीं तो traffic का spike database के connections ख़त्म कर देता है. चौथा, backups. Regular snapshots और logs, जिनसे point-in-time recovery हो सकती है, यानी किसी specific मिनट तक वापस जाना. और पाँचवाँ, restore drills. बिना test किया backup एक उम्मीद है, plan नहीं.
+
+अब worked example: column का नाम सुरक्षित तरीके से बदलना. मान लो customer name को full name करना है, और इसे तीन services इस्तेमाल करती हैं. Zero downtime चाहिए, तो expand and contract तरीका चलता है. पहले नया column full name जोड़ो. फिर दोनों columns में लिखो. फिर पुरानी rows में backfill करो. फिर services को एक एक करके नए column को पढ़ने पर switch करो. फिर पुराने column में लिखना बंद करो. और एक release बाद पुराना column drop करो. छह steps, कई releases में, और हर step वापस लेने लायक. एक ही step में करते, तो जो service आख़िर में deploy होती, वो टूट जाती.
+
+Risks भी देखो. लंबी migration बड़ी table को lock कर सकती है. तो batches में, off-peak समय पर चलाओ. Migration बीच में fail हो सकती है. तो tested rollback script और ठीक पहले लिया हुआ backup चाहिए. Data loss से बचने के लिए point-in-time recovery और verified restores. और connections ख़त्म होने से बचने के लिए pooling और limits.
+
+गलतफहमियाँ. पहली: ORM सब संभाल लेता है, तो SQL जानना ज़रूरी नहीं. नहीं. ORM inefficient queries बना सकता है, तो किसी को SQL समझना पड़ेगा. दूसरी: backups हैं, तो हम safe हैं. Test न किए हों, तो ज़रूरत के समय fail हो सकते हैं. तीसरी: migration हमेशा उलट सकती है. Column drop जैसे destructive changes का data हमेशा के लिए जाता है.
+
+TPM के लिए: हर release जिसमें migration हो, उसके लिए named rollback plan और backup checkpoint माँगो. पूछो: क्या ये migration अभी चल रहे code के साथ backward compatible है? Production जितने बड़े data पर कितनी देर चलेगी? कई post-mortems में कारण यही मिलता है कि migration छोटे test data पर चली और बड़ी production table को lock कर गई. और हर quarter पूछो: आख़िरी restore drill कब हुआ, कितना समय लगा?
+
+याद रखो: migration से पहले backup, rollback plan, और expand and contract. धन्यवाद!

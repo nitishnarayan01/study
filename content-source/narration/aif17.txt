@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: AI की cost, latency, और scale पर AI इतना महँगा क्यों हो जाता है.
+
+Traditional software में एक extra user की cost बहुत कम होती है. AI features में हर request पर पैसे लगते हैं, और वो tokens के हिसाब से लगते हैं. Usage ऐसे तरीकों से बढ़ता है जिनका अंदाज़ा कम लगता है: लंबी conversations, context में ज़्यादा documents, और agents जो एक task में model को कई बार बुलाते हैं. जो feature demo में कुछ रुपये का था, scale पर महीने के लाखों रुपये का हो सकता है.
+
+Cost का formula चार हिस्सों में है. पहले, हर request की cost: input tokens गुणा input price, जोड़ output tokens गुणा output price. Prices आम तौर पर प्रति दस लाख tokens बताई जाती हैं. फिर, हर user की महीने की cost: request की cost गुणा रोज़ की requests गुणा तीस. उसके बाद, कुल cost: इसे active users से गुणा करो. और आखिर में multipliers: conversation history, RAG context, retries, agent loops और reasoning tokens.
+
+अब एक example. मान लो हर request में तीन हज़ार input tokens हैं, यानी prompt और context. Output पाँच सौ tokens है. हर user रोज़ दस requests करता है. Example price है तीन डॉलर प्रति दस लाख input tokens और पंद्रह डॉलर प्रति दस लाख output tokens. तो एक request की cost करीब डेढ़ से दो सेंट बैठती है,. एक user की महीने की cost करीब पाँच डॉलर. और दस हज़ार users के लिए करीब उनचास हज़ार पाँच सौ डॉलर प्रति महीना. ये बड़ी रकम है. पर छोटा model, जो तीन से पाँच गुना सस्ता हो, दोहराए जाने वाले prompt की caching, या context छोटा करना, इसे बहुत घटा सकते हैं. और हमेशा provider की ताज़ा price list इस्तेमाल करो, क्योंकि prices बदलती रहती हैं.
+
+Cost और latency घटाने के levers. सरल steps, जैसे routing, के लिए छोटा model: बड़ी बचत और तेज़ी. Prompt caching: बार बार आने वाला prompt का हिस्सा बहुत कम दाम पर लगता है. Batch API: जो काम जल्दी नहीं चाहिए, उस पर बड़ी छूट. कम chunks या छोटा context भेजना. Output की लंबाई सीमित करना. Streaming से users को जवाब जल्दी शुरू होता दिखता है. और budgets और alerts, ताकि खर्च बेकाबू न हो.
+
+Misconceptions. पहली: AI की cost ज़्यादातर model की price है. अक्सर context का आकार, calls की संख्या और agent loops ज़्यादा मायने रखते हैं. दूसरी: prices सिर्फ़ घटती हैं. वो दोनों तरफ़ जाती हैं, और नए models महँगे भी हो सकते हैं. तीसरी: latency सब network की है. असल में model का आकार और output की लंबाई हावी रहती है.
+
+TPM के लिए क्योंकि business case आपका है. हर AI business case में token cost model रखो, low, expected और high scenarios के साथ. एक reusable spreadsheet बनाओ: users, requests, tokens, prices, cache hit rate और batch share इनपुट में, और हर scenario की महीने की cost आउटपुट में. Launch के बाद असली usage से उसे update करो. पहले दिन से प्रति feature, प्रति customer और प्रति request type tokens और cost का dashboard माँगो. इसी से पकड़ में आता है कि कोई agent बेकाबू है, prompt बहुत लंबा है, या एक ही customer ज़्यादातर खर्च कर रहा है. और provider और app, दोनों जगह spending limits और alerts लगाओ.
+
+याद रखो: AI की cost हर request पर लगती है. Tokens गिनो, scenarios बनाओ, और dashboard पहले दिन से रखो. धन्यवाद!

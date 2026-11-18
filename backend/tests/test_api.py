@@ -140,3 +140,24 @@ def test_large_responses_are_compressed(client, learner_h):
     r = client.get("/api/catalog", headers={**learner_h, "Accept-Encoding": "gzip"})
     assert r.status_code == 200
     assert r.headers.get("content-encoding") == "gzip"
+
+
+# ---------- audio ----------
+def test_audio_needs_login_and_serves_file(client, learner_h, tmp_path, monkeypatch):
+    from app.config import get_settings
+    monkeypatch.setattr(get_settings(), "audio_dir", str(tmp_path))
+    (tmp_path / "hsw01.mp3").write_bytes(b"ID3fake")
+    assert client.get("/api/topics/hsw01/audio").status_code == 401
+    r = client.get("/api/topics/hsw01/audio", headers=learner_h)
+    assert r.status_code == 200
+    assert r.headers["content-type"] == "audio/mpeg"
+    assert r.content == b"ID3fake"
+    assert client.get("/api/topics/hsw01", headers=learner_h).json()["has_audio"] is True
+    assert client.get("/api/topics/hsw02", headers=learner_h).json()["has_audio"] is False
+
+
+def test_audio_missing_or_unknown_topic_404(client, learner_h, tmp_path, monkeypatch):
+    from app.config import get_settings
+    monkeypatch.setattr(get_settings(), "audio_dir", str(tmp_path))
+    assert client.get("/api/topics/hsw01/audio", headers=learner_h).status_code == 404
+    assert client.get("/api/topics/nope/audio", headers=learner_h).status_code == 404

@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: Semantic search और hybrid search.
+
+Search दो तरह से हो सकती है. Keyword search उन documents को ढूँढती है जिनमें आपके टाइप किए हुए exact शब्द हों. इसका standard तरीका BM25 है. Semantic search मतलब के आधार पर ढूँढती है, embeddings की मदद से. दोनों वहाँ फेल होती हैं जहाँ दूसरी चमकती है.
+
+फ़र्क देखो. Exact codes, names और IDs पर keyword search excellent है, semantic अक्सर कमज़ोर. Synonyms और अलग तरह से कही गई बात पर semantic excellent है, keyword कमज़ोर. Typos में semantic काफ़ी ठीक चलती है. और explain करना keyword में आसान है, क्योंकि पता चल जाता है कि कौन सा शब्द match हुआ.
+
+तो hybrid search क्या है? वो दोनों चलाती है और दोनों की ranked lists को merge कर देती है. आम तौर पर इसके लिए reciprocal rank fusion इस्तेमाल होता है. एक example लो. Query है: refund policy for SKU 4471. Keyword search product code को सही पकड़ लेगी. Semantic search उन sections को ढूँढ लेगी जिनमें लिखा है returns और exchanges, और जिनमें refund शब्द है ही नहीं. दोनों मिलकर पूरा जवाब देती हैं. कई production RAG systems इसके बाद एक reranker भी लगाते हैं, जो मिले हुए results को सही क्रम में लगाता है.
+
+अब सबसे common शिकायत: मुझे पता है ये document मौजूद है, पर search उसे नहीं ढूँढ रही. इसे debug कैसे करें? पाँच steps. पहले query का type देखो. अगर वो exact code या नाम है, तो सिर्फ़ semantic search उसे चूक सकती है, keyword जोड़ो. फिर indexing देखो: document सच में ingest हुआ और ठीक से chunk हुआ? उसके बाद filters देखो: कहीं permission या date filter उसे बाहर तो नहीं कर रहा? फिर chunking देखो: कहीं जवाब दो chunks में बँट तो नहीं गया? और आखिर में नापो. ऐसे queries की एक list बनाओ जिनके सही documents पता हैं, और देखो कितनी बार वो मिलते हैं. इसे recall at k कहते हैं.
+
+Misconceptions भी जान लो. पहली: semantic search ने keyword search को obsolete कर दिया. नहीं, दोनों एक दूसरे के पूरक हैं. दूसरी: search quality subjective है. नहीं, test queries और expected results से इसे नापा जा सकता है. तीसरी: ज़्यादा results मतलब बेहतर. उलटा, बहुत results में सही वाला दब जाता है.
+
+TPM के लिए क्या करना है? Enterprise search और RAG में default रूप से hybrid search माँगो. Real users की failed searches इकट्ठी करो, वही सबसे अच्छे test cases हैं. हर हफ़्ते उनका sample देखो और categories में बाँटो: exact code चूका, synonym चूका, document missing, या permission की दिक्कत. फिर category के हिसाब से fixes की priority तय करो. और अगर कोई vendor बोले कि हमारे पास semantic search है, तो पूछो: hybrid और reranking है क्या, और exact identifiers कैसे संभालते हो? इससे mature product और demo अलग हो जाते हैं.
+
+याद रखो: keyword exact शब्द पकड़ती है, semantic मतलब पकड़ती है, और hybrid दोनों. Search quality नापी जा सकती है, तो नापो. धन्यवाद!
