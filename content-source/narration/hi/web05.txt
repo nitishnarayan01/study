@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: HTTPS और TLS 1.3.
+
+TLS वो layer है जो HTTP को लपेटकर उसे HTTPS बनाती है. ये एक साथ दो काम करती है. पहला, ये बातचीत को encrypt करती है, तो network पर देखने वाले को आपके customer का data नहीं, बस अपठनीय bytes दिखते हैं. दूसरा, ये server को authenticate करती है, ताकि browser को भरोसा हो कि वो असली example dot com से बात कर रहा है, बीच में बैठे किसी नकली से नहीं. लेकिन ये आपकी application को secure नहीं बनाती. TLS सिर्फ़ रास्ते में data को बचाती है. आपका code input validate करता है या नहीं, permissions लगे हैं या नहीं, database खुला है या नहीं, इस पर वो कुछ नहीं कहती. Site पूरी तरह encrypted होकर भी पूरी तरह खुली हो सकती है.
+
+अब certificate. Server साबित करता है कि domain उसका है, एक certificate दिखाकर जिस पर certificate authority यानी CA ने sign किया हो. CA ऐसी organisation है जिस पर browsers पहले से भरोसा करते हैं. Browser signature chain और certificate पर लिखा नाम check करता है, तभी page बिना warning के दिखाता है. ये भरोसे की chain है, कोई जादू नहीं. Browser CA पर भरोसा करता है, CA ने check किया कि certificate माँगने वाले के पास domain का control है, तो browser server पर भरोसा करता है. कोई एक कड़ी टूटी, तो user को पूरे page की warning दिखती है, यानी page असल में मर गया. और सबसे आम असली failure बहुत boring है: certificate expire हो जाता है. ये calendar की problem है जो outage जैसी दिखती है, और automated renewal और date से पहले alert से पूरी तरह रोकी जा सकती है.
+
+TLS 1.3 में पूरा handshake सिर्फ़ एक round trip में हो जाता है: browser और server अपनी अपनी key material बाँटते हैं, दोनों वही session keys निकालते हैं, server certificate दिखाता है, और उसके बाद सब encrypted चलता है. इसीलिए आज का HTTPS slow नहीं, लगभग free लगता है.
+
+फिर HSTS. ये एक header है जो browser को बताता है कि ये site सिर्फ़ HTTPS वाली है. एक बार browser ने देख लिया, तो वो उस site से plain HTTP connection की कोशिश भी नहीं करेगा. इससे वो gap बंद होता है जब user बिना https के address type करता है और redirect से पहले ही कोई बीच में पकड़ लेता है. आज का standard है हर page पर HTTPS, सिर्फ़ login और checkout पर नहीं. सिर्फ़ sensitive forms को encrypt करने की पुरानी आदत बाकी सब कुछ रास्ते में पढ़ने और बदलने लायक छोड़ देती है, उन pages को भी जो उन forms से link करते हैं.
+
+TPM के लिए एक trap है mixed content. यानी HTTPS page जो कोई image, script या stylesheet plain HTTP पर खींचे. Browsers उसे block करते हैं, और page ऐसे टूटता है जो front end bug जैसा लगता है. ये अक्सर migration के बाद दिखता है, जब पुराने absolute URLs content या templates में बचे रह जाते हैं.
+
+TPM क्या करे? Certificate expiry का calendar रखो, एक owner और कम से कम दो हफ़्ते पहले alert के साथ. Expired certificates हमलों से ज़्यादा outages करते हैं. किसी भी migration के बाद go live से पहले mixed content scan करो. और जब कोई कहे site secure है क्योंकि HTTPS है, तो दो सवाल अलग करो: रास्ते में data, और application security. HTTPS सिर्फ़ पहले का जवाब देता है.
+
+याद रखो: TLS encrypt भी करता है और server को authenticate भी, handshake एक round trip का है, और certificate expiry सबसे आम incident है. धन्यवाद!

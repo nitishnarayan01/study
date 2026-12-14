@@ -1,0 +1,25 @@
+नमस्ते! आज का topic है: API design की बातें. Versioning, idempotency, rate limits, pagination और auth.
+
+सबसे पहले versioning. Teacher ने कमरे से सवाल पूछा था, Versioning kyun karni chahiye? और उनका जवाब साफ़ था: जब breaking change हो, तब version करते हो. Schema का structure बदला, data format बदला, या कोई field हटाई या नाम बदला जो clients पढ़ते हैं. तब नया version.
+
+एक नया optional field जोड़ना आमतौर पर breaking नहीं है, नया version नहीं चाहिए. Field हटाना, नाम बदलना या type बदलना breaking है, क्योंकि जो भी client उसे पढ़ता है, वो रुक जाता है. Version path में जाता है, जैसे slash v one slash payments, या header में. Deck का नियम याद रखो: clients को चुपचाप कभी मत तोड़ो. बाहर का कोई भी response पर निर्भर है, तो change announce करो, version करो, या दोनों, और पुराने version के बंद होने की तारीख बताओ.
+
+अब idempotency, जो teacher का सबसे ठोस engineering example था. एक payment request गई. Response आने से पहले network टूट गया. Client को नहीं पता charge हुआ या नहीं, तो वो retry करता है. बचाव न हो तो customer से दो बार पैसे कट जाते हैं.
+
+Fix ये है कि client एक identifier बनाकर request के साथ भेजे. उनके शब्दों में, Yeh request ka ID hai. Deck में ये header है: POST slash v one slash payments, और Idempotency Key, जिसकी value seven f three c nine a two e, dash, one b four d. Server उस key को पहली बार के result के साथ रखता है. वही key दोबारा आए तो server पुराना result लौटा देता है, काम दूसरी बार नहीं करता. Idempotent का मतलब: दोबारा करने का असर वही जो एक बार करने का. Reads अपने आप idempotent होते हैं. कुछ बनाना नहीं होता, इसीलिए POST को key चाहिए.
+
+TPM की आदत: कोई बोले failure पर बस retry कर लेंगे, तो पूछो कि retry को दोबारा काम करने से कौन रोकेगा.
+
+Rate limiting तय करती है कि एक caller एक period में कितनी requests कर सकता है. ये loop में फँसे एक integration से सबको बचाती है. सही तरीक़ा: HTTP one point one, four two nine, Too Many Requests, और Retry After header, seconds में. जो client Retry After मानता है वो खुद ठीक हो जाता है, जो नहीं मानता वो problem बढ़ाता है.
+
+Pagination बड़ी lists के लिए है. Deck कहता है बड़ी या live lists के लिए cursors, क्योंकि offsets drift करते हैं और slow होते हैं. Offset में paging के बीच items जुड़ें या हटें, तो window खिसकती है, और एक record दो बार दिखता है या छूट जाता है. Cursor data में ही एक जगह को mark करता है.
+
+Auth आसान शब्दों में. OAuth two point zero: password बाँटे बिना access देने का standard. OIDC: उसके ऊपर login layer, यानी user कौन है. JWT: signed token जिसमें पहचान और expiry होती है. API key: सीधा shared secret, server to server के लिए. Scope: token क्या कर सकता है, उसकी सीमा, यानी कम से कम access.
+
+Design review में ये सवाल पूछो. Change breaking है? Version और पुराने की deprecation date क्या है? कौन से writes retry हो सकते हैं और कैसे सुरक्षित? Rate limit क्या है और limit पर client को क्या मिलता है? Callers कैसे authenticate होते हैं और credentials कहाँ रहते हैं? बड़ी list में paging कैसे होगी? और इस API के known consumers कौन हैं?
+
+Misconceptions: field जोड़ना breaking नहीं है, हटाना है. Retry हमेशा safe नहीं है, तभी जब operation idempotent हो या key साथ हो. और rate limiting सिर्फ़ abuse रोकने के लिए नहीं है, ये service और अच्छे clients को किसी एक caller से बचाती है, buggy internal वाले से भी.
+
+हर API के consumers की list रखो. जिन्हें जानते नहीं, उन्हें चेतावनी नहीं दे सकते. और नए version के साथ ही पुराने की deprecation window तय करो, वरना पुराने versions हमेशा चलते रहते हैं.
+
+याद रखो: breaking change पर version, payment पर idempotency key, limit पर four two nine, और बड़ी lists पर cursor. धन्यवाद!

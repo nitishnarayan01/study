@@ -1,0 +1,19 @@
+Hello! Today's topic is performance, security and the standards checklist.
+
+First, let me be honest. The teacher skipped or rushed almost all of this. Core Web Vitals, the OWASP and cookie material, and the whole standards checklist either did not get session time, or were reduced to a passing phrase. The only part he touched was content security policy and third party domains. He noted that frameworks ship a default content policy, and that adding third party domains is where things go wrong. So treat this topic as the deck's own material, the measurable quality bar that the slides set.
+
+First, Core Web Vitals. These are three measurements of what a user actually feels. They are judged at the seventy fifth percentile of real visits, written p seventy five. That means three out of four page loads must be at or better than the threshold. That is deliberate. Your fast laptop on office wifi is not the measurement.
+
+LCP, largest contentful paint, is about loading: when the main content appears. Good is two point five seconds or less. INP, interaction to next paint, is about responsiveness: how quickly the page reacts to input. Good is two hundred milliseconds or less. CLS, cumulative layout shift, is about visual stability: how much the layout jumps around. Good is zero point one or less.
+
+What moves each number. For LCP, optimise and preload the hero image, serve it from a CDN, and cut server response time. For INP, break up long JavaScript tasks, ship less JavaScript, and keep event handlers short. For CLS, set width and height on images and video, and reserve space for ads and embeds. One piece of context: INP replaced FID on twelve March two thousand twenty four, so older reports and advice may still mention FID.
+
+Now security, which is two jobs needing different people. First, defend the app. Know the OWASP Top ten, two thousand twenty five, the industry's list of the most critical web application risks. Use CSP to allow list where scripts may load from. Use CORS so only trusted origins can read your responses. Validate input on the server and encode output, because client side validation is a convenience, never a control. Second, protect the user. Serve HTTPS with HSTS on every page, not only login and checkout. Set cookies with Secure, HttpOnly and SameSite, so scripts cannot read them and other sites cannot send them. Prefer passkeys, meaning WebAuthn, over passwords, and require multi factor authentication on every account that matters.
+
+The five point checklist. Accessibility: meet WCAG two point two, level AA. Keyboard access, enough contrast, visible focus and proper labels, and test with a screen reader, not only an automated scan. Privacy: ask for consent, collect only the data you need, and design privacy in from the start. Observability: logs, metrics and traces using OpenTelemetry, and alert on what users feel, not on server averages. CI and CD: automated tests on every change, infrastructure as code, and a preview deploy for every pull request. Sustainability: lighter pages, efficient caching and green hosting. The same work that reduces carbon also reduces bandwidth cost.
+
+The misconceptions. It loads quickly on my machine does not mean the site is fast. Vitals are judged at p seventy five on real users, real devices and real networks. CLS is not only about looks. Layout shift makes people tap the wrong thing, which costs conversions. And security is not the security team's deliverable at the end. Validation, CSP, CORS, cookie flags and MFA are built into the feature while it is written.
+
+For a TPM: put the three vitals with real p seventy five numbers on your release dashboard. A number nobody tracks is a standard nobody meets. And book accessibility work as scoped stories with an owner, not as an audit before launch.
+
+To recap: three vitals, two security jobs, a five point checklist, and all of it comes from the deck, not the session. Thank you!

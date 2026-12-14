@@ -1,0 +1,21 @@
+नमस्ते! आज का topic है: rendering strategies. CSR, SSR, SSG और ISR.
+
+User जो भी page देखता है, वो HTML होता है: text, headings, links और image tags, जिन्हें browser screen बना देता है. चारों strategies में फ़र्क सिर्फ़ दो चीज़ों का है: HTML कहाँ बनता है, और कब बनता है.
+
+Session में teacher ने इसे definition की जगह room discussion बना दिया था. वो बार बार पूछते रहे, कहाँ पे use करोगे? क्योंकि काम की skill चारों के नाम गिनाना नहीं है, सही page के लिए सही strategy चुनना है. और कुछ भी all or nothing नहीं है. एक ही site में static marketing home page हो सकता है, server render हुआ product page, और login के पीछे client render वाला dashboard.
+
+अब चारों side by side. CSR, यानी client side rendering: HTML browser में JavaScript से बनता है, हर visit पर, JS load होने के बाद. Login के पीछे dashboard जैसी app वाली screens के लिए. SSR, यानी server side rendering: HTML server पर बनता है, हर request पर. Personalised या तेज़ी से बदलने वाले pages के लिए, जिन्हें SEO भी चाहिए. SSG, यानी static site generation: HTML build machine पर, एक बार, build या deploy के समय बनता है. Docs, blogs, marketing pages के लिए. ISR, यानी incremental static regeneration: server पर बनता है, फिर cache होता है, और revalidate period के बाद या on demand दोबारा बनता है. उन बड़े catalogues के लिए जो कभी कभी बदलते हैं.
+
+Teacher का SEO वाला तर्क. Server rendering के लिए उनकी वजह speed नहीं, search थी. उनके शब्द: Google का crawler save नहीं कर पा रहा है. SSR में crawler के आने तक HTML में content मौजूद होता है. CSR में crawler को JavaScript चलने का इंतज़ार करना पड़ता है, तब जाकर पढ़ने को कुछ मिलता है. दूसरा फ़ायदा: हर page का असली, अलग URL, तो crawler links follow करके बाकी routes का content भी उठा लेता है.
+
+CSR पर उन्होंने कहा, browser ही generate करता है... JavaScript से. Page असल में बदलता नहीं, सारा behaviour उसी एक page पर load होता है. और SSG पर: पूरा build बना के CDN से dump कर दिया है, server पे जाएगा ही नहीं. यही static generation का मतलब है: request CDN पर ही रुक जाती है, application server से कोई पूछता ही नहीं.
+
+ISR teacher ने cover नहीं किया. वो deck में था पर session में समय नहीं मिला, तो ये बात deck से है. ISR यानी expiry वाला static. Pages SSG की तरह एक बार बनते हैं, पर हर page का एक revalidate period होता है. उसके बाद अगले visitor को cached page तुरंत मिलता है, और server पीछे उस page को दोबारा बना देता है, ताकि उसके बाद वाले को ताज़ा मिले. कुछ frameworks में एक page का rebuild on demand भी हो सकता है, जैसे editor के publish करने पर. हज़ारों pages के catalogue में एक price बदलने पर पूरी site rebuild करना धीमा है. ISR एक ही page बनाता है.
+
+Projects यहाँ फिसलते हैं. पूरे product के लिए एक ही strategy चुन लेना. SEO की problem launch के बाद पता चलना, जब fix का मतलब front end दोबारा बनाना हो. SSG में build time catalogue के साथ इतना बढ़ना कि deploy release window से लंबा हो जाए. और personalised content गलती से static cache हो जाना, तो एक user को दूसरे का नाम दिखे.
+
+सबसे आम misconception: React या Next.js app हमेशा client render होती है. नहीं, ये frameworks चारों support करते हैं, और ज़्यादातर असली apps route के हिसाब से mix करती हैं. और हम Next.js use करते हैं जवाब नहीं है.
+
+TPM के लिए: technical design में rendering strategy per route माँगो, per project नहीं. जिस page को search में rank करना है, उसकी strategy design में तय करो, launch के बाद SEO review में नहीं. और static sites पर build duration को release risk की तरह देखो.
+
+याद रखो: असली सवाल है HTML कहाँ बनता है और कब. और हर route के लिए पूछो. धन्यवाद!

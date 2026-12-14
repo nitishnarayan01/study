@@ -1,0 +1,13 @@
+नमस्ते! आज का topic है: DNS practice में. TTL, caching और migrations.
+
+Caching है ही क्यों? सोचो हर visitor हर बार site के name servers से सीधे पूछे. Name servers उस volume से बैठ जाएँगे. Session में teacher ने ठीक यही बात अपने भीड़ वाले example से जोड़ी: वही चीज़ DNS server को भी लागू पड़ती है. एक दरवाज़े पर पचास लोग problem है, चाहे दरवाज़ा web server का हो या name server का. इसलिए answers cache होते हैं. जो पहला आदमी नाम lookup करता है वो authoritative name server तक पूरा जाता है. फिर जवाब लौटते हुए हर hop पर store होता है, और बाद के lookups उसी copy से मिलते हैं जब तक वो expire न हो. Busy site के ज़्यादातर lookups name server तक पहुँचते ही नहीं.
+
+TTL वो number है जो सब कुछ control करता है. TTL यानी time to live, सेकंड में. ये record का हिस्सा है, और हर resolver को बताता है कि जवाब दोबारा पूछने से पहले कितनी देर रख सकता है. Example में: example dot com, 300, IN, A, और address. यहाँ 300 TTL है. Long TTL का मतलब कम lookups, कम load और page थोड़ा तेज़ शुरू, लेकिन change धीमा. Short TTL का मतलब ज़्यादा lookups और थोड़ी latency, लेकिन change जल्दी लागू. कोई एक सही value नहीं है, बस वो value जो आप अभी जो करने वाले हो उसके लिए सही हो. इसीलिए migration की standard सलाह है कि TTL दो बार बदलो: बदलाव के दौरान छोटा, और काम खत्म होने पर वापस normal.
+
+Propagation एक भ्रामक शब्द है, क्योंकि लगता है कुछ बाहर भेजा जा रहा है. कुछ नहीं भेजा जाता. जब आप record बदलते हो, किसी resolver को बताया नहीं जाता. हर एक बस अपना cached जवाब देता रहता है, TTL खत्म होने पर फिर पूछता है और नया value पाता है. इसीलिए change आपको हुआ दिखता है और client को नहीं, और ऐसा कोई button नहीं जो उसे जबरन पूरा करे. एक ही lever है: change से पहले set किया हुआ TTL. अगर switch के समय पुराने record का TTL लंबा था, तो आप उस पुराने TTL के खत्म होने का wait कर रहे हो, नए का नहीं. और अभी propagate हो रहा है बीता हुआ समय बताता है, diagnosis नहीं. Authoritative server नया value दे रहा है और कुछ resolvers नहीं, तो समय ठीक कर देगा. Authoritative server पुराना दे रहा है, तो कुछ ठीक नहीं करेगा.
+
+अब cutover. पहला, TTL पहले कम करो, इतना पहले कि पुराना लंबा TTL हर जगह expire हो चुका हो. दूसरा, नया target तैयार और tested रखो. तीसरा, authoritative server पर record बदलो और समय नोट करो. चौथा, कई networks और resolvers से verify करो, सिर्फ़ office से नहीं. पाँचवाँ, पुराना server चलता रखो जब तक उस पर traffic रुक न जाए. छठा, फिर TTL वापस normal करो.
+
+TPM के लिए: TTL कम करने को project plan में अलग task बनाओ, अपनी date के साथ, go live checklist की एक line नहीं. वो window से पहले होना है, उसके दौरान नहीं. Cutover कम से कम दो networks से verify करो, जैसे office और mobile. और cutover वाले दिन पुराना environment बंद मत करो. कुछ दिन बाद की date तय करो, जब traffic सच में रुक जाए.
+
+याद रखो: TTL पहले कम करो, change करो, कई जगह से verify करो, पुराना server चलता रखो, फिर TTL वापस बढ़ाओ. धन्यवाद!

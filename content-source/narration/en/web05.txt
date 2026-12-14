@@ -1,0 +1,15 @@
+Hello! Today's topic is HTTPS and TLS 1.3.
+
+TLS is the layer that wraps HTTP so it becomes HTTPS. It does two jobs at once. First, it encrypts the exchange, so anyone watching the network sees unreadable bytes and not your customer's data. Second, it authenticates the server, so the browser can be confident it is talking to the real example dot com and not an imposter in the middle. But it does not make your application secure. TLS only protects data in transit. It says nothing about whether your code validates input, whether permissions are enforced, or whether your database is exposed. A site can be perfectly encrypted and still be wide open.
+
+Now, certificates. The server proves it owns the domain by showing a certificate signed by a certificate authority, or CA. A CA is an organisation that browsers already trust. The browser checks the signature chain and the name on the certificate before it shows the page without warnings. This is a chain of trust, not magic. The browser trusts the CA. The CA checked that whoever asked for the certificate controls the domain. So the browser trusts the server. Break any link, and the user sees a full page warning, which means the page is dead. And the most common real failure is boring: the certificate expires. It is a calendar problem that looks like an outage, and it is fully preventable with automated renewal and an alert before the date.
+
+In TLS 1.3, the full handshake completes in one round trip. The browser and server share their halves of the key material, both compute the same session keys, the server shows its certificate, and after that everything is encrypted. That is why modern HTTPS feels free and not slow.
+
+Then there is HSTS. It is a header that tells the browser this site is HTTPS only. Once the browser has seen it, it will not even try a plain HTTP connection to that site. That closes the gap where a user types the address without https and gets intercepted before the redirect. The modern standard is HTTPS on every page, not just login and checkout. The old habit of encrypting only sensitive forms leaves everything else readable and modifiable in transit, including the pages that link to those forms.
+
+There is one trap for a TPM: mixed content. That is an HTTPS page that pulls an image, script or stylesheet over plain HTTP. Browsers block it, and the page breaks in a way that looks like a front end bug. It shows up most often after a migration, when old absolute URLs survive in content or templates.
+
+What should a TPM do? Keep a certificate expiry calendar, with an owner and an alert at least two weeks ahead. Expired certificates cause more outages than attacks do. After any migration, scan for mixed content before go live. And when someone says the site is secure because it has HTTPS, separate two questions: data in transit, and application security. HTTPS answers only the first.
+
+To recap: TLS encrypts and authenticates, the handshake takes one round trip, and certificate expiry is the most common incident. Thank you!

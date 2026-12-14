@@ -1,0 +1,17 @@
+Hello! Today's topic is how the web works: the full request path, from start to end.
+
+When you type an address and press Enter, the request does not jump straight to a server. It is handed from one specialist to the next. Each one does a small, specific job and passes it on. The session opened with this picture for a reason. If you know each hop, you know where latency, caching and failures live. A page that feels slow is slow at one hop, not everywhere.
+
+There are six hops. First, the browser, which sends the HTTPS request. Second, the DNS resolver, which turns the name into an IP address. Third, the CDN or edge, which handles TLS and serves cached files from a place near the user. Fourth, the load balancer, which spreads traffic across servers and skips the unhealthy ones. Fifth, the app server, which runs your code. And sixth, the database, which stores the data and returns it.
+
+Different things go wrong at each hop. In the browser: too much JavaScript, or too many requests. In DNS: a wrong or stale record. At the CDN: stale content, or nothing being cached. At the load balancer: all traffic hitting one server, or health checks set up wrongly. At the app server: unhandled errors and slow code. In the database: slow queries and connection limits.
+
+Now the example the teacher gave in the session. Latency is a queue. He asked: what happens if fifty people come to a house built for ten? Everything slows down. Latency goes up. The picture is simple. Five people fit inside. The other forty five wait outside. As five leave, five enter. Nobody is broken, nobody has a bug, everyone is just waiting their turn. That waiting is latency. His fix was just as plain: you built two more rooms. That means more servers. The load balancer is what sends each arriving person to a room that still has space. He also said one more thing: a single server cannot auto scale on its own. Only when servers sit behind a load balancer can you write a rule that adds a server when latency rises and removes it when latency falls.
+
+The response comes back the same way, and gets cached at the edge wherever possible. That is why the second visitor often gets the page faster than the first. The edge already has a copy, and your app server is never disturbed.
+
+The top misconception is that slow means the code is slow. It does not. Latency is often queueing or a network hop. And adding servers does not always help. It only helps if the bottleneck is capacity at the app server. A slow database or a cold cache will not improve with more servers.
+
+Why does this matter to a TPM? Your question changes. Not is the site slow? but is it slow for the first visitor or for everyone, and which hop is doing the waiting? Before escalating, ask whether it is slow for everyone or only in one region. Slowness in one region usually points to the edge or DNS. Keep a diagram of the request path with an owner for each hop. And ask who looks after the load balancer rules.
+
+To recap: browser, DNS, edge, load balancer, app server, database. Six hops, and slowness always sits at one of them. Thank you!

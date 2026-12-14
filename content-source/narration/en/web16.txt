@@ -1,0 +1,25 @@
+Hello! Today's topic is cloud service models: IaaS, PaaS, SaaS and shared responsibility.
+
+First, understand the stack. Every hosted application sits on the same stack of layers. From the top: applications, then data, then runtime and middleware, then the operating system, then virtualisation, and at the bottom the physical servers, storage and network.
+
+A cloud service model is simply a line drawn across that stack. Above the line is yours. Below it is the provider's. That is the whole idea, and the rest follows from it.
+
+The teacher did not teach this as a definition. He did a live classification exercise with the room, asking whether a particular product was infrastructure or platform. That is the right instinct, because a label only matters if it tells you what you still have to do.
+
+Now, where the line sits. IaaS, infrastructure as a service: you own the applications, data, runtime and middleware, and the operating system. The provider owns virtualisation, servers, storage and network. PaaS, platform as a service: you own only the applications and data. The provider owns runtime and middleware, the operating system, virtualisation and hardware. SaaS, software as a service: you own your data, and your users' access to it. The provider owns every other layer.
+
+Now shared responsibility. The principle is one sentence: the provider secures the cloud itself, and you secure what you run in it. The more managed the service, the more the provider owns, and the less there is for you to get wrong.
+
+But less is never none. Even on SaaS, who has an account, what permissions they hold and what data you put in are yours. Most publicised cloud breaches were not a provider failure. They were a customer misconfiguration on the customer's side of the line.
+
+So the TPM question is this: for each service we use, which side of the line is this risk on? If nobody can answer, that is the finding.
+
+Now regions and availability zones. A region is a separate geographic area where the provider runs infrastructure. Inside a region there are several availability zones. These are isolated data centres with independent power and networking, close enough to each other for fast connections.
+
+Spreading your system across zones is how you survive one data centre failing. Spreading across regions is a different and much bigger decision. It is about serving users in distant places, and about disaster recovery, and it brings data residency rules with it. Region choice is also a latency decision for users far from it, which the next topic picks up.
+
+The common misconceptions. First, that moving to the cloud makes security the provider's problem. It does not, only below the line. Configuration, access and data stay yours in every model. Second, that PaaS is just IaaS with nicer tools. It is not. The line is really different, because on PaaS the provider patches and runs the operating system and runtime. Third, that a region and an availability zone are the same. They are not. A region is a geographic area with several isolated zones, and surviving a data centre failure needs more than one zone.
+
+In real projects, when a vendor says it is secure, it is on AWS, ask which service model it is, and which side of the line your risk sits on. Keep the responsibility table with your architecture documents, because the line moves when a new managed service is adopted. And treat a move to a more managed service as a cost and staffing change, not only a technical one. You trade control and operational effort for provider fees.
+
+To recap: a cloud model is a line. Above it is yours, below it is the provider's. And security responsibility is shared on both sides. Thank you!

@@ -1,0 +1,25 @@
+Hello! Today's topic is API design: versioning, idempotency, rate limits, pagination and auth.
+
+First, versioning. The teacher put a question to the room: why should you version? And his answer was specific. You version when there is a breaking change. The structure of the schema changed, a data format changed, or a field that clients read was removed or renamed. Then you move to a new version.
+
+Adding a new optional field is usually not breaking, so it needs no new version. Removing a field, renaming it or changing its type is breaking, because every client that reads it stops working. The version goes in the path, like slash v one slash payments, or in a header. Remember the deck's rule: never break clients silently. If anyone outside your team depends on the response, announce the change, version it, or both, and give a date when the old version stops.
+
+Now idempotency. This was the teacher's most concrete engineering example. A payment request is sent. The network drops before the response arrives. The client does not know if the charge went through, so it retries. Without protection, the customer is charged twice.
+
+The fix is an identifier that the client creates and sends with the request. In the teacher's words, this is the request's ID. In the deck it is a header: POST slash v one slash payments, with an Idempotency Key whose value is seven f three c nine a two e, dash, one b four d. The server stores that key with the result of the first attempt. If the same key comes again, the server returns the original result and does not do the work a second time. Idempotent means doing it again has the same effect as doing it once. Reads are naturally idempotent. Creating things is not, which is why POST needs the key.
+
+The TPM habit is simple. When someone says we will just retry on failure, ask what stops the retry from doing the work twice.
+
+Rate limiting caps how many requests a caller can make in a period. It protects everyone from one integration that loops. The polite way is to reply HTTP one point one, four two nine, Too Many Requests, with a Retry After header in seconds. A client that respects Retry After recovers on its own. One that does not makes the problem worse.
+
+Pagination is for large lists. The deck says use cursors for big or live lists, because offsets drift and slow down. With an offset, items added or deleted while paging shift the window, so you see a record twice or miss one. A cursor marks a position in the data itself.
+
+Auth in plain terms. OAuth two point zero is a standard for granting access without sharing a password. OIDC is a login layer on top of it, to prove who the user is. A JWT is a signed token that carries who you are and when it expires. An API key is a simple shared secret, used between servers. A scope limits what a token may do, so an integration gets the least access it needs.
+
+In design review, ask these. Is this change breaking, and what is the version and the deprecation date? Which writes can be retried, and what makes that safe? What is the rate limit, and what does a client receive at the limit? How are callers authenticated, and where do credentials live? How does a client page through a large list? And who are the known consumers of this API?
+
+The misconceptions. Adding a field is not breaking, removing one is. Retrying is not always safe, only if the operation is idempotent or carries a key. And rate limiting is not only about abuse. It protects the service and well behaved clients from any one caller, even a buggy internal one.
+
+Keep a list of who consumes each API. You cannot warn people you do not know. And agree the deprecation window together with the new version, or old versions live forever.
+
+To recap: version on breaking change, use an idempotency key on payments, return four two nine at the limit, and use cursors for big lists. Thank you!

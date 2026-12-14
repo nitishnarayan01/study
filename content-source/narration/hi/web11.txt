@@ -1,0 +1,21 @@
+नमस्ते! आज का topic है: APIs की तुलना. REST, GraphQL, gRPC, WebSockets और webhooks.
+
+हम API expose करेंगे सुनने में एक line है, पर उसका मतलब पाँच बहुत अलग मात्रा के काम हो सकते हैं. Deck इन पाँचों को एक सवाल से छाँटता है: client माँग रहा है, या server push कर रहा है? REST, GraphQL और gRPC में client माँगता है. WebSockets और webhooks में server भेजता है.
+
+ये फ़र्क project की हकीकत तय करता है. Client माँगे तो cache, retry और rate limit जाने पहचाने तरीक़ों से हो जाते हैं. Server push करे तो आपको बाहर से पहुँचने लायक endpoint चाहिए, duplicates सँभालने का तरीक़ा चाहिए, और ये plan कि आप down हों तब क्या होगा.
+
+अब पाँचों एक नज़र में. REST: resources और HTTP methods, आमतौर पर JSON. Public और CRUD APIs के लिए, और उन reads के लिए जो cache हो सकें. GraphQL: एक endpoint, और query का shape client तय करता है. जब कई clients को अलग अलग data चाहिए. gRPC: Protocol Buffers, HTTP two पर. System के अंदर तेज़ service to service calls के लिए. WebSockets: एक लंबा चलने वाला दो तरफ़ा connection. Chat, live dashboards, multiplayer के लिए. और Webhooks: दूसरा server आपके URL पर callback POST करता है. Systems के बीच event notifications के लिए.
+
+अब webhooks, जिस पर teacher ने सबसे ज़्यादा ज़ोर दिया. उन्होंने सीधा सवाल पूछा था, Webhook aur API mein difference bata lo? और छोड़ा नहीं. उनका अपना छोटा जवाब: Webhook mostly one directional hota hai. और याद रखने लायक line: Webhook ki sabse badi cheez hoti hai events. Webhook कोई अलग protocol नहीं है. वो एक आम HTTP POST है, उल्टी दिशा में, किसी event से चलता हुआ.
+
+उन्होंने जो mechanism समझाया, वही असल में दिखता है. आप एक endpoint खोलते हो. Provider के पास events की list होती है, जैसे order status बदलना. आप अपने काम के events bind करते हो और अपना callback URL देते हो. Event होने पर provider उस URL पर POST करता है. आप उसे जल्दी accept करो, queue में डालो, और असली काम बाद में करो. उदाहरण में उन्होंने एक बड़े messaging platform का business integration लिया था.
+
+Style चुनने के बारे में उन्होंने पूछा था, Aapke application ka nature kya hai. और जोड़ा कि कोई third party एक side manage करता है तो जवाब बदल जाता है. अक्सर आपके पास choice नहीं होती, provider जो देता है वही जोड़ना पड़ता है.
+
+WebSockets और webhooks में लोग confuse होते हैं. WebSocket वो connection है जो user के मौजूद रहने तक खुला रहता है. Teacher ने इसे session जैसा बताया: जब तक session, तब तक connection, और हर user का अलग. जहाँ चलते हुए एक second के अंदर update दिखना हो, वहाँ ये चलता है. Webhook में कोई connection नहीं होता. Provider कुछ होने पर आपका URL call करता है और बात खत्म. Payment settle हुआ, shipment आगे बढ़ा, subscription cancel हुई, ऐसे events के लिए. WebSocket में reconnection logic काम का हिस्सा है. Webhook में आपका endpoint बाहर से reachable होना चाहिए और retries और duplicates सँभालने चाहिए, क्योंकि provider को शक हो तो वो दोबारा भेजता है.
+
+सबसे आम misconception: webhook कोई अलग technology है. नहीं. वो आम HTTP request है, फ़र्क बस इतना कि शुरुआत कौन करता है.
+
+एक TPM के लिए सवाल ये हैं. शुरुआत कौन कर रहा है? Push हो तो हमारा endpoint बाहर से reachable है, और उसे कौन चलाता है? हम down हों तब आए events का क्या होगा, provider कितनी देर retry करता है? और अगर team timer पर polling कर रही है, तो पूछो कि webhook क्यों नहीं. Retry behaviour provider से लिखित में लो.
+
+याद रखो: पहले पूछो client माँग रहा है या server push कर रहा है. Webhook का मतलब है events, एक आम HTTP POST उल्टी दिशा में. धन्यवाद!

@@ -1,0 +1,26 @@
+Hello! Today's topic is email deliverability: MX, SPF, DKIM and DMARC.
+
+This topic was not in the deck at all. The teacher added it himself, and it was one of the most useful things in the session. Remember how he put it? The teacher said: what will you check? Did you check the MX record? Is SPF added or not? Is DMARC added or not? Is DKIM verified or not? So it is a checklist you can run yourself before you escalate anything.
+
+He was also direct about the result. Without SPF, the teacher said, the mail will go to spam. It will not bounce and it will not show an error. It goes quietly to spam, and that is the hard part, because nobody notices.
+
+First, the MX record. It says which servers accept incoming mail for your domain. It is only about receiving. If you change it, mail starts arriving somewhere else, and the same TTL caching applies as with any other record. When mail to your domain disappears, check MX first.
+
+Now the three records that prove who is sending. All three are TXT records.
+SPF lives on your domain. It says which servers are allowed to send mail for this domain. If a server is not on the list, the mail looks suspicious and usually goes to spam.
+DKIM lives on a selector subdomain. It shows that the message was really signed by the domain and was not changed on the way.
+DMARC lives on the name underscore dmarc, in front of your domain. It says what a receiver should do when SPF and DKIM do not line up, and where reports should go. If the policy is strict and one system is missed, that system's mail is rejected.
+
+Now the real trap. More than one system sends mail for your product. The application itself, a transactional mail service, a marketing tool, maybe a helpdesk. Each one sends mail in your domain's name, and each one must be covered.
+
+The teacher made this point clearly. If two systems share one mail server, both must be authenticated, and you must write a cross policy using include in the TXT record. His other example was a hosted mail provider. If you use its MX records, you must also add it to SPF, or your mail lands in spam.
+
+This is where projects slip. In month six someone adds a new tool, nobody updates SPF, and some mail quietly stops arriving. One more point: SPF is a single policy for the whole domain. Do not add a second SPF record for the new tool. Extend the existing one. Adding a second is a common mistake, and it breaks everything.
+
+The biggest misconception is that if mail is not bouncing, it is being delivered. That is wrong. Unauthenticated mail is usually accepted and then filed into spam.
+
+Here is how to check. First, list every sender. Then check MX. Then SPF, with every system covered. Then DKIM, to confirm signing is really verified at the provider. Then DMARC, to confirm a policy exists and reports go to an address someone reads. Finally, send real test mail to two or three different providers and look at the headers.
+
+Why does this matter to a TPM? Password resets, invoices and OTPs all travel by mail. Users will say they are not receiving anything, and this is one of the few failures you can diagnose yourself. Add email authentication checked to your go live checklist, and write down who checked it.
+
+To recap: MX says where mail arrives. SPF, DKIM and DMARC prove the sender is genuine. And every sender must be covered. Thank you!

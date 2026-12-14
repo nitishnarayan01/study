@@ -1,0 +1,25 @@
+नमस्ते! आज का topic है: cloud service models. IaaS, PaaS, SaaS और shared responsibility.
+
+पहले stack समझो. हर hosted application layers के एक ही stack पर बैठी होती है. ऊपर से: applications, फिर data, फिर runtime और middleware, फिर operating system, फिर virtualisation, और सबसे नीचे physical servers, storage और network.
+
+Cloud service model बस इस stack के आर पार खींची गई एक लाइन है. लाइन के ऊपर का आपका, नीचे का provider का. पूरा idea इतना ही है, बाकी सब इसी से निकलता है.
+
+Teacher ने इसे definition की तरह नहीं पढ़ाया. उन्होंने कमरे के साथ live classification exercise किया, और पूछा कि फलाँ product infrastructure है या platform. ये सही तरीक़ा है, क्योंकि label तभी काम का है जब वो बताए कि आपको अब भी क्या करना है.
+
+अब लाइन कहाँ है. IaaS, यानी infrastructure as a service: applications, data, runtime और middleware, और operating system आपके. Virtualisation, servers, storage और network provider के. PaaS, यानी platform as a service: आपके पास सिर्फ़ applications और data. Runtime और middleware, operating system, virtualisation और hardware provider के. SaaS, यानी software as a service: आपके पास बस आपका data और आपके users की उस तक access. बाकी हर layer provider की.
+
+अब shared responsibility. Principle एक वाक्य का है: provider cloud को खुद secure करता है, और आप उसे secure करते हो जो आप उसमें चलाते हो. Service जितनी ज़्यादा managed, provider की ज़िम्मेदारी उतनी ज़्यादा, और आपके पास गलती की गुंजाइश उतनी कम.
+
+पर कम का मतलब शून्य नहीं. SaaS में भी किसके पास account है, उनके पास कौन सी permissions हैं, और आपने कौन सा data डाला, ये सब आपका है. जो cloud breaches खबरों में आए, उनमें से ज़्यादातर provider की failure नहीं थे. वो customer की अपनी तरफ़ की misconfiguration थे.
+
+और TPM का सवाल यहाँ से निकलता है: जो भी service हम इस्तेमाल करते हैं, उसमें ये risk लाइन के किस तरफ़ है? अगर कोई जवाब नहीं दे पाता, तो वही finding है.
+
+अब regions और availability zones. Region एक अलग geographic area है जहाँ provider infrastructure चलाता है. एक region के अंदर कई availability zones होते हैं: अलग थलग data centres, जिनकी power और networking independent होती है, और जो एक दूसरे के इतने पास हैं कि connection तेज़ रहे.
+
+System को zones में फैलाने से आप एक data centre के फेल होने से बचते हो. Regions में फैलाना अलग और बहुत बड़ा फ़ैसला है: दूर बैठे users को serve करने का, और disaster recovery का, और उसके साथ data residency के rules भी आते हैं. Region का चुनाव उन users के लिए latency का भी फ़ैसला है जो उससे दूर हैं, जो अगला topic उठाता है.
+
+सबसे आम misconceptions. पहली, cloud पर जाने से security provider की समस्या हो जाती है. नहीं, सिर्फ़ लाइन के नीचे वाली. Configuration, access और data हर model में आपके रहते हैं. दूसरी, PaaS बस अच्छे tools वाला IaaS है. नहीं, लाइन सच में अलग है. PaaS में operating system और runtime को patch करना और चलाना provider का काम है. तीसरी, region और availability zone एक ही चीज़ हैं. नहीं. Region एक geographic area है, उसमें कई isolated zones हैं, और एक data centre के फेल होने से बचने के लिए एक से ज़्यादा zone चाहिए.
+
+Real projects में: vendor बोले it's secure, it's on AWS, तो पूछो कौन सा service model है और आपका risk लाइन के किस तरफ़ है. Responsibility table अपने architecture docs के साथ रखो, क्योंकि नई managed service आने पर लाइन खिसकती है. और ज़्यादा managed service पर जाना सिर्फ़ technical नहीं, cost और staffing का भी बदलाव है: आप control और operational मेहनत देकर provider की fees लेते हो.
+
+याद रखो: cloud model एक लाइन है. ऊपर आपका, नीचे provider का. और security की ज़िम्मेदारी दोनों तरफ़ बँटी है. धन्यवाद!

@@ -1,0 +1,23 @@
+नमस्ते! आज का topic है: caching की layers. Browser, CDN, proxy, application और database.
+
+ये session का दूसरा सबसे लंबा topic था, करीब तेरह मिनट. और teacher का मुख्य point cache configure करना नहीं था. बात ये थी कि अक्सर आपको पता ही नहीं होता कि कोई file आई कहाँ से. उनके शब्द: कैशिंग में सबसे बड़ा मतलब... कौन सी चीज़ कहाँ से cache हो रही है, नहीं पता कि कौन सा asset कहाँ से cache हो रहा है.
+
+उन्होंने ये भी ज़ोर दिया कि caching sequential और multi level होती है. एक ही asset एक साथ कई layers में cache हो सकता है. इसीलिए एक purge अक्सर कुछ ठीक नहीं करता. आपने एक layer साफ़ की, और ऊपर या नीचे की कोई layer अब भी कॉपी पकड़े बैठी है.
+
+Layers, user के सबसे पास से शुरू करके. Browser cache: device पर पड़ी files बिना network request के दोबारा इस्तेमाल होती हैं. सबसे तेज़ layer, और सबसे कम आपके control में, क्योंकि वो user की machine पर है. CDN या edge: copies users के पास की locations पर रहती हैं और सबसे नज़दीकी point से मिलती हैं. Reverse proxy: Varnish या Nginx जैसा software, application servers के आगे, पूरे responses cache करता है. Application cache: Redis या Memcached, computed results और sessions memory में रखते हैं. Database cache: database का अपना buffer pool और query results. और आखिर में origin, यानी database खुद. ऊपर की हर layer इसीलिए है कि कम से कम requests यहाँ तक पहुँचें.
+
+Request कैसे गिरती है. वो सबसे पास की layer से शुरू करती है. वहाँ काम की copy है तो hit, और जवाब तुरंत. नहीं है तो miss, और request अगली layer में गिरती है. वापस आते समय response हर उस layer में store हो जाता है जिससे वो गुज़रा, ताकि अगली बार जवाब ऊपर से और जल्दी मिले.
+
+Teacher ने कई बार cost की वजह बताई: मेरी maximum request... database से cut down करूँ... मेरे server और web servers की cost कम हो. सही caching policies बड़े scale पर असली पैसा बचाती हैं. और एक rule जिस पर teams अटकती हैं: सब GET request ही यहाँ cache होता है... POST नहीं करता है. GET पढ़ना है, तो रखी हुई copy सही जवाब है. POST कुछ बदलता है, तो पुराना response दोहराना गलत होगा.
+
+अब CDN पर static assets का offload. उन्होंने कमरे के साथ live हिसाब किया. शुरू करो एक page से जिसमें origin server सब कुछ देता है: HTML, हर image, हर stylesheet, हर script. अब images CDN पर डालो. Origin उनका जवाब देना बंद. फिर CSS और JavaScript भी डालो. Origin के पास लगभग सिर्फ़ HTML बचता है. उनके अपने शब्दों में, decentralized delivery of the static assets. और नियम: जो HTTP request काम की है वही server पे जाए और जो static assets हैं वो कहीं और से serve हों. नतीजा: वही server, बिना नए hardware के, बहुत ज़्यादा users सँभालता है.
+
+सबसे practical चेतावनी, stale CSS का trap. उनके शब्द: आपने CSS के change किए... browser ने already load कर दिया है... तो sync नहीं होगा, आप change देखेंगे ही नहीं. और कारण जो teams भूलती हैं: ये याद रखना है कि browser caching आपने एक dev environment के लिए रखा हुआ है. Development की सुविधा वाली settings code के साथ production पहुँच जाती हैं.
+
+TPM के लिए ये एक आम बातचीत बदल देता है. QA बोले fix live नहीं है, developer बोले deploy हो गया, तो दोनों सही हो सकते हैं. अगला सवाल deploy हुआ? नहीं, बल्कि कौन सी layer अब भी पुरानी copy दे रही है, और उसे कौन साफ़ कर सकता है? होना चाहिए. Engineering का जवाब अक्सर versioned filenames हैं, जो अगले topic में हैं.
+
+Misconceptions. CDN cache साफ़ करने से सबको नया version नहीं दिखता, users के browsers में अपनी copy हो सकती है. और deploy सफल होने का मतलब ये नहीं कि users के लिए live है, change origin पर live है, और ऊपर की हर layer पुराना दे सकती है.
+
+Release checklist में लिखो: कौन से caches साफ़ करने हैं, और किसे. बिना owner वाला cache release risk है.
+
+याद रखो: caching कई layers में होती है, सबसे कठिन बात है ये जानना कि जवाब किसने दिया, और static assets CDN पर भेजो. धन्यवाद!

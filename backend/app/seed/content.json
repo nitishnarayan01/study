@@ -28,6 +28,10 @@
   {
    "number": 7,
    "name": "Code to Live"
+  },
+  {
+   "number": 8,
+   "name": "Web Ecosystem"
   }
  ],
  "categories": [
@@ -132,6 +136,12 @@
    "name": "Jargon & Test Prep",
    "phase": 7,
    "order": 16
+  },
+  {
+   "slug": "web-ecosystem",
+   "name": "Web Ecosystem",
+   "phase": 8,
+   "order": 17
   }
  ],
  "resources": [
@@ -9066,6 +9076,631 @@
     "Communication",
     "Test preparation",
     "Whiteboard explanation"
+   ]
+  },
+  {
+   "id": "web01",
+   "category": "web-ecosystem",
+   "title": "How the web works: the request path end to end",
+   "depth": "Understand",
+   "priority": "P0",
+   "kind": "New",
+   "hours": 2,
+   "order": 229,
+   "status": "full",
+   "summary": "The chain of hand-offs behind every page load: browser, DNS resolver, CDN or edge, load balancer, app server, database, and the response travelling back the same way. Each hop is a place where latency, caching or failure can live.",
+   "why": "Almost every incident, slow page and 'is it our bug or theirs?' argument is really a question about which hop misbehaved. Once you can name the hops, you can ask the one question that narrows the problem instead of forwarding a screenshot.",
+   "concepts": [
+    "The six hops of a request",
+    "What DNS resolution does",
+    "What the CDN or edge answers without touching your app",
+    "Why a load balancer sits in front of app servers",
+    "Latency as a queue, not a mystery",
+    "Where the response gets cached on the way back"
+   ],
+   "resources": [
+    "mdnWeb",
+    "cfDns",
+    "cfCdn"
+   ],
+   "do_it": "Open your own product in a browser, press F12, open the Network tab and reload. Write down how many requests the page made, which came from a CDN domain and which came from your own app domain.",
+   "prove": "A one-page diagram of your product's real request path, with the owner of each hop named and the caching at each hop marked.",
+   "interview": "A customer says the site is slow. Walk me through where you would look, in order.",
+   "covers": [
+    "Request path",
+    "Latency",
+    "CDN basics",
+    "Load balancing"
+   ]
+  },
+  {
+   "id": "web02",
+   "category": "web-ecosystem",
+   "title": "25 years of the web: why your stack mixes eras",
+   "depth": "Understand",
+   "priority": "P1",
+   "kind": "New",
+   "hours": 1.5,
+   "order": 230,
+   "status": "full",
+   "summary": "A timeline of web development: static HTML and CGI, the LAMP stack, AJAX and Web 2.0, mobile and responsive design, cloud, SPAs and JAMstack, and now edge and AI. Each era added a layer; none fully replaced the one before.",
+   "why": "Real systems are layered history. Knowing which era a part of your product came from explains why it looks odd, why a change is expensive, and whether a rewrite proposal is sensible or nostalgia.",
+   "concepts": [
+    "Static HTML and CGI",
+    "The LAMP stack",
+    "AJAX and Web 2.0",
+    "Mobile and responsive",
+    "Cloud hosting",
+    "SPAs and JAMstack",
+    "Edge and AI"
+   ],
+   "resources": [
+    "mdnWeb",
+    "cfCdn",
+    "cfWorkers"
+   ],
+   "do_it": "List the main parts of your product and tag each with the era it belongs to. Mark anything that is two or more eras behind the rest.",
+   "prove": "A one-page stack-era map with a note on which older parts actually cost you time and which are simply old but fine.",
+   "interview": "Why do most real systems contain several generations of technology, and how do you decide what to modernise?",
+   "covers": [
+    "Web history",
+    "Stack evolution",
+    "Legacy systems",
+    "Modernisation"
+   ]
+  },
+  {
+   "id": "web03",
+   "category": "web-ecosystem",
+   "title": "HTTP fundamentals: methods, status codes, stateless",
+   "depth": "Understand",
+   "priority": "P0",
+   "kind": "New",
+   "hours": 2.5,
+   "order": 231,
+   "status": "full",
+   "summary": "How a client and server actually talk: one request, one response, headers carrying the metadata, and no memory between calls. The methods (GET, POST, PUT, PATCH, DELETE), the five status code families, and what 301, 302, 500 and 502 mean in practice.",
+   "why": "Status codes are the shared vocabulary of every bug report, log line and incident call. A TPM who can read them stops forwarding screenshots and starts asking the question that gets the bug fixed.",
+   "concepts": [
+    "Request and response structure",
+    "Headers and what they carry",
+    "Stateless: no memory between requests",
+    "The five method verbs",
+    "The five status code families",
+    "301 vs 302, and the 500 and 502 rule"
+   ],
+   "resources": [
+    "mdnHttp",
+    "cfApiWork",
+    "mdnIdem"
+   ],
+   "do_it": "Open the Network tab on your own product, click through three screens, and write down the method and status code of every request. Flag anything that is not 2xx or 3xx.",
+   "prove": "A short note listing every non-2xx status your product returns in normal use, with an explanation for each one.",
+   "interview": "What is the difference between a 4xx and a 5xx, and why does it matter who you escalate to?",
+   "covers": [
+    "HTTP methods",
+    "Status codes",
+    "Stateless protocol",
+    "Headers"
+   ]
+  },
+  {
+   "id": "web04",
+   "category": "web-ecosystem",
+   "title": "How HTTP evolved: 1.1, 2 and 3",
+   "depth": "Understand",
+   "priority": "P1",
+   "kind": "New",
+   "hours": 2,
+   "order": 232,
+   "status": "full",
+   "summary": "Why there are three live versions of HTTP and what each changed. The meaning stays the same - methods, status codes and headers are defined once in RFC 9110 - and each version changes only how those messages move over the network.",
+   "why": "Protocol upgrades get sold as performance wins. Knowing what each version actually changes lets you judge whether an upgrade will help your users or just produce a slide.",
+   "concepts": [
+    "Semantics versus transport",
+    "HTTP/1.1 and head-of-line blocking",
+    "HTTP/2 multiplexing and HPACK",
+    "HTTP/3 over QUIC",
+    "TCP versus UDP",
+    "What an upgrade actually buys you"
+   ],
+   "resources": [
+    "mdnHttp",
+    "cfIpProto",
+    "cfUdp"
+   ],
+   "do_it": "Open the Network tab, add the Protocol column, and note which version your own product's requests use. Compare your app domain with your CDN domain.",
+   "prove": "A short note on which HTTP version each of your domains serves, and what the hosting or CDN team says about moving up.",
+   "interview": "What problem does HTTP/2 solve that HTTP/1.1 had, and what does HTTP/3 solve on top of that?",
+   "covers": [
+    "HTTP versions",
+    "Multiplexing",
+    "QUIC",
+    "TCP and UDP"
+   ]
+  },
+  {
+   "id": "web05",
+   "category": "web-ecosystem",
+   "title": "HTTPS and TLS 1.3",
+   "depth": "Understand",
+   "priority": "P0",
+   "kind": "New",
+   "hours": 2,
+   "order": 233,
+   "status": "full",
+   "summary": "How TLS encrypts and authenticates every HTTP exchange, how a certificate from a trusted authority proves the server owns the domain, what the TLS 1.3 handshake does in one round trip, and why HSTS and HTTPS on every page are the standard today.",
+   "why": "Certificates expire, mixed content breaks pages, and 'is it secure?' is a question you will be asked by clients and auditors. This gives you the vocabulary and the few operational facts that actually cause incidents.",
+   "concepts": [
+    "What TLS encrypts and what it proves",
+    "Certificates and certificate authorities",
+    "The 1-RTT handshake",
+    "Session keys",
+    "HSTS",
+    "HTTPS everywhere, not just login"
+   ],
+   "resources": [
+    "cfHttps",
+    "cfTls",
+    "owaspTop10"
+   ],
+   "do_it": "Click the padlock in your browser on your own product. Note who issued the certificate, when it expires, and whether every page (not just login) is HTTPS.",
+   "prove": "A short certificate inventory: every domain and subdomain you run, its issuer, its expiry date, and who gets alerted before it expires.",
+   "interview": "What does an HTTPS certificate actually prove, and what does it not protect you from?",
+   "covers": [
+    "HTTPS",
+    "TLS 1.3",
+    "Certificates",
+    "HSTS"
+   ]
+  },
+  {
+   "id": "web06",
+   "category": "web-ecosystem",
+   "title": "Front-end foundations and the rendering path",
+   "depth": "Understand",
+   "priority": "P0",
+   "kind": "New",
+   "hours": 2,
+   "order": 234,
+   "status": "full",
+   "summary": "What HTML, CSS and JavaScript each do, and the fixed six-step path a browser follows to turn them into pixels: DOM, CSSOM, render tree, layout, paint, composite.",
+   "why": "'The page is slow' and 'it jumps around while loading' are rendering problems, not server problems. Knowing the steps lets you tell which one, and lets you read a performance report instead of nodding at it.",
+   "concepts": [
+    "HTML as structure and meaning",
+    "CSS as presentation",
+    "JavaScript as behaviour",
+    "DOM and CSSOM",
+    "The render tree",
+    "Layout, paint, composite in fixed order"
+   ],
+   "resources": [
+    "mdnWeb",
+    "fccRender",
+    "webVitals"
+   ],
+   "do_it": "Open your product's slowest page, run the browser's Performance tab, record a reload, and find where time goes between parsing, layout and paint.",
+   "prove": "A note on your slowest page naming the step that dominates and one change the team could make to it.",
+   "interview": "Walk me through what a browser does between receiving HTML and showing a finished page.",
+   "covers": [
+    "HTML CSS JavaScript",
+    "Critical rendering path",
+    "DOM",
+    "Browser rendering"
+   ]
+  },
+  {
+   "id": "web07",
+   "category": "web-ecosystem",
+   "title": "DNS basics: how a name becomes an address",
+   "depth": "Understand",
+   "priority": "P0",
+   "kind": "New",
+   "hours": 2,
+   "order": 235,
+   "status": "full",
+   "summary": "What happens in the fraction of a second between someone typing example.com and the browser having an IP address to connect to: the browser and operating system caches, the recursive resolver, the root servers, the TLD servers and finally the authoritative name server that holds the domain's records.",
+   "why": "DNS sits at the very front of every request. When a site is unreachable for some users but fine for you, when a go-live 'works for the team but not for the client', or when a migration seems to half-happen, the cause is usually DNS. A TPM who knows the four hops can ask exactly where the chain broke instead of escalating 'the site is down'.",
+   "concepts": [
+    "Domain name versus IP address",
+    "Browser and OS cache as the first check",
+    "Recursive resolver: the hop that does the legwork",
+    "Root, TLD and authoritative servers",
+    "Answers are cached on the way back",
+    "Why DNS is the first suspect in an outage"
+   ],
+   "resources": [
+    "cfDns",
+    "cfDnsServers",
+    "cfIp"
+   ],
+   "do_it": "Pick a domain your team runs. Write down, hop by hop, who answers each of the four steps for it: which resolver your office uses, which TLD it sits under, and which company holds its authoritative records. Then ask your DevOps lead to confirm the last one.",
+   "prove": "A one-page diagram of your own domain's lookup path with the owner of each hop named, checked by the person who manages your DNS.",
+   "interview": "Someone types your website address into a browser. Before any page content moves, what has to happen first, and who answers?",
+   "covers": [
+    "DNS resolution",
+    "Recursive resolver",
+    "Root and TLD servers",
+    "Authoritative name server"
+   ]
+  },
+  {
+   "id": "web08",
+   "category": "web-ecosystem",
+   "title": "DNS vs name server, and the records you will meet",
+   "depth": "Understand",
+   "priority": "P0",
+   "kind": "New",
+   "hours": 2,
+   "order": 236,
+   "status": "full",
+   "summary": "The difference between DNS as a system and a name server as a specific machine, what a zone is, and the record types you will actually see in a ticket: A, AAAA, CNAME, MX, TXT and NS.",
+   "why": "Most DNS conversations in a project are really record conversations: 'add a CNAME for the new subdomain', 'the TXT record for verification is missing', 'point the MX records at the new mail provider'. If you can read a record line you can check the request yourself instead of relaying it blindly.",
+   "concepts": [
+    "DNS the system versus the name server machine",
+    "Zone: the full set of records for a domain",
+    "A and AAAA records hold addresses",
+    "CNAME aliases one name to another",
+    "MX for mail, TXT for text and verification",
+    "NS records delegate to name servers"
+   ],
+   "resources": [
+    "cfDnsServers",
+    "cfDns",
+    "cfRegistrar"
+   ],
+   "do_it": "Ask for a copy of the zone for one domain your team owns. Go line by line and label each record with what it is for. Mark any record nobody can explain.",
+   "prove": "An annotated zone listing for one of your domains, with every record explained in one line and unexplained records raised as questions.",
+   "interview": "What is the difference between an A record and a CNAME, and when would you use each?",
+   "covers": [
+    "Name servers",
+    "DNS zones",
+    "Record types",
+    "CNAME and A records"
+   ]
+  },
+  {
+   "id": "web09",
+   "category": "web-ecosystem",
+   "title": "DNS in practice: TTL, caching and migrations",
+   "depth": "Use",
+   "priority": "P0",
+   "kind": "New",
+   "hours": 2,
+   "order": 237,
+   "status": "full",
+   "summary": "How TTL controls caching, why 'propagation' feels slow, and the standard way to run a DNS cutover: lower the TTL ahead of time, switch, verify, then raise it again. Also GeoDNS and health-based routing, DNSSEC, and encrypted lookups.",
+   "why": "Nearly every production DNS problem is a caching problem. Migrations, go-lives and domain moves either plan for TTL or get surprised by it, and the surprise usually lands on the TPM's go-live call.",
+   "concepts": [
+    "TTL: how long an answer may be cached",
+    "Why the first query is slow and the rest are not",
+    "Propagation is expiry, not a push",
+    "Lowering TTL before a cutover",
+    "GeoDNS and health-based answers",
+    "DNSSEC, DoH and DoT"
+   ],
+   "resources": [
+    "cfDns",
+    "cfDnsServers",
+    "cfHttps"
+   ],
+   "do_it": "Take your next planned DNS change and write a cutover plan: when the TTL drops, when the change goes in, how you verify it from more than one network, when the TTL goes back up, and what the rollback is.",
+   "prove": "A reviewed DNS cutover plan with timings and a rollback step, used on a real change.",
+   "interview": "You change a DNS record and half your users still reach the old server. What is happening and what should have been done differently?",
+   "covers": [
+    "TTL",
+    "DNS caching",
+    "DNS propagation",
+    "DNS migrations"
+   ]
+  },
+  {
+   "id": "web10",
+   "category": "web-ecosystem",
+   "title": "Email deliverability: MX, SPF, DKIM and DMARC",
+   "depth": "Use",
+   "priority": "P0",
+   "kind": "New",
+   "hours": 2,
+   "order": 238,
+   "status": "full",
+   "summary": "Why application email lands in spam, and the four DNS-based checks that decide it: MX records for receiving, and SPF, DKIM and DMARC for proving that mail claiming to be from your domain really is.",
+   "why": "Every product sends mail: password resets, invoices, order confirmations, OTPs. When that mail silently goes to spam the symptom reaches the TPM as 'users are not receiving anything', and the cause is almost always a missing or incomplete DNS record. This is one of the few failures a non-engineer can diagnose directly.",
+   "concepts": [
+    "MX records decide where mail is delivered",
+    "SPF lists who may send for your domain",
+    "DKIM signs messages cryptographically",
+    "DMARC sets the policy and reporting",
+    "Shared senders need an include in the policy",
+    "Checking a domain before blaming the app"
+   ],
+   "resources": [
+    "cfEmail",
+    "cfDns",
+    "cfDnsServers"
+   ],
+   "do_it": "For one domain your product sends from, look up its MX, SPF, DKIM and DMARC records and write down what each one says. Then list every system that sends mail as that domain and check each is covered.",
+   "prove": "A short deliverability audit of one domain: what exists, what is missing, which sending systems are not authorised, and the fix for each.",
+   "interview": "Our password reset emails are going to spam. Where do you start?",
+   "covers": [
+    "Email authentication",
+    "SPF",
+    "DKIM",
+    "DMARC"
+   ]
+  },
+  {
+   "id": "web11",
+   "category": "web-ecosystem",
+   "title": "APIs compared: REST, GraphQL, gRPC, WebSockets, webhooks",
+   "depth": "Understand",
+   "priority": "P0",
+   "kind": "New",
+   "hours": 2,
+   "order": 239,
+   "status": "full",
+   "summary": "The five API styles you will meet, sorted by one question: does the client ask for data, or does the server push it? REST, GraphQL and gRPC are the asking styles; WebSockets and webhooks are the pushing ones.",
+   "why": "'We'll expose an API' can mean five very different amounts of work, with different integration effort for the other side. Knowing which style fits which interaction pattern lets you challenge a choice early, when it is still cheap to change.",
+   "concepts": [
+    "Client asks versus server pushes",
+    "REST: resources and HTTP methods",
+    "GraphQL: one endpoint, client-shaped queries",
+    "gRPC: fast service-to-service calls",
+    "WebSockets: a long-lived two-way connection",
+    "Webhooks: event callbacks to your URL"
+   ],
+   "resources": [
+    "cfApi",
+    "graphql",
+    "grpc"
+   ],
+   "do_it": "List the integrations in your current product. For each, write which of the five styles it uses and whether the pattern fits: is anyone polling for something that should be a webhook, or holding a connection open for something that happens twice a day?",
+   "prove": "An integration map of your product naming the style of each interface, with one recommendation for a mismatch you found.",
+   "interview": "What is the difference between a webhook and an API call, and when would you choose each?",
+   "covers": [
+    "REST",
+    "GraphQL",
+    "gRPC",
+    "WebSockets and webhooks"
+   ]
+  },
+  {
+   "id": "web12",
+   "category": "web-ecosystem",
+   "title": "API design essentials: versioning, idempotency, rate limits, auth",
+   "depth": "Use",
+   "priority": "P0",
+   "kind": "New",
+   "hours": 2,
+   "order": 240,
+   "status": "full",
+   "summary": "The four things that decide whether an API is safe to depend on: versioning so clients do not break, idempotency so retries do not duplicate, rate limiting so one client cannot sink the service, and auth so only the right callers get in. Plus pagination for large lists.",
+   "why": "These are the questions a TPM can ask without reading code, and each one maps to a real incident: a client broken by a silent change, a customer charged twice, a service overwhelmed by one integration, a leaked token. Asking them at design time is far cheaper than finding out later.",
+   "concepts": [
+    "Versioning on breaking changes",
+    "Pagination: cursors over offsets",
+    "Idempotency keys make retries safe",
+    "Rate limiting with 429 and Retry-After",
+    "OAuth 2.0, OIDC and JWTs",
+    "What to ask in an API design review"
+   ],
+   "resources": [
+    "cfApi",
+    "mdnIdem",
+    "cfRate"
+   ],
+   "do_it": "Take one API your team owns or consumes and answer the four questions: how is it versioned, which write operations are idempotent, what are the rate limits and what happens at the limit, and how are callers authenticated. Note every answer nobody knows.",
+   "prove": "A completed four-question review of one real API with gaps listed and an owner against each.",
+   "interview": "How do you make sure a retried payment request does not charge the customer twice?",
+   "covers": [
+    "API versioning",
+    "Idempotency",
+    "Rate limiting",
+    "API authentication"
+   ]
+  },
+  {
+   "id": "web13",
+   "category": "web-ecosystem",
+   "title": "Rendering strategies: CSR, SSR, SSG and ISR",
+   "depth": "Understand",
+   "priority": "P0",
+   "kind": "New",
+   "hours": 2,
+   "order": 241,
+   "status": "full",
+   "summary": "The four ways a web page's HTML can be produced: in the browser (CSR), on the server for each request (SSR), on the build machine once (SSG), or built once and refreshed on a schedule (ISR). Modern frameworks let one site mix all four, route by route.",
+   "why": "Rendering choice decides search visibility, first-load speed, hosting cost and how complex a release is. TPMs are usually told 'we use React' and never told where the HTML is made, which is the part that affects the business.",
+   "concepts": [
+    "Where and when the HTML is made",
+    "CSR and the JavaScript wait",
+    "SSR and crawler-visible HTML",
+    "SSG and build-time pages",
+    "ISR and revalidation",
+    "Choosing per route, not per project"
+   ],
+   "resources": [
+    "fccRender",
+    "mdnWeb",
+    "vercelDeploys"
+   ],
+   "do_it": "Open your own product in a browser, right-click and choose 'View page source' (this shows the HTML the server sent, before JavaScript runs). If you see your real text and headings, the page is server-rendered or static. If you see an almost empty shell with script tags, it is client-rendered. Do this for three pages: home, a product or content page, and a logged-in screen.",
+   "prove": "A one-page table of your top five routes with the rendering strategy each uses today, whether it needs search visibility, and one route you would propose changing with the reason.",
+   "interview": "Marketing says our pages do not show up properly in Google. What would you check about how the pages are rendered?",
+   "covers": [
+    "Rendering strategies",
+    "CSR SSR SSG ISR",
+    "SEO and rendering"
+   ]
+  },
+  {
+   "id": "web14",
+   "category": "web-ecosystem",
+   "title": "Caching layers: where the answer comes from",
+   "depth": "Understand",
+   "priority": "P0",
+   "kind": "New",
+   "hours": 2.5,
+   "order": 242,
+   "status": "full",
+   "summary": "The stack of caches between a user and your database: browser, CDN or edge, reverse proxy, application cache such as Redis, and the database's own cache. How a request falls through them, why each layer that answers spares the ones below, and how to work out which layer actually served a given file.",
+   "why": "Caching is where cost, speed and the most confusing bugs all live. When someone says 'the change is live but I still see the old version', the answer is always a cache, and a TPM who knows the layers can ask which one instead of waiting.",
+   "concepts": [
+    "The layer order from browser to database",
+    "Hit, miss and fall-through",
+    "Knowing which layer served the response",
+    "Static asset offload to a CDN",
+    "Caching as a cost lever",
+    "GET is cacheable, POST is not"
+   ],
+   "resources": [
+    "cfCdn",
+    "awsCaching",
+    "mdnHttp"
+   ],
+   "do_it": "Pick one page of your product. Open the browser's developer tools, go to the Network tab and reload. For each file listed, note whether the size column says it came from the cache and which host served it. Then do a hard reload (Ctrl+Shift+R) and compare. Write down which assets came from the browser, which from a CDN host and which from your own domain.",
+   "prove": "A diagram of your product's caching layers with, for each layer, what it caches and who can clear it, reviewed by your DevOps lead.",
+   "interview": "We deployed a CSS change an hour ago and some users still see the old styles. Walk me through how you would find out where the old file is coming from.",
+   "covers": [
+    "Caching layers",
+    "CDN offload",
+    "Cache invalidation"
+   ]
+  },
+  {
+   "id": "web15",
+   "category": "web-ecosystem",
+   "title": "HTTP caching in depth: ETag, 304 and stale-while-revalidate",
+   "depth": "Understand",
+   "priority": "P1",
+   "kind": "New",
+   "hours": 1.5,
+   "order": 243,
+   "status": "full",
+   "summary": "The HTTP headers that control caching: Cache-Control with max-age, ETag validators, 304 Not Modified revalidation, stale-while-revalidate, and the two ways to retire an old file — purge the CDN or change the URL.",
+   "why": "These headers are the actual controls behind every 'why is the old version still showing' conversation. Knowing them lets you ask for a specific setting instead of asking for a cache clear.",
+   "concepts": [
+    "Cache-Control and max-age",
+    "ETag as a version fingerprint",
+    "If-None-Match and the 304 response",
+    "stale-while-revalidate",
+    "Purge on deploy",
+    "Versioned URLs and long max-age"
+   ],
+   "resources": [
+    "mdnHttp",
+    "cfCdn",
+    "awsCaching"
+   ],
+   "do_it": "Reload a page of your site with developer tools open, click any stylesheet or script in the Network tab and read its response headers. Write down the Cache-Control value, whether there is an ETag, and whether the status was 200 or 304. Do it once for a static asset and once for an API response, and note the difference.",
+   "prove": "A short note listing your three main asset types (HTML, versioned JS/CSS, API responses) with the Cache-Control policy each one uses and why, checked with a developer.",
+   "interview": "What is an ETag, and what does a 304 response mean for the user's loading time?",
+   "covers": [
+    "HTTP caching headers",
+    "ETag and revalidation",
+    "Cache busting"
+   ]
+  },
+  {
+   "id": "web16",
+   "category": "web-ecosystem",
+   "title": "Cloud fundamentals: IaaS, PaaS, SaaS and shared responsibility",
+   "depth": "Understand",
+   "priority": "P0",
+   "kind": "New",
+   "hours": 1.5,
+   "order": 244,
+   "status": "full",
+   "summary": "The three cloud service models and what they mean in practice: which layers of the stack the provider manages and which you still own. Plus the shared responsibility principle and what regions and availability zones are.",
+   "why": "These models decide who is accountable when something breaks or leaks, and they shape your cost and staffing. 'It's on the cloud' is not an answer to a security or uptime question; the service model is.",
+   "concepts": [
+    "The layers of the stack",
+    "IaaS, PaaS and SaaS boundaries",
+    "Shared responsibility",
+    "More managed means less control",
+    "Regions",
+    "Availability zones"
+   ],
+   "resources": [
+    "awsOverview",
+    "dockerOverview",
+    "cfVpn"
+   ],
+   "do_it": "List the cloud services your product depends on. For each, write IaaS, PaaS or SaaS, then write one line on what your team is still responsible for in that service: patching, configuration, access control, backups or data.",
+   "prove": "A one-page responsibility table for your product showing, per service, what the provider secures and what your team secures, confirmed by your DevOps or security lead.",
+   "interview": "If we move from virtual machines to a managed platform service, what security responsibilities do we keep?",
+   "covers": [
+    "Cloud service models",
+    "Shared responsibility",
+    "Regions and availability zones"
+   ]
+  },
+  {
+   "id": "web17",
+   "category": "web-ecosystem",
+   "title": "Modern cloud architecture: VMs to the edge",
+   "depth": "Understand",
+   "priority": "P0",
+   "kind": "New",
+   "hours": 2,
+   "order": 245,
+   "status": "full",
+   "summary": "The spectrum from virtual machines to containers, Kubernetes orchestration, serverless functions and edge functions. What each gives you, what it costs in operational effort, and why distance from the user is a physical constraint, not a configuration setting.",
+   "why": "This is the vocabulary of every infrastructure decision you will sit in. Each step trades control for less operational work, and each has a failure mode a TPM should be able to name before committing to it.",
+   "concepts": [
+    "VMs and full operating systems",
+    "Containers and why they scale",
+    "Kubernetes orchestration and self-healing",
+    "Serverless functions and cold starts",
+    "Edge functions near users",
+    "Latency as physical distance"
+   ],
+   "resources": [
+    "dockerOverview",
+    "k8sOverview",
+    "cfWorkers"
+   ],
+   "do_it": "Find out what your product actually runs on: virtual machines, containers, a Kubernetes cluster, serverless functions, or a mix. Then ask who handles OS patching and who is paged when a node fails. Write both answers down.",
+   "prove": "A one-page summary of your product's runtime model with the operational owner for each piece and one risk you identified, reviewed by your DevOps lead.",
+   "interview": "Why would a team move from virtual machines to containers, and what new work does that create?",
+   "covers": [
+    "VMs and containers",
+    "Kubernetes",
+    "Serverless and edge"
+   ]
+  },
+  {
+   "id": "web18",
+   "category": "web-ecosystem",
+   "title": "Performance, security and the standards checklist",
+   "depth": "Use",
+   "priority": "P0",
+   "kind": "New",
+   "hours": 2,
+   "order": 246,
+   "status": "full",
+   "summary": "The three Core Web Vitals with their exact thresholds (LCP, INP, CLS), the security standards that protect the app and the user, and the five-point checklist every modern web team should be able to tick off: accessibility, privacy, observability, CI/CD and sustainability.",
+   "why": "These are the measurable, auditable parts of web quality. They are also the parts most often skipped under delivery pressure, which makes them exactly what a TPM should be tracking.",
+   "concepts": [
+    "LCP, INP and CLS thresholds",
+    "What improves each vital",
+    "Defending the app: OWASP, CSP, CORS, validation",
+    "Protecting the user: HSTS, cookie flags, passkeys, MFA",
+    "The five-point standards checklist",
+    "Measuring at p75, not on your laptop"
+   ],
+   "resources": [
+    "webVitals",
+    "owaspTop10",
+    "webA11y"
+   ],
+   "do_it": "Run your product's main landing page through a Core Web Vitals report and write down its LCP, INP and CLS. Mark each as pass or fail against the thresholds below, and name one specific change for the worst one.",
+   "prove": "A quality scorecard for one product covering the three vitals with real numbers plus the five checklist items marked done, partial or missing, with an owner for each gap.",
+   "interview": "What are Core Web Vitals, and what would you do about a page with a poor LCP?",
+   "covers": [
+    "Core Web Vitals",
+    "Security standards",
+    "Accessibility and standards checklist"
    ]
   }
  ],
@@ -46416,6 +47051,3137 @@
    "deeper": [
     "mdnWeb",
     "appReview"
+   ]
+  },
+  "web01": {
+   "sections": [
+    {
+     "h": "Every page load is a chain of hand-offs",
+     "p": [
+      "When you type an address and press Enter, nothing jumps straight to a server. The request is handed from one specialist to the next, and each one does a small, specific job before passing it on.",
+      "The session opened with this picture for a reason: if you know each hop, you know where latency, caching and failures live. A page that feels slow is slow at one hop, not everywhere."
+     ]
+    },
+    {
+     "h": "The six hops",
+     "flowLabel": "A single page load, start to finish",
+     "flow": [
+      [
+       "Find the server",
+       [
+        [
+         "Browser",
+         "sends the HTTPS request"
+        ],
+        [
+         "DNS resolver",
+         "turns the name into an IP address"
+        ]
+       ]
+      ],
+      [
+       "Get close to the user",
+       [
+        [
+         "CDN / edge",
+         "handles TLS, cache and static files"
+        ],
+        [
+         "Load balancer",
+         "spreads traffic across servers"
+        ]
+       ]
+      ],
+      [
+       "Do the work",
+       [
+        [
+         "App server",
+         "runs your code"
+        ],
+        [
+         "Database",
+         "stores and returns the data"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "h": "What each hop is responsible for",
+     "table": [
+      [
+       "Hop",
+       "Its job",
+       "What goes wrong here"
+      ],
+      [
+       "Browser",
+       "Sends the request, then builds the page from what comes back",
+       "Too much JavaScript, too many requests"
+      ],
+      [
+       "DNS resolver",
+       "Turns a name like example.com into an IP address",
+       "Wrong or stale record, slow lookup"
+      ],
+      [
+       "CDN / edge",
+       "Terminates HTTPS, serves cached copies from a location near the user",
+       "Cache serving stale content, or caching nothing"
+      ],
+      [
+       "Load balancer",
+       "Spreads traffic across app servers and skips unhealthy ones",
+       "All traffic hitting one server; health checks misconfigured"
+      ],
+      [
+       "App server",
+       "Runs your application code",
+       "Unhandled errors, slow code, no capacity"
+      ],
+      [
+       "Database",
+       "Stores the data and answers queries",
+       "Slow queries, connection limits"
+      ]
+     ]
+    },
+    {
+     "h": "Latency is a queue: the fifty people at the door",
+     "p": [
+      "In the session the teacher explained latency with a house. \"Ghar mein agar das ki jagah pe pachaas log aaye to kya hota hai? Dheere hota hai... latency badhti hai.\" (If fifty people arrive at a house built for ten, everything slows down; latency goes up.)",
+      "The picture is simple. Five people fit inside. The other forty-five wait outside. As five leave, five enter. Nobody is broken, nobody is buggy, everyone is just waiting their turn. That waiting is latency.",
+      "His fix was equally plain: \"Phir aapne kya kiya, do aur room banaye\" (then you built two more rooms) - because you have the space and the processing power. More rooms means more servers, and a load balancer is what sends each arriving person to a room that still has space.",
+      "He also noted that a single server cannot auto-scale on its own. Only when servers sit behind a load balancer can you write a rule that adds a server when latency rises and removes it when latency falls."
+     ]
+    },
+    {
+     "h": "The response comes back the same way",
+     "p": [
+      "HTML, JSON and assets travel back along the same chain, and get cached at the edge wherever possible. That is why the second visitor to a page often gets it far faster than the first: the edge already has a copy and never disturbs your app server at all.",
+      "For a TPM this changes the question you ask. Not \"is the site slow?\" but \"is it slow for the first visitor or for everyone, and which hop is doing the waiting?\""
+     ]
+    },
+    {
+     "h": "In real projects",
+     "p": [
+      "Before escalating a slowness complaint, ask whether it is slow for everyone or only one region. Region-specific slowness usually points at the edge or DNS, not at your code.",
+      "Keep a current diagram of the request path with owners per hop. In an incident call it saves ten minutes of guessing.",
+      "Ask who owns the load balancer rules. Teams often discover during an outage that nobody has looked at them since launch."
+     ]
+    },
+    {
+     "h": "Common misconceptions",
+     "mis": [
+      [
+       "The browser talks straight to our server.",
+       "Several hops sit in between: DNS, a CDN or edge, and usually a load balancer."
+      ],
+      [
+       "Slow means the code is slow.",
+       "Latency is often queueing or a network hop, not application code."
+      ],
+      [
+       "Adding servers always fixes slowness.",
+       "It only helps if the bottleneck is capacity at the app tier; a slow database or a cold cache will not improve."
+      ]
+     ]
+    },
+    {
+     "h": "Key terms",
+     "gloss": [
+      [
+       "Request",
+       "A message from a browser asking a server for something"
+      ],
+      [
+       "Response",
+       "What the server sends back: HTML, JSON, an image, or an error"
+      ],
+      [
+       "DNS resolver",
+       "The service that turns a domain name into an IP address"
+      ],
+      [
+       "IP address",
+       "The numeric address of a machine on the internet"
+      ],
+      [
+       "CDN",
+       "Content delivery network: servers spread worldwide that keep copies of your files near users"
+      ],
+      [
+       "Edge",
+       "A CDN location close to the user, where cached content is served from"
+      ],
+      [
+       "Load balancer",
+       "A device that spreads incoming traffic across several servers"
+      ],
+      [
+       "App server",
+       "The machine that runs your application code"
+      ],
+      [
+       "Latency",
+       "The delay between asking for something and starting to get it"
+      ],
+      [
+       "Auto-scaling",
+       "Automatically adding or removing servers based on a rule"
+      ]
+     ]
+    }
+   ],
+   "quiz": [
+    [
+     "Name the six hops of a page load in order.",
+     "Browser, DNS resolver, CDN or edge, load balancer, app server, database."
+    ],
+    [
+     "What does the DNS resolver actually do?",
+     "Turns a domain name into an IP address."
+    ],
+    [
+     "Why can a single server not auto-scale?",
+     "Scaling adds and removes servers behind a load balancer; with one server there is nothing to spread traffic across."
+    ],
+    [
+     "Why is the second visitor to a page often faster than the first?",
+     "The edge has cached a copy and can answer without reaching your app server."
+    ]
+   ],
+   "deeper": [
+    "mdnWeb",
+    "cfDns",
+    "cfCdn",
+    "cfLb"
+   ]
+  },
+  "web02": {
+   "sections": [
+    {
+     "h": "Each era added a layer",
+     "p": [
+      "The web is about twenty-five years into commercial life, and it did not reinvent itself cleanly each time. Each era added something; the previous layer kept working underneath. That is why most stacks today still mix several eras at once.",
+      "This matters commercially. When an estimate feels too high for a small change, the usual reason is that the change touches a part of the system built under different assumptions."
+     ]
+    },
+    {
+     "h": "The timeline",
+     "table": [
+      [
+       "Era",
+       "What it introduced",
+       "What it still leaves behind"
+      ],
+      [
+       "Static HTML and CGI",
+       "Hand-written pages and server scripts",
+       "Pages and scripts nobody owns any more"
+      ],
+      [
+       "LAMP stack",
+       "Linux, Apache, MySQL, PHP: a cheap, complete server stack",
+       "Large server-rendered applications still running happily"
+      ],
+      [
+       "AJAX / Web 2.0",
+       "Pages update without a full reload",
+       "The expectation that nothing should ever reload"
+      ],
+      [
+       "Mobile and responsive",
+       "One layout that adapts to every screen",
+       "Breakpoint-based CSS and device testing"
+      ],
+      [
+       "Cloud",
+       "Servers rented on demand instead of bought",
+       "Monthly bills shaped like usage, not assets"
+      ],
+      [
+       "SPAs and JAMstack",
+       "Rich browser clients, prebuilt pages, APIs",
+       "Heavy JavaScript bundles and SEO questions"
+      ],
+      [
+       "Edge and AI",
+       "Code runs near users; AI sits in the loop",
+       "New latency and cost questions at the edge"
+      ]
+     ]
+    },
+    {
+     "h": "Why nothing is ever fully replaced",
+     "p": [
+      "Replacing an era costs money and carries risk, and the old layer usually still works. A twelve-year-old server-rendered admin screen that three people use is not a problem worth a rewrite. A twelve-year-old checkout that every customer touches is a different conversation.",
+      "In the session the teacher moved through this timeline quickly and used it mainly to set up a point he returned to all day: the layers you can see in a modern page load - the browser cache, the edge, the proxy, the app, the database - are those eras stacked on top of each other."
+     ]
+    },
+    {
+     "h": "What a TPM should do with this",
+     "bullets": [
+      "Tag each part of your product with an era, so you can see the mix at a glance.",
+      "Treat 'it is old' as a neutral fact, not a defect. Ask what it costs you per month in time and incidents.",
+      "When someone proposes a rewrite, ask what era problem it solves and who feels the pain today.",
+      "Expect integration work wherever two eras meet: an old server-rendered page calling a new API is where estimates grow.",
+      "Remember that hiring and knowledge follow eras too. The oldest layer is often the one with one expert and no documentation."
+     ]
+    },
+    {
+     "h": "In real projects",
+     "p": [
+      "When an estimate surprises you, ask which era of the system the change lands in before challenging the number.",
+      "Keep a short list of the parts with only one person who understands them. That is a delivery risk, not a technical one.",
+      "Modernise at the seams: replacing a boundary (one API, one page) is far safer than replacing a layer."
+     ]
+    },
+    {
+     "h": "Common misconceptions",
+     "mis": [
+      [
+       "Newer is always better for the business.",
+       "Newer suits new problems; a stable old layer that nobody has to touch costs nothing."
+      ],
+      [
+       "A rewrite will remove the old era.",
+       "Rewrites usually add a new era alongside the old one for a long transition period."
+      ],
+      [
+       "Legacy means broken.",
+       "Legacy means it predates current practice. Plenty of legacy runs perfectly."
+      ]
+     ]
+    },
+    {
+     "h": "Key terms",
+     "gloss": [
+      [
+       "CGI",
+       "An old way to run a server script per request to generate a page"
+      ],
+      [
+       "LAMP",
+       "Linux, Apache, MySQL, PHP: a classic server stack"
+      ],
+      [
+       "AJAX",
+       "Fetching data in the background so a page updates without reloading"
+      ],
+      [
+       "Responsive design",
+       "One layout that adapts to any screen size"
+      ],
+      [
+       "Cloud",
+       "Renting servers and services on demand instead of owning hardware"
+      ],
+      [
+       "SPA",
+       "Single-page application: one page the browser updates with JavaScript"
+      ],
+      [
+       "JAMstack",
+       "Prebuilt pages served from a CDN, with APIs for the dynamic parts"
+      ],
+      [
+       "Edge",
+       "Running code and caching content in locations close to users"
+      ]
+     ]
+    }
+   ],
+   "quiz": [
+    [
+     "What did AJAX change about web pages?",
+     "Pages could update with new data without a full reload."
+    ],
+    [
+     "What does LAMP stand for?",
+     "Linux, Apache, MySQL, PHP."
+    ],
+    [
+     "Why do modern stacks still contain old eras?",
+     "Each era added a layer rather than replacing the one before, and the old layer usually still works."
+    ],
+    [
+     "What is the newest era in the deck's timeline?",
+     "Edge and AI: code running near users, with AI in the loop."
+    ]
+   ],
+   "deeper": [
+    "mdnWeb",
+    "cfCdn",
+    "cfWorkers",
+    "vercelDeploys"
+   ]
+  },
+  "web03": {
+   "sections": [
+    {
+     "h": "One request, one response",
+     "p": [
+      "HTTP is the language of the web, and it is a strict turn-taking conversation. A client sends a request; the server sends back exactly one response. That is the whole shape of it.",
+      "Every message has a body (the actual content) and headers (the metadata about it). Headers carry the content type, the caching rules, the authentication token and the cookies. When engineers say \"check the headers\", they mean check this metadata, because most unexplained behaviour lives there.",
+      "A real request and response look like this. Request: GET /api/users/42 HTTP/1.1, Host: example.com, Accept: application/json. Response: HTTP/1.1 200 OK, Content-Type: application/json, Cache-Control: max-age=60, and the body {\"id\": 42, \"name\": \"Ada\"}."
+     ]
+    },
+    {
+     "h": "Stateless: the server does not remember you",
+     "p": [
+      "HTTP is stateless. Each request stands alone. The server has no memory of your previous request, and by default it has no idea you are the same person who logged in a minute ago.",
+      "State has to be carried with every request, in a cookie or a token. This single fact explains a lot of behaviour that looks like a bug: a user who appears logged out on one screen, a session that drops after a deploy, an API call that works in one tool and fails in another because the token was not attached."
+     ]
+    },
+    {
+     "h": "The five methods",
+     "table": [
+      [
+       "Method",
+       "Means",
+       "Typical use"
+      ],
+      [
+       "GET",
+       "Read",
+       "Fetch a page or a record; safe to repeat"
+      ],
+      [
+       "POST",
+       "Create or submit",
+       "Submit a form, create an order"
+      ],
+      [
+       "PUT",
+       "Replace",
+       "Replace a whole record with a new version"
+      ],
+      [
+       "PATCH",
+       "Partial update",
+       "Change a few fields on a record"
+      ],
+      [
+       "DELETE",
+       "Remove",
+       "Delete a record"
+      ]
+     ]
+    },
+    {
+     "h": "Status codes: the five families",
+     "p": [
+      "The first digit tells you the family, and the family tells you who should act. That is the part worth memorising."
+     ],
+     "table": [
+      [
+       "Family",
+       "Meaning",
+       "Who acts"
+      ],
+      [
+       "1xx",
+       "Informational",
+       "Nobody; rarely seen"
+      ],
+      [
+       "2xx",
+       "Success",
+       "Nobody; it worked"
+      ],
+      [
+       "3xx",
+       "Redirection",
+       "The browser follows it; check it is the right kind"
+      ],
+      [
+       "4xx",
+       "Client error: the request was wrong",
+       "The caller: wrong URL, missing auth, bad input"
+      ],
+      [
+       "5xx",
+       "Server error: the request was fine, the server failed",
+       "The server team"
+      ]
+     ]
+    },
+    {
+     "h": "301 vs 302, and the 500 rule",
+     "p": [
+      "The session spent real time on four codes, and this was the part the teacher raised his voice for.",
+      "On redirects he was crisp: 301 is permanent, 302 is temporary. The difference is not cosmetic. A 301 tells browsers and search engines to stop using the old address forever, and browsers cache it aggressively. Ship a 301 by mistake and visitors keep getting sent to the wrong place long after you fix the server, because their browser never asks again. A 302 says \"use this for now\" and the old address keeps its standing.",
+      "On server errors he was blunt. In the session: \"500 ka matlab hai ki exceptions properly handle nahi kiye gaye hain\" (a 500 means exceptions were not handled properly). He called it alarming - for the developer and for everyone. And then the rule he wanted the room to leave with: \"Mujhe 500 nahi chahiye, mujhe 502 nahi chahiye. Exception handling karo, error handling proper karo.\" (I do not want 500s, I do not want 502s. Do your exception handling, do your error handling properly.)",
+      "The point for a TPM is that a 500 is not a neutral error message. It means the code hit something it was never told how to handle and gave up in front of a user. A 502 means one server could not get a usable answer from another one behind it. Neither should be what a customer sees."
+     ]
+    },
+    {
+     "h": "How a TPM uses this",
+     "bullets": [
+      "When a bug report arrives, ask for the status code before anything else. 4xx and 5xx go to different people.",
+      "A 4xx is usually a client, integration or permission problem. A 5xx is yours.",
+      "Treat a 500 in production as a defect in error handling, not just a defect in the feature.",
+      "If a redirect is involved in an incident, ask whether it is 301 or 302. A wrong 301 is painful to undo."
+     ]
+    },
+    {
+     "h": "In real projects",
+     "p": [
+      "Add the status code to your bug report template. It removes a whole round of back-and-forth.",
+      "Ask for a dashboard of 5xx counts per deploy. A release that raises 5xx should be questioned even if no ticket was raised.",
+      "Agree with the team that a 500 reaching a user is a bug in its own right, logged separately from the feature that caused it."
+     ]
+    },
+    {
+     "h": "Common misconceptions",
+     "mis": [
+      [
+       "A 404 means the server is broken.",
+       "A 404 is a client error: the thing asked for does not exist. The server answered correctly."
+      ],
+      [
+       "All errors are the developer's fault.",
+       "4xx errors usually come from the caller, the integration or missing permissions."
+      ],
+      [
+       "A redirect is a redirect.",
+       "301 is permanent and heavily cached; 302 is temporary. Choosing wrong is hard to reverse."
+      ]
+     ]
+    },
+    {
+     "h": "Key terms",
+     "gloss": [
+      [
+       "HTTP",
+       "The protocol browsers and servers use to exchange requests and responses"
+      ],
+      [
+       "Header",
+       "Metadata on a request or response: type, caching, auth, cookies"
+      ],
+      [
+       "Stateless",
+       "Each request stands alone; the server keeps no memory between them"
+      ],
+      [
+       "Cookie",
+       "A small piece of data the browser stores and sends back with requests"
+      ],
+      [
+       "Token",
+       "A signed string that proves who the caller is"
+      ],
+      [
+       "301",
+       "Permanent redirect: the address has moved for good"
+      ],
+      [
+       "302",
+       "Temporary redirect: use this other address for now"
+      ],
+      [
+       "404",
+       "Not found: the client asked for something that does not exist"
+      ],
+      [
+       "500",
+       "Internal server error: the server code failed, usually an unhandled exception"
+      ],
+      [
+       "502",
+       "Bad gateway: a server in front could not get a valid response from the server behind it"
+      ]
+     ]
+    }
+   ],
+   "quiz": [
+    [
+     "What does stateless mean in HTTP?",
+     "Each request stands alone; state must be carried in a cookie or token."
+    ],
+    [
+     "What is the difference between 301 and 302?",
+     "301 is a permanent redirect, 302 is temporary."
+    ],
+    [
+     "What does a 500 usually tell you about the code?",
+     "That an exception was not handled properly and the server gave up."
+    ],
+    [
+     "Who should act on a 4xx versus a 5xx?",
+     "4xx is the caller's problem; 5xx is the server team's problem."
+    ]
+   ],
+   "deeper": [
+    "mdnHttp",
+    "mdnIdem",
+    "cfApi",
+    "cfApiWork"
+   ]
+  },
+  "web04": {
+   "sections": [
+    {
+     "h": "Same meaning, new delivery",
+     "p": [
+      "This is the one idea that makes the versions easy. The semantics of HTTP - the methods, the status codes, the headers - are defined once, in RFC 9110. Every version uses the same vocabulary. What each version changes is only how those messages move over the network.",
+      "So an upgrade from HTTP/1.1 to HTTP/2 or HTTP/3 does not change what your API means, what a 404 means, or how your code is written. It changes the shipping, not the goods. That is why it is usually a hosting or CDN change rather than an application rewrite."
+     ]
+    },
+    {
+     "h": "The three versions",
+     "table": [
+      [
+       "Version",
+       "What it changed",
+       "Main limitation it leaves"
+      ],
+      [
+       "HTTP/1.1",
+       "Persistent connections: reuse one connection for several requests",
+       "One response at a time per connection (head-of-line blocking)"
+      ],
+      [
+       "HTTP/2",
+       "Binary framing, many multiplexed streams on one connection, HPACK header compression",
+       "Still rides on TCP, so one lost packet stalls all streams"
+      ],
+      [
+       "HTTP/3",
+       "Runs over QUIC (UDP); no TCP head-of-line blocking, faster handshakes with TLS 1.3 built in",
+       "Newer; needs support across the network path"
+      ]
+     ]
+    },
+    {
+     "h": "Head-of-line blocking in plain English",
+     "p": [
+      "Head-of-line blocking is a queue where one stuck item holds up everything behind it, even though the rest are ready to go.",
+      "In HTTP/1.1 it happens at the request level: a connection handles one response at a time, so a slow response blocks the queue behind it. HTTP/2 fixed that by multiplexing - many streams sharing one connection, interleaved - so a slow one does not block the others.",
+      "But HTTP/2 still runs over TCP, and TCP insists on delivering bytes in order. Lose one packet and every multiplexed stream waits for the retransmission, even the streams that had nothing to do with it. HTTP/3 moves to QUIC over UDP, where streams are independent, so a loss on one stream no longer stalls the rest."
+     ]
+    },
+    {
+     "h": "TCP acknowledges, UDP fires and forgets",
+     "p": [
+      "The session taught this with a contrast the teacher repeated twice. TCP, Transmission Control Protocol, works on a handshake and it acknowledges: \"vo acknowledge karta hai\" - every piece sent is confirmed received, and anything missing is sent again. That is why it is reliable and why it is strict about order.",
+      "UDP is the opposite temperament. In the session: \"UDP hota hai, vo chhod dega, response aayega nahi, vo pata nahi chalega aapko\" (UDP just releases it; no response comes back, and you will not know). It fires and forgets. No handshake, no acknowledgement, no retransmission by the protocol itself.",
+      "That sounds worse, and for a file transfer it would be. QUIC's trick is to take UDP's freedom from forced ordering and rebuild reliability per stream on top, so a loss is repaired where it happened instead of freezing everything. The teacher rated HTTP/3 the better one for exactly this reason."
+     ]
+    },
+    {
+     "h": "What this means for a TPM",
+     "bullets": [
+      "Treat an HTTP version upgrade as an infrastructure change, not a development project. Ask hosting and CDN, not the feature team.",
+      "The gain is largest for pages that fetch many small files over poor networks. A single heavy API call will barely notice.",
+      "Ask what version your CDN serves to users versus what it uses to reach your origin. They are often different and only the first one touches users.",
+      "Do not accept a version number as a performance result. Ask for a before-and-after measurement of what users feel."
+     ]
+    },
+    {
+     "h": "In real projects",
+     "p": [
+      "Check the Protocol column before anyone proposes an HTTP upgrade project. You may already be on HTTP/2 or 3 via your CDN and not know it.",
+      "Pair any protocol upgrade with a Core Web Vitals measurement before and after, so the claim is testable.",
+      "If a vendor quotes a percentage improvement, ask on what network and what page. These gains are highly conditional."
+     ]
+    },
+    {
+     "h": "Common misconceptions",
+     "mis": [
+      [
+       "HTTP/2 made HTTP/1.1 obsolete.",
+       "All three are in use; many origin servers and internal hops still speak 1.1."
+      ],
+      [
+       "Upgrading HTTP version requires changing application code.",
+       "It changes transport, not semantics; it is usually a server or CDN configuration change."
+      ],
+      [
+       "UDP is just an unreliable version of TCP.",
+       "UDP leaves reliability to the layer above, which is exactly what lets QUIC repair losses per stream."
+      ]
+     ]
+    },
+    {
+     "h": "Key terms",
+     "gloss": [
+      [
+       "Semantics",
+       "The meaning of HTTP messages: methods, status codes, headers"
+      ],
+      [
+       "Transport",
+       "How those messages travel over the network"
+      ],
+      [
+       "RFC 9110",
+       "The specification that defines HTTP semantics once for all versions"
+      ],
+      [
+       "Persistent connection",
+       "Reusing one connection for several requests instead of opening a new one each time"
+      ],
+      [
+       "Head-of-line blocking",
+       "One stuck item in a queue holding up everything behind it"
+      ],
+      [
+       "Multiplexing",
+       "Carrying many independent streams over one connection at the same time"
+      ],
+      [
+       "HPACK",
+       "HTTP/2's compression for repeated headers"
+      ],
+      [
+       "TCP",
+       "Reliable, ordered, acknowledged transport"
+      ],
+      [
+       "UDP",
+       "Fast, connectionless transport with no acknowledgement"
+      ],
+      [
+       "QUIC",
+       "The transport under HTTP/3: runs on UDP with TLS 1.3 built in"
+      ]
+     ]
+    }
+   ],
+   "quiz": [
+    [
+     "What stays the same across HTTP/1.1, 2 and 3?",
+     "The semantics: methods, status codes and headers, defined once in RFC 9110."
+    ],
+    [
+     "What does HTTP/2 multiplexing solve?",
+     "Request-level head-of-line blocking: many streams share one connection instead of one response at a time."
+    ],
+    [
+     "What does HTTP/3 run on, and why?",
+     "QUIC over UDP, to avoid TCP's head-of-line blocking and get faster handshakes with TLS 1.3 built in."
+    ],
+    [
+     "State the difference between TCP and UDP in one line each.",
+     "TCP handshakes and acknowledges every piece; UDP fires and forgets with no acknowledgement."
+    ]
+   ],
+   "deeper": [
+    "mdnHttp",
+    "cfIpProto",
+    "cfUdp",
+    "cfCdn"
+   ]
+  },
+  "web05": {
+   "sections": [
+    {
+     "h": "What TLS does, and what it does not",
+     "p": [
+      "TLS is the layer that wraps HTTP so it becomes HTTPS. It does two jobs at once. It encrypts the exchange, so anyone watching the network sees unreadable bytes instead of your customer's data. And it authenticates the server, so the browser can be confident it is talking to the real example.com and not an imposter in the middle.",
+      "What it does not do is make your application secure. TLS protects data in transit. It says nothing about whether your code validates input, whether your permissions are enforced, or whether your database is exposed. A site can be perfectly encrypted and still be wide open."
+     ]
+    },
+    {
+     "h": "Certificates and who vouches for them",
+     "p": [
+      "The server proves it owns the domain by presenting a certificate signed by a certificate authority, or CA - an organisation that browsers already trust. The browser checks the signature chain and the name on the certificate before it will show the page without warnings.",
+      "This is a chain of trust, not a magic property. The browser trusts the CA; the CA checked that whoever asked for the certificate controlled the domain; so the browser trusts the server. Break any link and the user gets a full-page warning, which in practice means the page is dead.",
+      "The most common real-world failure is boring: the certificate expires. It is a calendar problem that looks like an outage, and it is entirely preventable with automated renewal and an alert before the date."
+     ]
+    },
+    {
+     "h": "The TLS 1.3 handshake",
+     "p": [
+      "TLS 1.3 completes a full handshake in one round trip, which is why modern HTTPS feels free rather than slow. The sequence from the deck is worth reading once even if you never use it directly."
+     ],
+     "steps": [
+      [
+       "ClientHello + key share",
+       "The browser opens with its supported options and its half of the key material."
+      ],
+      [
+       "ServerHello + key share",
+       "The server answers with its choice and its half of the key material."
+      ],
+      [
+       "Derive session keys",
+       "Both sides independently compute the same session keys from the two halves."
+      ],
+      [
+       "Certificate + Finished",
+       "The server sends its certificate and a Finished message, now encrypted."
+      ],
+      [
+       "Finished",
+       "The client confirms."
+      ],
+      [
+       "Encrypted application data",
+       "The actual HTTP request and response flow, encrypted."
+      ]
+     ]
+    },
+    {
+     "h": "HSTS and HTTPS everywhere",
+     "p": [
+      "HSTS, HTTP Strict Transport Security, is a header that tells the browser this site is HTTPS only. Once the browser has seen it, it will not even attempt a plain HTTP connection to that site, which closes the gap where a user types the address without https and gets intercepted before the redirect.",
+      "The modern standard is HTTPS on every page, not just login and checkout. The old habit of encrypting only the sensitive forms leaves everything else readable and modifiable in transit, including the pages that link to those forms.",
+      "The practical trap for a TPM is mixed content: an HTTPS page that pulls an image, script or stylesheet over plain HTTP. Browsers block it, and the page breaks in ways that look like a front-end bug. It shows up most often after a migration, when old absolute URLs survive in content or templates."
+     ]
+    },
+    {
+     "h": "In real projects",
+     "p": [
+      "Keep a certificate expiry calendar with an owner and an alert at least two weeks ahead. Expired certificates cause more outages than attacks do.",
+      "After any migration, scan for mixed content before go-live. It is the usual cause of 'the page looks broken only in production'.",
+      "When someone says the site is secure because it has HTTPS, separate the two questions: data in transit, and application security. HTTPS answers only the first."
+     ]
+    },
+    {
+     "h": "Common misconceptions",
+     "mis": [
+      [
+       "HTTPS means the site is safe.",
+       "It protects data in transit. Application vulnerabilities are untouched by it."
+      ],
+      [
+       "Only login and payment pages need HTTPS.",
+       "The standard is HTTPS on every page; anything plain is readable and modifiable in transit."
+      ],
+      [
+       "A padlock means the site is legitimate.",
+       "It means the connection is encrypted and the certificate matches the domain, not that the owner is trustworthy."
+      ]
+     ]
+    },
+    {
+     "h": "Key terms",
+     "gloss": [
+      [
+       "TLS",
+       "Transport Layer Security: the encryption layer that turns HTTP into HTTPS"
+      ],
+      [
+       "HTTPS",
+       "HTTP carried inside TLS"
+      ],
+      [
+       "Certificate",
+       "A file proving a server owns a domain, signed by a trusted authority"
+      ],
+      [
+       "Certificate authority (CA)",
+       "An organisation browsers trust to issue and sign certificates"
+      ],
+      [
+       "Handshake",
+       "The opening exchange that agrees keys and verifies the server"
+      ],
+      [
+       "1-RTT",
+       "One round trip: the handshake completes in a single there-and-back"
+      ],
+      [
+       "Session key",
+       "The shared secret both sides derive and then use to encrypt traffic"
+      ],
+      [
+       "HSTS",
+       "A header telling browsers to use HTTPS only for this site"
+      ],
+      [
+       "Mixed content",
+       "Insecure resources loaded into a secure page; browsers block them"
+      ]
+     ]
+    }
+   ],
+   "quiz": [
+    [
+     "What two jobs does TLS do?",
+     "It encrypts the exchange and authenticates the server's identity."
+    ],
+    [
+     "What does a certificate prove?",
+     "That the server controls the domain, vouched for by a certificate authority the browser trusts."
+    ],
+    [
+     "How many round trips does a full TLS 1.3 handshake take?",
+     "One."
+    ],
+    [
+     "What does HSTS do?",
+     "Tells the browser this site is HTTPS only, so it never tries plain HTTP."
+    ]
+   ],
+   "deeper": [
+    "cfHttps",
+    "cfTls",
+    "owaspTop10",
+    "cfWaf"
+   ]
+  },
+  "web06": {
+   "sections": [
+    {
+     "h": "Three languages, three jobs",
+     "p": [
+      "Every web page is built from three things, and they divide cleanly. HTML is structure and meaning: headings, links, lists, forms. CSS is presentation: layout, colour, type, and the rules that make the page respond to screen size. JavaScript is behaviour: reacting to events, fetching data, changing the page after it has loaded.",
+      "Keeping them separate in your head helps when triaging. A missing heading hierarchy is an HTML problem and often an accessibility one. A layout that collapses on mobile is CSS. A button that does nothing is JavaScript."
+     ]
+    },
+    {
+     "h": "The critical rendering path",
+     "p": [
+      "The browser does not improvise. It follows a fixed order from markup to pixels, and the deck splits it into two halves: building a model of the page, then drawing it."
+     ],
+     "steps": [
+      [
+       "1. HTML to DOM",
+       "Parse the markup into nodes: the document object model, the browser's tree of the page."
+      ],
+      [
+       "2. CSS to CSSOM",
+       "Parse the stylesheets into rules: the CSS object model."
+      ],
+      [
+       "3. Render tree",
+       "Combine the two into the visible nodes with their styles attached."
+      ],
+      [
+       "4. Layout",
+       "Work out the size and position of every box on the page."
+      ],
+      [
+       "5. Paint",
+       "Fill in the actual pixels: colours, text, shadows, images."
+      ],
+      [
+       "6. Composite",
+       "Merge the layers together, usually on the GPU, into the final frame."
+      ]
+     ]
+    },
+    {
+     "h": "The order is fixed, and that is the point",
+     "p": [
+      "In the session the teacher treated this as a quiz he had set earlier, and the answer he wanted was the order itself: \"Sabse pehle layout dekhta hai... phir paint karta hai\" (first it does layout, then it paints). He stressed that the browser does this in a fixed order, not arbitrarily.",
+      "That fixed order is what makes performance work predictable. Anything that changes the size or position of elements forces layout again, and everything after it has to repeat. Anything that changes only colour or opacity can often be handled in paint or composite alone, which is far cheaper.",
+      "It also explains the jumpy page everyone complains about. When an image arrives without declared dimensions, or an ad slot has no reserved space, the browser has to redo layout after the fact and the content you were reading moves. Reserving space in advance removes the jump entirely."
+     ]
+    },
+    {
+     "h": "Reading this as a TPM",
+     "bullets": [
+      "Ask which step dominates the slow page before accepting a fix. 'Reduce JavaScript' is not an answer to a layout problem.",
+      "Content that moves while loading is a layout problem caused by unreserved space, not a network problem.",
+      "JavaScript competes with rendering for the main thread: shipping less of it helps every step after parsing.",
+      "A page can reach first paint quickly and still feel broken if it is not interactive. Ask about both."
+     ]
+    },
+    {
+     "h": "In real projects",
+     "p": [
+      "Set width and height on images and reserve space for ads and embeds. It is the cheapest fix for a page that feels unstable.",
+      "When a performance ticket says 'optimise the page', ask which of the six steps it targets. If nobody can say, the work is not scoped.",
+      "Run the Performance tab on a throttled connection, not your office wifi. Most rendering problems only appear on slow devices."
+     ]
+    },
+    {
+     "h": "Common misconceptions",
+     "mis": [
+      [
+       "The page is slow because the server is slow.",
+       "Rendering is a separate phase; a fast response can still paint slowly."
+      ],
+      [
+       "Rendering order varies by browser.",
+       "The sequence is fixed: build the model, then layout, paint, composite."
+      ],
+      [
+       "Once something is visible, the page is ready.",
+       "Visible is not interactive. A painted page can still ignore clicks while JavaScript is busy."
+      ]
+     ]
+    },
+    {
+     "h": "Key terms",
+     "gloss": [
+      [
+       "HTML",
+       "The markup that gives a page structure and meaning"
+      ],
+      [
+       "CSS",
+       "The rules that control presentation: layout, colour, type"
+      ],
+      [
+       "JavaScript",
+       "The code that gives a page behaviour"
+      ],
+      [
+       "DOM",
+       "Document object model: the browser's tree of the parsed HTML"
+      ],
+      [
+       "CSSOM",
+       "CSS object model: the parsed style rules"
+      ],
+      [
+       "Render tree",
+       "The visible nodes with their styles attached, ready to draw"
+      ],
+      [
+       "Layout",
+       "Calculating the size and position of every element"
+      ],
+      [
+       "Paint",
+       "Filling in pixels: colour, text, images, shadows"
+      ],
+      [
+       "Composite",
+       "Merging painted layers into the final frame, usually on the GPU"
+      ],
+      [
+       "Critical rendering path",
+       "The fixed sequence from HTML and CSS to pixels on screen"
+      ]
+     ]
+    }
+   ],
+   "quiz": [
+    [
+     "Name the six steps of the critical rendering path in order.",
+     "HTML to DOM, CSS to CSSOM, render tree, layout, paint, composite."
+    ],
+    [
+     "What is the DOM?",
+     "The browser's tree of nodes built by parsing the HTML."
+    ],
+    [
+     "Why does content jump around while a page loads?",
+     "Something arrived without reserved space, forcing the browser to redo layout."
+    ],
+    [
+     "Which of the three languages handles behaviour?",
+     "JavaScript; HTML is structure, CSS is presentation."
+    ]
+   ],
+   "deeper": [
+    "mdnWeb",
+    "fccRender",
+    "webVitals",
+    "webA11y"
+   ]
+  },
+  "web07": {
+   "sections": [
+    {
+     "h": "Why names need translating",
+     "p": [
+      "Computers on the internet find each other by IP address, a number such as 192.0.2.10. People remember names such as example.com. DNS, the Domain Name System, is the lookup service that turns one into the other. It is a directory, not a delivery system: it hands your browser an address, and the browser then makes its own connection to that address.",
+      "Nothing else in the request chain can start until this step finishes. That is why DNS is worth more of your attention than its size suggests."
+     ]
+    },
+    {
+     "h": "The post office, the way it was taught",
+     "p": [
+      "In the session the teacher opened with this picture and came back to it twice: \"DNS resolver post office ki tarah kaam karta hai\" (the DNS resolver works like a post office). The domain is the street address. The post office does not know every house in the country, so it passes your letter up the chain: local office, then area, then state, until someone knows exactly where the street is.",
+      "He then scaled the picture up. There is one post office in a locality, but there are thousands of resolvers, because resolvers are public-facing and every network needs one. Your office, your home broadband and your phone are probably each using a different one. That single fact explains the most common DNS complaint you will hear: a change is visible to one person and not to another, because they asked different post offices.",
+      "The second picture he used was tenants. \"Chitthi 18 number pe hi aayegi, samajh rahe hain?\" (the letter still arrives at number 18, you follow?). One building can hold several tenants. The address gets the letter to the building; the name on the envelope decides which tenant opens it. One IP address can serve many names, and the record is what tells the server which one you meant."
+     ]
+    },
+    {
+     "h": "The four hops",
+     "steps": [
+      [
+       "Check the caches first",
+       "The browser looks in its own cache, then the operating system's. If a recent answer is still valid, the lookup ends here and no network request is made at all."
+      ],
+      [
+       "Recursive resolver",
+       "On a miss, the question goes to a recursive resolver, usually run by the internet provider or a public resolver service. This is the hop that does the legwork on your behalf."
+      ],
+      [
+       "Root servers",
+       "The resolver asks a root server, which does not know example.com but does know who handles the .com part. It points to the right top-level domain servers."
+      ],
+      [
+       "TLD servers",
+       "The .com (or .org, .in) servers do not hold the website's address either. They hold the delegation: the name servers that are authoritative for example.com."
+      ],
+      [
+       "Authoritative name server",
+       "This is the machine that actually holds the domain's records. It gives the real answer, for example the A record with the IP address."
+      ],
+      [
+       "Cache on the way back",
+       "Every hop stores the answer as it passes back, for as long as the record's TTL allows. The next person to ask gets it much sooner."
+      ]
+     ]
+    },
+    {
+     "h": "The hops as a picture",
+     "flowLabel": "One lookup for example.com, from browser to answer",
+     "flow": [
+      [
+       "Ask locally",
+       [
+        [
+         "Browser cache",
+         "answer already on the device?"
+        ],
+        [
+         "OS cache",
+         "answer already on the machine?"
+        ]
+       ]
+      ],
+      [
+       "Walk the hierarchy",
+       [
+        [
+         "Recursive resolver",
+         "does the legwork"
+        ],
+        [
+         "Root servers",
+         "points to .com"
+        ],
+        [
+         "TLD servers",
+         "points to the name servers"
+        ],
+        [
+         "Authoritative server",
+         "holds the records"
+        ]
+       ]
+      ],
+      [
+       "Come back",
+       [
+        [
+         "Answer returned",
+         "an IP address"
+        ],
+        [
+         "Cached at each hop",
+         "for the length of the TTL"
+        ],
+        [
+         "Browser connects",
+         "now the real request starts"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "h": "What this lets a TPM ask",
+     "bullets": [
+      "\"Is this a DNS problem or an application problem?\" If the name resolves but the page errors, the chain worked and the fault is further down.",
+      "\"Which resolver were you using when you saw that?\" Different people, different post offices, different cached answers.",
+      "\"Who holds the authoritative records for this domain, and does our team have access?\" Teams routinely discover during a go-live that nobody present can edit the records.",
+      "\"When was the record last changed, and by whom?\" A DNS change log is the fastest way to explain a sudden regional outage.",
+      "\"Does the domain renewal date sit in anyone's calendar?\" An expired domain looks exactly like a total outage."
+     ]
+    },
+    {
+     "h": "In real projects",
+     "p": [
+      "Before any go-live, confirm in writing who can edit the authoritative records and that someone on the call has working access. This is the single most common cause of a stalled cutover.",
+      "Put the domain and certificate expiry dates on the project calendar with a reminder a month ahead. Both failures look like a dead site and both are entirely avoidable.",
+      "When a user reports 'the site is down', ask what they see and from where before escalating. A name that does not resolve and a page that returns an error are two different incidents with different owners."
+     ]
+    },
+    {
+     "h": "Common misconceptions",
+     "mis": [
+      [
+       "DNS is where the website lives.",
+       "DNS only holds the address. The site lives on servers; DNS just tells the browser where to go."
+      ],
+      [
+       "A DNS change takes effect instantly everywhere.",
+       "There is no push. Old cached answers stay in use until their TTL expires, so the change appears gradually."
+      ],
+      [
+       "If I can see the new site, everyone can.",
+       "You may have a fresh answer while other resolvers still serve the old one."
+      ]
+     ]
+    },
+    {
+     "h": "Key terms",
+     "gloss": [
+      [
+       "DNS",
+       "Domain Name System: the internet's directory, turning names into IP addresses"
+      ],
+      [
+       "IP address",
+       "The numeric address a computer actually connects to, such as 192.0.2.10"
+      ],
+      [
+       "Resolver",
+       "The server that does the lookup work on your behalf; usually your provider's or a public one"
+      ],
+      [
+       "Recursive lookup",
+       "A resolver asking each level in turn until it gets a real answer"
+      ],
+      [
+       "Root server",
+       "The top of the hierarchy; points to the right top-level domain servers"
+      ],
+      [
+       "TLD",
+       "Top-level domain: the last part of a name, such as .com, .org or .in"
+      ],
+      [
+       "Authoritative name server",
+       "The server that holds a domain's real records and gives the final answer"
+      ],
+      [
+       "Cache",
+       "A stored copy of a previous answer, reused until it expires"
+      ],
+      [
+       "Propagation",
+       "The everyday word for waiting until old cached answers expire everywhere"
+      ]
+     ]
+    }
+   ],
+   "quiz": [
+    [
+     "In one sentence, what does DNS do?",
+     "It turns a human-readable domain name into the IP address a computer can connect to."
+    ],
+    [
+     "Name the four hops of a lookup after the local caches miss.",
+     "Recursive resolver, root servers, TLD servers, authoritative name server."
+    ],
+    [
+     "Why can two colleagues see different results right after a DNS change?",
+     "They use different resolvers, which hold different cached answers that expire at different times."
+    ],
+    [
+     "Which server actually holds the domain's records?",
+     "The authoritative name server."
+    ]
+   ],
+   "deeper": [
+    "cfDns",
+    "cfDnsServers",
+    "cfIp",
+    "cfRegistrar"
+   ]
+  },
+  "web08": {
+   "sections": [
+    {
+     "h": "DNS versus the name server",
+     "p": [
+      "The teacher flagged this one himself. In the session he called it \"thoda sa tough topic\" (a slightly tough topic) and said he would go slow, then taught it a second time later. It is worth slowing down on because the two words get used interchangeably and they are not the same thing.",
+      "DNS is the system: the whole naming scheme and the process of looking a name up. A name server is a specific machine, or a small set of machines, that holds a domain's records and answers queries about them. His phrasing was blunt: \"Woh papa hai, woh maintain karega records\" (that one is the parent; it maintains the records).",
+      "So the resolver's first real question is never 'what is the IP?' It is 'which name server is responsible for this domain?' Only after that does it ask the responsible machine for the actual record. Most domains list two or more name servers so that one can fail without the domain disappearing."
+     ]
+    },
+    {
+     "h": "The zone",
+     "p": [
+      "The full set of records for a domain is called its zone. He described the zone's job as a short list of questions: where is its mail server, where is its host, what are its CNAMEs. If you ever get handed a 'zone file', that is what you are looking at: every record for that domain in one list.",
+      "A record can only hold what its type allows. An A record holds an IP address and nothing else. This matters more than it sounds, because a lot of change requests fail simply because someone asked for the wrong record type."
+     ]
+    },
+    {
+     "h": "The records you will meet",
+     "table": [
+      [
+       "Record",
+       "Holds",
+       "Plain meaning",
+       "Typical use"
+      ],
+      [
+       "A",
+       "An IPv4 address",
+       "This name lives at this address",
+       "example.com points at a server"
+      ],
+      [
+       "AAAA",
+       "An IPv6 address",
+       "Same as A, newer address format",
+       "Modern dual-stack hosting"
+      ],
+      [
+       "CNAME",
+       "Another name",
+       "This name is an alias for that name",
+       "admin.example.com points at a hosting provider's name"
+      ],
+      [
+       "MX",
+       "Mail server names, with priorities",
+       "Send mail for this domain here",
+       "Moving to a new mail provider"
+      ],
+      [
+       "TXT",
+       "Free text",
+       "Anything a service needs to read",
+       "Domain verification, SPF and DMARC policies"
+      ],
+      [
+       "NS",
+       "Name server names",
+       "These machines are authoritative here",
+       "Delegating the domain to a DNS provider"
+      ]
+     ]
+    },
+    {
+     "h": "A versus CNAME, the part people get wrong",
+     "p": [
+      "The rule he stressed is about where each type belongs. An A record sits on the naked domain, the one with no subdomain in front: example.com itself. It holds an IP address directly.",
+      "Subdomains are normally pointed with CNAMEs. His words were \"Kisi bhi sub domain ko CNAME se bhejna hai\" (any subdomain is sent via a CNAME). The examples he worked through were of the shape admin.example.com and www.example.com: both are subdomains, both are set up as CNAMEs pointing at some other name.",
+      "The practical advantage is maintenance. If admin.example.com is a CNAME to a provider's name and the provider changes its IP address, nothing in your zone needs touching. If it were an A record with a hard-coded IP, someone would have to notice and edit it, usually after the outage.",
+      "One limitation to know: a CNAME is an alias for the whole name, so you normally cannot put a CNAME on the naked domain alongside its other records. That is why the root uses an A record and the subdomains use CNAMEs."
+     ]
+    },
+    {
+     "h": "Reading a record line",
+     "p": [
+      "A record is usually written as one line: the name, the TTL in seconds, the class, the type, then the value. The deck's example is `example.com. 300 IN A 192.0.2.10`, which reads as: for the name example.com, resolvers may cache this for 300 seconds, it is an internet-class A record, and the address is 192.0.2.10.",
+      "You do not need to write these. You need to be able to look at one in a ticket and say whether it is the right type, on the right name, with a sensible cache time."
+     ]
+    },
+    {
+     "h": "In real projects",
+     "p": [
+      "When a developer asks you to 'add a DNS entry', get three things in the ticket: the exact name, the record type and the exact value. Half of failed DNS requests are a right value on the wrong record type.",
+      "Keep a short, current list of every domain and subdomain your product uses and what each one points at. Forgotten subdomains pointing at servers nobody runs any more are a real security problem.",
+      "The registrar and the DNS host can be two different companies. Before a migration, write down which is which, because the login you need depends on what you are changing."
+     ]
+    },
+    {
+     "h": "Common misconceptions",
+     "mis": [
+      [
+       "A CNAME and an A record are interchangeable.",
+       "An A record holds an IP address, a CNAME points at another name; they behave differently when the target moves, and a CNAME normally cannot sit on the naked domain."
+      ],
+      [
+       "DNS and the name server mean the same thing.",
+       "DNS is the system; the name server is the specific machine that maintains and serves the records."
+      ],
+      [
+       "Buying the domain means you control the DNS.",
+       "The registrar sells the name; the DNS records may be hosted somewhere else entirely, with separate access."
+      ]
+     ]
+    },
+    {
+     "h": "Key terms",
+     "gloss": [
+      [
+       "Name server",
+       "The specific machine that holds a domain's records and answers queries for it"
+      ],
+      [
+       "Zone",
+       "The complete set of DNS records for a domain"
+      ],
+      [
+       "Zone file",
+       "The written list of those records"
+      ],
+      [
+       "A record",
+       "Maps a name to an IPv4 address"
+      ],
+      [
+       "AAAA record",
+       "Maps a name to an IPv6 address"
+      ],
+      [
+       "CNAME",
+       "An alias: this name resolves to another name"
+      ],
+      [
+       "MX record",
+       "Names the mail servers that accept mail for the domain"
+      ],
+      [
+       "TXT record",
+       "Holds free text a service reads, such as verification strings and mail policies"
+      ],
+      [
+       "NS record",
+       "Delegates the domain to its authoritative name servers"
+      ],
+      [
+       "Naked domain",
+       "The domain with no subdomain in front, such as example.com"
+      ],
+      [
+       "Subdomain",
+       "A name in front of the domain, such as admin.example.com"
+      ],
+      [
+       "Registrar",
+       "The company you buy and renew the domain name from; it may or may not also host your DNS"
+      ]
+     ]
+    }
+   ],
+   "quiz": [
+    [
+     "What is the difference between DNS and a name server?",
+     "DNS is the whole naming system and lookup process; a name server is the specific machine holding a domain's records."
+    ],
+    [
+     "What is a zone?",
+     "The complete set of DNS records for one domain."
+    ],
+    [
+     "Which record type would you use for a new subdomain such as admin.example.com, and why?",
+     "A CNAME, so it follows the target name automatically if the target's IP address changes."
+    ],
+    [
+     "Which record type carries SPF and domain-verification strings?",
+     "TXT."
+    ]
+   ],
+   "deeper": [
+    "cfDnsServers",
+    "cfDns",
+    "cfRegistrar",
+    "cfIp"
+   ]
+  },
+  "web09": {
+   "sections": [
+    {
+     "h": "Why caching exists at all",
+     "p": [
+      "Imagine every single visitor to a popular site asking that site's name servers directly, every time. The name servers would collapse under the volume. In the session the teacher made exactly that link to his crowd analogy: \"Wahi cheez DNS server ko bhi to laagu padti hai\" (the same thing applies to the DNS server too). Fifty people at one door is a problem whether the door is a web server or a name server.",
+      "So answers are cached. The first person to look up a name goes all the way to the authoritative name server. The answer is then stored at each hop on the way back, and later lookups are served from that stored copy until it expires. For a busy site, the overwhelming majority of lookups never reach the name server at all."
+     ]
+    },
+    {
+     "h": "TTL, the number that controls everything",
+     "p": [
+      "TTL means time to live, measured in seconds. It is part of the record and it tells every resolver how long it may keep the answer before asking again. In the deck's example line, `example.com. 300 IN A 192.0.2.10`, the 300 is the TTL: resolvers may cache that answer for 300 seconds.",
+      "A long TTL means fewer lookups, less load and slightly faster page starts, but slow change. A short TTL means more lookups and a little more latency, but changes take effect quickly. There is no universally correct value; there is only the right value for what you are about to do.",
+      "That is the whole trade-off, and it is why the standard migration advice is to change the TTL twice: short while you are changing things, back to normal when you are done."
+     ]
+    },
+    {
+     "h": "Propagation is not a push",
+     "p": [
+      "'Propagation' is the word everyone uses and it misleads people, because it sounds like something is being sent out. Nothing is sent out. When you change a record, no resolver is told. Each one simply keeps serving its cached answer until the TTL runs out, then asks again and gets the new value.",
+      "This is why a change can look done for you and not done for a client, and why there is no button anyone can press to make it finish. The only lever is the TTL you set before the change. If the old record had a long TTL when you switched, you are waiting for that old TTL to expire, not the new one.",
+      "It is also why 'it is still propagating' is a statement about elapsed time, not a diagnosis. If the authoritative server is returning the new value and some resolvers are not, time will fix it. If the authoritative server is returning the old value, nothing will."
+     ]
+    },
+    {
+     "h": "Running a cutover",
+     "steps": [
+      [
+       "Lower the TTL first",
+       "Well before the switch, reduce the TTL on the records you will change. You must do this far enough ahead that the old, longer TTL has expired everywhere, otherwise the lower value has not reached anyone yet."
+      ],
+      [
+       "Freeze and prepare",
+       "Have the new target ready and tested by IP or by a temporary name, so the DNS change is the only variable on the day."
+      ],
+      [
+       "Make the change",
+       "Update the record at the authoritative name server. Note the exact time."
+      ],
+      [
+       "Verify from several places",
+       "Check from more than one network and more than one resolver, not only from the office. Confirm the authoritative server returns the new value first, then watch the caches catch up."
+      ],
+      [
+       "Watch both targets",
+       "Keep the old server running and serving until traffic to it stops. Switching it off early is what turns a smooth cutover into an incident."
+      ],
+      [
+       "Raise the TTL again",
+       "Once traffic has settled on the new target, put the TTL back to a normal value so you are not paying the lookup cost forever."
+      ]
+     ]
+    },
+    {
+     "h": "Other things DNS quietly does",
+     "bullets": [
+      "GeoDNS: return a different IP depending on where the user is, so people are sent to a nearby location.",
+      "Health-based routing: return only the addresses of targets that are currently healthy, so DNS becomes part of failover.",
+      "DNSSEC: signs records so that a resolver can detect a forged answer. It protects the integrity of the answer, not its privacy.",
+      "DoH and DoT: DNS over HTTPS and DNS over TLS encrypt the lookup itself, so the network between the user and the resolver cannot read or tamper with it.",
+      "Because answers can legitimately differ by location and by health, 'it works for me' is weak evidence during a DNS incident."
+     ]
+    },
+    {
+     "h": "In real projects",
+     "p": [
+      "Put the TTL reduction on the project plan as its own task with its own date, not as a line inside the go-live checklist. It has to happen before the go-live window, not during it.",
+      "Verify a cutover from at least two networks, for example an office connection and a mobile connection. Checking only from the machine that made the change proves almost nothing.",
+      "Never decommission the old environment on cutover day. Agree a date a few days later, after traffic to it has genuinely stopped."
+     ]
+    },
+    {
+     "h": "Common misconceptions",
+     "mis": [
+      [
+       "Propagation is a process that pushes changes out.",
+       "Nothing is pushed. Old answers simply expire; propagation is just the waiting."
+      ],
+      [
+       "Lowering the TTL at the moment of the change speeds things up.",
+       "It does not. Resolvers are still holding the old record with its old TTL; the lower value only helps if it was set in advance."
+      ],
+      [
+       "A short TTL is always better.",
+       "Short TTLs mean more lookups and more load; they are a temporary setting for a change window, not a permanent default."
+      ]
+     ]
+    },
+    {
+     "h": "Key terms",
+     "gloss": [
+      [
+       "TTL",
+       "Time to live: how many seconds resolvers may cache an answer"
+      ],
+      [
+       "Cache hit",
+       "The answer was already stored, so no lookup was needed"
+      ],
+      [
+       "Cache miss",
+       "No stored answer, so the full lookup runs"
+      ],
+      [
+       "Propagation",
+       "The informal name for waiting until cached answers expire everywhere"
+      ],
+      [
+       "Cutover",
+       "The moment traffic moves from the old target to the new one"
+      ],
+      [
+       "GeoDNS",
+       "Returning different answers based on the user's location"
+      ],
+      [
+       "Health check",
+       "An automated test of whether a target is alive, used to decide what DNS returns"
+      ],
+      [
+       "DNSSEC",
+       "Signatures on DNS records so forged answers can be detected"
+      ],
+      [
+       "DoH / DoT",
+       "DNS over HTTPS or over TLS: encrypted lookups"
+      ]
+     ]
+    }
+   ],
+   "quiz": [
+    [
+     "What does TTL control?",
+     "How many seconds a resolver may cache a DNS answer before asking again."
+    ],
+    [
+     "Why is there no way to force a DNS change to finish everywhere?",
+     "Because nothing is pushed; cached answers simply expire on their own TTL schedule."
+    ],
+    [
+     "What should you do before a planned DNS cutover, and when?",
+     "Lower the TTL, far enough ahead that the previous longer TTL has already expired everywhere."
+    ],
+    [
+     "Why keep the old server running after a DNS switch?",
+     "Resolvers still holding the cached old answer will keep sending traffic there until it expires."
+    ]
+   ],
+   "deeper": [
+    "cfDns",
+    "cfDnsServers",
+    "cfHttps",
+    "cfCdn"
+   ]
+  },
+  "web10": {
+   "sections": [
+    {
+     "h": "Why this topic exists",
+     "p": [
+      "This part was not in the deck at all. It was the teacher's own addition, and it was one of the most immediately usable things in the session. His framing was a checklist you can run yourself before escalating anything: \"Kya check karoge? MX record check kiya? SPF record daala hai ki nahi? DMARC record daala hai ki nahi? DKIM verified kiya hai ki nahi?\" (What will you check? Did you check the MX record? Is SPF added? Is DMARC added? Is DKIM verified?)",
+      "His warning about the consequence was equally direct: without SPF, \"woh spam mein jaayega\" (it will go to spam). Not bounce, not error. Silently to spam, which is far harder to notice."
+     ]
+    },
+    {
+     "h": "The one that receives: MX",
+     "p": [
+      "MX records say which servers accept mail for your domain. They are about incoming mail. If your MX records point at a mail provider, that provider receives your mail; change them and mail starts arriving somewhere else, subject to the same TTL caching as any other record.",
+      "MX records are the first thing to check when mail to your domain disappears, and they are a separate question from whether mail you send is trusted."
+     ]
+    },
+    {
+     "h": "The three that prove who is sending",
+     "table": [
+      [
+       "Record",
+       "Where it lives",
+       "What it answers",
+       "What a failure looks like"
+      ],
+      [
+       "SPF",
+       "A TXT record on your domain",
+       "Which servers are allowed to send mail for this domain?",
+       "Mail from an unlisted server is treated as suspicious and usually filtered to spam"
+      ],
+      [
+       "DKIM",
+       "A TXT record on a selector subdomain",
+       "Was this message really signed by the domain, and unchanged in transit?",
+       "Unsigned or broken-signature mail loses trust"
+      ],
+      [
+       "DMARC",
+       "A TXT record on _dmarc.yourdomain",
+       "What should a receiver do when SPF and DKIM do not line up, and where should reports go?",
+       "With no policy, receivers decide for themselves; with a strict policy and a missed system, that system's mail is rejected"
+      ]
+     ]
+    },
+    {
+     "h": "The trap: more than one system sends your mail",
+     "p": [
+      "Almost every product has several senders: the application itself, a transactional mail service, a marketing tool, maybe a helpdesk. Every one of them sends mail claiming to be your domain, and every one of them has to be covered.",
+      "The teacher made this point specifically. If two systems share one mail server, both have to be authenticated and you have to write a cross policy, using `include:` in the TXT record, so the single SPF policy covers both. His other example was a hosted mail provider: if you use that provider's MX records, you must also add it to SPF explicitly, or your mail lands in spam.",
+      "This is where projects slip. Someone adds a new sending tool in month six, nobody updates SPF, and a slice of mail quietly stops arriving. There is no error anywhere; the mail is accepted and filed into spam by the receiver.",
+      "One more thing worth knowing: SPF is a single policy for the domain, built from one record. You do not add a second SPF record for the new tool; you extend the existing one. Adding a second is a common and self-defeating mistake."
+     ]
+    },
+    {
+     "h": "The check to run before escalating",
+     "steps": [
+      [
+       "List every sender",
+       "Write down every system that sends mail as your domain, including ones added recently."
+      ],
+      [
+       "Check MX",
+       "Confirm the MX records point where you expect, if you also receive mail at this domain."
+      ],
+      [
+       "Check SPF",
+       "One TXT record, and every sending system covered, including shared ones via include."
+      ],
+      [
+       "Check DKIM",
+       "Confirm signing is actually enabled and verified at the provider, not just configured."
+      ],
+      [
+       "Check DMARC",
+       "Confirm a policy exists and that reports go to an address someone reads."
+      ],
+      [
+       "Test, do not assume",
+       "Send a real message to a few different mail providers and look at the headers to see whether each check passed."
+      ]
+     ]
+    },
+    {
+     "h": "In real projects",
+     "p": [
+      "Add 'email authentication checked' to your go-live checklist for any project that sends mail, and name the person who checked it.",
+      "When anyone adds a new tool that sends mail as your domain, treat it as a DNS change request, not a tool procurement. The SPF and DKIM work is part of the rollout.",
+      "Send a test message to accounts on two or three different mail providers before launch and look at whether the authentication checks passed. One provider's verdict is not the whole picture."
+     ]
+    },
+    {
+     "h": "Common misconceptions",
+     "mis": [
+      [
+       "If mail is not bouncing, it is being delivered.",
+       "Unauthenticated mail is usually accepted and filed into spam, so there is no bounce and no error to see."
+      ],
+      [
+       "Deliverability is the application team's bug.",
+       "It is almost always a DNS and policy question: MX, SPF, DKIM and DMARC, not application code."
+      ],
+      [
+       "One SPF record per sending system.",
+       "A domain has a single SPF policy; additional senders are folded into it with include, and multiple SPF records break it."
+      ]
+     ]
+    },
+    {
+     "h": "Key terms",
+     "gloss": [
+      [
+       "Deliverability",
+       "Whether mail you send actually reaches the inbox rather than spam"
+      ],
+      [
+       "MX record",
+       "Names the servers that accept incoming mail for a domain"
+      ],
+      [
+       "SPF",
+       "Sender Policy Framework: a TXT record listing who may send mail for the domain"
+      ],
+      [
+       "include:",
+       "An SPF mechanism that folds another sender's policy into yours"
+      ],
+      [
+       "DKIM",
+       "DomainKeys Identified Mail: a cryptographic signature proving the message came from the domain unchanged"
+      ],
+      [
+       "Selector",
+       "The subdomain label where a DKIM public key is published"
+      ],
+      [
+       "DMARC",
+       "The policy record saying what to do when SPF and DKIM fail, and where to send reports"
+      ],
+      [
+       "Transactional email",
+       "Automatic product mail such as resets, receipts and confirmations"
+      ],
+      [
+       "Spam folder",
+       "Where unauthenticated mail usually goes, silently"
+      ]
+     ]
+    }
+   ],
+   "quiz": [
+    [
+     "What does an MX record do?",
+     "It names the servers that accept incoming mail for a domain."
+    ],
+    [
+     "What question does SPF answer?",
+     "Which servers are allowed to send mail on behalf of this domain."
+    ],
+    [
+     "You add a new marketing mail tool. What has to change in DNS?",
+     "The existing SPF record must be extended to cover it, and DKIM set up for it; you do not add a second SPF record."
+    ],
+    [
+     "Why is a deliverability failure harder to spot than most outages?",
+     "Mail is accepted and filed into spam rather than bouncing, so nothing errors and nobody is told."
+    ]
+   ],
+   "deeper": [
+    "cfEmail",
+    "cfDns",
+    "cfDnsServers",
+    "cfRegistrar"
+   ]
+  },
+  "web11": {
+   "sections": [
+    {
+     "h": "The question that sorts them",
+     "p": [
+      "There are many API styles and they can all look alike in a ticket. The deck sorts them with one question: does the client ask, or does the server push? REST, GraphQL and gRPC are all the client asking. WebSockets and webhooks are the server pushing.",
+      "That one distinction decides a lot of project reality. If the client asks, you can cache, retry and rate limit in familiar ways. If the server pushes, you need a public endpoint to receive, a way to handle duplicates and a plan for what happens while you are down."
+     ]
+    },
+    {
+     "h": "The five at a glance",
+     "table": [
+      [
+       "API",
+       "Style and transport",
+       "Best for"
+      ],
+      [
+       "REST",
+       "Resources plus HTTP methods, usually JSON",
+       "Public and CRUD APIs; reads that can be cached"
+      ],
+      [
+       "GraphQL",
+       "One endpoint; the client shapes the query",
+       "Many clients that each need different data"
+      ],
+      [
+       "gRPC",
+       "Protocol Buffers over HTTP/2",
+       "Fast service-to-service calls inside a system"
+      ],
+      [
+       "WebSockets",
+       "A long-lived two-way connection",
+       "Chat, live dashboards, multiplayer"
+      ],
+      [
+       "Webhooks",
+       "The other server POSTs a callback to your URL",
+       "Event notifications between systems"
+      ]
+     ]
+    },
+    {
+     "h": "Webhooks, the part he taught hardest",
+     "p": [
+      "This was the section the teacher pushed the room on. He asked it as a direct question, \"Webhook aur API mein difference bata lo?\" (tell me the difference between a webhook and an API), and did not let it go. His own short answer: \"Webhook mostly one-directional hota hai\" (a webhook is mostly one-directional).",
+      "And the sentence worth memorising: \"Webhook ki sabse badi cheez hoti hai events\" (the biggest thing about a webhook is events). A webhook is not a different protocol. It is an ordinary HTTP POST, going the other way, triggered by an event.",
+      "The mechanism he walked through is the one you will see in practice. You expose one endpoint. The provider has a list of events it can emit, for example an order status change. You bind the events you care about and give the provider your callback URL. When the event happens, the provider POSTs to that URL. You accept it quickly, queue it, and do the real work afterwards. He used a widely used messaging platform's business integration as an example of exactly this pattern.",
+      "For choosing between styles he asked \"Aapke application ka nature kya hai\" (what is the nature of your application), and added that if a third party manages one side, that changes the answer. You often do not get to choose; you integrate with whatever the provider offers."
+     ]
+    },
+    {
+     "h": "WebSockets versus webhooks",
+     "p": [
+      "These get confused because both involve the server sending you something. They are not alike in operation.",
+      "A WebSocket is a connection that stays open while a user is present. The teacher described it as a session: it lives as long as that session lives, and each user's is separate. It suits anything where updates must appear within a second while someone is watching: chat, a live dashboard, collaborative editing.",
+      "A webhook has no connection. The provider calls your URL when something happens and that is the end of it. It suits system-to-system events that can arrive seconds or minutes apart: a payment settled, a shipment moved, a subscription cancelled.",
+      "Two practical consequences. A WebSocket needs the user present and the connection maintained, so reconnection logic is part of the work. A webhook needs your endpoint publicly reachable and able to handle retries and duplicates, because providers will resend when they are unsure you received it."
+     ]
+    },
+    {
+     "h": "What to ask when a style is proposed",
+     "bullets": [
+      "Who initiates: are we asking, or are they pushing to us? That decides most of the integration work.",
+      "If they push: is our receiving endpoint reachable from outside, and who runs it?",
+      "If they push: what happens to events that arrive while we are down? Does the provider retry, and for how long?",
+      "If we are polling on a timer: should this be a webhook instead? Polling is the usual sign of a mismatch.",
+      "If GraphQL: who owns the schema, and how do we stop one client's expensive query affecting everyone?",
+      "If gRPC: is any of this exposed to a browser or a third party? gRPC fits internal service-to-service traffic, not public integrations."
+     ]
+    },
+    {
+     "h": "In real projects",
+     "p": [
+      "If your team is polling a third party on a timer, ask whether that provider offers webhooks. Polling costs money on both sides and still delivers news late.",
+      "For any webhook integration, agree early who owns the receiving endpoint, its uptime and its monitoring. It is a production service even though it has no users.",
+      "Ask providers for their retry behaviour in writing before integration starts. 'They retry' and 'they retry for 24 hours with backoff' lead to very different designs."
+     ]
+    },
+    {
+     "h": "Common misconceptions",
+     "mis": [
+      [
+       "A webhook is a different kind of technology from an API.",
+       "It is an ordinary HTTP request; the only difference is which side initiates it, driven by an event."
+      ],
+      [
+       "GraphQL replaces REST.",
+       "They solve different problems and most systems run both; GraphQL helps when many clients need different shapes of the same data."
+      ],
+      [
+       "WebSockets are just a faster API.",
+       "They are a persistent connection with its own operational cost: reconnection, scaling and connection limits."
+      ]
+     ]
+    },
+    {
+     "h": "Key terms",
+     "gloss": [
+      [
+       "API",
+       "Application programming interface: a defined way for one system to talk to another"
+      ],
+      [
+       "REST",
+       "An API style built on resources, URLs and HTTP methods, usually returning JSON"
+      ],
+      [
+       "CRUD",
+       "Create, read, update, delete: the four basic operations on a resource"
+      ],
+      [
+       "GraphQL",
+       "A query language where the client asks one endpoint for exactly the fields it wants"
+      ],
+      [
+       "gRPC",
+       "A fast binary protocol using Protocol Buffers over HTTP/2, used between services"
+      ],
+      [
+       "Protocol Buffers",
+       "A compact binary data format used by gRPC"
+      ],
+      [
+       "WebSocket",
+       "A connection that stays open so both sides can send at any time"
+      ],
+      [
+       "Webhook",
+       "An HTTP POST the provider sends to your URL when an event happens"
+      ],
+      [
+       "Callback URL",
+       "The address you give a provider for it to POST events to"
+      ],
+      [
+       "Polling",
+       "Repeatedly asking for updates on a timer, instead of being told"
+      ],
+      [
+       "Event",
+       "Something that happened, which a webhook reports"
+      ]
+     ]
+    }
+   ],
+   "quiz": [
+    [
+     "What single question sorts these five styles?",
+     "Does the client ask for the data, or does the server push it?"
+    ],
+    [
+     "What is a webhook, mechanically?",
+     "An ordinary HTTP POST that a provider sends to your URL when an event occurs."
+    ],
+    [
+     "When is a WebSocket the right choice rather than a webhook?",
+     "When a user is present and updates must appear live, such as chat or a live dashboard."
+    ],
+    [
+     "Where does gRPC fit best?",
+     "Fast service-to-service calls inside a system, not public or browser-facing integrations."
+    ]
+   ],
+   "deeper": [
+    "cfApi",
+    "cfApiWork",
+    "graphql",
+    "grpc"
+   ]
+  },
+  "web12": {
+   "sections": [
+    {
+     "h": "Versioning: when, not whether",
+     "p": [
+      "The teacher put this to the room as a question, \"Versioning kyun karni chahiye?\" (why should you version?), and his answer was specific: you version when there is a breaking change. Changing the structure of the schema, changing data formats, removing or renaming fields that clients read. Then you go to a new version.",
+      "Adding a new optional field is usually not a breaking change and does not need a new version. Removing a field, renaming it or changing its type is, because every client reading it stops working.",
+      "The version goes in the path, as in /v1/payments, or in a header. The rule that matters is the deck's: never break clients silently. If someone outside your team depends on the response, the change has to be announced, versioned or both, with a stated date when the old version stops."
+     ]
+    },
+    {
+     "h": "Idempotency: the payment example",
+     "p": [
+      "This was his most concrete engineering example and worth keeping. A payment request is sent. The network drops before the response arrives. The client does not know whether the charge went through, so it retries. Without protection, the customer is charged twice.",
+      "The fix is an identifier the client generates and sends with the request: \"Yeh request ka ID hai\" (this is the request's ID). The deck shows it as a header: `POST /v1/payments` with `Idempotency-Key: 7f3c9a2e-1b4d`. The server records that key with the result of the first attempt. If the same key arrives again, the server returns the original result instead of performing the operation a second time.",
+      "Idempotent means doing it again has the same effect as doing it once. Reads are naturally idempotent. Creating things is not, which is exactly why POST needs the key. Any operation that moves money, sends a message or creates a record deserves this question in design review.",
+      "The useful TPM habit is simple: whenever someone says 'we will just retry on failure', ask what stops the retry from doing the work twice."
+     ]
+    },
+    {
+     "h": "Rate limiting and pagination",
+     "p": [
+      "Rate limiting caps how many requests a caller may make in a period. It protects everyone, including the well-behaved clients, from one integration that loops. The polite way to enforce it is the one in the deck: reply `HTTP/1.1 429 Too Many Requests` with a `Retry-After` header, counted in seconds, telling the client when to come back. A client that respects Retry-After recovers on its own; one that hammers on regardless makes the problem worse.",
+      "Pagination is about large lists. The deck's guidance is cursors for big or live lists, because offsets drift and slow down. With an offset, items added or deleted while you are paging shift the window, so you can see the same record twice or miss one entirely. A cursor marks a position in the data itself and does not drift.",
+      "For a TPM, both show up as questions about a client's experience: what happens at the limit, and does a long import actually finish without losing rows?"
+     ]
+    },
+    {
+     "h": "Auth, in plain terms",
+     "table": [
+      [
+       "Term",
+       "What it is",
+       "What it is for"
+      ],
+      [
+       "OAuth 2.0",
+       "A standard for granting access without sharing a password",
+       "Letting an app act on a user's or system's behalf"
+      ],
+      [
+       "OIDC",
+       "A login layer built on top of OAuth 2.0",
+       "Proving who the user is"
+      ],
+      [
+       "JWT",
+       "A signed token carrying claims such as who you are and when it expires",
+       "Carrying proof of identity between services"
+      ],
+      [
+       "API key",
+       "A simple shared secret identifying a caller",
+       "Server-to-server access where a full OAuth flow is unnecessary"
+      ],
+      [
+       "Scope",
+       "A limit on what a token may do",
+       "Giving an integration the least access it needs"
+      ]
+     ]
+    },
+    {
+     "h": "The design review questions",
+     "bullets": [
+      "Is this change breaking? If yes, what is the version and what is the deprecation date for the old one?",
+      "Which write operations can be retried, and what makes a retry safe?",
+      "What are the rate limits, and what exactly does a client receive when it hits them?",
+      "How are callers authenticated, where do their credentials live, and how are they rotated or revoked?",
+      "How does a client page through a large result set, and does it stay correct while the data changes?",
+      "Who are the known consumers of this API, and how will they be told about changes?"
+     ]
+    },
+    {
+     "h": "In real projects",
+     "p": [
+      "Keep a list of who consumes each API you own. You cannot warn people about a breaking change if you do not know who they are.",
+      "In design review for anything that moves money or sends a message, ask the retry question out loud. 'What happens if this request is sent twice?' catches a class of expensive bugs for free.",
+      "Agree the deprecation window for an old API version at the same time you announce the new one, not later. Without a stated end date, old versions live forever and the team maintains both."
+     ]
+    },
+    {
+     "h": "Common misconceptions",
+     "mis": [
+      [
+       "Adding a field to a response is a breaking change.",
+       "Adding an optional field is normally safe; removing, renaming or retyping one is what breaks clients."
+      ],
+      [
+       "Retrying a failed request is always safe.",
+       "Only if the operation is idempotent or carries an idempotency key; otherwise the retry can duplicate the work."
+      ],
+      [
+       "Rate limiting is only about blocking abuse.",
+       "It mainly protects the service and its well-behaved clients from any one caller, including a buggy internal one."
+      ]
+     ]
+    },
+    {
+     "h": "Key terms",
+     "gloss": [
+      [
+       "Breaking change",
+       "A change that stops existing clients working, such as removing or renaming a field"
+      ],
+      [
+       "Versioning",
+       "Offering a new version of the API so old clients keep working"
+      ],
+      [
+       "Deprecation",
+       "Announcing that an old version will stop working, with a date"
+      ],
+      [
+       "Idempotent",
+       "Doing it again has the same effect as doing it once"
+      ],
+      [
+       "Idempotency key",
+       "A client-generated identifier that lets the server recognise a retry"
+      ],
+      [
+       "Rate limit",
+       "The maximum number of requests a caller may make in a period"
+      ],
+      [
+       "429",
+       "The HTTP status meaning too many requests"
+      ],
+      [
+       "Retry-After",
+       "A header saying how many seconds to wait before trying again"
+      ],
+      [
+       "Pagination",
+       "Returning a long list in pages"
+      ],
+      [
+       "Cursor",
+       "A marker pointing at a position in the data, used for stable paging"
+      ],
+      [
+       "OAuth 2.0",
+       "A standard for granting access without sharing credentials"
+      ],
+      [
+       "OIDC",
+       "OpenID Connect: a login layer on top of OAuth 2.0"
+      ],
+      [
+       "JWT",
+       "JSON Web Token: a signed token carrying identity claims"
+      ],
+      [
+       "Scope",
+       "The limited set of actions a token is allowed to perform"
+      ]
+     ]
+    }
+   ],
+   "quiz": [
+    [
+     "When should an API get a new version?",
+     "When there is a breaking change, such as a changed schema structure, a renamed or removed field or a changed data format."
+    ],
+    [
+     "How does an idempotency key prevent a double charge?",
+     "The server stores the key with the first result and returns that same result for any later request carrying the same key, instead of charging again."
+    ],
+    [
+     "What should a server return when a client exceeds its rate limit?",
+     "429 Too Many Requests, with a Retry-After header saying how long to wait."
+    ],
+    [
+     "Why are cursors preferred over offsets for large or live lists?",
+     "Offsets drift as items are added or removed, so rows can be repeated or missed; a cursor marks a position in the data itself."
+    ]
+   ],
+   "deeper": [
+    "cfApi",
+    "mdnIdem",
+    "cfRate",
+    "cfOauth"
+   ]
+  },
+  "web13": {
+   "sections": [
+    {
+     "h": "The real question: where is the HTML made",
+     "p": [
+      "Every page a user sees is HTML: the text, headings, links and image tags that the browser turns into a screen. The strategies below differ on only two things: where that HTML gets assembled, and when.",
+      "In the session the teacher turned this into a room discussion rather than a definition. He kept asking \"कहाँ पे use करोगे?\" (\"where will you use it?\"), because the useful skill is not naming the four strategies, it is matching one to a page.",
+      "Nothing here is all-or-nothing. A single site commonly has a static marketing home page, a server-rendered product page and a client-rendered dashboard behind the login."
+     ]
+    },
+    {
+     "h": "The four strategies side by side",
+     "table": [
+      [
+       "Strategy",
+       "Where the HTML is made",
+       "When",
+       "Typical best use"
+      ],
+      [
+       "CSR (client-side rendering)",
+       "In the browser, by JavaScript",
+       "On every visit, after the JS loads",
+       "App-like screens behind a login, such as dashboards"
+      ],
+      [
+       "SSR (server-side rendering)",
+       "On the server",
+       "On every request",
+       "Personalised or fast-changing pages that need SEO"
+      ],
+      [
+       "SSG (static site generation)",
+       "On the build machine",
+       "Once, at build or deploy time",
+       "Docs, blogs, marketing pages"
+      ],
+      [
+       "ISR (incremental static regeneration)",
+       "On the server, then cached",
+       "At build, then regenerated after a revalidate period or on demand",
+       "Large catalogues that change now and then"
+      ]
+     ]
+    },
+    {
+     "h": "The SEO argument the teacher made",
+     "p": [
+      "His reason for server rendering was search, not speed. In the session: \"Google का crawler save नहीं कर पा रहा है\" (\"Google's crawler isn't able to capture it\"). With server rendering the HTML already contains the content when the crawler arrives, before the page has finished loading; with client rendering the crawler has to wait for JavaScript to run before there is anything to read.",
+      "He added a second search benefit of server rendering: you get real, unique URLs per page, so a crawler can follow links and pick up the content of other routes. A client-rendered app that swaps content inside one page can hide that content behind interactions no crawler performs.",
+      "On CSR itself: \"browser ही generate करता है... JavaScript से\" (\"the browser itself generates it, with JavaScript\") and the page never really changes; all the behaviour loads onto that same single page.",
+      "On SSG: \"पूरा build बना के CDN से dump कर दिया है, server पे जाएगा ही नहीं\" (\"the whole build is made and dumped onto the CDN, it will never reach the server\"). That is the point of static generation: the request stops at the content delivery network and your application server is never asked."
+     ]
+    },
+    {
+     "h": "ISR, the one he did not cover",
+     "p": [
+      "Incremental static regeneration was in the deck but did not get session time, so take this from the deck. ISR is static generation with an expiry. Pages are built once, like SSG, but each page carries a revalidate period. After that period the next visitor still gets the cached page instantly, and the server rebuilds that page in the background so the following visitor gets the fresh one. Some frameworks also let you trigger a rebuild of one page on demand, for example when an editor publishes.",
+      "It exists for the case SSG handles badly: a catalogue of thousands of pages that changes occasionally. Rebuilding the whole site for one price change is slow; ISR rebuilds one page."
+     ]
+    },
+    {
+     "h": "Where projects slip",
+     "bullets": [
+      "Choosing one strategy for the whole product, then fighting it on the routes where it does not fit.",
+      "Discovering the SEO problem after launch, when the fix means re-architecting the front end.",
+      "Build times growing with the catalogue under SSG until a deploy takes longer than the release window.",
+      "Personalised content accidentally cached as static, so one user sees another user's name.",
+      "Treating 'we use Next.js' as an answer; the framework supports all four, so the question is which route uses which."
+     ]
+    },
+    {
+     "h": "In real projects",
+     "p": [
+      "Ask for rendering strategy per route in the technical design, not per project. The answer 'Next.js' does not tell you where the HTML is made.",
+      "If a page must rank in search, settle its rendering strategy during design, not during SEO review after launch.",
+      "Watch build duration as a release risk on static sites: it grows with page count and eventually eats your deployment window."
+     ]
+    },
+    {
+     "h": "Common misconceptions",
+     "mis": [
+      [
+       "A React or Next.js app is always client-rendered.",
+       "These frameworks support client, server, static and incremental rendering, and most real apps mix them per route."
+      ],
+      [
+       "Static generation means the site can never change.",
+       "It rebuilds on deploy, and ISR rebuilds individual pages on a schedule or on demand."
+      ],
+      [
+       "Server-side rendering always makes pages faster.",
+       "It makes the first meaningful HTML arrive sooner, but it puts work on the server for every request and can be slower than a cached static page."
+      ]
+     ]
+    },
+    {
+     "h": "Key terms",
+     "gloss": [
+      [
+       "HTML",
+       "The markup the browser turns into a page: text, headings, links, images"
+      ],
+      [
+       "Rendering",
+       "Producing that HTML, whether on a server, a build machine or in the browser"
+      ],
+      [
+       "CSR",
+       "Client-side rendering: the browser builds the page with JavaScript"
+      ],
+      [
+       "SSR",
+       "Server-side rendering: the server builds the HTML for each request"
+      ],
+      [
+       "SSG",
+       "Static site generation: pages are built once at build time"
+      ],
+      [
+       "ISR",
+       "Incremental static regeneration: static pages rebuilt after a revalidate period or on demand"
+      ],
+      [
+       "Crawler",
+       "A search engine's automated reader that fetches pages to index them"
+      ],
+      [
+       "Hydration",
+       "JavaScript attaching behaviour to server-sent HTML after it arrives"
+      ],
+      [
+       "Route",
+       "One addressable page or screen in the app, such as /pricing"
+      ],
+      [
+       "Build time",
+       "The moment the code is compiled and packaged, before deploy"
+      ]
+     ]
+    }
+   ],
+   "quiz": [
+    [
+     "Where is the HTML made in CSR, and when?",
+     "In the browser, by JavaScript, on every visit after the JavaScript loads."
+    ],
+    [
+     "What was the teacher's main reason for choosing SSR?",
+     "Search: the crawler sees real HTML immediately instead of waiting for JavaScript to run."
+    ],
+    [
+     "How is ISR different from SSG?",
+     "ISR pages are rebuilt after a revalidate period or on demand, instead of only at build time."
+    ],
+    [
+     "Why does SSG reduce load on your application server?",
+     "The built pages are served from a CDN, so most requests never reach the server at all."
+    ]
+   ],
+   "deeper": [
+    "fccRender",
+    "mdnWeb",
+    "vercelDeploys",
+    "cfCdn"
+   ]
+  },
+  "web14": {
+   "sections": [
+    {
+     "h": "The hardest part is knowing which layer answered",
+     "p": [
+      "This was the second-longest topic of the session, around thirteen minutes, and the teacher's central point was not how to configure a cache. It was that you usually do not know where a given file came from.",
+      "In the session: \"कैशिंग में सबसे बड़ा मतलब... कौन सी चीज़ कहाँ से cache हो रही है — नहीं पता कि कौन सा asset कहाँ से cache हो रहा है\" (\"the biggest thing in caching is which thing is being cached from where — people don't know which asset is cached from where\").",
+      "He also stressed that caching is sequential and multi-level: the same asset can be cached at more than one layer at the same time. That is exactly why a single purge often fixes nothing. You cleared one layer; another layer below or above it is still holding a copy."
+     ]
+    },
+    {
+     "h": "The layers, nearest the user first",
+     "steps": [
+      [
+       "Browser cache",
+       "Files already on the device are reused with no network request at all. The fastest layer and the one you control least, because it sits on the user's machine."
+      ],
+      [
+       "CDN or edge",
+       "A content delivery network keeps copies in locations near users and serves them from the nearest point."
+      ],
+      [
+       "Reverse proxy",
+       "Software such as Varnish or Nginx sitting in front of your application servers, caching whole responses."
+      ],
+      [
+       "Application cache",
+       "Redis or Memcached holding computed results and sessions in memory, so your code does not recompute them."
+      ],
+      [
+       "Database cache",
+       "The database's own buffer pool and query results, keeping hot data in memory."
+      ],
+      [
+       "Origin",
+       "The database itself. Every layer above exists so that fewer requests ever reach here."
+      ]
+     ]
+    },
+    {
+     "h": "How a request falls through",
+     "p": [
+      "A request tries the nearest layer first. If that layer has a usable copy, it is a hit and the response comes back immediately. If not, it is a miss and the request falls through to the next layer down. On the way back up, the response is stored at the layers it passed, so the next request for the same thing is answered higher up and sooner.",
+      "The teacher's reason for caring was cost, repeated several times. In the session: \"मेरी maximum request... database से cut down करूँ... मेरे server और web servers की cost कम हो\" (\"cut the maximum number of requests away from the database so my server and web server costs come down\"). He framed right caching policies as saving real money at scale.",
+      "He also gave a rule that trips teams up: only GET requests get cached here. \"सब GET request ही यहाँ cache होता है... POST नहीं करता है\" (\"only GET requests are cached here, POST is not\"). A GET is a read, so a stored copy is a valid answer; a POST changes something, so replaying a stored response would be wrong."
+     ]
+    },
+    {
+     "h": "Offloading static assets to a CDN",
+     "p": [
+      "His CDN walkthrough was a live piece of arithmetic with the room. Start with a page that makes your origin server answer for everything: the HTML, every image, every stylesheet, every script. Now move the images to a CDN. The origin no longer answers for those. Then move the CSS and JavaScript too. What is left for the origin is close to the HTML alone.",
+      "He gave the formal phrase himself: \"decentralized delivery of the static assets\". And the rule behind it, in the session: \"जो HTTP request काम की है वही server पे जाए और जो static assets हैं वो कहीं और से serve हों\" (\"only the requests that actually need the server should reach it; static assets should be served from somewhere else\").",
+      "Why it matters to a TPM: the same server, with no new hardware, can now handle far more users, because it only does the work that genuinely needs your code and your data. Static files are identical for everyone, so there is no reason for your application to be the one handing them out."
+     ]
+    },
+    {
+     "h": "The stale CSS trap",
+     "p": [
+      "His most practical warning was about the browser layer, because it is the one you cannot reach. In the session: \"आपने CSS के change किए... browser ने already load कर दिया है... तो sync नहीं होगा, आप change देखेंगे ही नहीं\" (\"you changed the CSS, but the browser has already loaded it, so it won't sync and you simply won't see the change\").",
+      "He then pointed at the cause teams forget: \"ये याद रखना है कि browser caching आपने एक dev environment के लिए रखा हुआ है\" (\"remember that you set up browser caching for a dev environment\"). Settings chosen for convenience during development follow the code to production and bite you there.",
+      "For a TPM this changes a very common conversation. When QA says the fix is not live and the developer says it is deployed, both can be right. The next question is not \"is it deployed?\" but \"which layer is still serving the old copy, and who can clear that layer?\"",
+      "The engineering answer is usually versioned filenames, covered in the next topic: change the file's URL on every release so the old cached copy is never asked for again."
+     ]
+    },
+    {
+     "h": "In real projects",
+     "p": [
+      "Put 'which caches must be cleared, and by whom' in your release checklist. Treat an unowned cache as a release risk.",
+      "When a fix 'is not live', ask which layer is serving the old copy before re-escalating to the developer. Browser, CDN and proxy each need a different person.",
+      "Build the CDN offload into cost conversations: static assets served from the edge are usually the cheapest performance win available, and they need no application change."
+     ]
+    },
+    {
+     "h": "Common misconceptions",
+     "mis": [
+      [
+       "Clearing the CDN cache makes everyone see the new version.",
+       "Users' browsers may still hold their own copy; versioned filenames are what reliably retires the old one."
+      ],
+      [
+       "Caching is a performance tweak for later.",
+       "It is also a cost and capacity decision, and retrofitting it after launch is harder than designing it in."
+      ],
+      [
+       "If the deploy succeeded, the change is live for users.",
+       "The change is live at the origin; every cache layer above it can still be serving the previous version."
+      ]
+     ]
+    },
+    {
+     "h": "Key terms",
+     "gloss": [
+      [
+       "Cache",
+       "A stored copy of a response kept so the same work is not repeated"
+      ],
+      [
+       "Hit",
+       "The layer had a usable copy and answered"
+      ],
+      [
+       "Miss",
+       "The layer had nothing, so the request fell through to the next layer"
+      ],
+      [
+       "Origin",
+       "The system of record at the bottom, ultimately the database"
+      ],
+      [
+       "CDN",
+       "Content delivery network: servers in many locations that serve copies near users"
+      ],
+      [
+       "Edge",
+       "A CDN location close to the user, where cached content and some code run"
+      ],
+      [
+       "Reverse proxy",
+       "A server in front of your app servers that can cache whole responses"
+      ],
+      [
+       "Redis",
+       "An in-memory store commonly used as an application cache for computed results and sessions"
+      ],
+      [
+       "Static asset",
+       "A file that is identical for every user: image, stylesheet, script, font"
+      ],
+      [
+       "Purge",
+       "Deliberately clearing cached copies at a layer, usually on deploy"
+      ],
+      [
+       "Cache busting",
+       "Changing a file's URL so caches must fetch the new version"
+      ]
+     ]
+    }
+   ],
+   "quiz": [
+    [
+     "List the caching layers in order from the user to the origin.",
+     "Browser cache, CDN or edge, reverse proxy, application cache such as Redis, database cache, then the database origin."
+    ],
+    [
+     "What did the teacher call the hardest part of caching?",
+     "Knowing which layer actually served a given asset."
+    ],
+    [
+     "Why are POST requests not cached at these layers?",
+     "A POST changes state, so replaying a stored response would be wrong; only reads (GET) are safely cacheable."
+    ],
+    [
+     "What does moving images, CSS and JavaScript to a CDN do for your origin server?",
+     "The origin stops answering for static files and handles far fewer requests, so the same server serves many more users."
+    ]
+   ],
+   "deeper": [
+    "cfCdn",
+    "awsCaching",
+    "mdnHttp",
+    "cfRevProxy"
+   ]
+  },
+  "web15": {
+   "sections": [
+    {
+     "h": "This one goes a level deeper than the session",
+     "p": [
+      "Be plain about where this comes from: the teacher did not really cover this material. He gestured at revalidation in passing, but the header-level detail here is deck-only. Treat it as the level below the caching-layers topic — same subject, one layer of mechanism down.",
+      "The previous topic was about which layer answered. This one is about the instructions those layers follow. Every layer in that stack obeys the same small set of HTTP headers, which is what makes a single policy work all the way from your server to the user's browser."
+     ]
+    },
+    {
+     "h": "The headers that do the work",
+     "table": [
+      [
+       "Header",
+       "Direction",
+       "What it says"
+      ],
+      [
+       "Cache-Control: max-age=3600",
+       "Response",
+       "This copy may be reused for 3600 seconds without asking again"
+      ],
+      [
+       "Cache-Control: public",
+       "Response",
+       "Shared caches such as a CDN may store it, not just the browser"
+      ],
+      [
+       "ETag: \"v42-a1b2\"",
+       "Response",
+       "A fingerprint of this exact version of the file"
+      ],
+      [
+       "If-None-Match: \"v42-a1b2\"",
+       "Request",
+       "I already have this version; send it only if it changed"
+      ],
+      [
+       "304 Not Modified",
+       "Response",
+       "It has not changed; reuse your copy. No body is sent"
+      ],
+      [
+       "stale-while-revalidate=60",
+       "Response",
+       "After expiry, serve the stale copy for up to 60 more seconds while refreshing in the background"
+      ]
+     ]
+    },
+    {
+     "h": "Revalidation: the 304 round trip",
+     "p": [
+      "An ETag is a short fingerprint the server attaches to a response, for example ETag: \"v42-a1b2\". The browser stores it with the file.",
+      "When the file's max-age runs out, the browser does not blindly download it again. It sends the same request with the header If-None-Match carrying that fingerprint. If the file is unchanged, the server replies 304 Not Modified with no body at all, and the browser keeps using the copy it already has.",
+      "The win is size. A full response for a stylesheet might be hundreds of kilobytes; a 304 is a few hundred bytes. The user still pays one network round trip, which is why the next section matters.",
+      "Worked example from the deck: a response arrives as 200 OK with Cache-Control: public, max-age=3600, stale-while-revalidate=60 and ETag: \"v42-a1b2\". Later the browser sends GET /app.css with If-None-Match: \"v42-a1b2\" and gets back 304 Not Modified."
+     ]
+    },
+    {
+     "h": "stale-while-revalidate, and retiring old files",
+     "p": [
+      "stale-while-revalidate removes the wait. Once the fresh period expires, the cache is allowed to hand the user the slightly stale copy immediately, and fetch a new one in the background for the next visitor. Nobody waits on a network round trip; the price is that one user may see content a little out of date.",
+      "Retiring an old file has two methods. The first is to purge: tell the CDN to drop its copies when you deploy. It works at the CDN, but it cannot reach copies already sitting in users' browsers.",
+      "The second is versioned URLs, and it is the one that actually solves the stale-CSS problem from the previous topic. Build the file with its version in the name, such as app.3f9c.css, and cache it for a very long time. You never need to invalidate it, because the next release produces a different filename that no cache has ever seen. The old URL is simply never requested again.",
+      "The practical combination most teams land on: HTML with a short max-age so new releases are picked up, versioned JS and CSS with a long max-age, and API responses either uncached or on a very short max-age with revalidation."
+     ]
+    },
+    {
+     "h": "In real projects",
+     "p": [
+      "Ask whether your build produces versioned asset filenames. If it does not, every CSS or JS release carries a stale-content risk you will be asked about.",
+      "Set a short max-age on HTML and a long one on versioned assets. The HTML is what points at the new filenames.",
+      "Never cache a personalised or authenticated response in a shared cache. 'public' on a response containing user data is how one user sees another's page."
+     ]
+    },
+    {
+     "h": "Common misconceptions",
+     "mis": [
+      [
+       "A 304 means the request was wasted.",
+       "It avoids re-downloading the whole file; only a tiny confirmation travels."
+      ],
+      [
+       "A long max-age is risky.",
+       "It is safe and ideal for versioned filenames, because a new release changes the URL rather than the contents."
+      ],
+      [
+       "Purging the CDN is the standard way to release front-end changes.",
+       "Versioned URLs are more reliable, because a purge cannot reach copies already in users' browsers."
+      ]
+     ]
+    },
+    {
+     "h": "Key terms",
+     "gloss": [
+      [
+       "Cache-Control",
+       "The response header that sets caching rules"
+      ],
+      [
+       "max-age",
+       "How many seconds a copy may be reused without checking"
+      ],
+      [
+       "public",
+       "Shared caches, including CDNs, may store this response"
+      ],
+      [
+       "ETag",
+       "A fingerprint identifying one exact version of a resource"
+      ],
+      [
+       "If-None-Match",
+       "Request header carrying the ETag you already hold"
+      ],
+      [
+       "304 Not Modified",
+       "Response meaning nothing changed; reuse your copy, no body sent"
+      ],
+      [
+       "Revalidation",
+       "Checking with the server whether a cached copy is still current"
+      ],
+      [
+       "stale-while-revalidate",
+       "Serve the expired copy now, refresh it in the background"
+      ],
+      [
+       "Purge",
+       "Instruct a cache to drop stored copies, typically on deploy"
+      ],
+      [
+       "Versioned URL",
+       "Filename containing a version or hash, such as app.3f9c.css, so new releases get new URLs"
+      ]
+     ]
+    }
+   ],
+   "quiz": [
+    [
+     "What does an ETag represent?",
+     "A fingerprint of one exact version of a resource, used to check whether a cached copy is still current."
+    ],
+    [
+     "What is in the body of a 304 Not Modified response?",
+     "Nothing. The point is to confirm the cached copy is still valid without resending it."
+    ],
+    [
+     "What does stale-while-revalidate let a cache do?",
+     "Serve the stale copy immediately while fetching a fresh one in the background."
+    ],
+    [
+     "Why does a versioned filename like app.3f9c.css avoid cache-invalidation problems?",
+     "Each release produces a new URL that no cache holds, so old copies are never requested again."
+    ]
+   ],
+   "deeper": [
+    "mdnHttp",
+    "cfCdn",
+    "awsCaching",
+    "mdnWeb"
+   ]
+  },
+  "web16": {
+   "sections": [
+    {
+     "h": "The stack, top to bottom",
+     "p": [
+      "Every hosted application sits on the same stack of layers. From the top: applications, then data, then runtime and middleware, then the operating system, then virtualisation, then the physical servers, storage and network.",
+      "A cloud service model is simply a line drawn across that stack. Above the line is yours; below it is the provider's. That is the whole idea, and the rest follows from it.",
+      "The teacher worked through this as a live classification exercise with the room rather than a definition, asking whether particular products were infrastructure or platform. That is the right instinct: the label only matters because it tells you what you still have to do."
+     ]
+    },
+    {
+     "h": "Where the line sits",
+     "table": [
+      [
+       "Model",
+       "You own",
+       "Provider owns"
+      ],
+      [
+       "IaaS (infrastructure as a service)",
+       "Applications, data, runtime and middleware, operating system",
+       "Virtualisation, servers, storage, network"
+      ],
+      [
+       "PaaS (platform as a service)",
+       "Applications and data",
+       "Runtime and middleware, operating system, virtualisation, hardware"
+      ],
+      [
+       "SaaS (software as a service)",
+       "Your data and your users' access to it",
+       "Every layer"
+      ]
+     ]
+    },
+    {
+     "h": "Shared responsibility",
+     "p": [
+      "The principle has one sentence: the provider secures the cloud itself; you secure what you run in it. The more managed the service, the more the provider owns, and the less there is for you to get wrong.",
+      "But 'less' is never 'none'. Even on SaaS, who has an account, what permissions they hold and what data you put in are yours. Most publicised cloud breaches are not a provider failure; they are a customer misconfiguration on the customer's side of the line.",
+      "The TPM question this unlocks is specific: for each service we use, which side of the line is this risk on? If nobody can answer, that is the finding."
+     ]
+    },
+    {
+     "h": "Regions and availability zones",
+     "p": [
+      "A region is a separate geographic area where the provider runs infrastructure. Within a region are several availability zones: isolated data centres with independent power and networking, close enough to each other for fast connections.",
+      "Spreading your system across zones is how you survive a single data centre failing. Spreading across regions is a different and much bigger decision about serving users in distant places and about disaster recovery, and it brings data residency rules with it.",
+      "Region choice is also a latency decision for users far from it, which the next topic picks up."
+     ]
+    },
+    {
+     "h": "In real projects",
+     "p": [
+      "When a vendor says 'it's secure, it's on AWS', ask which service model and which side of the responsibility line your risk sits on.",
+      "Keep the responsibility table with your architecture docs and review it when a new managed service is adopted; the line moves each time.",
+      "Treat a move to a more managed service as a cost and staffing change, not just a technical one: you trade control and operational effort for provider fees."
+     ]
+    },
+    {
+     "h": "Common misconceptions",
+     "mis": [
+      [
+       "Moving to the cloud makes security the provider's problem.",
+       "Only below the line. Configuration, access and data stay yours in every model."
+      ],
+      [
+       "PaaS is simply IaaS with nicer tooling.",
+       "The responsibility line is genuinely different: on PaaS the provider patches and runs the operating system and runtime."
+      ],
+      [
+       "A region and an availability zone are the same thing.",
+       "A region is a geographic area; it contains several isolated zones, and surviving a data centre failure needs more than one zone."
+      ]
+     ]
+    },
+    {
+     "h": "Key terms",
+     "gloss": [
+      [
+       "IaaS",
+       "Infrastructure as a service: you rent machines and run the OS upwards yourself"
+      ],
+      [
+       "PaaS",
+       "Platform as a service: you deploy the app and data; the provider runs the platform"
+      ],
+      [
+       "SaaS",
+       "Software as a service: finished software you subscribe to"
+      ],
+      [
+       "Shared responsibility",
+       "The provider secures the cloud; the customer secures what they run in it"
+      ],
+      [
+       "Middleware",
+       "Software between the OS and your app, such as a web server or runtime"
+      ],
+      [
+       "Region",
+       "A separate geographic area of provider infrastructure"
+      ],
+      [
+       "Availability zone",
+       "An isolated data centre within a region with its own power and network"
+      ],
+      [
+       "Managed service",
+       "A service where the provider operates the layers below your code"
+      ],
+      [
+       "Data residency",
+       "Legal requirement about which country data is stored in"
+      ]
+     ]
+    }
+   ],
+   "quiz": [
+    [
+     "In PaaS, what do you still own?",
+     "Your applications and your data; the provider runs the runtime, OS, virtualisation and hardware."
+    ],
+    [
+     "State the shared responsibility principle.",
+     "The provider secures the cloud itself; you secure what you run in it."
+    ],
+    [
+     "What is an availability zone?",
+     "An isolated data centre inside a region, with independent power and networking."
+    ],
+    [
+     "Why does spreading across availability zones matter?",
+     "It lets the system survive the failure of a single data centre."
+    ]
+   ],
+   "deeper": [
+    "awsOverview",
+    "awsCaching",
+    "cfVpn",
+    "owaspTop10"
+   ]
+  },
+  "web17": {
+   "sections": [
+    {
+     "h": "The spectrum from origin to edge",
+     "p": [
+      "There is one axis here: how much of the machine you manage, versus how close to the user your code runs. Moving along it you give up control and gain less operational work, and your code moves nearer to the user.",
+      "The deck's framing is to push work toward the edge as far as it can go, and keep stateful work close to the data. Stateful means work that needs your database to answer, which does not travel well; a product page template does."
+     ]
+    },
+    {
+     "h": "The five steps",
+     "table": [
+      [
+       "Option",
+       "What you get",
+       "What it costs"
+      ],
+      [
+       "VMs",
+       "Full control of the operating system",
+       "You patch it, you scale it"
+      ],
+      [
+       "Containers (Docker)",
+       "The same image runs everywhere identically",
+       "You still run the hosts"
+      ],
+      [
+       "Orchestration (Kubernetes)",
+       "Self-healing and automatic scaling",
+       "Real operational weight and expertise"
+      ],
+      [
+       "Serverless functions",
+       "No servers to manage",
+       "Cold starts and execution time limits"
+      ],
+      [
+       "Edge functions",
+       "Runs near users",
+       "Small runtimes and limited APIs"
+      ]
+     ]
+    },
+    {
+     "h": "Containers and Kubernetes, the part he taught",
+     "p": [
+      "He was emphatic about why containers beat virtual machines, and his reason was size. In the session: \"कंटेनर इसलिए scale हो सकता है क्योंकि वो छोटा होता है; VM का nature बड़ा होता है, उसमें full operating system आती है\" (\"a container can scale because it is small; a VM is big by nature, a full operating system comes with it\"). A container packages your app with a minimal OS layer, so starting ten more takes seconds; a VM boots a whole operating system.",
+      "He walked through how a base image comes to exist: start from a bare Linux operating system, add a runtime inside it, tag that result as a specific version, build the next version on top, and publish it. That is the mechanism behind every 'which image tag are we on' conversation.",
+      "On Kubernetes he used his own analogy, the ship's wheel: large ships are steered by a many-spoked wheel, and Kubernetes is what steers the containers — \"उसका symbol भी वही है\" (\"its symbol is literally that wheel\"). What it gives you, in his words: orchestration through a single interface, self-healing, and management, so \"आपके SRE को भी इतनी परेशानी नहीं होगी\" (\"your SRE team won't have as much trouble\").",
+      "The honest other half, from the deck: Kubernetes carries real operational weight. Self-healing is a benefit you buy with expertise you must have on the team. For a TPM, 'should we use Kubernetes' is a staffing question as much as a technical one."
+     ]
+    },
+    {
+     "h": "Distance is physical",
+     "p": [
+      "His sharpest point on latency was about geography. Suppose your assets sit in a data centre in one region and a user requests them from the other side of the world. In the session he turned it into a question for the room: why is there latency, and what causes it?",
+      "The answer is infrastructure. Internet traffic between continents runs through cables laid under the sea, then through local distributors and the user's internet service provider. In the session: \"ये satellite से नहीं चलता है\" (\"this does not run on satellite\"). Every hop adds milliseconds, and no amount of server tuning removes the distance.",
+      "This is the argument for the edge, and it closes the loop with caching. You cannot make the cable shorter, so you put a copy of the content nearer the user, and increasingly you run small pieces of code there too. He also noted that routing hops cost money, so the choice is about bandwidth and billing as well as speed."
+     ]
+    },
+    {
+     "h": "Where projects slip",
+     "bullets": [
+      "Adopting Kubernetes without the operational skills to run it, so self-healing becomes an opaque outage."
+     ],
+     "steps": [
+      [
+       "Cold starts",
+       "A serverless function that has been idle takes noticeably longer on its first request. If a user-facing path uses it, that delay is their experience."
+      ],
+      [
+       "Time limits",
+       "Serverless functions are cut off after a maximum run time, which breaks long jobs such as report generation or large imports."
+      ],
+      [
+       "Edge limitations",
+       "Edge runtimes are small and support fewer APIs; code that works on a server may not run there unchanged."
+      ],
+      [
+       "Hidden statefulness",
+       "Moving work to the edge fails when that work needs the database, which still lives in one region."
+      ],
+      [
+       "One region only",
+       "Everything in a single region is fine until users or regulators are somewhere else."
+      ]
+     ]
+    },
+    {
+     "h": "In real projects",
+     "p": [
+      "Ask what happens to the user-facing path when a serverless function cold-starts. If nobody has measured it, that is the next question, not an assumption.",
+      "Treat a Kubernetes adoption as a hiring and on-call decision. The technology works; the gap is usually the people who have to operate it at 2am.",
+      "When a global audience is in scope, raise region and edge strategy during architecture, not after the first complaint from a distant market."
+     ]
+    },
+    {
+     "h": "Common misconceptions",
+     "mis": [
+      [
+       "Containers are just lightweight virtual machines.",
+       "They share the host's kernel rather than running a full operating system, which is exactly why they start and scale so much faster."
+      ],
+      [
+       "Serverless means there are no servers.",
+       "There are servers; you simply do not manage them, and you still live with cold starts, time limits and per-execution billing."
+      ],
+      [
+       "A faster server fixes latency for distant users.",
+       "Most of that delay is distance and network hops; the fix is serving copies closer to the user, not a bigger machine."
+      ]
+     ]
+    },
+    {
+     "h": "Key terms",
+     "gloss": [
+      [
+       "Virtual machine (VM)",
+       "A simulated computer running its own full operating system"
+      ],
+      [
+       "Container",
+       "A packaged app with a minimal OS layer that runs the same everywhere"
+      ],
+      [
+       "Image",
+       "The built, versioned template a container is started from"
+      ],
+      [
+       "Tag",
+       "A label marking a specific version of an image"
+      ],
+      [
+       "Kubernetes",
+       "A system that runs, scales and restarts containers across many machines"
+      ],
+      [
+       "Orchestration",
+       "Automatically placing, scaling and recovering workloads"
+      ],
+      [
+       "Self-healing",
+       "Automatically restarting or replacing failed instances"
+      ],
+      [
+       "Serverless function",
+       "Code that runs on demand with no server for you to manage"
+      ],
+      [
+       "Cold start",
+       "The extra delay when an idle function or container must start up"
+      ],
+      [
+       "Edge function",
+       "Small code running at CDN locations near users"
+      ],
+      [
+       "Latency",
+       "The delay before a response arrives, largely set by distance and hops"
+      ],
+      [
+       "SRE",
+       "Site reliability engineering: the team keeping production healthy"
+      ]
+     ]
+    }
+   ],
+   "quiz": [
+    [
+     "Why does a container scale faster than a virtual machine?",
+     "It is small: a VM carries a full operating system, while a container adds only a minimal layer over the shared host."
+    ],
+    [
+     "What does Kubernetes give you, and what does it cost?",
+     "Orchestration, scaling and self-healing through one interface, at the cost of real operational weight and expertise."
+    ],
+    [
+     "Name the two main limitations of serverless functions.",
+     "Cold starts and maximum execution time limits."
+    ],
+    [
+     "Why does a user far from your data centre see higher latency?",
+     "The request travels through undersea cables, local distributors and ISPs; the distance and hops are physical, not satellite-based, and cannot be configured away."
+    ]
+   ],
+   "deeper": [
+    "dockerOverview",
+    "k8sOverview",
+    "cfWorkers",
+    "awsOverview"
+   ]
+  },
+  "web18": {
+   "sections": [
+    {
+     "h": "What the deck covers beyond the session",
+     "p": [
+      "Be straightforward about this one: the teacher skipped or rushed almost all of it. Core Web Vitals, the OWASP and cookie material, and the whole standards checklist either did not get session time or were reduced to a passing phrase. The only part he touched was content security policy and third-party domains, where he noted that frameworks ship a default content policy and referred to a past incident involving third-party domains that is not retold here.",
+      "So treat this topic as the deck's own material: the measurable quality bar the slides set, which the session did not have time to walk through."
+     ]
+    },
+    {
+     "h": "Core Web Vitals and their thresholds",
+     "p": [
+      "Core Web Vitals are three measurements of what a user actually feels. They are judged at the 75th percentile of real visits, written p75, which means three out of four page loads must be at or better than the threshold. That is deliberate: your own fast laptop on office wifi is not the measurement."
+     ],
+     "table": [
+      [
+       "Vital",
+       "What it measures",
+       "Good at p75"
+      ],
+      [
+       "LCP (largest contentful paint)",
+       "Loading: when the main content appears",
+       "2.5 seconds or less"
+      ],
+      [
+       "INP (interaction to next paint)",
+       "Responsiveness: how quickly the page reacts to input",
+       "200 milliseconds or less"
+      ],
+      [
+       "CLS (cumulative layout shift)",
+       "Visual stability: how much the layout jumps around",
+       "0.1 or less"
+      ]
+     ]
+    },
+    {
+     "h": "What actually moves each number",
+     "bullets": [
+      "LCP: optimise and preload the hero image, serve it from a CDN, cut server response time.",
+      "INP: break up long JavaScript tasks, ship less JavaScript, keep event handlers short.",
+      "CLS: set width and height on images and video, and reserve space for ads and embeds so nothing jumps when they load.",
+      "Context: INP replaced FID as a Core Web Vital on 12 March 2024, so older reports and older advice may still reference FID."
+     ]
+    },
+    {
+     "h": "Security standards: two jobs",
+     "p": [
+      "The deck splits security into two jobs, and they need different people.",
+      "Defend the app. Know the OWASP Top 10 (2025), the industry's list of the most critical web application risks. Use a content security policy (CSP) to allow-list where scripts are allowed to load from. Use CORS so only trusted origins can read your responses. Validate input on the server and encode output, because client-side validation is a convenience, never a control.",
+      "Protect the user. Serve HTTPS with HSTS on every page, not only on login and checkout. Set cookies with Secure, HttpOnly and SameSite so they cannot be read by scripts or sent from other sites. Prefer passkeys (WebAuthn) over passwords, and require multi-factor authentication on every account that matters.",
+      "The one piece the teacher did touch was CSP and third-party domains: frameworks include a default content policy, and adding third-party domains to a page is where it tends to go wrong."
+     ]
+    },
+    {
+     "h": "The five-point standards checklist",
+     "steps": [
+      [
+       "Accessibility",
+       "Meet WCAG 2.2 AA: keyboard access, sufficient contrast, visible focus, proper labels. Test with a screen reader, not only with an automated scan."
+      ],
+      [
+       "Privacy",
+       "Ask for consent, collect only the data you need, and design privacy in from the start rather than bolting it on."
+      ],
+      [
+       "Observability",
+       "Emit logs, metrics and traces using OpenTelemetry, and alert on what users actually feel rather than on server averages."
+      ],
+      [
+       "CI/CD",
+       "Automated tests on every change, infrastructure as code, and a preview deploy for every pull request."
+      ],
+      [
+       "Sustainability",
+       "Ship lighter pages, cache efficiently, choose green hosting. The same work that reduces carbon reduces bandwidth cost."
+      ]
+     ]
+    },
+    {
+     "h": "In real projects",
+     "p": [
+      "Put the three vitals with real p75 numbers on your release dashboard. A number nobody tracks is a standard nobody meets.",
+      "Book accessibility work as scoped stories with an owner, not as a pre-launch audit. Retrofitting WCAG is far more expensive than designing to it.",
+      "Ask where the observability signal comes from before an incident, not during one. Alerting on user-felt metrics is the difference between 'the server looks fine' and knowing the page is broken."
+     ]
+    },
+    {
+     "h": "Common misconceptions",
+     "mis": [
+      [
+       "The site is fast because it loads quickly on my machine.",
+       "Vitals are judged at p75 across real users on real devices and networks, which is a much harder bar."
+      ],
+      [
+       "CLS only matters for looks.",
+       "Layout shift makes people tap the wrong thing, which costs conversions and causes real errors."
+      ],
+      [
+       "Security is the security team's deliverable at the end.",
+       "Most of the list — validation, CSP, CORS, cookie flags, MFA — is built into the feature while it is being written, not added afterwards."
+      ]
+     ]
+    },
+    {
+     "h": "Key terms",
+     "gloss": [
+      [
+       "Core Web Vitals",
+       "Three Google metrics for loading, responsiveness and visual stability"
+      ],
+      [
+       "LCP",
+       "Largest contentful paint: when the main content appears"
+      ],
+      [
+       "INP",
+       "Interaction to next paint: how fast the page responds to input"
+      ],
+      [
+       "CLS",
+       "Cumulative layout shift: how much the layout moves unexpectedly"
+      ],
+      [
+       "p75",
+       "The 75th percentile: three out of four real visits are this good or better"
+      ],
+      [
+       "OWASP Top 10",
+       "The industry list of the most critical web application security risks"
+      ],
+      [
+       "CSP",
+       "Content security policy: an allow-list of where scripts may load from"
+      ],
+      [
+       "CORS",
+       "Rules controlling which origins may read your responses"
+      ],
+      [
+       "HSTS",
+       "Header telling browsers to use HTTPS for this site only"
+      ],
+      [
+       "HttpOnly",
+       "Cookie flag preventing JavaScript from reading the cookie"
+      ],
+      [
+       "SameSite",
+       "Cookie flag limiting when the cookie is sent from other sites"
+      ],
+      [
+       "Passkey",
+       "WebAuthn credential that replaces a password"
+      ],
+      [
+       "MFA",
+       "Multi-factor authentication: a second proof beyond the password"
+      ],
+      [
+       "WCAG 2.2 AA",
+       "The accessibility standard most organisations are held to"
+      ],
+      [
+       "OpenTelemetry",
+       "Open standard for emitting logs, metrics and traces"
+      ]
+     ]
+    }
+   ],
+   "quiz": [
+    [
+     "Name the three Core Web Vitals and their good thresholds at p75.",
+     "LCP at 2.5 seconds or less, INP at 200 milliseconds or less, CLS at 0.1 or less."
+    ],
+    [
+     "Why are the vitals measured at the 75th percentile?",
+     "So the number reflects what most real users experience, not a developer's fast machine and network."
+    ],
+    [
+     "Give two cookie flags that protect a user's session.",
+     "Secure, HttpOnly and SameSite (any two)."
+    ],
+    [
+     "List the five items in the standards checklist.",
+     "Accessibility, privacy, observability, CI/CD and sustainability."
+    ]
+   ],
+   "deeper": [
+    "webVitals",
+    "owaspTop10",
+    "webA11y",
+    "otelGenai"
    ]
   }
  }

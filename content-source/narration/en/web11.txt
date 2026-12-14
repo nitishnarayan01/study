@@ -1,0 +1,21 @@
+Hello! Today's topic is APIs compared: REST, GraphQL, gRPC, WebSockets and webhooks.
+
+We will expose an API sounds like one line, but it can mean five very different amounts of work. The deck sorts the five with one question: does the client ask, or does the server push? In REST, GraphQL and gRPC, the client asks. In WebSockets and webhooks, the server sends.
+
+This one difference decides a lot of project reality. When the client asks, you can cache, retry and rate limit in familiar ways. When the server pushes, you need an endpoint that can be reached from outside, a way to handle duplicates, and a plan for what happens while you are down.
+
+Now the five at a glance. REST uses resources and HTTP methods, usually with JSON. It is best for public and CRUD APIs, and for reads that can be cached. GraphQL has one endpoint, and the client shapes the query. It is best when many clients each need different data. gRPC uses Protocol Buffers over HTTP two. It is best for fast service to service calls inside a system. WebSockets are a long lived two way connection, good for chat, live dashboards and multiplayer. And webhooks: the other server POSTs a callback to your URL. They are good for event notifications between systems.
+
+Now webhooks, which the teacher pushed hardest. He asked the room directly: tell me the difference between a webhook and an API. And he did not let it go. His own short answer was that a webhook is mostly one directional. And the line worth remembering: the biggest thing about a webhook is events. A webhook is not a different protocol. It is an ordinary HTTP POST, going the other way, triggered by an event.
+
+The mechanism he walked through is the one you will see in practice. You expose one endpoint. The provider has a list of events it can emit, for example an order status change. You bind the events you care about and give your callback URL. When the event happens, the provider POSTs to that URL. You accept it quickly, put it in a queue, and do the real work afterwards. His example was the business integration of a widely used messaging platform.
+
+For choosing a style, he asked: what is the nature of your application? And he added that if a third party manages one side, that changes the answer. Often you do not get to choose. You connect to whatever the provider offers.
+
+People confuse WebSockets and webhooks. A WebSocket is a connection that stays open while the user is present. The teacher described it like a session: it lives as long as the session lives, and each user has their own. It suits anything where an update must appear within a second while someone is watching. A webhook has no connection. The provider calls your URL when something happens, and that is the end of it. It suits events like a payment settled, a shipment moved or a subscription cancelled. With a WebSocket, reconnection logic is part of the work. With a webhook, your endpoint must be reachable from outside and must handle retries and duplicates, because the provider resends when it is unsure.
+
+The most common misconception is that a webhook is a different technology. It is not. It is an ordinary HTTP request. The only difference is who starts it.
+
+For a TPM, the questions are these. Who initiates? If they push, is our endpoint reachable, and who runs it? What happens to events that arrive while we are down, and how long does the provider retry? And if the team is polling on a timer, ask why it is not a webhook. Get the retry behaviour from the provider in writing.
+
+To recap: first ask whether the client asks or the server pushes. A webhook means events, an ordinary HTTP POST going the other way. Thank you!

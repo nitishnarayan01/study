@@ -1,0 +1,23 @@
+Hello! Today's topic is the layers of caching: browser, CDN, proxy, application and database.
+
+This was the second longest topic of the session, around thirteen minutes. And the teacher's central point was not how to configure a cache. It was that you usually do not know where a given file came from. In his words, the biggest thing in caching is which thing is being cached from where. People do not know which asset is cached from where.
+
+He also stressed that caching is sequential and multi level. The same asset can be cached in more than one layer at the same time. That is exactly why a single purge often fixes nothing. You cleared one layer, and another layer above or below it is still holding a copy.
+
+The layers, nearest the user first. Browser cache: files already on the device are reused with no network request. It is the fastest layer and the one you control least, because it sits on the user's machine. CDN or edge: copies are kept near users and served from the nearest point. Reverse proxy: software such as Varnish or Nginx in front of your application servers, caching whole responses. Application cache: Redis or Memcached hold computed results and sessions in memory. Database cache: the database's own buffer pool and query results. And last, the origin, which is the database itself. Every layer above exists so that fewer requests reach it.
+
+Here is how a request falls through. It tries the nearest layer first. If that layer has a usable copy, it is a hit, and the answer comes back at once. If not, it is a miss, and the request falls to the next layer. On the way back, the response is stored in every layer it passed, so the next request is answered higher up and sooner.
+
+The teacher gave the reason, cost, several times. He said: cut the maximum number of requests away from the database, so my server and web server costs come down. Right caching policies save real money at scale. And a rule that trips teams up: only GET requests are cached here, POST is not. A GET is a read, so a stored copy is a valid answer. A POST changes something, so replaying a stored response would be wrong.
+
+Now offloading static assets to a CDN. He did live arithmetic with the room. Start with a page where the origin server answers for everything: the HTML, every image, every stylesheet, every script. Now move the images to a CDN. The origin no longer answers for those. Then move the CSS and JavaScript too. What is left for the origin is close to the HTML alone. His own phrase was decentralized delivery of the static assets. And the rule was: only the requests that actually need the server should reach it, and static assets should be served from somewhere else. The result is that the same server, with no new hardware, handles far more users.
+
+His most practical warning was the stale CSS trap. He said: you changed the CSS, but the browser has already loaded it, so it will not sync and you simply will not see the change. And the cause teams forget: remember that you set up browser caching for a dev environment. Settings chosen for convenience in development follow the code into production.
+
+For a TPM this changes a very common conversation. When QA says the fix is not live and the developer says it is deployed, both can be right. The next question is not whether it is deployed. It is which layer is still serving the old copy, and who can clear it. The engineering answer is usually versioned filenames, which come in the next topic.
+
+The misconceptions. Clearing the CDN cache does not make everyone see the new version, because browsers may hold their own copy. And a successful deploy does not mean the change is live for users. It is live at the origin, and every layer above can still serve the old version.
+
+Put it in your release checklist: which caches must be cleared, and by whom. A cache with no owner is a release risk.
+
+To recap: caching has many layers, the hardest part is knowing which layer answered, and static assets belong on a CDN. Thank you!

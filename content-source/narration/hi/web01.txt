@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: web कैसे काम करता है, यानी request का पूरा रास्ता, शुरू से अंत तक.
+
+जब आप address type करके Enter दबाते हो, तो request सीधे server पर नहीं कूदती. वो एक specialist से दूसरे specialist के हाथ में जाती है. हर कोई एक छोटा, तय काम करता है और आगे बढ़ा देता है. Session की शुरुआत इसी picture से हुई थी, और वजह साफ़ थी: अगर आपको हर hop पता है, तो आपको पता है कि latency, caching और failure कहाँ रहते हैं. Page slow लगे, तो वो किसी एक hop पर slow होता है, हर जगह नहीं.
+
+छह hops हैं. पहला, Browser, जो HTTPS request भेजता है. दूसरा, DNS resolver, जो नाम को IP address में बदलता है. तीसरा, CDN या edge, जो TLS संभालता है और cache की हुई files देता है, user के पास से. चौथा, load balancer, जो traffic को कई servers में बाँटता है और खराब server को छोड़ देता है. पाँचवाँ, app server, जो आपका code चलाता है. और छठा, database, जो data रखता है और वापस देता है.
+
+हर hop पर अलग चीज़ बिगड़ती है. Browser में बहुत ज़्यादा JavaScript या बहुत सारी requests. DNS में पुराना या गलत record. CDN में पुराना content, या कुछ भी cache नहीं हो रहा. Load balancer में सारा traffic एक ही server पर, या health checks गलत. App server में unhandled errors और slow code. Database में slow queries और connection limits.
+
+अब वो example, जो session में teacher ने दिया था. Latency एक queue है. उन्होंने कहा: घर में अगर दस की जगह पे पचास लोग आएँ तो क्या होता है? धीरे होता है. latency बढ़ती है. Picture simple है. पाँच लोग अंदर आ सकते हैं. बाकी पैंतालीस बाहर इंतज़ार करते हैं. पाँच निकलते हैं, तो पाँच घुसते हैं. कोई टूटा नहीं है, कोई bug नहीं है, सब बस अपनी बारी का wait कर रहे हैं. वो wait ही latency है. और fix भी उतना ही सीधा था: फिर आपने क्या किया, दो और room बनाए. यानी ज़्यादा servers. Load balancer वो है जो हर आने वाले को ऐसे room में भेजता है जहाँ जगह बची है. और एक बात: अकेला server auto scale नहीं कर सकता. जब servers load balancer के पीछे हों, तभी आप rule लिख सकते हो कि latency बढ़े तो server जोड़ो और घटे तो हटा दो.
+
+Response भी उसी रास्ते से वापस आता है, और edge पर जहाँ हो सके cache हो जाता है. इसीलिए दूसरा visitor अक्सर पहले से तेज़ पाता है. Edge के पास copy पहले से है, और आपका app server छुआ तक नहीं जाता.
+
+सबसे बड़ी गलत धारणा: slow मतलब code slow. नहीं. Latency अक्सर queue या network hop की वजह से होती है. और server जोड़ने से हमेशा फ़र्क नहीं पड़ता. वो तभी चलता है जब bottleneck app tier की capacity हो. Slow database या cold cache server जोड़ने से ठीक नहीं होगा.
+
+एक TPM के लिए ये क्यों ज़रूरी है? सवाल बदल जाता है. site slow है? की जगह पूछो: पहले visitor के लिए slow है या सबके लिए, और कौन सा hop wait करवा रहा है? Escalate करने से पहले पूछो कि सबके लिए slow है या सिर्फ़ एक region में. Region वाली slowness अक्सर edge या DNS की होती है. Request path का diagram रखो, हर hop के owner के नाम के साथ. और पूछो कि load balancer के rules कौन देखता है.
+
+याद रखो: browser, DNS, edge, load balancer, app server, database. छह hops, और slowness हमेशा किसी एक hop पर होती है. धन्यवाद!

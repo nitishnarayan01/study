@@ -25,3 +25,10 @@ Thumbs.db
 # lesson audio (made by content-source/scripts/make_audio.py; too big for git)
 audio/**/*.mp3
 audio/**/*.part
+
+# local dev database
+*.db
+
+# raw recordings (large, private)
+Standard recording*.mp3
+recordings/

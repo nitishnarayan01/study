@@ -1,0 +1,26 @@
+नमस्ते! आज का topic है: email deliverability. MX, SPF, DKIM और DMARC.
+
+ये topic deck में था ही नहीं. ये teacher ने अपनी तरफ़ से जोड़ा था, और session की सबसे काम की चीज़ों में से एक था. याद है उन्होंने कैसे बोला था? Kya check karoge? MX record check kiya? SPF record daala hai ki nahi? DMARC record daala hai ki nahi? DKIM verified kiya hai ki nahi? यानी escalate करने से पहले एक checklist, जो आप खुद चला सकते हो.
+
+और नतीजा भी उन्होंने सीधा बताया था. SPF के बिना, woh spam mein jaayega. Bounce नहीं होगा, error नहीं आएगा. चुपचाप spam में जाएगा, और यही सबसे मुश्किल है, क्योंकि किसी को पता ही नहीं चलता.
+
+पहले MX record. ये बताता है कि आपके domain की आने वाली mail कौन से servers लेंगे. ये सिर्फ़ incoming mail के बारे में है. आप इसे बदलो तो mail कहीं और आने लगती है, और बाकी records की तरह TTL caching यहाँ भी लगती है. जब आपके domain पर mail गायब हो जाए, तो सबसे पहले MX देखो.
+
+अब तीन records जो साबित करते हैं कि भेजने वाला कौन है. तीनों TXT record होते हैं.
+SPF आपके domain पर होता है और बताता है कि कौन से servers इस domain के नाम से mail भेज सकते हैं. List में नहीं है तो mail suspicious मानी जाती है, और अक्सर spam में चली जाती है.
+DKIM एक selector subdomain पर होता है. वो बताता है कि message सच में domain ने sign किया था और रास्ते में बदला नहीं.
+DMARC, underscore dmarc वाले नाम पर होता है. वो बताता है कि SPF और DKIM मेल न खाएँ तो receiver क्या करे, और reports कहाँ जाएँ. Policy strict हो और कोई system छूट जाए, तो उसकी mail reject हो जाती है.
+
+अब असली trap. आपके product की mail एक system नहीं भेजता. Application खुद, transactional mail service, marketing tool, शायद helpdesk. हर एक आपके domain के नाम से mail भेजता है, और हर एक cover होना चाहिए.
+
+Teacher ने ये खास तौर पर कहा था. दो systems एक mail server share करें, तो दोनों authenticate करने होंगे, और TXT record में include लिखकर cross policy बनानी होगी. उनका दूसरा example था hosted mail provider. उसके MX records इस्तेमाल करते हो, तो उसे SPF में भी साफ़ जोड़ना पड़ेगा, वरना mail spam में जाएगी.
+
+Project ऐसे ही फिसलते हैं. छठे महीने कोई नया tool जुड़ा, SPF किसी ने update नहीं किया, और कुछ mail चुपचाप आनी बंद हो गई. एक बात और: SPF पूरे domain की एक ही policy है. नए tool के लिए दूसरा SPF record मत जोड़ो. मौजूदा वाले को बढ़ाओ. दूसरा जोड़ना आम गलती है और सब तोड़ देता है.
+
+सबसे बड़ी misconception: mail bounce नहीं हो रही तो deliver हो रही है. गलत. Unauthenticated mail अक्सर accept होकर spam में रख दी जाती है.
+
+Check ऐसे करो. पहले हर sender की list बनाओ. फिर MX देखो. फिर SPF, जिसमें हर system cover हो. फिर DKIM, कि provider पर signing सच में verified है. फिर DMARC, कि policy है और reports ऐसे address पर जाएँ जिसे कोई पढ़ता है. और आखिर में दो तीन अलग providers पर असली test mail भेजकर headers देखो.
+
+एक TPM के लिए ये इसलिए ज़रूरी है कि password reset, invoice और OTP, सब mail से जाते हैं. Users बोलेंगे कुछ आ ही नहीं रहा, और ये उन गिने चुने failures में से है जो आप खुद diagnose कर सकते हो. Go live checklist में email authentication checked जोड़ो, और check करने वाले का नाम लिखो.
+
+याद रखो: MX बताता है mail कहाँ आती है, SPF, DKIM और DMARC साबित करते हैं कि भेजने वाला सच्चा है. और हर sender cover होना चाहिए. धन्यवाद!

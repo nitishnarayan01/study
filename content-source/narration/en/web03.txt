@@ -1,0 +1,17 @@
+Hello! Today's topic is HTTP fundamentals: methods, status codes, and what stateless means.
+
+HTTP is the language of the web, and it is a strict turn taking conversation. A client sends a request, and the server sends back exactly one response. That is the whole shape of it. Every message has a body, which is the actual content, and headers, which are metadata about it. Headers carry the content type, the caching rules, the authentication token and the cookies. When engineers say check the headers, they mean check this metadata, because most unexplained behaviour lives there. Here is a real example. The request is GET slash api slash users slash 42. The response is 200 OK, and the body has id 42 and the name Ada.
+
+Now, stateless. HTTP is stateless. Each request stands alone. The server has no memory of your previous request, and by default it does not know you are the same person who logged in a minute ago. State has to be carried with every request, in a cookie or a token. This one fact explains many behaviours that look like bugs. A user appears logged out on one screen. A session drops after a deploy. An API call works in one tool and fails in another because the token was not attached.
+
+There are five methods. GET reads. POST creates or submits. PUT replaces a whole record. PATCH changes a few fields. And DELETE removes.
+
+In the session, the teacher spent real time on four codes, and this is where he raised his voice. On redirects he was crisp: 301 is permanent and 302 is temporary. The difference is not cosmetic. A 301 tells browsers and search engines to stop using the old address forever, and browsers cache it aggressively. If you ship a 301 by mistake, visitors keep going to the wrong place even after you fix the server, because their browser never asks again. A 302 says use this for now.
+
+On server errors he was blunt. He said a 500 means exceptions were not handled properly. He called it alarming, for the developer and for everyone. And then he gave the rule he wanted the room to leave with: I do not want 500s, I do not want 502s. Do your exception handling, do your error handling properly.
+
+The point for a TPM is that a 500 is not a neutral error message. It means the code hit something it was never told how to handle, and gave up in front of a user. A 502 means one server could not get a usable answer from the server behind it. Neither should reach a customer.
+
+The top misconception is that a 404 means the server is broken. It does not. A 404 is a client error. The thing asked for does not exist, and the server answered correctly. So when a bug report arrives, ask for the status code first. 4xx and 5xx go to different people. Treat a 500 in production as a defect in error handling. And if a redirect is part of an incident, ask whether it is 301 or 302.
+
+To recap: HTTP is stateless, there are five families of codes, 301 is permanent, 302 is temporary, and a 500 means error handling was not done properly. Thank you!

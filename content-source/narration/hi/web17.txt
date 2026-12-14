@@ -1,0 +1,25 @@
+नमस्ते! आज का topic है: VMs से containers, Kubernetes, serverless और edge तक.
+
+यहाँ एक ही axis है: आप machine का कितना हिस्सा खुद manage करते हो, बनाम आपका code user के कितने पास चलता है. इस पर आगे बढ़ते हुए आप control छोड़ते हो, operational काम कम पाते हो, और आपका code user के पास आता जाता है. Deck का framing ये है कि काम को जितना हो सके edge की तरफ़ धकेलो, और stateful काम को data के पास रखो. Stateful यानी वो काम जिसे जवाब देने के लिए आपका database चाहिए. वो दूर तक अच्छा सफ़र नहीं करता. Product page का template करता है.
+
+पाँच पड़ाव. VMs: operating system पर पूरा control, पर patch और scale आपको करना है. Containers, यानी Docker: वही image हर जगह एक जैसी चलती है, पर hosts अब भी आप चलाते हो. Orchestration, यानी Kubernetes: self healing और automatic scaling, पर असली operational वज़न और expertise. Serverless functions: कोई server manage नहीं करना, पर cold starts और execution time limits. Edge functions: user के पास चलते हैं, पर छोटे runtimes और सीमित APIs.
+
+अब containers और Kubernetes, जो teacher ने पढ़ाया. वो इस पर पक्के थे कि containers VMs से बेहतर क्यों हैं, और वजह size थी. उनके शब्द: कंटेनर इसलिए scale हो सकता है क्योंकि वो छोटा होता है. VM का nature बड़ा होता है, उसमें full operating system आती है. Container आपके app को एक minimal OS layer के साथ बाँधता है, तो दस और शुरू करने में seconds लगते हैं. VM पूरा operating system boot करती है.
+
+उन्होंने बताया कि base image बनती कैसे है. एक खाली Linux operating system से शुरू करो, उसमें runtime डालो, उस नतीजे को एक specific version का tag दो, उसके ऊपर अगला version बनाओ, और publish करो. हर हम कौन से image tag पर हैं वाली बातचीत के पीछे यही mechanism है.
+
+Kubernetes पर उन्होंने अपनी analogy दी: जहाज़ का पहिया. बड़े जहाज़ कई तीलियों वाले पहिए से चलते हैं, और Kubernetes containers को वैसे ही चलाता है. उसका symbol भी वही है. उनके हिसाब से ये देता है: एक ही interface से orchestration, self healing और management, तो आपके SRE को भी इतनी परेशानी नहीं होगी.
+
+Deck की ईमानदार दूसरी बात: Kubernetes का operational वज़न असली है. Self healing वो फ़ायदा है जो आप ऐसी expertise देकर खरीदते हो जो आपकी team में होनी चाहिए. TPM के लिए Kubernetes use करें? जितना technical सवाल है, उतना ही staffing का.
+
+अब latency, और दूरी physical होती है. उनका सबसे तीखा point geography पर था. मान लो आपके assets एक region के data centre में हैं और user दुनिया के दूसरे छोर से माँग रहा है. उन्होंने कमरे से पूछा: latency क्यों होती है, और उसकी वजह क्या है? जवाब infrastructure है. Continents के बीच internet समुद्र के नीचे बिछी cables से चलता है, फिर local distributors और user के internet service provider से. उनके शब्द: ये satellite से नहीं चलता है. हर hop कुछ milliseconds जोड़ता है, और कोई server tuning दूरी नहीं हटा सकती.
+
+यही edge का तर्क है, और ये caching से जुड़ता है. Cable छोटी नहीं कर सकते, तो content की copy user के पास रखो, और धीरे धीरे वहाँ छोटा code भी चलाओ. उन्होंने ये भी कहा कि routing hops में पैसा लगता है, तो ये फ़ैसला bandwidth और billing का भी है, सिर्फ़ speed का नहीं.
+
+Projects कहाँ फिसलते हैं. Kubernetes बिना चलाने की skills के अपनाना, तो self healing एक अँधेरी outage बन जाती है. Cold start: idle पड़ा serverless function पहली request पर साफ़ धीमा होता है, और user वाले रास्ते पर वो देरी user का experience है. Time limits: serverless functions एक maximum run time पर कट जाते हैं, तो report generation या बड़े imports जैसे लंबे jobs टूटते हैं. Edge की सीमाएँ: runtimes छोटे हैं, APIs कम. Hidden statefulness: जो काम database माँगता है वो edge पर नहीं चलता, क्योंकि database एक region में है. और सब कुछ एक ही region में: तब तक ठीक, जब तक users या regulators कहीं और न हों.
+
+Misconceptions. Containers हल्की VMs नहीं हैं, वो host का kernel share करते हैं, इसीलिए इतनी तेज़ी से शुरू और scale होते हैं. Serverless का मतलब servers नहीं होना नहीं है, servers हैं, बस आप manage नहीं करते. और तेज़ server दूर के users की latency ठीक नहीं करता, देरी ज़्यादातर दूरी और hops की है.
+
+पूछो: serverless function cold start हो तो user वाले रास्ते पर क्या होता है? किसी ने नापा नहीं, तो अगला सवाल वही है. और Kubernetes को hiring और on call का फ़ैसला मानो.
+
+याद रखो: container छोटा है, इसलिए scale होता है. Kubernetes expertise माँगता है. और दूरी physical है, तो copy user के पास ले जाओ. धन्यवाद!

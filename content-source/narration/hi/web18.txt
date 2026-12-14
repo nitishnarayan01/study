@@ -1,0 +1,19 @@
+नमस्ते! आज का topic है: performance, security और standards checklist.
+
+पहले ईमानदारी से बता दूँ. Teacher ने इसका लगभग सारा हिस्सा छोड़ दिया था या जल्दी में निकाल दिया था. Core Web Vitals, OWASP और cookies वाला material, और पूरी standards checklist, या तो session में समय नहीं पा सके, या बस एक passing phrase बनकर रह गए. जो हिस्सा उन्होंने छुआ, वो था content security policy और third party domains. उन्होंने कहा कि frameworks में एक default content policy आती है, और third party domains जोड़ने पर चीज़ें बिगड़ती हैं. तो इस topic को deck का अपना material समझो, वो measurable quality bar जो slides ने रखा.
+
+पहले Core Web Vitals. ये तीन measurements हैं कि user को सच में क्या महसूस होता है. इन्हें असली visits के seventy fifth percentile पर आँका जाता है, जिसे p seventy five लिखते हैं. मतलब हर चार में से तीन page loads threshold पर या उससे बेहतर होने चाहिए. ये जानबूझकर है: आपके office wifi पर आपका तेज़ laptop कोई measurement नहीं है.
+
+LCP, यानी largest contentful paint: loading, यानी main content कब दिखता है. Good है two point five seconds या कम. INP, यानी interaction to next paint: responsiveness, यानी page input पर कितनी जल्दी react करता है. Good है two hundred milliseconds या कम. CLS, यानी cumulative layout shift: visual stability, यानी layout कितना उछलता है. Good है zero point one या कम.
+
+हर number को क्या हिलाता है. LCP के लिए hero image को optimise और preload करो, CDN से दो, server response time घटाओ. INP के लिए लंबे JavaScript tasks तोड़ो, कम JavaScript भेजो, event handlers छोटे रखो. CLS के लिए images और video पर width और height दो, और ads और embeds के लिए जगह पहले से रखो. एक context: INP ने twelve March two thousand twenty four को FID की जगह ली, तो पुरानी reports और सलाह में अब भी FID दिख सकता है.
+
+अब security, जो दो काम हैं और उनके लिए अलग लोग चाहिए. पहला, app को बचाओ. OWASP Top ten, two thousand twenty five जानो, जो web application के सबसे गंभीर risks की industry list है. CSP से allow list करो कि scripts कहाँ से load हो सकते हैं. CORS से सिर्फ़ भरोसेमंद origins को responses पढ़ने दो. Input server पर validate करो और output encode करो, क्योंकि client side validation सुविधा है, control नहीं. दूसरा, user को बचाओ. हर page पर HTTPS और HSTS, सिर्फ़ login और checkout पर नहीं. Cookies पर Secure, HttpOnly और SameSite लगाओ, ताकि scripts उन्हें पढ़ न सकें और दूसरी sites से भेजी न जा सकें. Passwords की जगह passkeys, यानी WebAuthn, और जो भी account मायने रखता है, उस पर multi factor authentication.
+
+पाँच बिंदु की checklist. Accessibility: WCAG two point two, AA. Keyboard access, काफ़ी contrast, दिखता focus, सही labels, और screen reader से test करो, सिर्फ़ automated scan से नहीं. Privacy: consent लो, सिर्फ़ ज़रूरी data जमा करो, और privacy शुरू से design करो. Observability: OpenTelemetry से logs, metrics और traces, और alert वहाँ जहाँ users को महसूस हो, server averages पर नहीं. CI और CD: हर change पर automated tests, infrastructure as code, और हर pull request पर preview deploy. Sustainability: हल्के pages, अच्छी caching, green hosting. जो काम carbon घटाता है वही bandwidth cost भी घटाता है.
+
+Misconceptions. मेरी machine पर तो तेज़ चलती है का मतलब site तेज़ नहीं. Vitals असली users, असली devices और networks पर p seventy five पर आँके जाते हैं. CLS सिर्फ़ दिखावे की बात नहीं, layout shift से लोग गलत चीज़ टैप करते हैं, conversions जाते हैं. और security आखिर में security team की deliverable नहीं है, validation, CSP, CORS, cookie flags और MFA feature लिखते समय बनते हैं.
+
+TPM के लिए: तीनों vitals असली p seventy five numbers के साथ release dashboard पर रखो. जिस number को कोई track नहीं करता, वो standard कोई पूरा नहीं करता. Accessibility को owner वाली scoped stories में बुक करो, launch से पहले के audit में नहीं.
+
+याद रखो: तीन vitals, दो security काम, पाँच बिंदु की checklist, और ये सब deck से है, session से नहीं. धन्यवाद!

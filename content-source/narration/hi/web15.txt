@@ -1,0 +1,23 @@
+नमस्ते! आज का topic है: HTTP caching headers. Cache Control, ETag, 304 और versioned files.
+
+पहले साफ़ बता दूँ कि ये material कहाँ से आया है. Teacher ने इसे सच में cover नहीं किया था. Revalidation का ज़िक्र उन्होंने बस चलते चलते किया था. Header वाली detail सिर्फ़ deck से है. इसे पिछले topic यानी caching layers का अगला level समझो, वही subject, बस एक layer नीचे का mechanism.
+
+पिछला topic था कि कौन सी layer ने जवाब दिया. ये topic है कि वो layers किन instructions को follow करती हैं. उस पूरे stack की हर layer कुछ गिने चुने HTTP headers मानती है. इसीलिए एक ही policy आपके server से user के browser तक चल जाती है.
+
+Headers एक एक करके. Cache Control, max age three thousand six hundred: ये copy तीन हज़ार छह सौ seconds तक बिना दोबारा पूछे इस्तेमाल हो सकती है. Cache Control public: CDN जैसे shared caches भी इसे रख सकते हैं, सिर्फ़ browser नहीं. ETag: उस file के exact version की fingerprint. If None Match: ये request का header है, मतलब मेरे पास ये version पहले से है, बदला हो तभी भेजना. Three zero four Not Modified: बदला नहीं, अपनी copy इस्तेमाल करो, कोई body नहीं भेजी जाती. और stale while revalidate equals sixty: expiry के बाद भी sixty seconds तक पुरानी copy परोसो, और पीछे background में ताज़ा ले आओ.
+
+अब revalidation, यानी three zero four का round trip. ETag server की लगाई छोटी fingerprint है, जैसे v forty two, dash, a one b two. Browser उसे file के साथ रखता है. File की max age खत्म होने पर browser आँख बंद करके दोबारा download नहीं करता. वो वही request भेजता है, If None Match में वो fingerprint लेकर. File नहीं बदली तो server three zero four Not Modified देता है, बिना body के, और browser अपनी पुरानी copy चलाता रहता है. फ़ायदा size का है. Stylesheet का पूरा response सैकड़ों kilobytes का हो सकता है, three zero four कुछ सौ bytes का. User को फिर भी एक network round trip देना पड़ता है.
+
+Deck का example. Response आता है two hundred OK, Cache Control public, max age three thousand six hundred, stale while revalidate sixty, और ETag v forty two a one b two के साथ. बाद में browser GET slash app dot css भेजता है, If None Match वही value, और जवाब में three zero four Not Modified.
+
+Stale while revalidate इंतज़ार हटा देता है. Fresh period खत्म होते ही cache user को थोड़ी पुरानी copy तुरंत दे देता है, और अगले visitor के लिए background में नई ले आता है. कोई network का wait नहीं. कीमत ये कि एक user को थोड़ा पुराना content दिख सकता है.
+
+पुरानी file हटाने के दो तरीक़े. पहला purge: deploy पर CDN को कहो अपनी copies छोड़ दे. CDN पर चलता है, पर users के browsers में पड़ी copies तक नहीं पहुँचता. दूसरा versioned URLs, और यही पिछले topic की stale CSS की समस्या सच में हल करता है. File के नाम में version डालो, जैसे app dot three f nine c dot css, और उसे बहुत लंबे समय के लिए cache करो. उसे कभी invalidate नहीं करना पड़ता, क्योंकि अगली release नया filename बनाती है जो किसी cache ने देखा ही नहीं. पुराना URL फिर माँगा ही नहीं जाता.
+
+ज़्यादातर teams का practical combination: HTML पर छोटी max age, ताकि नई release उठ जाए, versioned JS और CSS पर लंबी max age, और API responses या तो uncached या बहुत छोटी max age और revalidation के साथ.
+
+Misconceptions. Three zero four का मतलब request बेकार गई, ये गलत है, पूरी file दोबारा download होने से बची, बस छोटी confirmation चली. लंबी max age risky है, ये भी गलत, versioned filenames के लिए वो सुरक्षित और आदर्श है. और CDN purge front end release का standard तरीक़ा है, ये भी गलत, versioned URLs ज़्यादा भरोसेमंद हैं.
+
+TPM के लिए एक चेतावनी: personalised या authenticated response कभी shared cache में मत रखो. User data वाले response पर public लग गया, तो एक user को दूसरे का page दिख जाता है. और पूछो कि build versioned filenames बनाता है या नहीं.
+
+याद रखो: ETag से three zero four, stale while revalidate से कोई wait नहीं, और पुरानी files हटाने का भरोसेमंद तरीक़ा versioned filenames. धन्यवाद!

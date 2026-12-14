@@ -1,0 +1,25 @@
+Hello! Today's topic is moving from VMs to containers, Kubernetes, serverless and the edge.
+
+There is one axis here: how much of the machine you manage, versus how close to the user your code runs. Moving along it, you give up control, you get less operational work, and your code moves nearer to the user. The deck's framing is to push work toward the edge as far as it can go, and keep stateful work close to the data. Stateful means work that needs your database to answer. It does not travel well. A product page template does.
+
+Five steps. VMs: full control of the operating system, but you patch it and you scale it. Containers, meaning Docker: the same image runs identically everywhere, but you still run the hosts. Orchestration, meaning Kubernetes: self healing and automatic scaling, but real operational weight and expertise. Serverless functions: no servers to manage, but cold starts and execution time limits. Edge functions: they run near users, but with small runtimes and limited APIs.
+
+Now containers and Kubernetes, the part the teacher taught. He was emphatic about why containers beat virtual machines, and his reason was size. He said a container can scale because it is small. A VM is big by nature, because a full operating system comes with it. A container packages your app with a minimal OS layer, so starting ten more takes seconds. A VM boots a whole operating system.
+
+He walked through how a base image comes to exist. Start from a bare Linux operating system, add a runtime inside it, tag that result as a specific version, build the next version on top, and publish it. That is the mechanism behind every conversation about which image tag we are on.
+
+On Kubernetes he used his own analogy, the ship's wheel. Large ships are steered by a many spoked wheel, and Kubernetes steers the containers. He said its symbol is literally that wheel. What it gives you, in his words, is orchestration through a single interface, self healing and management, so your SRE team will not have as much trouble.
+
+The honest other half, from the deck: Kubernetes carries real operational weight. Self healing is a benefit you buy with expertise that you must have on the team. For a TPM, should we use Kubernetes is a staffing question as much as a technical one.
+
+Now latency. Distance is physical. His sharpest point was about geography. Suppose your assets sit in a data centre in one region, and a user asks for them from the other side of the world. He asked the room: why is there latency, and what causes it? The answer is infrastructure. Internet traffic between continents runs through cables laid under the sea, then through local distributors and the user's internet service provider. He said clearly that this does not run on satellite. Every hop adds milliseconds, and no server tuning removes the distance.
+
+That is the argument for the edge, and it closes the loop with caching. You cannot make the cable shorter, so you put a copy of the content nearer the user, and increasingly you run small pieces of code there too. He also noted that routing hops cost money, so the choice is about bandwidth and billing as well as speed.
+
+Where projects slip. Adopting Kubernetes without the skills to run it, so self healing becomes an opaque outage. Cold starts: an idle serverless function is noticeably slower on its first request, and on a user facing path that delay is the user's experience. Time limits: serverless functions are cut off after a maximum run time, which breaks long jobs like report generation or large imports. Edge limits: runtimes are small and support fewer APIs. Hidden statefulness: work that needs the database does not work at the edge, because the database lives in one region. And one region only, which is fine until users or regulators are somewhere else.
+
+The misconceptions. Containers are not just lightweight VMs. They share the host's kernel, which is why they start and scale so fast. Serverless does not mean no servers. There are servers, you just do not manage them. And a faster server does not fix latency for distant users. The delay is mostly distance and hops.
+
+Ask what happens on the user facing path when a serverless function cold starts. If nobody has measured it, that is your next question. And treat Kubernetes as a hiring and on call decision.
+
+To recap: a container is small, so it scales. Kubernetes needs expertise. And distance is physical, so move the copy closer to the user. Thank you!

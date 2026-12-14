@@ -1,0 +1,23 @@
+Hello! Today's topic is HTTP caching headers: Cache Control, ETag, 304 and versioned files.
+
+First, let me be plain about where this material comes from. The teacher did not really cover it. He mentioned revalidation in passing, but the header level detail is only from the deck. Think of it as the level below the caching layers topic. Same subject, one layer of mechanism down.
+
+The previous topic was about which layer answered. This one is about the instructions those layers follow. Every layer in that stack obeys the same small set of HTTP headers. That is why a single policy can work all the way from your server to the user's browser.
+
+The headers, one by one. Cache Control, max age three thousand six hundred: this copy may be reused for three thousand six hundred seconds without asking again. Cache Control public: shared caches such as a CDN may store it too, not just the browser. ETag: a fingerprint of this exact version of the file. If None Match: this goes in the request, and it means I already have this version, send it only if it changed. Three zero four Not Modified: it has not changed, reuse your copy, and no body is sent. And stale while revalidate equals sixty: after expiry, serve the stale copy for up to sixty more seconds, while refreshing in the background.
+
+Now revalidation, the three zero four round trip. An ETag is a short fingerprint the server attaches, for example v forty two, dash, a one b two. The browser stores it with the file. When the max age runs out, the browser does not blindly download again. It sends the same request with If None Match carrying that fingerprint. If the file is unchanged, the server replies three zero four Not Modified with no body, and the browser keeps using its copy. The win is size. A full stylesheet response might be hundreds of kilobytes. A three zero four is a few hundred bytes. The user still pays one network round trip.
+
+The deck's example. A response arrives as two hundred OK, with Cache Control public, max age three thousand six hundred, stale while revalidate sixty, and ETag v forty two a one b two. Later the browser sends GET slash app dot css with If None Match carrying the same value, and gets back three zero four Not Modified.
+
+Stale while revalidate removes the wait. Once the fresh period expires, the cache hands the user the slightly stale copy at once, and fetches a new one in the background for the next visitor. Nobody waits for the network. The price is that one user may see content a little out of date.
+
+There are two ways to retire an old file. The first is purge: tell the CDN to drop its copies on deploy. It works at the CDN, but it cannot reach copies already in users' browsers. The second is versioned URLs, and this is the one that really solves the stale CSS problem from the last topic. Put the version in the file name, such as app dot three f nine c dot css, and cache it for a very long time. You never need to invalidate it, because the next release makes a new file name that no cache has seen. The old URL is simply never asked for again.
+
+Most teams settle on this combination: HTML with a short max age, so new releases are picked up. Versioned JS and CSS with a long max age. And API responses either uncached, or with a very short max age and revalidation.
+
+The misconceptions. A three zero four does not mean the request was wasted. It avoids downloading the whole file again. A long max age is not risky for versioned filenames. It is safe and ideal. And purging the CDN is not the standard way to release front end changes. Versioned URLs are more reliable.
+
+One warning for a TPM. Never put a personalised or authenticated response in a shared cache. Public on a response with user data is how one user sees another user's page. And ask whether your build produces versioned filenames.
+
+To recap: ETag leads to three zero four, stale while revalidate means no waiting, and versioned filenames are the reliable way to retire old files. Thank you!

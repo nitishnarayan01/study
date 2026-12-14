@@ -9,7 +9,7 @@ const {R,P1,P2,OUT,LESSONS,EXT} = require(build());
 
 // Courses (phases) and the sections (categories) inside each, in display order.
 const FULL=P1.concat(P2);const FULL_IDS=new Set(FULL.map(t=>t.id));
-const PH=[[1,"Foundations",["How Software Works","AI Fundamentals"]],[2,"Build with AI",["AI Builder Toolkit","Model APIs & Models"]],[3,"Agents",["Agents, MCP & Automation"]],[4,"Ship safely",["AI Quality & Evaluation","LLMOps, Security & Responsible AI","DevOps, Cloud & Delivery","System Design & Architecture","Mobile Ecosystem"]],[5,"PM practice",["AI-Enabled PM Craft","Communication & Leadership"]],[6,"Prove it",["Capstone Projects","Career & Brand"]],[7,"Code to Live",["Web: Code to Live","Mobile: Code to Store","Jargon & Test Prep"]]];
+const PH=[[1,"Foundations",["How Software Works","AI Fundamentals"]],[2,"Build with AI",["AI Builder Toolkit","Model APIs & Models"]],[3,"Agents",["Agents, MCP & Automation"]],[4,"Ship safely",["AI Quality & Evaluation","LLMOps, Security & Responsible AI","DevOps, Cloud & Delivery","System Design & Architecture","Mobile Ecosystem"]],[5,"PM practice",["AI-Enabled PM Craft","Communication & Leadership"]],[6,"Prove it",["Capstone Projects","Career & Brand"]],[7,"Code to Live",["Web: Code to Live","Mobile: Code to Store","Jargon & Test Prep"]],[8,"Web Ecosystem",["Web Ecosystem"]]];
 const slug=s=>s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const phases=PH.map(p=>({number:p[0],name:p[1]}));
 const categories=[];let co=0;PH.forEach(p=>p[2].forEach(c=>categories.push({slug:slug(c),name:c,phase:p[0],order:co++})));

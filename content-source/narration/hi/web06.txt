@@ -1,0 +1,15 @@
+नमस्ते! आज का topic है: front end की बुनियाद और rendering path.
+
+हर web page तीन चीज़ों से बनता है, और उनके काम साफ़ बँटे हुए हैं. HTML structure और meaning है: headings, links, lists, forms. CSS presentation है: layout, रंग, type, और वो rules जो page को screen size के हिसाब से ढालते हैं. JavaScript behaviour है: events पर react करना, data लाना, और page load होने के बाद उसे बदलना. इन्हें दिमाग में अलग रखने से triage आसान होता है. Heading hierarchy गायब है, तो वो HTML की problem है और अक्सर accessibility की भी. Mobile पर layout बिखर गया, तो CSS. Button कुछ नहीं करता, तो JavaScript.
+
+अब critical rendering path. Browser अंदाज़े से काम नहीं करता. वो markup से pixels तक एक तय क्रम follow करता है, और इसके दो हिस्से हैं: पहले page का model बनाना, फिर उसे draw करना. छह steps हैं. पहला, HTML से DOM: markup को nodes में parse करना, यानी browser का page का tree. दूसरा, CSS से CSSOM: stylesheets को rules में parse करना. तीसरा, render tree: दोनों को मिलाकर दिखने वाले nodes, styles के साथ. चौथा, layout: हर box का size और position निकालना. पाँचवाँ, paint: असली pixels भरना, रंग, text, shadows, images. और छठा, composite: layers को मिलाकर, आम तौर पर GPU पर, final frame बनाना.
+
+इस क्रम का fixed होना ही असली बात है. Session में teacher ने इसे पहले से रखे एक quiz की तरह लिया, और जो जवाब वो चाहते थे वो ये क्रम ही था: सबसे पहले layout देखता है, फिर paint करता है. उन्होंने ज़ोर दिया कि browser ये मनमाने ढंग से नहीं, एक तय क्रम में करता है.
+
+ये fixed क्रम performance के काम को predictable बनाता है. जो चीज़ elements का size या position बदलती है, वो layout दोबारा करवाती है, और उसके बाद का सब कुछ भी दोहराना पड़ता है. जो सिर्फ़ रंग या opacity बदलती है, वो अक्सर सिर्फ़ paint या composite में निपट जाती है, जो बहुत सस्ता है. और यही उस उछलते page को समझाता है जिसकी सब शिकायत करते हैं. जब कोई image बिना declared dimensions के आती है, या ad slot के लिए जगह reserve नहीं है, तो browser को बाद में layout फिर करना पड़ता है, और जो content आप पढ़ रहे थे वो हिल जाता है. पहले से जगह reserve कर दो, तो उछाल पूरी तरह खत्म.
+
+गलत धारणाएँ. Page slow है क्योंकि server slow है. नहीं. Rendering अलग phase है, तेज़ response भी धीरे paint हो सकता है. और जब कुछ दिखने लगे तो page ready है. नहीं. दिखना और interactive होना अलग हैं. Painted page भी clicks को ignore कर सकता है जब JavaScript व्यस्त हो.
+
+TPM के लिए: fix मानने से पहले पूछो कि slow page में कौन सा step हावी है. JavaScript कम करो layout की problem का जवाब नहीं है. जो content load के समय हिलता है, वो unreserved space की वजह से layout problem है, network problem नहीं. JavaScript main thread पर rendering से टकराता है, तो कम JavaScript भेजना parsing के बाद के हर step में मदद करता है. जब performance ticket कहे page optimise करो, तो पूछो छह में से कौन सा step. कोई बता न पाए, तो काम scope ही नहीं हुआ. Images पर width और height set करो और ads और embeds के लिए जगह रखो. और Performance tab throttled connection पर चलाओ, office wifi पर नहीं.
+
+याद रखो: HTML structure, CSS presentation, JavaScript behaviour. और छह steps: DOM, CSSOM, render tree, layout, paint, composite, हमेशा इसी क्रम में. धन्यवाद!

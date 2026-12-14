@@ -1,0 +1,17 @@
+नमस्ते! आज का topic है: HTTP की बुनियाद. Methods, status codes, और stateless होने का मतलब.
+
+HTTP web की भाषा है, और ये strictly बारी बारी की बातचीत है. Client एक request भेजता है, और server ठीक एक response वापस भेजता है. बस इतना ही shape है. हर message में body होती है, यानी असली content, और headers होते हैं, यानी उसके बारे में metadata. Headers में content type, caching rules, authentication token और cookies होती हैं. जब engineers कहते हैं headers check करो, तो वो यही metadata देखने को कहते हैं, क्योंकि ज़्यादातर अजीब behaviour वहीं छुपा होता है. एक असली example: request है GET slash api slash users slash 42. Response आता है 200 OK, और body में id 42 और नाम Ada.
+
+अब stateless. HTTP stateless है. हर request अकेली खड़ी होती है. Server को आपकी पिछली request याद नहीं, और default में उसे पता नहीं कि आप वही हो जिसने एक मिनट पहले login किया था. State को हर request के साथ भेजना पड़ता है, cookie या token में. इसी एक बात से बहुत से bug जैसे दिखने वाले behaviour समझ आते हैं: एक screen पर user logged out दिखता है, deploy के बाद session गिर जाता है, या एक tool में API call चलती है और दूसरे में fail होती है क्योंकि token लगा ही नहीं.
+
+पाँच methods हैं. GET पढ़ने के लिए. POST नया बनाने या submit करने के लिए. PUT पूरा record बदलने के लिए. PATCH कुछ fields बदलने के लिए. और DELETE हटाने के लिए.
+
+Session में चार codes पर असली समय लगा, और यहीं teacher की आवाज़ ऊँची हुई. Redirect पर वो साफ़ थे: 301 permanent है, 302 temporary. ये फ़र्क सिर्फ़ दिखावटी नहीं है. 301 browsers और search engines को कहता है कि पुराना address हमेशा के लिए छोड़ दो, और browsers उसे कसकर cache करते हैं. गलती से 301 भेज दिया, तो server ठीक करने के बाद भी visitors गलत जगह जाते रहेंगे, क्योंकि उनका browser दोबारा पूछता ही नहीं. 302 कहता है अभी के लिए ये use करो.
+
+Server errors पर उन्होंने सीधी बात कही: 500 का मतलब है कि exceptions properly handle नहीं किए गए हैं. उन्होंने इसे alarming कहा, developer के लिए भी और सबके लिए भी. और फिर वो rule जो वो कमरे को देकर भेजना चाहते थे: मुझे 500 नहीं चाहिए, मुझे 502 नहीं चाहिए. Exception handling करो, error handling proper करो.
+
+TPM के लिए बात ये है कि 500 कोई neutral error message नहीं है. मतलब code ऐसी चीज़ से टकराया जिसे संभालना उसे सिखाया ही नहीं गया, और user के सामने हार मान गया. 502 मतलब एक server को पीछे वाले server से काम का जवाब नहीं मिला. दोनों में से कुछ भी customer को नहीं दिखना चाहिए.
+
+सबसे बड़ी गलत धारणा: 404 मतलब server टूटा है. नहीं. 404 client error है, माँगी हुई चीज़ मौजूद नहीं है. Server ने सही जवाब दिया. तो bug report आए, तो सबसे पहले status code माँगो. 4xx और 5xx अलग लोगों के पास जाते हैं. Production में 500 को error handling का defect मानो. और incident में redirect हो, तो पूछो 301 है या 302.
+
+याद रखो: stateless, पाँच families, 301 permanent और 302 temporary, और 500 मतलब error handling ठीक नहीं. धन्यवाद!
