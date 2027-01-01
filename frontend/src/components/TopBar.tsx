@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/lib/auth";
+import { INTERVIEW_URL } from "@/lib/interview";
 import { ThemeToggle } from "@/lib/theme";
 
 function initials(name: string) {
@@ -33,6 +34,12 @@ export default function TopBar() {
               {l.label}
             </Link>
           ))}
+          {user.role === "admin" && (
+            <a href={INTERVIEW_URL} target="_blank" rel="noopener noreferrer"
+              aria-label="Interview practice (opens in a new tab)">
+              Interview practice<span aria-hidden="true">&nbsp;↗</span>
+            </a>
+          )}
         </nav>
         <div className="who">
           <ThemeToggle />

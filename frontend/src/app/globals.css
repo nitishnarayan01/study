@@ -176,6 +176,10 @@ table.grid th { font-size: 12px; text-transform: uppercase; letter-spacing: .05e
 .course-p { display: flex; align-items: center; gap: 10px; }
 .course-a { display: flex; gap: 8px; margin-top: 4px; }
 
+.interview-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; }
+.interview-card > div { flex: 1 1 260px; }
+.interview-card .card-h { margin-bottom: 4px; }
+.interview-card p { margin: 0; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 ul.mini { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 ul.mini li { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; }
