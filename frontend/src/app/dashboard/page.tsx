@@ -9,6 +9,7 @@ import { useAuth, useRequireAuth } from "@/lib/auth";
 import {
   categoryOf, hoursLabel, nextUp, orderedTopics, percentDone, phaseCategories, phaseTopics, statusOf,
 } from "@/lib/curriculum";
+import { INTERVIEW_URL } from "@/lib/interview";
 import { hoursDone } from "@/lib/progress";
 import { STATUS } from "@/lib/types";
 import { useLearning } from "@/lib/useLearning";
@@ -88,6 +89,21 @@ export default function Home() {
               </div>
             </div>
             <Link className="btn primary lg" href={`/topics/${resume.id}`}>{resumeSt > 0 ? "Resume" : "Start lesson"}</Link>
+          </section>
+        )}
+
+        {user.role === "admin" && (
+          <section className="card interview-card" aria-labelledby="practice-h">
+            <div>
+              <h2 id="practice-h" className="card-h">Interview practice</h2>
+              <p className="muted small">
+                Answer questions aloud in a timed mock interview and get a scored report. Opens in Claude, so stay signed in there.
+              </p>
+            </div>
+            <a className="btn primary lg" href={INTERVIEW_URL} target="_blank" rel="noopener noreferrer"
+              aria-label="Start interview (opens in a new tab)">
+              Start interview<span aria-hidden="true">↗</span>
+            </a>
           </section>
         )}
 
