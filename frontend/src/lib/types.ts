@@ -65,7 +65,6 @@ export interface LessonSection {
   gloss?: [string, string][];
   mis?: [string, string][];
   /** Technical terms at three depths: [term, one line, how it works, if they dig deeper]. */
-  levels?: [string, string, string, string][];
   flow?: [string, [string, string][]][];
   flowLabel?: string;
 }
@@ -74,7 +73,13 @@ export interface LessonSection {
 export interface InterviewPrep {
   question: string;
   roles: string[];
-  related: string[];
+}
+
+/** A person's own interview answer. points = technical points: [term, explanation]. */
+export interface PrivateAnswer {
+  topic_id: string;
+  answer: string;
+  points: [string, string][];
 }
 
 export interface Lesson {

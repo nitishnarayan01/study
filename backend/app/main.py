@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 
 from app.config import get_settings
-from app.routers import admin, auth, catalog, progress
+from app.routers import admin, answers, auth, catalog, progress
 
 app = FastAPI(
     title="TPM Learning Hub API",
@@ -25,6 +25,7 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(catalog.router)
 app.include_router(progress.router)
+app.include_router(answers.router)
 app.include_router(admin.router)
 
 

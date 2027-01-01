@@ -161,7 +161,7 @@ class LessonIn(BaseModel):
     sections: list[dict]
     quiz: list[list[str]] = []
     deeper: list[str] = []
-    prep: dict | None = None  # interview questions only: question, roles and related topic ids
+    prep: dict | None = None  # interview questions only: question and roles
 
 
 # ---------- progress ----------
@@ -179,6 +179,23 @@ class ProgressOut(ORM):
     key_points: list[bool]
     notes: str
     updated_at: datetime | None = None
+
+
+# ---------- private interview answers ----------
+class PrivateAnswerIn(BaseModel):
+    topic_id: str = Field(max_length=40)
+    answer: str = Field(min_length=1, max_length=20000)
+    points: list[tuple[str, str]] = Field(default=[], max_length=30)
+
+
+class PrivateAnswersIn(BaseModel):
+    answers: list[PrivateAnswerIn] = Field(min_length=1, max_length=300)
+
+
+class PrivateAnswerOut(ORM):
+    topic_id: str
+    answer: str
+    points: list[tuple[str, str]]
 
 
 class MemberProgress(BaseModel):

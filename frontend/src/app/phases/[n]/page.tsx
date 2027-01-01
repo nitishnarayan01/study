@@ -82,9 +82,15 @@ export default function PhasePage() {
         <aside className="card includes" aria-labelledby="inc-h">
           <h2 id="inc-h" className="card-h">This course includes</h2>
           <ul>
-            <li><b className="num">{lessons}</b> written lessons with diagrams and tables</li>
-            <li><b className="num">{topics.length}</b> hands-on exercises you can do without code</li>
-            <li><b className="num">{topics.length}</b> self-check quizzes and interview questions</li>
+            {topics.every((t) => t.id.startsWith("iq-")) ? (
+              <li><b className="num">{topics.length}</b> interview questions, each with a full answer, its technical points, practice and a test</li>
+            ) : (
+              <>
+                <li><b className="num">{lessons}</b> written lessons with diagrams and tables</li>
+                <li><b className="num">{topics.length}</b> hands-on exercises you can do without code</li>
+                <li><b className="num">{topics.length}</b> self-check quizzes and interview questions</li>
+              </>
+            )}
             <li><b className="num">{hoursLabel(hours)}</b> of study, including practice</li>
           </ul>
           <div className="course-p">

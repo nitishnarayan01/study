@@ -1,280 +1,406 @@
 // Phase 9: Interview prep. One topic per interview question.
 // This repo is public: keep real projects, client names, numbers and anyone's own answers OUT of this file.
-// Lessons are for reading. The prepared personal answer and the spoken practice live in the private interview
-// panel, which opens a question by its topic id (#iq-...). Never rename an id.
-const IQ_PROJ="Your Projects", IQ_PLAN="Interview: Planning & Estimation", IQ_CLIENT="Interview: Client & Risk",
-  IQ_AGILE="Interview: Agile & Scrum", IQ_AI="Interview: AI at Work", IQ_SEC="Interview: Security";
+// A lesson shows only: the question, the full answer, the technical points, and the practice and test buttons.
+// The full answer is private. Each person loads their own file into the app (see frontend InterviewLesson.tsx),
+// and it is stored in the database behind their login. Practice and tests run in the private interview panel,
+// which opens a question by its topic id (#iq-...). Never rename an id.
 
 Object.assign(R,{
   metr26:["METR update on AI and developer speed (Feb 2026)","https://metr.org/blog/2026-02-24-uplift-update/","Read"],
   oaDataCtl:["ChatGPT data controls FAQ (OpenAI Help)","https://help.openai.com/en/articles/7730893-data-controls-faq","Read"],
   azbCertin:["CERT-In incident reporting directions explained (AZB & Partners)","https://www.azbpartners.com/bank/cert-in-directions/","Read"],
-  khaitanDpdp:["India's DPDP Rules 2025 explained (Khaitan & Co, PDF)","https://www.khaitanco.com/sites/default/files/2025-11/ERGO%20-%20Digital%20Personal%20%20Data%20Protection%20Rules%20-%2015%20November%202025.pdf","Read"]
+  khaitanDpdp:["India's DPDP Rules 2025 explained (Khaitan & Co, PDF)","https://www.khaitanco.com/sites/default/files/2025-11/ERGO%20-%20Digital%20Personal%20%20Data%20Protection%20Rules%20-%2015%20November%202025.pdf","Read"],
+  owaspAgentic:["OWASP Top 10 for Agentic Applications 2026","https://genai.owasp.org/resource/owasp-top-10-for-agentic-application","Read"],
+  mcp2607:["MCP specification release, 28 July 2026 (MCP blog)","https://blog.modelcontextprotocol.io/posts/2026-07-28/","Read"],
+  a2aYear:["A2A protocol after one year (Linux Foundation)","https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year","Read"],
+  hfLora:["LoRA explained (Hugging Face PEFT docs)","https://huggingface.co/docs/peft/main/conceptual_guides/lora","Read"],
+  oaDeprec:["OpenAI API deprecations (official list)","https://developers.openai.com/api/docs/deprecations","Docs"],
+  pmiEvm:["Earned value management: reading the numbers (PMI)","https://www.pmi.org/blog/earned-value-management","Read"],
+  doraGuide:["DORA's software delivery metrics (official guide)","https://dora.dev/guides/dora-metrics/","Read"],
+  safePi:["PI Planning (Scaled Agile Framework)","https://framework.scaledagile.com/pi-planning/","Read"]
 });
 
-// Builds one interview question lesson.
-// fq / fa = follow-ups on the question / on the answer: [question, answer].
-// levels = technical terms at three depths: [term, one line, how it works, if they dig deeper]. depth = which role needs which.
-// Experience questions give `hints` (STAR); knowledge questions give `build` rows instead.
-function addQuestion(q){
-  const follow=(h,rows)=>({h,table:[["They may ask","A precise answer"],...rows]});
-  const H=q.hints;
-  const build=q.build||[["Direct answer",H.open],["Situation",H.s],["Task",H.t],["Action",H.a],["Result",H.r]];
-  const topic=Object.assign({d:"Use",p:"P0",n:"New",h:2,t:q.question,interview:q.question,
-    doIt:q.poc.goal+". Kadam lesson ke \"Small POC\" hisse mein hain.",prove:q.poc.learn,
-    covers:["Interview question","Roles: "+q.roles.join(", ")]},q.topic);
-  addTopic(topic,
-    {sections:[
-      {h:"What the interviewer checks",bullets:q.checks},
-      {h:"Know this first",p:q.know,table:q.knowTable},
-      {h:q.build?"Link it to your own work":"Which story fits",p:q.story},
-      {h:"How the answer is built",table:[["Part","What it covers"],...build]},
-      {h:"A detailed answer",p:q.sample},
-      {h:"Key terms",gloss:q.terms},
-      {h:"Technical terms, level by level",p:[q.depth],levels:q.levels},
-      follow("Follow-ups on the question",q.fq),
-      follow("Follow-ups on the answer",q.fa),
-      {h:"Small POC: "+q.poc.goal,steps:q.poc.steps,p:["Khud karke dekhne se baat yaad rehti hai. Isme client ka data na daalein. Kya seekhenge: "+q.poc.learn]}
-    ],
-    quiz:q.quiz,deeper:q.deeper,prep:{question:q.question,roles:q.roles,related:q.related}},
-    {prac:q.prac,mis:q.mis});
+// points = technical points shown until a person loads their own answer: [term, explanation].
+function addQuestion({id,cat,question,roles,what,why,concepts,learn,points}){
+  addTopic({id,cat,t:question,d:"Use",p:"P0",n:"New",h:0.5,what,why,concepts,learn,
+    doIt:"Jawab ek baar padhiye, phir bina dekhe bol kar practice kijiye.",
+    prove:"Topic test mein is sawaal aur uske follow-ups ka jawab de paana.",
+    interview:question,covers:["Interview question","Roles: "+roles.join(", ")]},
+    {sections:[{h:"Technical points",gloss:points}],quiz:[],deeper:[],prep:{question,roles}});
 }
 
-addTopic({id:"iq-project",cat:IQ_PROJ,t:"Know one project end to end",d:"Use",p:"P0",n:"New",h:3,
-what:"Interview mein sabse zyada sawaal aapke apne project par aate hain. Yahan aap seekhte hain ki ek project ko shuru se ant tak kaise samjha jaye, taaki uske kisi bhi hisse par sawaal aaye to aap ruke nahi.",
-why:"Interviewer project sun kar hi agla sawaal banata hai. Agar business, flow, tech aur aapka role saaf hai, to baaki saare jawab isi ek project se nikal aate hain.",
-concepts:["Project ka maksad ek line mein","User ka poora safar, pehle click se aakhri nateeje tak","System ke hisse aur unka kaam","Mera role aur team ka role alag alag","Sabse mushkil hissa aur us par mera faisla","Nateeja, aur uska saboot"],
-learn:["amazonStar"],
-doIt:"Roz istemal hone wala koi app lein, jaise food delivery. Neeche wale map par 2 minute mein bol kar samjhaiye: kyun bana, user kya karta hai, system ke hisse kya hain. Jahan atkein, wahi hissa dobara padhein. Phir yahi apne project ke saath karein.",
-prove:"Apna project bina ruke 2 minute mein bol paana, aur map ke har hisse par ek follow-up ka jawab de paana.",
-interview:"Walk me through one of your projects, end to end.",
-covers:["Interview question","Roles: PM, DM, SM, PO, TPM"]},
-{sections:[
- {h:"What the interviewer checks",bullets:["Aap project ko business ki nazar se samajhte hain ya sirf task list ki tarah.","Aapne khud kya kiya, aur team ne kya kiya.","Flow aur system ke baare mein aap kitna gehra ja sakte hain.","Kuch galat hua to aapne kya faisla liya."]},
- {h:"The end-to-end map",p:["Har project ko isi raaste par samjhaiye. Pehle 30 second mein poora raasta, phir interviewer jis hisse par ruke, wahan gehra jaaiye."],
-  flow:[["Kyun",[["Problem","Kisko, kya dikkat thi"],["Goal","Kya badalna tha"]]],["Kaise",[["User flow","User kya karta hai"],["System","Kaun sa hissa kya karta hai"],["Team","Kaun, kitne, mera role"]]],["Kya nikla",[["Release","Live kaise hua"],["Result","Kya badla, saboot kya"]]]],flowLabel:"Project map: problem and goal, then user flow, system and team, then release and result"},
- {h:"Questions every project gets",table:[["They ask","What they want"],["What problem did it solve?","Ek line mein user aur uski dikkat"],["What exactly was your role?","\"I\" wale kaam: kya plan kiya, kya faisla liya, kisko manaya"],["Explain the architecture.","4 ya 5 hisse aur unke beech data ka raasta. Gehri detail engineer ki thi to wahi kahein"],["What was the hardest part?","Ek asli mushkil, aapke paas ke options, aur chuna hua raasta"],["How do you know it worked?","Number, ya dikhne wala badlav. Number nahi naapa to seedha kahein"],["What would you do differently?","Ek cheez, aur uski wajah"]]},
- {h:"If the project was not finished",p:["Adhoora project bhi achhi kahani ho sakta hai, agar aap sach bolein. Kahan tak pahuncha, kyun ruka, aur us waqt tak aapne kya diya, ye teen baatein bata dein.","\"It did not go live. We completed [stage] before [reason]. My contribution up to that point was [work].\" Ise live project bataenge to doosra ya teesra follow-up pakad lega."]},
- {h:"Technical terms, level by level",p:["Apna project samjhane ke liye sab ko level 2 chahiye. TPM se level 3 tak poocha jata hai."],levels:[
-  ["API","Do software ke baat karne ka tay tareeka.","App ek address par request bhejta hai, doosra system tay format mein jawab deta hai. Example: app order bhejta hai, payment system \"paid\" lautata hai.","Asli sawaal galti ka hai: jawab na aaye to kya? Timeout, dobara koshish, aur user ko kya dikhega. Doosri team ka API ho to uske badlav ki soochna aur version bhi plan mein rakhein."],
-  ["Database","Jagah jahan app ka data rehta hai.","Tables hoti hain: users, orders, payments. Ek ID se sab judte hain. Screen wahi dikhati hai jo yahan likha hai.","Do system mein ek hi data ho to sach kiska maana jaye, ye pehle tay karein. Structure badalna (migration) release ka sabse nazuk kadam hai, isliye pehle backup aur wapas jaane ka plan."],
-  ["Environments","Ek hi app ki alag copies: development, staging, production.","Developer pehle mein banata hai, QA aur client staging par jaanchte hain, asli users production par hote hain.","\"Staging par chal raha tha\" ki aam wajah alag settings ya alag data hai. Isliye release checklist mein settings, keys aur data ka fark milana ek alag kadam hota hai."]]},
- {h:"Follow-ups with precise answers",table:[["They may ask","A precise answer"],["If you had half the time, what would you cut?","\"I would keep the one flow that delivers the goal, which was [flow], and move [feature] to a later release.\""],["What happens if users grow ten times?","\"The first thing to slow down would likely be [part]. I would ask the engineers for a load test before spending money on it.\""],["Where did you disagree with the team or client?","\"On [decision]. They wanted [A] because [reason]; I wanted [B]. We compared cost and risk, and [who] decided.\""],["Who made the technical decisions?","\"The engineers did. I made sure the options, cost and risk were clear, and that a decision was made on time.\""]]},
- {h:"Key terms",gloss:[["End to end","Shuru se ant tak: zaroorat aane se lekar live hone ke baad tak"],["User flow","User ek kaam poora karne ke liye jo kadam leta hai"],["Architecture","System ke hisse aur wo aapas mein kaise baat karte hain"],["Front end","Jo screen user dekhta hai"],["Backend","Peeche ka hissa jo niyam chalata hai aur data sambhalta hai"],["Integration","Do alag system ka aapas mein judna, jaise payment gateway"],["Scope","Kya banega, aur kya nahi banega"]]},
- {h:"Small POC: do it once yourself",p:["<b>Goal:</b> Apne project ka ek page ka naksha banana, jise dekhe bina bhi aap bol sakein."],steps:["Kaagaz par paanch dabbe banayein: user, screen, backend, database, bahar ke systems.","Ek user action chunein, jaise order dena. Teer se dikhayein ki data kahan kahan jata hai.","Har teer par likhein: yahan kya toot sakta hai?","Phone par 2 minute ki recording karein: problem, system, role, mushkil faisla, nateeja.","Sunein aur dekhein: kahan \"we\" bola jahan \"I\" sach tha, aur kahan atke."]}
-],
-quiz:[["Project batate waqt sabse pehle kya bolna hai?","Problem aur goal, ek ya do line mein. Tech baad mein."],["Role batate waqt \"we\" ki dikkat kya hai?","Interviewer ko pata nahi chalta ki aapne khud kya kiya."],["Nateeja naapa nahi tha to kya kahein?","Seedha kahein ki naapa nahi, aur jo dikhne wala badlav tha wo batayein. Number na banayein."]],
-deeper:["amazonStar"],
-prep:{question:"Walk me through one of your projects, end to end.",roles:["PM","DM","SM","PO","TPM"],related:["car01","com01","hsw01"]}},
-{prac:["Pehle ek hi project poora taiyaar karein. Baaki projects ke liye sirf ek kahani kaafi hai.","Client ka naam lene se pehle sochein ki contract ijazat deta hai ya nahi. \"A large online retailer\" jaisa parichay kaafi hota hai."],
- mis:[["Jitni zyada detail, utna achha.","Pehle 2 minute ka saaf raasta, phir detail wahan jahan wo poochhein."],["PM ko tech nahi pata to chalega.","Code nahi, par system ke hisse aur data ka raasta pata hona chahiye."]]});
+addQuestion({id:"iq-project",cat:"Your Projects",
+  question:"Describe a project you ran from start to finish.",
+  roles:["PM","DM","SM","PO","TPM"],
+  what:"Interview mein sabse zyada sawaal aapke apne project par aate hain. Yahan aap seekhte hain ki ek project ko shuru se ant tak kaise samjha jaye, taaki uske kisi bhi hisse par sawaal aaye to aap ruke nahi.",
+  why:"Interviewer project sun kar hi agla sawaal banata hai. Agar business, flow, tech aur aapka role saaf hai, to baaki saare jawab isi ek project se nikal aate hain.",
+  concepts:["Project ka maksad ek line mein","User ka poora safar, pehle click se aakhri nateeje tak","System ke hisse aur unka kaam","Mera role aur team ka role alag alag","Sabse mushkil hissa aur us par mera faisla","Nateeja, aur uska saboot"],learn:["amazonStar"],
+  points:[
+    ["API","Do software ke baat karne ka tay tareeka. App ek address par request bhejta hai, doosra system tay format mein jawab deta hai. Example: app order bhejta hai, payment system \"paid\" lautata hai. Asli sawaal galti ka hai: jawab na aaye to kya? Timeout, dobara koshish, aur user ko kya dikhega. Doosri team ka API ho to uske badlav ki soochna aur version bhi plan mein rakhein."],
+    ["Database","Jagah jahan app ka data rehta hai. Tables hoti hain: users, orders, payments. Ek ID se sab judte hain. Screen wahi dikhati hai jo yahan likha hai. Do system mein ek hi data ho to sach kiska maana jaye, ye pehle tay karein. Structure badalna (migration) release ka sabse nazuk kadam hai, isliye pehle backup aur wapas jaane ka plan."],
+    ["Environments","Ek hi app ki alag copies: development, staging, production. Developer pehle mein banata hai, QA aur client staging par jaanchte hain, asli users production par hote hain. \"Staging par chal raha tha\" ki aam wajah alag settings ya alag data hai. Isliye release checklist mein settings, keys aur data ka fark milana ek alag kadam hota hai."]
+  ]});
 
-addQuestion({topic:{id:"iq-late-project",cat:IQ_PLAN,
- what:"Senior PM, Delivery Manager aur TPM interview ka bahut aam sawaal. Yahan dekha jata hai ki dabav mein aap pehle sach pata karte hain, phir options rakhte hain, ya seedha team se overtime karwate hain.",
- why:"Har project kabhi na kabhi late hota hai. Interviewer jaanna chahta hai ki aap deri chhupate hain, kisi par daalte hain, ya use ek faisle mein badalte hain.",
- concepts:["Deri ki asli wajah dhoondhna","Critical path dekhna","Scope, time aur people ke options banana","Sponsor se faisla karwana","Naye plan ko naapna"],
- learn:["scrumGuide"]},
- question:"Your project is three weeks behind. What do you do?",roles:["PM","DM","TPM"],
- checks:["Kya aap pehle wajah dhoondhte hain, ya seedha hal par kood jaate hain.","Kya aapko pata hai ki kaun sa kaam date ko sach mein rokta hai.","Kya aap sponsor ko options dete hain, sirf buri khabar nahi.","Kya aap team ko jalaye bina date bachate hain."],
- know:["Har late kaam project ko late nahi karta. Sirf critical path ka kaam karta hai. Isliye pehla sawaal ye hai: three weeks kis kaam mein gaye, aur kya wo critical path par hai?","Phir aapke paas chaar hi raaste hote hain."],
- knowTable:[["Option","Kab sahi hai","Keemat"],["Scope kam karna","Kuch features baad mein bhi chal sakte hain","Client ko manana padega"],["Kaam ko saath saath chalana","Do kaam ek doosre par nirbhar nahi hain","Rework ka risk"],["Log jodna","Kaam aasaani se bant sakta hai","Naye log seekhne mein samay lete hain, shuru mein dheema"],["Date badalna","Baaki sab se quality tootegi","Business par asar, isliye sponsor ka faisla"]],
- story:["Wo project chunein jo sach mein late hua tha, aur jahan aapne khud kuch badla. Chhoti deri bhi chalegi.","Agar aapki kahani mein date phir bhi nahi bachi, to bhi use le sakte hain. Tab result mein ye batayein ki client ko kab pata chala aur nuksaan kaise kam hua."],
- hints:{open:"Do line mein apna tareeka: pehle wajah aur critical path, phir options, phir sponsor ka faisla.",
-  s:"Kaun sa project, kitna late, aur aapko kaise pata chala?",
-  t:"Aap par kya zimmedari thi? Kaun si date ya vaada khatre mein tha?",
-  a:"Wajah kaise dhoondhi? Kaun se options rakhe? Kisse faisla karwaya? Roz kya naapa?",
-  r:"Kab deliver hua? Kya bacha, kya chhoda? Agli baar kya alag karenge?"},
- sample:[
-  "\"My first step is to find out why we are late, and whether the late work is on the critical path. Three weeks late on a side task may not move the release at all. Three weeks late on the critical path moves everything. So I sit with the leads, list the work that is left, and mark what depends on what.",
-  "On [project], we were [time] late because [cause]. I was responsible for [commitment], and the date mattered because [business reason]. When we mapped the remaining work, only [item] was really blocking the release. That changed the conversation, because we stopped pushing everybody and focused on one thing.",
-  "Then I went to the sponsor the same week, with options and not only the problem. Option one: move [feature] to the next release and keep the date. Option two: run [two tasks] in parallel, which saves time but adds some risk of rework. Option three: keep the full scope and move the date. For each one I showed the cost, the risk and the new date. I recommended the first, because [reason]. I did not recommend adding people, because new people would have needed time from the same developers who were already the bottleneck.",
-  "We agreed it in writing and set a new baseline. I checked the critical tasks every day, told the client once a week where we stood, and kept testing time untouched, because cutting that only moves the delay to after the release.",
-  "We released on [date] with [what was kept]. What I changed afterwards is simple: I review the critical path every week, so I see a slip when it is two days and not three weeks.\""],
- depth:"PM aur DM ko har shabd ka level 2 chahiye. TPM se level 3 tak poocha ja sakta hai.",
- levels:[
-  ["Critical path", "Kaamon ki sabse lambi kadi, jo project ki date tay karti hai.", "Har kaam ka samay aur wo kis par nirbhar hai, ye likhte hain. Jis raaste ka kul samay sabse zyada ho, wahi critical path hai. Us par ek din ki deri, project mein ek din ki deri.", "Critical path badal sakta hai. Agar doosra raasta dheema ho jaye to wahi naya critical path ban jata hai. Isliye ise har hafte dobara dekhte hain. Jis kaam mein thodi deri chal sakti hai, us bache hue samay ko float ya slack kehte hain."],
-  ["Crashing and fast tracking", "Date bachane ke do tareeke: paisa lagana, ya kaam saath saath karna.", "Crashing mein critical kaam par log ya paisa jodte hain, to kharcha badhta hai. Fast tracking mein ek ke baad ek hone wale kaam saath chalate hain, to rework ka risk badhta hai.", "Dono sirf critical path par kaam karte hain. Aur har kaam crash nahi hota: agar kaam bant nahi sakta, to log jodne se wo aur dheema hota hai, kyunki sikhane aur taalmel ka samay badhta hai."],
-  ["Re-baseline", "Manzoori lekar naya plan tay karna.", "Purani date, scope aur budget ki copy rakhte hain, badlav ki wajah likhte hain, sponsor se manzoori lete hain, aur aage naye plan se naapte hain.", "Baar baar re-baseline karna deri chhupane jaisa dikhta hai. Isliye original baseline bhi report mein dikhayein, aur batayein ki kitni baar aur kyun badla."]],
- poc:{goal:"Critical path ko apni aankhon se hilte dekhna",steps:["Google Sheet mein 8 kaam likhein, jaise ek chhoti website banana: design, content, code, test, launch.", "Har kaam ke aage din aur \"kiske baad\" likhein.", "Haath se har raaste ke din jodein. Sabse lamba raasta rangein.", "Ab ek kaam jo us raaste par nahi hai, use 2 din badhayein. Phir ek jo us par hai, use 2 din badhayein."],learn:"Pehle badlav se date shayad na hile, doosre se zaroor hilegi. Yahi baat aap interviewer ko ek line mein samjha paayenge."},
- terms:[["Critical path","Kaamon ki wo kadi jisme ek din ki deri se poora project ek din late hota hai"],["Sponsor","Wo insaan jo project ka paisa aur bade faisle deta hai"],["Scope","Kya banega aur kya nahi"],["Crashing","Paisa ya log jodkar critical kaam jaldi karwana"],["Fast tracking","Jo kaam ek ke baad ek hone the, unhe saath chalana"],["Buffer","Anjaani deri ke liye plan mein rakha hua samay"],["Re-baseline","Manzoori lekar naya plan tay karna, aur aage usi se naapna"]],
- fq:[["Would you ask the team to work weekends?", "Only for a short, agreed period, if the team is willing and the task is critical. It is not a plan, because tired people make more mistakes."], ["Why not just add more developers?", "New people need time to learn, and they take time from the people who already know the work. I add someone only if the task is separate and clear."], ["When do you tell the client?", "As soon as I know a commitment is at risk, and with options. The earlier I tell them, the more options we have."]],
- fa:[["Why did you not see it earlier?", "We tracked tasks done, not the critical path, so [signal] was missed. Now I review the critical path every week."], ["What if the sponsor refuses every option?", "I put the risk in writing, recommend the option with the least damage, and record their decision. Then I deliver the best version of it."], ["Did quality suffer?", "We did not cut [check]. We did accept [smaller compromise], and we fixed it in the next release."]],
- quiz:[["Late project mein pehla kadam kya hai?","Wajah pata karna aur dekhna ki kaam critical path par hai ya nahi."],["Log jodna hamesha madad kyun nahi karta?","Naye log seekhne mein samay lete hain aur purane log unhe sikhane mein lag jaate hain."],["Sponsor ke paas kya lekar jaana hai?","Options, har ek ki keemat, aur apni salaah."]],
- deeper:["scrumGuide"],related:["com03","pmc08","iq-project"],
- prac:["Jawab mein ek seema zaroor bolein, jaise \"if a critical task slips by more than [your limit], I escalate the same day\". Isse pata chalta hai ki aapka tareeka pakka hai.","Pehla jawab 2 minute ke andar rakhein. Options ki detail follow-up mein kaam aayegi."],
- mis:[["Overtime se date bach jaati hai.","Thode samay ke liye, haan. Lambe samay mein bug aur thakaan badhti hai."],["Achhe PM ka project late nahi hota.","Achha PM deri jaldi dekhta hai aur faisla karwata hai."]]});
+addQuestion({id:"iq-late-project",cat:"Interview: Planning & Estimation",
+  question:"Your project is three weeks behind and the end date cannot move. How do you recover it?",
+  roles:["PM","DM","TPM"],
+  what:"Senior PM, Delivery Manager aur TPM interview ka bahut aam sawaal. Yahan dekha jata hai ki dabav mein aap pehle sach pata karte hain, phir options rakhte hain, ya seedha team se overtime karwate hain.",
+  why:"Har project kabhi na kabhi late hota hai. Interviewer jaanna chahta hai ki aap deri chhupate hain, kisi par daalte hain, ya use ek faisle mein badalte hain.",
+  concepts:["Deri ki asli wajah dhoondhna","Critical path dekhna","Scope, time aur people ke options banana","Sponsor se faisla karwana","Naye plan ko naapna"],learn:["scrumGuide"],
+  points:[
+    ["Critical path","Kaamon ki sabse lambi kadi, jo project ki date tay karti hai. Har kaam ka samay aur wo kis par nirbhar hai, ye likhte hain. Jis raaste ka kul samay sabse zyada ho, wahi critical path hai. Us par ek din ki deri, project mein ek din ki deri. Critical path badal sakta hai. Agar doosra raasta dheema ho jaye to wahi naya critical path ban jata hai. Isliye ise har hafte dobara dekhte hain. Jis kaam mein thodi deri chal sakti hai, us bache hue samay ko float ya slack kehte hain."],
+    ["Crashing and fast tracking","Date bachane ke do tareeke: paisa lagana, ya kaam saath saath karna. Crashing mein critical kaam par log ya paisa jodte hain, to kharcha badhta hai. Fast tracking mein ek ke baad ek hone wale kaam saath chalate hain, to rework ka risk badhta hai. Dono sirf critical path par kaam karte hain. Aur har kaam crash nahi hota: agar kaam bant nahi sakta, to log jodne se wo aur dheema hota hai, kyunki sikhane aur taalmel ka samay badhta hai."],
+    ["Re-baseline","Manzoori lekar naya plan tay karna. Purani date, scope aur budget ki copy rakhte hain, badlav ki wajah likhte hain, sponsor se manzoori lete hain, aur aage naye plan se naapte hain. Baar baar re-baseline karna deri chhupane jaisa dikhta hai. Isliye original baseline bhi report mein dikhayein, aur batayein ki kitni baar aur kyun badla."]
+  ]});
 
-addQuestion({topic:{id:"iq-estimate-ai",cat:IQ_PLAN,
- what:"AI tools aane ke baad ka naya sawaal. AI code jaldi likhta hai, to purane estimate galat ho jaate hain. Interviewer dekhta hai ki aap andaaza lagate hain, ya bache hue insaani kaam ko ginte hain.",
- why:"Client AI ke naam par aadha daam maangta hai, aur team purane hisaab se estimate deti hai. Dono ke beech sahi number lana PM ka kaam hai.",
- concepts:["Code likhna poore kaam ka ek hissa hai","Bacha hua insaani kaam ginna","Reference story ko naya karna","Velocity ki purani tulna band karna","Range aur pilot se number pakka karna"],
- learn:["metr26"]},
- question:"How do you estimate work now that developers use AI?",roles:["PM","DM","SM","TPM"],
- checks:["Kya aap jaante hain ki coding poora kaam nahi hai.","Kya aap AI ka fayda naap kar bolte hain, sun kar nahi.","Kya aap client ko kam daam wali baat ka shaant jawab de sakte hain."],
- know:["AI pehla code jaldi de deta hai. Par requirement saaf karna, review, testing aur jodna abhi bhi insaan ka kaam hai, aur review kabhi kabhi badh bhi jata hai.","Neeche ka hisaab sirf samjhane ke liye banaya gaya hai. Ise apna result bata kar na bolein. Isme code 70% kam hua, par poora kaam sirf 22% kam hua."],
- knowTable:[["Login screen (banaya hua example)","Pehle, ghante","AI ke saath, ghante"],["Requirement saaf karna","2","3"],["Code likhna","10","3"],["Review aur sudhaar","2","4"],["Testing","4","4"],["Kul","18","14"]],
- story:["Aisa project chunein jahan team ne sach mein AI tool use kiya ho. Batayein ki aapne estimate mein kya badla.","Agar client project par aapne ye nahi kiya, to seedha kahein, aur phir apna chhota test batayein: \"Not formally on a client project. I ran a small test on my own app.\""],
- hints:{open:"Ek line: main coding ka samay nahi, bacha hua insaani kaam estimate karta ya karti hoon.",
-  s:"Kaun si team, kaun sa AI tool, aur purana estimate kyun galat hone laga?",
-  t:"Aapko kya dena tha: sprint plan, client ko date, ya daam?",
-  a:"Kaam ko kin hisson mein baanta? Reference story kaise badli? Kaise naapa?",
-  r:"Naya estimate asli samay ke kitna paas tha? Naapa nahi to wahi kahein."},
- sample:[
-  "\"The main change is that I no longer start from coding time. Before AI tools, writing code was the biggest part of most stories, so we compared a new story with an old one and used velocity to plan. Now the first version of the code can appear in minutes, so that comparison breaks.",
-  "So I ask the team a different question: what human work is left? I split a story into four parts: making the requirement clear, writing the code, reviewing and correcting it, and testing and integrating it. AI makes the second part shorter. The first often gets longer, because an unclear request gives you wrong code faster. Review can also grow, because there is more code to check.",
-  "On [project], the team started using [tool] and our old story points stopped matching reality. I had to give [the client or leadership] a date I could defend. We took [two or three] recent stories built with AI and made them the new reference stories. I told management clearly that the new velocity could not be compared with the old one. For risky work, such as payments or login, I kept the full review and testing time, even when the code came quickly.",
-  "I also measure instead of guessing. I look at cycle time, reopened stories and bugs found after release. If cycle time goes down but bugs go up, we are not faster, we have only moved the work.",
-  "The result was [result]. When a client says AI should make it half the price, I show this same split and offer a small pilot of two sprints, so that we both discuss real numbers and not a headline.\""],
- depth:"PM, DM aur SM ke liye level 2 kaafi hai. Client ya delivery head ke saamne velocity aur cycle time par level 3 chahiye.",
- levels:[
-  ["Story points and velocity", "Point kaam ka size batata hai, velocity batati hai ki team ek sprint mein kitna size poora karti hai.", "Team milkar reference story se compare karke point deti hai. Pichhle 3 se 5 sprint ke poore hue points ka average velocity hai. Usi se agle sprint ka andaaza lagta hai.", "Velocity sirf usi team ke plan ke liye hai. Do teamon ki tulna ya performance target banane se team points badha deti hai. Kaam ka tareeka badle, jaise AI aane par, to purana average bekaar ho jata hai aur naya banane mein kuch sprint lagte hain."],
-  ["Cycle time", "Kaam shuru hone se poora hone tak ka samay.", "Board par \"In progress\" se \"Done\" tak ke din ginte hain. Average se behtar ye dekhna hai ki 85% kaam kitne din mein poora hua.", "Cycle time mein intezaar bhi aata hai. Aksar kaam ka samay kam aur review ya test ka intezaar zyada hota hai. AI coding ko tez karta hai, intezaar ko nahi. Isliye pehle dekhein ki kaam ruk kahan raha hai."],
-  ["Range estimate", "Ek date ki jagah do date ke beech ka andaaza.", "Sabse achha, sabse sambhav aur sabse bura samay poochhte hain. Client ko range aur uski wajah dono batate hain.", "Shuru mein range badi hoti hai, kyunki anjaani baatein zyada hain. Spike ya pilot ke baad wo chhoti hoti hai. Fixed price mein range ke upar wale hisse ko risk maan kar daam ya scope mein rakhte hain."]],
- poc:{goal:"Apna asli number nikalna ki AI ne kahan samay bachaya",steps:["Do milte julte chhote kaam chunein, jaise kisi page mein ek filter aur ek sort jodna.", "Pehla kaam AI se karwayein. Samajhne, banane, jaanchne aur theek karne ka samay alag alag note karein.", "Doosre kaam mein pehle saaf shartein (acceptance criteria) likhein, phir AI ko dein. Wahi chaar samay note karein.", "Dono ki tulna karein."],learn:"Aksar dikhta hai ki saaf requirement se theek karne ka samay ghatta hai. Nateeja jo bhi ho, wahi bolein, aur use personal practice kahein."},
- terms:[["Reference story","Ek purani story jiska size sab jaante hain. Baaki ko usse compare karte hain"],["Story point","Kaam ka size: mehnat, uljhan aur risk milakar. Ghante nahi"],["Velocity","Team ek sprint mein kitne points poore karti hai"],["Cycle time","Kaam shuru hone se khatam hone tak ka samay"],["Edge case","Kam hone wali par asli sthiti, jaise payment ke beech net chala jaye"],["Spike","Chhota, tay samay ka kaam jo sirf jaankari nikalne ke liye hota hai"],["Pilot","Chhote hisse par asli istemal, bade faisle se pehle"]],
- fq:[["Are story points dead?", "No, but they now measure the human work and risk that is left, not typing time. I would not compare them with last year's points."], ["The client says AI makes it half the price. What do you say?", "I show the split. Coding is one part; requirements, review, testing and integration are still there. I offer a small pilot and we discuss real numbers."], ["How would you estimate a project nobody has done before?", "A one or two week spike first, to remove the biggest unknown. Then I give a range, not one date, and narrow it as we learn."]],
- fa:[["How do you know AI really saved time?", "I compare similar stories by cycle time and by bugs after release, not by how fast it felt. In METR's 2025 study, experienced developers were 19% slower with AI. Their February 2026 data hints at a speedup, but they call it weak evidence."], ["What if the AI's estimate and the team's estimate differ?", "The team votes first, then we look at the AI number, so it does not influence them. A big gap is a reason to talk, not to average."], ["Was your new estimate ever wrong?", "Yes, on [story]. We had missed [work], so I added it to our estimation checklist."]],
- quiz:[["AI ke baad estimate kis cheez ka karna hai?","Bache hue insaani kaam ka: samajhna, review, testing aur jodna."],["Nayi velocity ko purani se compare kyun nahi karte?","Kaam karne ka tareeka badal gaya, to points ka matlab bhi badal gaya."],["METR ke data ka safe matlab kya hai?","AI ka asar team aur kaam par nirbhar hai, isliye apni team mein naapna zaroori hai."]],
- deeper:["metr26"],related:["pmc14","pmc04","iq-late-project"],
- prac:["Bahar ki study ka number tabhi bolein jab uska saal aur seema bhi bol sakein. Warna apna tareeka batana behtar hai.","Client ko \"AI se sasta\" ka vaada karne se pehle do sprint ka data lein."],
- mis:[["AI se har project aadhe samay mein hota hai.","Coding jaldi ho sakti hai. Poora kaam review aur testing ki raftaar se chalta hai."],["Estimate ab AI tool de dega.","Tool ek number deta hai. Uski zimmedari team aur aapki hai."]]});
+addQuestion({id:"iq-estimate-ai",cat:"Interview: Planning & Estimation",
+  question:"How did you estimate before AI, and how do you estimate now?",
+  roles:["PM","DM","SM","TPM"],
+  what:"AI tools aane ke baad ka naya sawaal. AI code jaldi likhta hai, to purane estimate galat ho jaate hain. Interviewer dekhta hai ki aap andaaza lagate hain, ya bache hue insaani kaam ko ginte hain.",
+  why:"Client AI ke naam par aadha daam maangta hai, aur team purane hisaab se estimate deti hai. Dono ke beech sahi number lana PM ka kaam hai.",
+  concepts:["Code likhna poore kaam ka ek hissa hai","Bacha hua insaani kaam ginna","Reference story ko naya karna","Velocity ki purani tulna band karna","Range aur pilot se number pakka karna"],learn:["metr26"],
+  points:[
+    ["Story points and velocity","Point kaam ka size batata hai, velocity batati hai ki team ek sprint mein kitna size poora karti hai. Team milkar reference story se compare karke point deti hai. Pichhle 3 se 5 sprint ke poore hue points ka average velocity hai. Usi se agle sprint ka andaaza lagta hai. Velocity sirf usi team ke plan ke liye hai. Do teamon ki tulna ya performance target banane se team points badha deti hai. Kaam ka tareeka badle, jaise AI aane par, to purana average bekaar ho jata hai aur naya banane mein kuch sprint lagte hain."],
+    ["Cycle time","Kaam shuru hone se poora hone tak ka samay. Board par \"In progress\" se \"Done\" tak ke din ginte hain. Average se behtar ye dekhna hai ki 85% kaam kitne din mein poora hua. Cycle time mein intezaar bhi aata hai. Aksar kaam ka samay kam aur review ya test ka intezaar zyada hota hai. AI coding ko tez karta hai, intezaar ko nahi. Isliye pehle dekhein ki kaam ruk kahan raha hai."],
+    ["Range estimate","Ek date ki jagah do date ke beech ka andaaza. Sabse achha, sabse sambhav aur sabse bura samay poochhte hain. Client ko range aur uski wajah dono batate hain. Shuru mein range badi hoti hai, kyunki anjaani baatein zyada hain. Spike ya pilot ke baad wo chhoti hoti hai. Fixed price mein range ke upar wale hisse ko risk maan kar daam ya scope mein rakhte hain."]
+  ]});
 
-addQuestion({topic:{id:"iq-angry-client",cat:IQ_CLIENT,
- what:"Is sawaal mein interviewer aapka swabhav dekhta hai: gusse mein aap bachav karte hain, haan haan karte hain, ya baat ko asli dikkat tak le jaate hain.",
- why:"Client ka bharosa tootne par contract jata hai. Senior role mein ye kaam aap par hi aata hai, team lead par nahi.",
- concepts:["Pehle sunna, phir jawab","Bhaavna aur dikkat ko alag karna","Jo nahi pata, uska vaada na karna","Agla update kab milega, ye batana","Bharosa wapas lana"],
- learn:["hbrBluf"]},
- question:"How do you handle an angry client?",roles:["PM","DM"],
- checks:["Kya aap shaant rehte hain aur poori baat sunte hain.","Kya aap apni team par ungli uthate hain.","Kya aap sachchi baat karte hain, ya jhooti date dekar phone rakh dete hain.","Kya aap dikkat ke saath rishta bhi theek karte hain."],
- know:["Gusse ke peeche aksar teen mein se ek cheez hoti hai. Jawab se pehle pehchaanein ki kaun si hai."],
- knowTable:[["Asli wajah","Client kaise bolta hai","Pehla kadam"],["Kaam kharab hua","\"Your release broke our orders.\"","Asar rokna, phir wajah batana"],["Khabar nahi mili","\"Why am I hearing this now?\"","Maafi, aur tay samay par update shuru karna"],["Umeed alag thi","\"This is not what we asked for.\"","Likha hua scope saath baith kar dekhna"]],
- story:["Wo kahani chunein jisme client ki shikayat kam se kam thodi sahi thi. \"Client galat tha, maine samjha diya\" wali kahani kamzor lagti hai.","Client ka naam na lein. \"A retail client\" kaafi hai."],
- hints:{open:"Ek line: pehle sunna aur asar rokna, phir sach aur plan, phir bharosa.",
-  s:"Client kyun naaraz tha? Un par asli asar kya tha?",
-  t:"Aapki zimmedari kya thi? Kya daav par tha?",
-  a:"Pehli baatcheet mein aapne kya kaha? Pehle din kya kiya? Update kaise diye?",
-  r:"Dikkat kab suljhi? Client ne aage kya kiya? Aapne kya badla?"},
- sample:[
-  "\"When a client is angry, I first listen without defending the team. I want to know two things: what happened, and what it has cost them. Most of the time the anger has one of three causes. The work is broken, they were not told in time, or they expected something different. Each one needs a different first step, so I do not jump to a solution.",
-  "On [project], the client was angry because [what happened], and it affected [impact]. I was their main contact, so it was mine to handle. In the first call I let them finish, repeated the problem in my own words, and said sorry for the impact on their business. Then I told them three things: what we know, what we do not know yet, and the exact time of my next update. I did not promise a fix date, because I did not have one, and a broken promise would have made it worse.",
-  "Inside the team, I separated two jobs. One person worked on stopping the damage the same day: [containment]. Others looked for the real cause. I kept the client away from the developers so that they could work, and I sent a short written update every [interval], even when there was little to report.",
-  "When we knew the cause, I shared it openly: what we missed, what we fixed, and what will stop it happening again. I also told my manager before the client could, because surprises at that level damage trust.",
-  "It was resolved in [time], and [what the client did next]. My lesson is that silence makes a client angrier than bad news does. Since then I agree the update rhythm and the escalation contact at the start of a project, not during a crisis.\""],
- depth:"PM ke liye level 2. Delivery Manager se SLA, change request aur paise ke asar par level 3 tak poocha jata hai.",
- levels:[
-  ["Root cause analysis", "Dikkat ki asli wajah dhoondhna.", "\"Kyun hua?\" baar baar poochhte hain, jab tak aisi wajah na mile jise badla ja sake. Example: order fail hua, kyunki service band thi, kyunki disk bhari thi, kyunki alert laga hi nahi tha.", "Ek se zyada wajah ho sakti hain. \"Insaan se galti hui\" par rukna galat hai. Poochhein ki process ne wo galti hone kyun di. Nateeja ek kaam hona chahiye jiska owner aur date ho."],
-  ["SLA", "Seva ka likha hua vaada, jaise kitni der mein jawab aur kitni der mein hal.", "Dikkat ki gambheerta (severity) ke hisaab se samay alag hota hai. Response time aur resolution time do alag cheezein hain.", "SLA toot jaye to contract mein credit ya penalty ho sakti hai. Team ke andar ka lakshya SLO kehlata hai, jo SLA se thoda sakht rakha jata hai, taaki vaada tootne se pehle pata chale."],
-  ["Change request", "Tay scope se bahar ki maang ko likhkar jodna.", "Maang, asar, extra samay aur daam likhte hain. Client manzoori de tabhi kaam shuru hota hai.", "Bahut chhoti maang muft karna theek lag sakta hai, par use bhi register mein \"no charge\" likhein. Warna mahine baad scope badh chuka hota hai aur saboot nahi hota."]],
- poc:{goal:"Mushkil call ki practice, bina asli client ke",steps:["Claude ko likhein: \"Act as an angry client whose orders failed after our release. Push back on vague answers.\"", "Bol kar ya likh kar 5 jawab dein. Har jawab mein ek kaam karein: dohrana, asar maanna, sach batana, agla update, agla kadam.", "Ant mein poochhein: \"Which of my sentences sounded defensive?\"", "Wahi baatcheet ek baar phir karein."],learn:"Aapko pata chalega ki dabav mein aap kahan safai dene lagte hain. Interview mein wahi line hatani hai."},
- terms:[["Escalation","Baat ko upar ke insaan tak le jaana jo faisla kar sake"],["Root cause","Asli wajah, sirf upar dikhne wali nahi"],["Containment","Poora hal milne se pehle nuksaan ko failne se rokna"],["SLA","Likha hua vaada, jaise kitne ghante mein jawab milega"],["Change request","Tay scope se bahar ki maang, jiska alag samay aur daam hota hai"]],
- fq:[["What if the client is wrong?", "I accept the impact first. Then we look at the agreed scope or the data together. If it is a new need, I offer a change request."], ["What if they shout at your team?", "I take the conversation on myself and move the team out of that call. Later I speak to their senior person about how we work together."], ["When do you involve your manager?", "When money, the contract or the relationship is at risk. My manager should hear it from me before hearing it from the client."]],
- fa:[["Was it your team's fault?", "Partly, yes. We missed [check], and I said so to the client. I did not name a person, because the process allowed it."], ["Did they ask for money back?", "[What really happened]. That decision belonged to [who]. My job was to give them clear facts."], ["How did you win back trust?", "With small promises kept on time: an update at a fixed hour, then a fix on the date we gave."]],
- quiz:[["Naaraz client se pehli baat mein sabse pehle kya karna hai?","Poora sunna aur unka asar apne shabdon mein dohrana."],["Date nahi pata to kya kahein?","Kya pata hai, kya nahi, aur agla update kis samay aayega."],["Apni team ki galti kaise batayein?","\"We missed\" kehkar, kisi ek ka naam liye bina."]],
- deeper:["hbrBluf"],related:["com03","pmc16","com04"],
- prac:["Update ka samay tay karein aur us samay par likhein, chahe nayi baat na ho.","Call ke baad do line ka likhit note bhejein: kya tay hua, kaun karega, kab tak."],
- mis:[["Client ko shaant karne ke liye turant haan kar do.","Jhoota vaada tootega to gussa dugna hoga."],["Maafi maangna kamzori hai.","Asar ke liye maafi bharosa banati hai. Kanooni zimmedari ki baat alag hai, uske liye legal se poochhein."]]});
+addQuestion({id:"iq-angry-client",cat:"Interview: Client & Risk",
+  question:"A client is angry about a production issue. What do you do?",
+  roles:["PM","DM"],
+  what:"Is sawaal mein interviewer aapka swabhav dekhta hai: gusse mein aap bachav karte hain, haan haan karte hain, ya baat ko asli dikkat tak le jaate hain.",
+  why:"Client ka bharosa tootne par contract jata hai. Senior role mein ye kaam aap par hi aata hai, team lead par nahi.",
+  concepts:["Pehle sunna, phir jawab","Bhaavna aur dikkat ko alag karna","Jo nahi pata, uska vaada na karna","Agla update kab milega, ye batana","Bharosa wapas lana"],learn:["hbrBluf"],
+  points:[
+    ["Root cause analysis","Dikkat ki asli wajah dhoondhna. \"Kyun hua?\" baar baar poochhte hain, jab tak aisi wajah na mile jise badla ja sake. Example: order fail hua, kyunki service band thi, kyunki disk bhari thi, kyunki alert laga hi nahi tha. Ek se zyada wajah ho sakti hain. \"Insaan se galti hui\" par rukna galat hai. Poochhein ki process ne wo galti hone kyun di. Nateeja ek kaam hona chahiye jiska owner aur date ho."],
+    ["SLA","Seva ka likha hua vaada, jaise kitni der mein jawab aur kitni der mein hal. Dikkat ki gambheerta (severity) ke hisaab se samay alag hota hai. Response time aur resolution time do alag cheezein hain. SLA toot jaye to contract mein credit ya penalty ho sakti hai. Team ke andar ka lakshya SLO kehlata hai, jo SLA se thoda sakht rakha jata hai, taaki vaada tootne se pehle pata chale."],
+    ["Change request","Tay scope se bahar ki maang ko likhkar jodna. Maang, asar, extra samay aur daam likhte hain. Client manzoori de tabhi kaam shuru hota hai. Bahut chhoti maang muft karna theek lag sakta hai, par use bhi register mein \"no charge\" likhein. Warna mahine baad scope badh chuka hota hai aur saboot nahi hota."]
+  ]});
 
-addQuestion({topic:{id:"iq-sprint-goal",cat:IQ_AGILE,
- what:"Scrum Master aur Delivery Manager ka jaana maana sawaal. Interviewer dekhta hai ki aap team ko dosh dete hain, ya system mein wajah dhoondhte hain.",
- why:"Baar baar goal chhootne par team ka hausla aur client ka bharosa dono jaate hain. Wajah aksar mehnat ki kami nahi, planning ya beech mein aane wala kaam hota hai.",
- concepts:["Sprint goal aur saari stories mein fark","Pattern dekhna, ek sprint nahi","Beech mein aane wala kaam naapna","Ek badlav, phir naapna","Team ke saath hal nikalna"],
- learn:["scrumGuide"]},
- question:"The team misses its sprint goal every time. Why, and what next?",roles:["SM","DM"],
- checks:["Kya aap data dekhte hain ya seedha team ko dosh dete hain.","Kya aap sprint goal aur \"saari stories poori\" ka fark jaante hain.","Kya aap team se hal nikalwate hain, ya hukm dete hain."],
- know:["Scrum Guide ke hisaab se sprint goal poore sprint ka ek hi maksad hai, aur poori Scrum Team use Sprint Planning mein banati hai. Kaam alag nikle to developers, Product Owner ke saath scope par dobara baat kar sakte hain, par goal ko nuksaan pahunchaye bina. Yani kuch stories bachne par bhi goal poora ho sakta hai."],
- knowTable:[["Ishaara","Wajah ho sakti hai","Pehla badlav"],["Har baar 30% stories agle sprint mein","Zaroorat se zyada kaam uthana","Pichhle 3 sprint ke asli kaam se plan karna"],["Sprint ke beech naye ticket","Support ya client ka kaam ginati mein nahi","Uske liye jagah rakhna, aur PO ke raste hi naya kaam lena"],["Sab kuch aakhri do din mein testing mein","Stories badi hain","Chhoti stories, pehle din se testing"],["Kaam ruka rehta hai","Doosri team par nirbharta","Planning se pehle dependency saaf karna"],["Kisi ko goal yaad nahi","Goal sirf stories ki list hai","Ek line ka goal, roz usi par baat"]],
- story:["Aisi team chunein jiske saath aapne khud retrospective ya planning chalayi ho.","Agar aapka role PM tha aur Scrum Master koi aur, to saaf batayein ki kya unka kaam tha aur kya aapka."],
- hints:{open:"Ek line: kai sprint ka pattern dekhta ya dekhti hoon, team ke saath ek wajah chunte hain, aur ek badlav naapte hain.",
-  s:"Kitne sprint se goal chhoot raha tha? Team kitni badi thi?",
-  t:"Aapka role kya tha? Kaun pareshan tha?",
-  a:"Kaun sa data dekha? Asli wajah kya nikli? Team ne kaun sa ek badlav chuna?",
-  r:"Agle sprints mein kya hua? Kya nahi sudhra?"},
- sample:[
-  "\"If a team misses its goal once, that is normal. If it happens every sprint, I look at the system and not at the people. I start with data from the last three or four sprints: what did we plan, what came in during the sprint, what was left, and why.",
-  "On [project], the team had missed its goal for [number] sprints, and [who] was losing confidence. As [role], I had to find the reason. I went through the unfinished stories and wrote one cause next to each: too big, blocked by another team, unclear, or pushed out by urgent work. The biggest group was [cause]. I also noticed that the sprint goal was only a list of tickets, so nobody knew what to protect when something had to give.",
-  "I took this to the retrospective as a chart, without names, and asked the team to choose one change. They chose [change]. I made two agreements with the Product Owner. First, a one-line goal for every sprint. Second, new work goes through them, and if something comes in, something of the same size goes out. We also planned from what we had really finished, not from what we hoped to finish.",
-  "I kept it to one main change at a time, so that we could see what helped. Each week I watched how much unplanned work came in and how long stories waited for review or testing.",
-  "Over the next [number] sprints, [result]. Planning less felt like a step back to management at first. I explained that finishing what we promise is what lets them plan, and we raised the amount only after [blocker] was gone.\""],
- depth:"Scrum Master se level 3 pakka poocha jata hai. Delivery Manager ke liye level 2 aur ek asli example.",
- levels:[
-  ["Sprint goal", "Sprint ka ek line ka maksad.", "Poori Scrum Team planning mein banati hai. Sprint ke beech scope par baat ho sakti hai, jab tak goal surakshit rahe.", "Achha goal nateeja batata hai: \"Customer apna refund khud dekh sake\". Kharab goal list hota hai: \"Ticket 41 se 52\". Goal nateeja ho to daily scrum mein sawaal badal jata hai: kya hum goal ke paas ja rahe hain?"],
-  ["WIP limit", "Ek samay par kitne kaam khule reh sakte hain, uski seema.", "Board ke har column par number likhte hain. Column bhar gaya to naya kaam uthane ki jagah atka hua kaam poora karte hain.", "Kam khule kaam se cycle time ghatta hai, kyunki dhyaan nahi bantta. Shuru mein log khaali baithe lagte hain. Asal mein wo bottleneck par madad kar rahe hote hain, jo poori team ki raftaar badhata hai."],
-  ["Burndown chart", "Sprint mein bacha hua kaam, din ke hisaab se.", "Line neeche jaani chahiye. Seedhi line matlab kaam band nahi ho raha. Upar jaati line matlab beech mein kaam juda.", "Aakhri do din mein achanak girna batata hai ki stories badi hain ya testing ant mein hoti hai. Chart sirf ishaara hai, wajah team se baat karke milti hai."]],
- poc:{goal:"Carry-over ki asli wajah data se nikalna",steps:["Sheet mein 3 sprint ki 20 stories banayein (banaya hua data): size, poori hui ya nahi, wajah.", "Wajah ke hisaab se ginti karein aur ek bar chart banayein.", "Sabse badi wajah ke liye ek badlav likhein, aur ye bhi ki use kaise naapenge.", "Trello ya Jira ke free board par WIP limit laga kar dekhein ki seema bharne par kya hota hai."],learn:"Aap bol paayenge: \"I look at reasons by count before I change anything.\" Ye line Scrum Master ko baaki logon se alag karti hai."},
- terms:[["Sprint goal","Ek line mein sprint ka maksad. Stories ki list nahi"],["Carry-over","Adhoora kaam jo agle sprint mein jata hai"],["Retrospective","Sprint ke ant ki baithak: kya achha, kya kharab, kya badlenge"],["Definition of Done","Kaam kab sach mein poora maana jayega, uski list"],["Dependency","Jab aapka kaam kisi aur ke kaam par ruka ho"],["Product Owner","Jo tay karta hai ki kya banega aur kis kram mein"],["Impediment","Rukawat jo team khud nahi hata pa rahi"]],
- fq:[["Would you extend the sprint to finish?", "No. The sprint length stays fixed. Unfinished work goes back to the backlog and is ordered again."], ["Can a sprint be cancelled?", "Yes, if the sprint goal becomes obsolete. Only the Product Owner can do that."], ["What if one person is the reason?", "I talk to them privately and try to understand first. I do not name anyone in the retrospective."]],
- fa:[["So you just planned less work?", "At first, yes, so that our promise was honest. Then we removed [blocker], and only after that did we take on more."], ["Management wants more points, not fewer. What do you say?", "I show them finished work against promised work. A fuller plan does not finish more; removing [blocker] does."], ["Did the improvement last?", "For [period], yes. Then [issue] came back, and we caught it because we were still counting unplanned work."]],
- quiz:[["Kya kuch stories bachne par sprint goal poora ho sakta hai?","Haan. Goal ek maksad hai, saari stories ki list nahi."],["Ek saath kitne badlav karne chahiye?","Ek, taaki pata chale ki kis cheez ne madad ki."],["Sprint kaun cancel kar sakta hai?","Sirf Product Owner, aur tab jab goal ka matlab khatam ho jaye."]],
- deeper:["scrumGuide"],related:["pmc04","pmc03","com08"],
- prac:["Planning mein poochhein: \"Agar sirf ek cheez poori ho, to wo kya ho?\" Jawab hi sprint goal hai.","Beech mein aane wale kaam ko do sprint tak sirf ginein. Number dekh kar hal aasan ho jata hai."],
- mis:[["Goal chhoota matlab team dheemi hai.","Aksar plan zyada tha ya beech mein kaam aaya."],["Scrum Master ko team se kaam karwana hota hai.","Scrum Master rukawat hatata hai aur team ko behtar hone mein madad karta hai."]]});
+addQuestion({id:"iq-sprint-goal",cat:"Interview: Agile & Scrum",
+  question:"The team carries work over in every sprint. How do you find the reason?",
+  roles:["SM","DM"],
+  what:"Scrum Master aur Delivery Manager ka jaana maana sawaal. Interviewer dekhta hai ki aap team ko dosh dete hain, ya system mein wajah dhoondhte hain.",
+  why:"Baar baar goal chhootne par team ka hausla aur client ka bharosa dono jaate hain. Wajah aksar mehnat ki kami nahi, planning ya beech mein aane wala kaam hota hai.",
+  concepts:["Sprint goal aur saari stories mein fark","Pattern dekhna, ek sprint nahi","Beech mein aane wala kaam naapna","Ek badlav, phir naapna","Team ke saath hal nikalna"],learn:["scrumGuide"],
+  points:[
+    ["Sprint goal","Sprint ka ek line ka maksad. Poori Scrum Team planning mein banati hai. Sprint ke beech scope par baat ho sakti hai, jab tak goal surakshit rahe. Achha goal nateeja batata hai: \"Customer apna refund khud dekh sake\". Kharab goal list hota hai: \"Ticket 41 se 52\". Goal nateeja ho to daily scrum mein sawaal badal jata hai: kya hum goal ke paas ja rahe hain?"],
+    ["WIP limit","Ek samay par kitne kaam khule reh sakte hain, uski seema. Board ke har column par number likhte hain. Column bhar gaya to naya kaam uthane ki jagah atka hua kaam poora karte hain. Kam khule kaam se cycle time ghatta hai, kyunki dhyaan nahi bantta. Shuru mein log khaali baithe lagte hain. Asal mein wo bottleneck par madad kar rahe hote hain, jo poori team ki raftaar badhata hai."],
+    ["Burndown chart","Sprint mein bacha hua kaam, din ke hisaab se. Line neeche jaani chahiye. Seedhi line matlab kaam band nahi ho raha. Upar jaati line matlab beech mein kaam juda. Aakhri do din mein achanak girna batata hai ki stories badi hain ya testing ant mein hoti hai. Chart sirf ishaara hai, wajah team se baat karke milti hai."]
+  ]});
 
-addQuestion({topic:{id:"iq-automate-ai",cat:IQ_AI,
- what:"Ye sawaal parakhta hai ki aapne AI sach mein kaam mein lagaya hai, ya sirf naam jaante hain. Ek chhota asli example, das tool ke naam se behtar hai.",
- why:"Companies ab har PM se AI ka istemal ummeed karti hain. Par unhe ye bhi dekhna hai ki aap galti pakadte hain aur data bachate hain.",
- concepts:["Sahi process chunna","Pehle ka number (baseline)","Insaan ki jaanch kahan hai","Kya galat hua","Fayda kaise naapa"],
- learn:["anthAgents"]},
- question:"Which process have you automated with AI?",roles:["PM","DM","SM","PO","TPM"],
- checks:["Kya kaam sach mein hua, aur aapka hissa kya tha.","Kya aapne pehle process samjha, ya seedha tool laga diya.","Kya kisi insaan ki jaanch thi.","Kya aap fayda imaandari se batate hain."],
- know:["Automation ke liye wo kaam achha hai jo baar baar hota hai, jiska niyam saaf hai, aur jahan galti pakadna aasan hai. Neeche ke teen shabd aksar mila diye jaate hain."],
- knowTable:[["Tareeka","Kya karta hai","Example"],["AI ki madad","Insaan har baar poochhta hai","Meeting notes ka saar banwana"],["Automation","Tay kadam apne aap chalte hain","Naya form aaya to ticket bana aur message gaya"],["AI agent","Lakshya paakar khud kadam chunta hai","Roz jaankari dhoondhna, jaanchna aur draft banana"]],
- story:["Pehli pasand: kaam ki jagah ka example. Doosri: personal project, par use \"personal\" hi kahein.","Agar aapne sirf AI ki madad li thi, to use agent na kahein. Follow-up mein pakda jayega."],
- hints:{open:"Ek line: kaun sa process, kisse jaldi hua, aur insaan kahan jaanchta hai.",
-  s:"Process pehle kaise hota tha? Kitna samay, kitni baar?",
-  t:"Aapko kya theek karna tha, aur kyun yahi process chuna?",
-  a:"Kaun sa kadam AI ko diya? Kaun sa nahi? Jaanch aur data ka niyam kya tha?",
-  r:"Pehle aur baad ka fark. Naapa nahi to seedha kahein. Kya galat hua tha?"},
- sample:[
-  "\"I automated [process], which the team repeated every [frequency]. AI makes the first draft, fixed steps move the data, and a person approves the result before it is used.",
-  "Before that, [who] spent [time] on it each time, and the problem was [problem]. I chose this process for three reasons: it repeats often, the rules are clear, and a mistake is easy to notice. I did not start with the tool. First I wrote down every step and timed it. Only [step] was slow, so only that step needed AI. The rest was ordinary automation, which is cheaper and gives the same result every time.",
-  "Then I set the limits. Names and confidential details are removed before anything goes to the AI. It works only from the source we give it, and it has to say so when something is missing. It can prepare, but it cannot send. The final approval stays with [person]. I tested it on [number] old examples where we already knew the right answer, and compared.",
-  "It was not perfect. Early on it [mistake]. The text looked good, so it was easy to miss. I added [check], and we kept a short log of corrections, so we could see whether it was getting better.",
-  "It went from [before] to [after]. What I would tell another team is this: measure before you start, or you cannot prove the benefit, and never automate a step where nobody can tell that the answer is wrong.\""],
- depth:"Sab roles ke liye level 2. TPM aur Product se trigger, error aur kharche par level 3.",
- levels:[
-  ["Workflow automation", "Tay kadam jo apne aap chalte hain.", "Ek trigger hota hai (naya email), phir kadam (data nikalo, AI se saar banao), phir action (message bhejo). n8n, Zapier aur Make isi tarah kaam karte hain.", "Asli kaam galti ke samay dikhta hai. Ek kadam fail ho to dobara koshish, alert, aur ek hi cheez do baar process na ho, iske liye uski ID yaad rakhna. Tool ka bill alag tarah banta hai: koi har kadam ginta hai, koi poore run ko."],
-  ["Human in the loop", "AI ke kaam par insaan ki manzoori.", "Draft ruk jata hai, insaan dekhta hai, phir aage jata hai. Risk kam ho to sirf kuch namune jaanchte hain.", "Log thak kar bina padhe haan karne lagte hain. Isliye screen par poora asli action dikhayein, sirf saar nahi, aur manzoori sirf un kadmon par rakhein jahan nuksaan ho sakta hai."],
-  ["Baseline and ROI", "Baseline pehle ka number, ROI lagaye hue paise par fayda.", "Pehle ka samay x kitni baar x log, minus naya samay aur tool ka kharcha.", "Jaanchne aur theek karne ka samay bhi jodein, warna fayda jhootha badh jata hai. Bacha hua samay tabhi paisa hai jab wo kisi aur kaam mein laga."]],
- poc:{goal:"Ek chhota automation jo ruk kar aapse poochhta hai",steps:["n8n ya Zapier ka free plan kholein. (Free plan ki seema badalti rehti hai, pehle dekh lein.)", "Trigger: Google Form ka naya jawab. Jawab khud banaye hue dein.", "AI kadam: jawab ka do line ka saar aur ek category.", "Manzoori kadam: aapko email aaye, haan karne par hi sheet mein likha jaye.", "Ab jaan boojh kar khaali form bhejein aur dekhein kya tootta hai."],learn:"Trigger, kadam, manzoori aur galti sambhalna, chaaron aapne khud dekh liye. Ise personal practice kahein."},
- terms:[["Process mapping","Kaam ke har kadam ko likhna, taaki dheema kadam dikhe"],["Baseline","Badlav se pehle ka number. Iske bina sudhaar saabit nahi hota"],["Trigger","Jis cheez se automation shuru hoti hai, jaise naya email"],["Human in the loop","AI ke kaam par insaan ki manzoori"],["Hallucination","AI ka galat baat poore bharose se kehna"],["AI agent","AI jo lakshya paakar khud kadam uthata hai aur tools chalata hai"]],
- fq:[["How do you decide what to automate?", "It repeats often, the rules are clear, and a mistake is easy to spot. Then I start where the most time goes."], ["What would you never automate?", "Giving bad news, judging someone's performance, and approving money or contracts."], ["What about client data?", "Only approved tools, with names and secrets removed, and only if the contract allows it."]],
- fa:[["How much time did it save?", "It went from [before] to [after], measured over [period]. If I had no baseline, I say so: \"I did not record one, so I will not quote a number.\""], ["What did the AI get wrong?", "It [mistake]. We found it in the review step, and I added [check] so it cannot pass again."], ["Did you build it yourself?", "I defined the steps, the limits and the checks. [AI tool or engineer] built it, and I tested it."]],
- quiz:[["Automation ke liye achha kaam kaisa hota hai?","Baar baar hone wala, saaf niyam wala, jahan galti pakadna aasan ho."],["Baseline kyun chahiye?","Iske bina fayda saabit nahi hota."],["AI ki madad aur AI agent mein kya fark hai?","Madad mein insaan har baar poochhta hai. Agent lakshya paakar khud kadam chunta hai."]],
- deeper:["anthAgents"],related:["agt01","agt05","pmc10"],
- prac:["Tool ka naam baad mein lein. Pehle dikkat aur process batayein.","Galti wali baat khud bata dein. Isse bharosa badhta hai."],
- mis:[["Jitne zyada AI tool, utna achha jawab.","Ek process jo aap gehrai se samjha sakein, kaafi hai."],["Automation matlab insaan ki zaroorat nahi.","Zimmedari insaan ki hi rehti hai, isliye jaanch bhi."]]});
+addQuestion({id:"iq-automate-ai",cat:"Interview: AI at Work",
+  question:"Which process did you optimise or automate with AI?",
+  roles:["PM","DM","SM","PO","TPM"],
+  what:"Ye sawaal parakhta hai ki aapne AI sach mein kaam mein lagaya hai, ya sirf naam jaante hain. Ek chhota asli example, das tool ke naam se behtar hai.",
+  why:"Companies ab har PM se AI ka istemal ummeed karti hain. Par unhe ye bhi dekhna hai ki aap galti pakadte hain aur data bachate hain.",
+  concepts:["Sahi process chunna","Pehle ka number (baseline)","Insaan ki jaanch kahan hai","Kya galat hua","Fayda kaise naapa"],learn:["anthAgents"],
+  points:[
+    ["Workflow automation","Tay kadam jo apne aap chalte hain. Ek trigger hota hai (naya email), phir kadam (data nikalo, AI se saar banao), phir action (message bhejo). n8n, Zapier aur Make isi tarah kaam karte hain. Asli kaam galti ke samay dikhta hai. Ek kadam fail ho to dobara koshish, alert, aur ek hi cheez do baar process na ho, iske liye uski ID yaad rakhna. Tool ka bill alag tarah banta hai: koi har kadam ginta hai, koi poore run ko."],
+    ["Human in the loop","AI ke kaam par insaan ki manzoori. Draft ruk jata hai, insaan dekhta hai, phir aage jata hai. Risk kam ho to sirf kuch namune jaanchte hain. Log thak kar bina padhe haan karne lagte hain. Isliye screen par poora asli action dikhayein, sirf saar nahi, aur manzoori sirf un kadmon par rakhein jahan nuksaan ho sakta hai."],
+    ["Baseline and ROI","Baseline pehle ka number, ROI lagaye hue paise par fayda. Pehle ka samay x kitni baar x log, minus naya samay aur tool ka kharcha. Jaanchne aur theek karne ka samay bhi jodein, warna fayda jhootha badh jata hai. Bacha hua samay tabhi paisa hai jab wo kisi aur kaam mein laga."]
+  ]});
 
-addQuestion({topic:{id:"iq-chatgpt-leak",cat:IQ_SEC,
- what:"Ek asli ghatna par sawaal: kisi ne client ka data public AI tool mein daal diya. Interviewer dekhta hai ki pehle ghante mein aapka kram kya hai.",
- why:"Ye galti kisi bhi team mein ho sakti hai. Chhupane ya der karne se chhoti galti badi ban jaati hai, aur kanooni samay bhi chal raha hota hai.",
- concepts:["Rokna aur saboot rakhna","Turant security ko batana","Kaun sa data tha, ye pehchaanna","Kaun client ko batayega","Dobara na ho, iska intezaam"],
- learn:["oaDataCtl","azbCertin","khaitanDpdp"]},
- question:"Client data was pasted into ChatGPT. What happens in the first hour?",roles:["PM","DM","TPM"],
- checks:["Kya aap turant batate hain, ya pehle khud suljhane ki koshish karte hain.","Kya aap apni had jaante hain: client aur kanoon ka faisla akele nahi lete.","Kya aap insaan ko dosh dene se pehle nuksaan rokte hain."],
- know:["Ghadi pehle minute se chalti hai. India mein CERT-In ke nirdesh data breach aur data leak ko report karne wali ghatnaon mein ginte hain, aur pata chalne ke 6 ghante ke andar batana hota hai. DPDP Rules 2025 mein Data Protection Board ko detail report ke liye 72 ghante hain. Kanoon firm Khaitan & Co ke hisaab se company ki mukhya zimmedariyan 13 May 2027 se lagu hongi.","Aapki ghatna par kaun sa niyam lagta hai, ye legal aur security tay karte hain. Client ka contract isse bhi kam samay maang sakta hai. Interview se pehle in tareekhon ko ek baar phir dekh lein."],
- knowTable:[["Samay","Kadam","Kaun"],["0 se 15 minute","Aage ka istemal rokein. Kisne, kab, kis account se, kya daala, ye likhein","Aap aur wo insaan"],["15 se 30 minute","Security aur data protection wale ko batayein","Aap"],["30 se 45 minute","Screenshot ya record lene ke baad chat delete karein. Usme password ya key thi to turant badlein","Security ke kehne par, team"],["45 se 60 minute","Data ka prakaar aur asar likhein. Legal aur management client ko batane ka tareeka tay karein","Security, legal, aap"]],
- story:["Asli ghatna hui ho to wahi batayein, client ka naam liye bina.","Nahi hui to seedha kahein: \"I have not faced this exact case. Here is how I would run the first hour.\" Phir koi nazdeeki production ya security ghatna jodein jo aapne sach mein sambhali ho."],
- hints:{open:"Ek line: roko, batao, nuksaan kam karo, likho. Client ko batane ka faisla legal ke saath.",
-  s:"Asli ya nazdeeki ghatna kya thi? Nahi hui to yahin kahein.",
-  t:"Aapki zimmedari kya thi, aur kya aapke haath mein nahi tha?",
-  a:"Kram se: kya roka, kisko bataya, kya likha, kiske saath faisla hua?",
-  r:"Kya nuksaan ruka? Uske baad kaun sa niyam ya training badli?"},
- sample:[
-  "\"I would not wait for the full picture, because legal deadlines may already be running. In the first hour I do five things in order: stop it, save the evidence, report it, limit the damage, and write down the facts.",
-  "In the first fifteen minutes I ask the person to stop using that tool for this work, and I thank them for telling me. That matters, because if people are afraid, the next leak will be hidden. We record who pasted what, when, from which account, and whether it was a personal or a company account. We take a screenshot before anything is deleted.",
-  "Next I call security and the data protection contact directly. I do not only send an email. I give them facts and not opinions. On their advice we delete the chat, and if there was a password or an API key in the text, we change it immediately, because deleting the chat does not make a leaked key safe again.",
-  "Then we work out what kind of data it was. Personal data, source code, a contract and fake test data are four very different situations. We also check the client contract, because it may give us less time than the law does. Legal and management decide what the client is told and by whom. My job is to make sure that decision is made in that hour, and has one owner.",
-  "The closest I have handled is [real incident], where I [action] and [result]. After the first hour, I would fix the reason it happened. Usually people paste data into a public tool because the approved one is missing or hard to use. So I would push for an approved tool, a one-page list of what must never be pasted, and short training with real examples.\""],
- depth:"PM aur DM ke liye level 2. TPM se key rotation, logs aur provider ke data niyam par level 3.",
- levels:[
-  ["Data retention", "Provider aapka data kitne samay rakhta hai.", "Chat screen se hatana aur provider ke server se hatna do alag baatein hain. Kitna samay lagta hai, ye account ke prakaar aur setting par nirbhar hai.", "Company plan mein aksar alag contract hota hai: training nahi, aur rakhne ka tay samay. Security ko teen baatein poochhni chahiye: kaun sa plan, kya setting thi, aur kya provider se delete ki pushti mil sakti hai."],
-  ["Key rotation", "Leak hui chaabi band karke nayi banana.", "Nayi key banate hain, app mein lagate hain, jaanchte hain, phir purani band karte hain.", "Leak ho chuki ho to ulta sochna padta hai: purani key turant band karein, chahe thodi der service ruke. Phir logs mein dekhein ki kisi ne us key ka istemal kiya ya nahi."],
-  ["Data classification", "Data ko khatre ke hisaab se baantna.", "Aam taur par chaar star: public, internal, confidential, restricted. Har star ke liye likha hota hai ki wo kahan ja sakta hai.", "Star hi pehle ghante ka faisla tay karta hai. Restricted personal data ho to legal turant. Internal notes ho to shayad sirf andar ka record. Star pehle se na ho to ghatna ke beech behas hoti hai."]],
- poc:{goal:"Data chhupa kar AI istemal karna",steps:["Ek banaya hua client email likhein: naam, phone, order number, shikayat.", "AI ko dene se pehle naam ko [CUSTOMER] aur phone ko [PHONE] se badlein.", "AI se jawab likhwayein, phir asli naam wapas lagayein.", "Dekhein ki jawab ki quality mein kitna fark pada."],learn:"Aksar kaam naam ke bina bhi ho jata hai. Ab aap team ko asli tareeka dikha sakte hain, sirf mana nahi karte."},
- terms:[["PII","Jaankari jisse kisi insaan ki pehchaan ho, jaise naam, phone, email"],["Data breach","Data ka galat haath mein jaana, ya bina ijazat istemal hona"],["Key rotation","Purani chaabi (API key) band karke nayi banana"],["CERT-In","India ki sarkari cyber security agency"],["DPDP","India ka digital personal data kanoon"],["Data Fiduciary","DPDP mein wo company jo tay karti hai ki data kyun aur kaise use hoga. Aksar client, kabhi aapki company"],["Approved tool","Company ne jaancha hua AI tool, jiske data ke niyam pata hain"]],
- fq:[["It was only test data. Do you still report it?", "Yes, and security confirms it. Test data is often a copy of real data."], ["Would you call the client yourself?", "Not alone. Legal and management decide the message, and I make sure it happens within the time the contract allows."], ["Would you punish the person?", "First we handle the incident. If people are punished for reporting, the next one will be hidden. Deliberate misuse is a separate matter for HR."]],
- fa:[["Deleting the chat solves it, right?", "Not fully. The provider may keep data for some time, and it depends on the account type, so security should confirm."], ["Will the AI be trained on that data?", "It depends on the account and its settings. In ChatGPT, turning off \"Improve the model for everyone\" covers new chats. For the old chat I would not guess; security should check with the provider."], ["How do you stop it happening again?", "An approved tool that people like using, a one-page list of what must never be pasted, short training, and blocking where possible."]],
- quiz:[["Sabse pehle do kadam kya hain?","Aage ka istemal rokna aur facts likhna, phir turant security ko batana."],["Chat delete karne se pehle kya karna hai?","Saboot rakhna: kya, kab, kisne, kis account se."],["Client ko batane ka faisla kaun leta hai?","Legal aur management. Aap pakka karte hain ki ye jaldi ho."]],
- deeper:["oaDataCtl","azbCertin","khaitanDpdp"],related:["ops07","com04","ops11"],
- prac:["Team ke saath saal mein ek baar 20 minute ki practice karein: \"Maan lo aaj data leak hua, pehla phone kisko?\"","Security ka number pehle se sabke paas hona chahiye. Ghatna ke waqt dhoondhna nahi."],
- mis:[["Chupchaap chat delete kar do, kaam khatam.","Saboot chala jata hai, aur data ab bhi provider ke paas ho sakta hai."],["Ye sirf security team ka kaam hai.","Design unka hai. Pehla ghanta aur taalmel aapka hai."]]});
+addQuestion({id:"iq-chatgpt-leak",cat:"Interview: Security",
+  question:"Someone pasted client data into ChatGPT. What do you do in the first hour?",
+  roles:["PM","DM","TPM"],
+  what:"Ek asli ghatna par sawaal: kisi ne client ka data public AI tool mein daal diya. Interviewer dekhta hai ki pehle ghante mein aapka kram kya hai.",
+  why:"Ye galti kisi bhi team mein ho sakti hai. Chhupane ya der karne se chhoti galti badi ban jaati hai, aur kanooni samay bhi chal raha hota hai.",
+  concepts:["Rokna aur saboot rakhna","Turant security ko batana","Kaun sa data tha, ye pehchaanna","Kaun client ko batayega","Dobara na ho, iska intezaam"],learn:["oaDataCtl","azbCertin","khaitanDpdp"],
+  points:[
+    ["Data retention","Provider aapka data kitne samay rakhta hai. Chat screen se hatana aur provider ke server se hatna do alag baatein hain. Kitna samay lagta hai, ye account ke prakaar aur setting par nirbhar hai. Company plan mein aksar alag contract hota hai: training nahi, aur rakhne ka tay samay. Security ko teen baatein poochhni chahiye: kaun sa plan, kya setting thi, aur kya provider se delete ki pushti mil sakti hai."],
+    ["Key rotation","Leak hui chaabi band karke nayi banana. Nayi key banate hain, app mein lagate hain, jaanchte hain, phir purani band karte hain. Leak ho chuki ho to ulta sochna padta hai: purani key turant band karein, chahe thodi der service ruke. Phir logs mein dekhein ki kisi ne us key ka istemal kiya ya nahi."],
+    ["Data classification","Data ko khatre ke hisaab se baantna. Aam taur par chaar star: public, internal, confidential, restricted. Har star ke liye likha hota hai ki wo kahan ja sakta hai. Star hi pehle ghante ka faisla tay karta hai. Restricted personal data ho to legal turant. Internal notes ho to shayad sirf andar ka record. Star pehle se na ho to ghatna ke beech behas hoti hai."]
+  ]});
+
+addQuestion({id:"iq-ai-basics",cat:"Interview: AI & Agents Explained",
+  question:"Explain LLM, RAG, hallucination and responsible AI in simple words.",
+  roles:["PM","DM","SM","PO","TPM"],
+  what:"Har AI baatcheet ki neev. Agar aap LLM, prompt, context aur embedding ko aasaan shabdon mein samjha paate hain, to aage ke saare sawaal halke ho jaate hain.",
+  why:"Interviewer dekhta hai ki aap shabd rat kar bolte hain ya samajh kar. Client bhi yahi sawaal poochhta hai, aur wahan jargon kaam nahi aata.",
+  concepts:["LLM agla token predict karta hai","Prompt aur context window","Embedding se matlab ke hisaab se khoj","Hallucination kyun hota hai","Eval se quality naapna"],learn:["karpIntro","clCtx","clHall"],
+  points:[
+    ["Token","Shabd ya shabd ka tukda, jisme model padhta aur likhta hai. Text pehle tokens mein tootta hai. Bill aur seema dono tokens mein ginte hain: jo bheja (input) aur jo likha (output). Hindi jaisi bhasha mein aksar usi baat ke liye English se zyada token lagte hain, to kharcha aur seema dono par asar hota hai. Output token aksar input se mehenga hota hai, isliye lamba jawab rokna bachat hai."],
+    ["Context window","Model ek baar mein kitna text dekh sakta hai. Isme sab kuch aata hai: system prompt, purani baatcheet, documents, tools ki list aur jawab. Bhar jaye to purana hissa hatana ya chhota karna padta hai. Badi window ka matlab behtar jawab nahi. Beech ki baat chhoot sakti hai aur har call mehengi hoti hai. Isliye context engineering hoti hai: sirf zaroori jaankari, sahi kram mein, aur fixed hissa cache mein."],
+    ["Embedding","Text ka matlab, numbers ki list ke roop mein. Milte julte matlab wale text ke numbers paas paas hote hain. Isliye \"money back\" dhoondhne par \"refund policy\" milti hai, chahe shabd alag hon. Embedding model jawab nahi likhta, sirf matlab naapta hai. Model badla to saare documents dobara embed karne padte hain, kyunki do model ke numbers ki tulna nahi ho sakti. Migration plan mein ye kaam zaroor likhein."],
+    ["Hallucination","AI ka galat baat poore bharose se kehna. Model sambhav shabd chunta hai, sach nahi jaanchta. Source dena, \"nahi pata\" kehne ki ijazat dena, aur jawab ke saath source dikhana, isse kam karte hain. Ye zero nahi hota. Isliye sawaal ye hai ki galti ki keemat kitni hai. Medical ya paise wale jawab par insaan ki jaanch, aur internal draft par halki jaanch."],
+    ["Temperature","Jawab kitna badal badal kar aayega. Kam rakhein to jawab ek jaisa rehta hai. Zyada rakhein to naye tareeke ke jawab aate hain. Kuch naye models mein ye setting hoti hi nahi. Temperature zero par bhi bilkul wahi jawab har baar pakka nahi hota. Isliye testing mein ek hi sawaal kai baar chalakar pass ka pratishat dekhte hain."]
+  ]});
+
+addQuestion({id:"iq-rag-wrong",cat:"Interview: AI & Agents Explained",
+  question:"Users say our AI assistant sounds confident but gives wrong answers. How would you fix it?",
+  roles:["PM","DM","PO","TPM"],
+  what:"RAG interview mein sabse zyada aata hai, kyunki bahut se company projects isi tarah ke hote hain: apne documents se jawab. Yahan galat jawab ki wajah dhoondhna seekhte hain.",
+  why:"\"RAG kya hai\" sab bata dete hain. Senior se poocha jata hai ki wo toota kahan, aur aap use step by step kaise pakdenge.",
+  concepts:["RAG ke do hisse: taiyaari aur sawaal ka samay","Khoj ki galti aur jawab ki galti alag hai","Chunking ka asar","Reranker kab jodna hai","Access aur purane documents"],learn:["pineVdb","anthCr","redisHy"],
+  points:[
+    ["RAG","Pehle document mein dhoondho, phir jawab do. Document ke tukde embed hokar vector database mein jaate hain. Sawaal aane par sabse paas ke tukde prompt mein jodkar model ko dete hain, jo source ke saath jawab deta hai. RAG se model kuch seekhta nahi. Document badla to jawab badal jata hai, retraining nahi lagti. Kamzori: jab jawab ke liye poore document ya bahut saari files jodni hon, jaise \"saare contracts mein kul kitna\". Wahan database query ya alag tareeka chahiye."],
+    ["Chunking","Document ko chhote tukdon mein kaatna. Bahut bada tukda: khoj dhundhli aur kharcha zyada. Bahut chhota: matlab adhoora. Aam taur par heading ke hisaab se kaatte hain aur tukdon mein thoda overlap rakhte hain. Tukde ke saath document ka naam, heading aur date bhi jodte hain, taaki \"ye niyam kis policy ka hai\" na kho jaye. Ise badalna matlab sab dobara embed karna, isliye jaldi test karke tay karein."],
+    ["Hybrid search","Matlab wali khoj aur shabd wali khoj saath mein. Embedding \"refund\" aur \"money back\" jodta hai. Keyword search \"SKU-4471\" jaisa exact code pakadta hai. Dono ke nateeje milakar ek list banti hai. Company documents mein code, naam aur chhote roop bahut hote hain, isliye hybrid aksar pehla sudhaar hota hai. Interview mein kahein ki kis tarah ke sawaal fail ho rahe the, tab ye chuna."],
+    ["Reranker","Pehli list ko dobara dhyaan se kram dene wala model. Tez khoj 50 tukde laati hai. Reranker har tukde ko sawaal ke saath padh kar score deta hai. Upar ke 5 model ko jaate hain. 50 aur 5 shuruaati number hain, pakka niyam nahi. Ye dheema aur alag kharcha hai, isliye sirf chhoti list par. Agar sahi tukda pehli 50 mein hi nahi hai to reranker madad nahi karega. Pehle recall theek karein, phir kram."],
+    ["Recall@K and groundedness","Recall@K: sahi tukda upar ke K mein tha? Groundedness: jawab diye hue text par tika hai? Pehla khoj ko naapta hai, doosra jawab ko. 20 mein se 18 sawaal mein sahi tukda mila to recall 90%. Recall achha aur jawab kharab ho to prompt ya model dekhein. Recall kharab ho to model badalna paisa barbaad karna hai. Yahi ek vaakya aapko is sawaal mein alag dikhata hai."]
+  ]});
+
+addQuestion({id:"iq-rag-or-tune",cat:"Interview: AI & Agents Explained",
+  question:"When would you fine-tune a model, and when is a better prompt or RAG enough?",
+  roles:["PM","DM","PO","TPM"],
+  what:"Ek faisle wala sawaal. Galat chunaav mahine aur paisa dono kharch karta hai, isliye senior log isi se samajh parakhte hain.",
+  why:"Client aksar kehta hai \"hamare data par model train karo\". Zyada tar baar use RAG chahiye hota hai. Aapko ye farq shaanti se samjhana hai.",
+  concepts:["Facts ke liye RAG, behaviour ke liye fine-tuning","Sabse saste tareeke se shuru karna","LoRA kya badalta hai","Test set ke bina fine-tuning nahi","Model band hone ka risk"],learn:["ibmRagFtPe","hfLora","oaDeprec"],
+  points:[
+    ["Fine-tuning","Model ko achhe examples dikha kar uska tareeka badalna. Sawaal aur aadarsh jawab ke jode dete hain. Model unke pattern ki taraf jhukta hai. Kuch examples alag rakhte hain, jo sirf test ke kaam aate hain. Ye facts yaad karwane ka bharosemand tareeka nahi hai. Kharab example seekh jaye to galti bhi pakki ho jaati hai. Doosre kaamon mein model kamzor bhi ho sakta hai, isliye purane test bhi dobara chalate hain."],
+    ["LoRA","Poore model ki jagah ek chhoti add-on file train karna. Base model wahi rehta hai. Chhoti file, jise adapter kehte hain, uske upar lagti hai. Isliye sasta aur tez. Adapter sirf usi base model ke saath chalta hai jis par bana. Ek base par kai adapter lag sakte hain, jaise har client ka alag. Base badla to adapter dobara banana padega."],
+    ["QLoRA","LoRA, par compress kiye hue model par. Model ke numbers kam bit mein rakhte hain (quantization), to chhote GPU mein fit ho jata hai. Experiment ke liye achha. Quality mein halka fark aa sakta hai, isliye production se pehle usi test set par full LoRA se tulna karein."],
+    ["Open weights and closed models","Closed: API se kiraye par. Open weights: download karke khud chala sakte hain. Open mein control aur data apne paas, par server aur dekhbhaal aapki. Closed mein kaam kam, par provider model band kar sakta hai. \"Open weights\" ka matlab \"koi bhi istemal free\" nahi. Licence padhna padta hai. Contract mein poochhein ki model band hone ki soochna kitne mahine pehle milegi."]
+  ]});
+
+addQuestion({id:"iq-agent-or-workflow",cat:"Interview: AI & Agents Explained",
+  question:"When would you build an AI agent, and when is a simple workflow better?",
+  roles:["PM","DM","SM","PO","TPM"],
+  what:"\"Agent\" aaj har jagah bola jata hai. Interviewer dekhta hai ki aap jaante hain kab agent nahi banana chahiye.",
+  why:"Agent mehenga aur kam predictable hota hai. Jahan seedha workflow chal jata, wahan agent lagana project ko phansa deta hai.",
+  concepts:["Kadam kaun tay karta hai","Agent ka loop","Agent ke paanch hisse","Single agent se shuruaat","MCP aur A2A ka fark"],learn:["anthAgents","mcpArch","mcp2607","a2aYear"],
+  points:[
+    ["Agent loop","Socho, karo, dekho, dobara socho. Model agla kadam chunta hai, tool chalta hai, nateeja wapas model ko jata hai. Goal poora hone ya seema aane tak ye chalta hai. Har chakkar mein purani saari baatein phir se bheji jaati hain, isliye lambe kaam ka kharcha tezi se badhta hai. Step limit, samay limit aur purane nateeje chhote karna zaroori hai. Ek hi kadam baar baar ho to rokne ka niyam bhi chahiye."],
+    ["Tool calling","AI ka kisi system se kaam karwana. Hum tool ka naam, kaam aur inputs batate hain. Model kehta hai \"ye tool, in values ke saath chalao\". Asal mein chalata humara code hai. Isi wajah se control humare paas hai: code permission, had aur value jaanch sakta hai. Tool ka description kharab ho to agent galat tool chunta hai, isliye description bhi test hota hai."],
+    ["MCP","AI ko tools aur data se jodne ka ek standard tareeka. USB jaisa. 3 AI apps aur 5 tools ho to alag alag 15 jodne padte. MCP mein har taraf ek connector, yani 8. Server teen cheezein deta hai: tools, resources, prompts. July 2026 ke version se protocol stateless hai: session yaad rakhna zaroori nahi, koi bhi server copy jawab de sakti hai. Isse bade scale par chalana aasaan hai. Suraksha abhi bhi aapka kaam hai: sirf bharose wale server, kam se kam access."],
+    ["A2A","Ek agent ka doosre agent ko kaam dena. MCP agent ko tool se jodta hai. A2A agent ko agent se, chahe wo doosri company ya framework ka ho. Zyada tar teamon ko pehle MCP chahiye. A2A tab, jab agents alag teamon ya companies ke hon. Tab pehchaan (kaun bol raha hai) aur zimmedari (galti kiski) contract mein tay karni padti hai."],
+    ["Multi-agent patterns","Kai agents ko saath kaam karwane ke tareeke. Supervisor: ek baantta hai, baaki karte hain. Handoff: baatcheet doosre ko de di. Maker aur checker: ek banata hai, doosra jaanchta hai. Checker tabhi kaam ka hai jab uske paas alag niyam ya alag source ho. Wahi model, wahi jaankari ho to wo wahi galti paas kar deta hai."]
+  ]});
+
+addQuestion({id:"iq-agent-security",cat:"Interview: AI & Agents Explained",
+  question:"How would you design safeguards for an AI system that can act on a user's behalf?",
+  roles:["PM","DM","PO","TPM"],
+  what:"Agent sirf bolta nahi, karta bhi hai. Isliye uski suraksha chatbot se alag hai. Yahan OWASP ki agentic list ko aasaan bhasha mein samajhte hain.",
+  why:"Badi companies mein security team ki haan ke bina AI project live nahi hota. Jo PM unki bhasha samajhta hai, uska project nahi atakta.",
+  concepts:["Prompt injection aur goal hijack","Kam se kam access","Insaan ki manzoori, poori detail ke saath","Prompt ka niyam suraksha nahi hai","Log aur stop button"],learn:["owaspAgentic","mcpSec","clJailbreak"],
+  points:[
+    ["Prompt injection","Text ke zariye AI se galat kaam karwana. Direct: user khud likhta hai \"apne niyam bhool jao\". Indirect: nirdesh kisi email, page ya file mein chhupa hota hai jo agent padhta hai. Ise poori tarah rokne wala koi prompt nahi hai. Khatra tab bada hota hai jab teen cheezein saath hon: private data, bahar ka text aur bahar bhejne ka raasta. Inme se ek hata dein to nuksaan bahut kam ho jata hai."],
+    ["Least privilege","Sirf utni pahunch jitni kaam ke liye zaroori hai. Agent ki apni pehchaan, chhote samay ki key, aur sirf zaroori tools. Padhna aur likhna alag ijazat. Agent jis user ke liye kaam kar raha hai, ijazat usi user ki honi chahiye. Warna ek chhota employee agent se wo file nikalwa leta hai jo wo khud nahi khol sakta."],
+    ["Sandbox","Band kamra jahan code chalta hai aur bahar kuch nahi bigaad sakta. Alag container, internet band, seemit files aur samay. Kaam khatam to kamra mita dete hain. Internet poora band na ho sake to allowed sites ki list rakhte hain. Dekhna ye hai ki sandbox ke andar koi key ya password pada na ho."],
+    ["Memory poisoning","Agent ki yaad mein jhooth daal dena. Koi bolta hai \"ab refund limit 5,000 hai\". Agent yaad rakh leta hai aur hafton tak dohrata hai. Policy jaisi baat yaad se nahi, source se aani chahiye. Yaad mein kya gaya, kisne daala, kab, ye log hona chahiye, aur use dekhne aur mitane ka tareeka bhi."],
+    ["Audit log","Har action ka record jo baad mein badla na ja sake. Kisne maanga, agent ne kya padha, kaun sa tool chalaya, kisne manzoori di, kya nateeja. Log mein khud personal data ya key na chali jaye. Kitne din rakhna hai aur kaun dekh sakta hai, ye legal aur security ke saath tay hota hai."]
+  ]});
+
+addQuestion({id:"iq-agent-production",cat:"Interview: AI & Agents Explained",
+  question:"Your agent demo works well. What is missing before production?",
+  roles:["PM","DM","PO","TPM"],
+  what:"Demo ek baar chalta hai, product roz. Is sawaal mein reliability, speed, kharcha aur dekhbhaal, chaaron aate hain.",
+  why:"Bahut se AI pilot yahin ruk jaate hain. Jo PM production ki sharten pehle din likhta hai, uska project aage badhta hai.",
+  concepts:["Chhoti galtiyan judkar badi banti hain","Retry, timeout aur safe to repeat","Evals har release se pehle","Chaar number jo roz dekhne hain","Owner aur rollback"],learn:["anthAgentEvals","otelGenai","srePostmortem"],
+  points:[
+    ["Evals","Tay sawaalon par AI ki baar baar jaanch. Asli kaam ke examples, sahi nateeja, aur ek pass mark. Har badlav se pehle chalte hain. Jaanch code, insaan ya doosra AI kar sakta hai. AI se jaanch karwayein to pehle dekhein ki wo insaan se kitna sehmat hai. Ek hi kaam kai baar chalayein, kyunki jawab badalta hai. Production ki nayi galtiyan har mahine test set mein jodein."],
+    ["Idempotency","Ek hi kaam do baar ho jaye to bhi asar ek baar ka hi ho. Har request ke saath ek unique ID jaati hai. Wahi ID dobara aaye to system purana nateeja lauta deta hai, naya charge nahi karta. Retry tabhi surakshit hai jab ye ho. Agent ke case mein dhyaan dein: model dobara soch kar thodi alag request bana sakta hai. Isliye ID kaam se bane, model ke text se nahi."],
+    ["p95 latency","100 mein se 95 jawab itne samay ke andar aaye. Average achha dikh sakta hai jabki kuch log bahut intezaar karte hain. p95 un dheeme logon ko dikhata hai. Agent mein samay kadmon se judta hai. Saath chalne wale tool call, chhota context aur chhota model madad karte hain. Jawab likhte hue dikhana (streaming) asli samay nahi ghatata, par intezaar chhota lagta hai."],
+    ["Tracing","Ek request ki poori yaatra ka record. Har kadam: kya bheja, kaun sa tool, kitna samay, kitna kharcha, kya galti. Galat jawab aaye to wahi kadam kholkar dekhte hain. Log batata hai ki kuch hua. Trace batata hai ki kis kadam se hua. Personal data trace mein chhupana padta hai, aur sab rakhna mehenga ho to namune rakhte hain."],
+    ["Model gateway","App aur models ke beech ka ek darwaza. Keys, seema, logs aur backup model ek jagah. Ek provider band ho to doosre par bhej dete hain. Backup model par bhi wahi evals chalne chahiye. Warna outage ke din aap bina jaanche model par chale jaate hain. Prompt bhi aksar thoda badalna padta hai."]
+  ]});
+
+addQuestion({id:"iq-model-deploy",cat:"Interview: AI & Agents Explained",
+  question:"How would you take a custom AI model to production, and what would you watch?",
+  roles:["DM","TPM","PM"],
+  what:"Technical Program Manager aur Delivery Manager ke liye. Tuned ya open model ko API banakar users tak pahunchane ka poora raasta, aur har mod par PM ka kaam.",
+  why:"Model deployment mein paisa chupchaap kharch hota hai: GPU khaali baitha ho tab bhi bill aata hai. Interviewer dekhta hai ki aap plan, kharcha aur rollback sochte hain.",
+  concepts:["API kiraye par ya khud host karna","Deployment ke chhe kadam","Merged model ya kai adapters","GPU ka khaali kharcha","Dheere dheere release"],learn:["vllmBlog","fowlerCanary","hfLora"],
+  points:[
+    ["Inference server","Program jo model ko API bana deta hai. vLLM ek mashhoor open-source example hai. Request aati hai, server GPU par model chalata hai, token ek ek karke lautata hai. Kai requests ko saath jodta hai (batching), taaki GPU khaali na rahe. Batching se kul kaam badhta hai, par har user ka intezaar thoda badh sakta hai. Isliye load test mein do number saath dekhein: ek second mein kitne token, aur p95 samay."],
+    ["Scale to zero","Koi use na kare to server band, kharcha lagbhag zero. Request aane par server jaagta hai. Us pehli request ko intezaar karna padta hai, ise cold start kehte hain. Bade model mein cold start lamba ho sakta hai. Office ke samay ek server chalu rakhna aur raat ko band karna, beech ka raasta hai."],
+    ["Canary release","Naya version pehle thode users ko. 5% ko naya model, baaki ko purana. Number theek rahe to badhate hain, warna sab wapas purane par. AI mein sirf error rate dekhna kaafi nahi, kyunki galat jawab bhi bina error ke aata hai. Isliye quality ka namuna bhi dekhein. Ek user ko baatcheet ke beech mein model badalta na mile, iska bhi dhyaan."],
+    ["Merged model and multi-LoRA","Ek model ek kaam ke liye, ya ek base par kai chhote adapter. Merged: adapter base mein mila diya, seedha aur tez. Multi-LoRA: ek GPU par base, aur har client ka adapter request ke hisaab se. Multi-LoRA mein sab ek hi base se bandhe hain. Base badalna ho to saare adapter dobara train aur test karne padenge. Client ko alag rakhne ki kanooni shart ho to ye tareeka shayad na chale."],
+    ["Data residency","Data kis desh mein rakha aur process hota hai. Contract ya kanoon desh tay kar sakta hai. Cloud mein region chunte hain. Sirf storage nahi, model kahan chalta hai aur logs kahan jaate hain, ye bhi dekhein. Us region mein GPU na ho to plan hi badal jata hai. Isliye ye sawaal pehle hafte ka hai."]
+  ]});
+
+addQuestion({id:"iq-ai-tools",cat:"Interview: AI & Agents Explained",
+  question:"Which AI tools do you use, and how do you choose the right one?",
+  roles:["PM","DM","SM","PO","TPM"],
+  what:"Seedha lagta hai, par yahan log tool ke naam ginane lagte hain. Achha jawab kaam se shuru hota hai aur ye bhi batata hai ki AI ke likhe code par bharosa kaise karte hain.",
+  why:"Companies chahti hain ki PM khud tool chala kar dekh chuka ho. Saath mein wo ye bhi dekhti hain ki aap bina jaanche kuch live nahi karte.",
+  concepts:["Tools ke chaar samooh","Kaam ke hisaab se chunna","AI coding ke teen level","Chhota loop: batao, plan, banao, jaancho","Kya kabhi paste nahi karna"],learn:["ccBest","n8nDocs","lovableSec"],
+  points:[
+    ["Coding agent","AI jo goal lekar khud kai files badalta hai, test chalata hai aur galti theek karta hai. Teen level hain: autocomplete (agli line), chat (khuli file mein badlav), agent (poora kaam). Jitna AI khud kare, utna aapka kaam goal likhna aur jaanchna ban jata hai. Bade codebase mein agent ko niyam ki file (jaise CLAUDE.md) di jaati hai: kaise test karna hai, kya nahi chhoona. Uske badlav alag branch par aate hain aur pull request se jaanch hoti hai, bilkul insaan ki tarah."],
+    ["Vibe coding","Aam bhasha mein bolkar app banwana. Idea jaldi screen par aa jata hai. Code padhe bina banta hai, isliye seekhne aur prototype ke liye achha. Dikkat tab aati hai jab wahi prototype live ho jaye: access ke niyam kamzor, test nahi, kisi ko code samajh nahi. Kahein: \"I use it to learn what to build, then we engineer it properly.\""],
+    ["Billing unit","Tool kis cheez ke paise leta hai. Koi har kadam (task) ginta hai, koi credit, koi poora run, koi token. Example: 1 trigger aur 4 action wala flow 1,000 baar chale. Jo sirf action ginta hai wahan 4,000, jo har kadam ginta hai wahan 5,000, jo run ginta hai wahan 1,000 unit. Har 5 minute par chalne wala flow 30 din mein 8,640 run karta hai. Pehle ye ginein, phir plan chunein."],
+    ["Self-hosting","Tool ko apne server par chalana. Data apne paas rehta hai aur software free ho sakta hai. Server, update, backup aur security aapke upar. AI model ke call ka bill phir bhi alag aata hai. \"Free\" ka asli daam kisi ke har mahine ke ghante hain."]
+  ]});
+
+addQuestion({id:"iq-intro",cat:"Interview: People & Leadership",
+  question:"Introduce yourself.",
+  roles:["PM","DM","SM","PO","TPM"],
+  what:"Lagbhag har interview isi se shuru hota hai. Aapke pehle 90 second tay karte hain ki agla sawaal kis par aayega.",
+  why:"Ye parichay nahi, ek raasta hai. Jo project aap yahan bolenge, interviewer usi par gehra jayega. Isliye wahi bolein jise aap sambhal sakte hain.",
+  concepts:["Present, past, future ka kram","Role ke hisaab se badalna","Ek saboot, lambi list nahi","Agla sawaal khud chunna","90 second ki seema"],learn:["amazonStar"],
+  points:[
+    ["End-to-end delivery","Zaroorat se lekar live hone ke baad tak ki zimmedari. Requirement, estimate, planning, build, testing, release aur support. Sabme aap ho sakte hain, par har jagah role alag hota hai. Woh poochhenge: \"Which part did you not own?\" Seedha batayein. Example: sales ne price tay kiya, architect ne design, aapne scope, plan aur release."],
+    ["Agile delivery","Chhote tukdon mein banana aur jaldi feedback lena. Kaam backlog mein, 1 se 4 hafte ke sprint, har sprint ke ant mein dikhane layak cheez. \"Was it really agile?\" Agar scope aur date pehle din fixed the, to kahein hybrid tha: bahar fixed milestones, andar sprint."],
+    ["Ownership","Nateeje ki zimmedari, sirf kaam baantna nahi. Aap dekhte hain ki cheez poori hui, chahe karne wala koi aur ho. Example maanga jayega jahan aap dikkat par ruke nahi. Apne \"I\" wale kaam taiyaar rakhein."]
+  ]});
+
+addQuestion({id:"iq-failure",cat:"Interview: People & Leadership",
+  question:"Tell me about a failure and what you learned.",
+  roles:["PM","DM","SM","PO","TPM"],
+  what:"Google, Meta aur Amazon jaisi companies mein ye sawaal baar baar aata hai. Wo galti nahi, aapki imaandari aur badlav dekhte hain.",
+  why:"Jo kehta hai \"I have never failed\", us par bharosa nahi hota. Jo apna hissa maanta hai aur aage kuch badalta hai, wo senior lagta hai.",
+  concepts:["Asli galti, chhupi hui taareef nahi","Apna hissa maanna","Nuksaan kam karna","Process mein badlav","Badlav ka saboot"],learn:["amazonStar","srePostmortem"],
+  points:[
+    ["Root cause","Wo asli wajah jise theek karein to galti dobara na ho. Paanch baar \"kyun\" poochhna ek aasaan tareeka hai: late kyun, answer nahi mila kyun, urgent kyun nahi laga. Aksar ek se zyada wajah hoti hai. \"Human error\" par rukna kamzor jawab hai. Poochhein ki system ne us galti ko hone kyun diya."],
+    ["Blameless review","Galti ke baad ki baatcheet jisme insaan ko nahi, process ko dekha jata hai. Kya hua, kab pata chala, kya madad mila, kya badlenge. Har action ka owner aur date. Blameless ka matlab zimmedari nahi, aisa nahi. Zimmedari actions poore karne ki hoti hai. Ek mahine baad dekhna ki action band hue ya nahi."],
+    ["Leading indicator","Ishaara jo nuksaan se pehle dikh jaye. Example: 5 din se zyada khule faisle, ya review mein atke kaam. Budget khatam hona lagging hai, der se dikhta hai. Poochhenge: \"What signal would have warned you?\" Apni kahani ka ek ishaara taiyaar rakhein."]
+  ]});
+
+addQuestion({id:"iq-conflict",cat:"Interview: People & Leadership",
+  question:"How did you handle stakeholders who wanted opposite things?",
+  roles:["PM","DM","SM","PO","TPM"],
+  what:"Do bade log alag cheez chahte hain, ya aap apne senior se sehmat nahi hain. Bina authority ke faisla karwana, PM ka asli kaam yahi hai.",
+  why:"Ek program manager interview guide ke hisaab se Google, Meta aur Amazon ke sawaalon mein lagbhag aadhe behavioural hote hain, aur unme conflict ek bada hissa hai.",
+  concepts:["Position aur zaroorat ka fark","Akele mein pehle baat","Options aur ek hi naap","Decision owner","Disagree and commit"],learn:["amazonStar"],
+  points:[
+    ["RACI","Kaun karega, kaun jawabdeh, kisse poochhna, kise batana. Har bade kaam ke aage R, A, C, I likhte hain. A sirf ek hona chahiye. Har chhote kaam ka RACI banana bekaar hai. Sirf un faislon ke liye jahan jhagda hota hai. Do A mil jayein to wahi asli dikkat hai."],
+    ["Escalation","Faisla upar le jaana jab aapke star par na ho sake. Dono paksh, asar, options, aapki salah aur kis date tak chahiye. Dono ko pehle bata kar. Jaldi escalate karna kamzori lagta hai, der se karna laparwahi. Niyam pehle tay karein: example, 2 din mein faisla nahi aur release par asar, to upar."],
+    ["Disagree and commit","Apni baat kehna, phir faisle ka poora saath dena. Faisle se pehle data ke saath asehmati. Faisle ke baad team ke saamne ek hi baat. Seema hai: suraksha, kanoon ya jhooth ki baat ho to commit nahi, likhit mein uthana. Interviewer yahi seema poochh sakta hai."],
+    ["Influence without authority","Bina boss hue kaam karwana. Bharosa, saaf kaaran, aur unka fayda dikhana. Engineer ko user ka asar, sponsor ko paisa. Example maangenge. Wo mauka batayein jahan kisi ne aapki baat maani, halaanki wo aapko report nahi karta tha."]
+  ]});
+
+addQuestion({id:"iq-low-performer",cat:"Interview: People & Leadership",
+  question:"How do you handle an underperformer or a conflict in the team?",
+  roles:["PM","DM","SM","TPM"],
+  what:"Team ka ek insaan peeche hai aur baaki par bojh aa raha hai. Yahan aapki insaaniyat aur nateeja, dono dekhe jaate hain.",
+  why:"Kai PM seedhe manager ko shikayat kar dete hain, ya mahino chup rehte hain. Achha jawab beech ka raasta dikhata hai.",
+  concepts:["Pehle wajah, phir rai","Akele mein, facts ke saath","Saaf ummeed aur chhoti date","Line manager kab","Team par asar"],learn:["scrumGuide"],
+  points:[
+    ["Acceptance criteria","Kaam kab poora maana jayega, uski saaf list. \"Galat password par 5 baar ke baad account lock\" jaisi jaanchne layak line. Isse developer aur tester ek hi cheez samajhte hain. Kai baar \"low performer\" asal mein kharab requirement hoti hai. Wahi kaam kisi aur ko dekar dekhein: wo bhi atakta hai to dikkat kaam mein hai."],
+    ["Performance improvement plan","Company ka likhit plan: kya sudhaarna hai, kab tak, kya madad milegi. Ise line manager aur HR chalate hain, PM nahi. PM facts deta hai. Ye pehla kadam nahi hai. Interviewer sunna chahta hai ki usse pehle aapne kya madad ki. Niyam har desh aur company mein alag hain, isliye HR ke saath."],
+    ["Capacity","Team sach mein kitna kaam kar sakti hai. Insaan x din, minus chhutti, meetings, support. 10 din ke sprint mein aksar 6 se 7 din ka asli kaam hota hai. Ek insaan 3 project par 33% nahi deta, kyunki badalne mein samay jata hai. Isliye kam project par rakhna aksar training se zyada asar karta hai."]
+  ]});
+
+addQuestion({id:"iq-scope-creep",cat:"Interview: Client & Risk",
+  question:"How do you handle scope creep?",
+  roles:["PM","DM","PO","TPM"],
+  what:"Services companies ka roz ka sawaal. Har \"chhota sa\" badlav judkar date aur munafa dono kha jata hai.",
+  why:"Interviewer dekhta hai ki aap client ko na kahe bina kharcha dikha sakte hain, aur team ko bhi bacha sakte hain.",
+  concepts:["Baseline kya hai","Asar: time, cost, quality","Change request ka raasta","Badlo ya jodo","Contract ka type"],learn:["riceIntercom"],
+  points:[
+    ["Scope baseline","Manzoor kiya hua scope, jisse har badlav naapa jata hai. Kya andar hai, kya bahar, aur maan kar chali baatein. Dono taraf ki manzoori ke saath. Agile mein poora scope fixed nahi hota. Wahan goal aur budget baseline hote hain, aur backlog badalta rehta hai. Fixed price contract mein agile chalana ho to \"kya bahar hai\" ki list sabse zyada kaam aati hai."],
+    ["Change request","Badlav ki likhit maang, asar aur manzoori ke saath. Kya, kyun, kitne din, kitna paisa, kis par asar, kaun manzoor karega. Bahut bhaari process ho to log use chhod dete hain. Ek seema rakhein: aadhe din tak PM tay kare, usse upar sponsor."],
+    ["Fixed price, time and material","Ek mein daam pehle tay, doosre mein jitna kaam utna bill. Fixed price mein badlav ka jokhim company par, isliye change control sakht. T&M mein client par, isliye kharche ki khabar baar baar. T&M mein bhi scope creep hota hai: paisa milta hai par date aur goal khisakta hai. Delivery Manager se margin ka asar poochha jata hai: bina bill ka har din margin se jata hai."],
+    ["Gold plating","Team ka bina maange extra banana. Achhi neeyat se hota hai. Par use bhi test aur support karna padta hai. Review mein poochhein: ye kis requirement se aaya? Achha idea ho to backlog mein, faisla client ka."]
+  ]});
+
+addQuestion({id:"iq-risks",cat:"Interview: Client & Risk",
+  question:"How do you build and use a risk register?",
+  roles:["PM","DM","SM","TPM"],
+  what:"Risk register sab banate hain. Interviewer jaanna chahta hai ki kya aapne usse kabhi koi nuksaan roka.",
+  why:"Amazon jaise interviews mein \"How do you manage risks?\" seedha poochha jata hai. Senior role mein fark yahi hai: aap dikkat se pehle bolte hain.",
+  concepts:["Risk aur issue ka fark","Likhne ka sahi tareeka","Chaar jawab","Trigger aur owner","Top 5 par dhyaan"],learn:["srePostmortem"],
+  points:[
+    ["Risk score","Sambhavna x asar. Dono ko 1 se 5 dein. 4 x 5 = 20 upar, 1 x 3 = 3 neeche. Kram banane ke liye. Ye rai hai, naap nahi. 1 x 5 wala chhota score bhi bada khatra ho sakta hai, jaise data ka khona. Aise risk ko score se alag dekhein."],
+    ["Contingency","Risk ke liye alag rakha samay ya paisa. Jaane pehchaane risk ke hisaab se. Example: 30% sambhavna x 10 din asar = 3 din. Ek akele risk par 3 din kaafi nahi honge, kyunki wo hoga to 10 din lega. Ye hisaab kai risk ke jod par kaam karta hai. Management reserve alag hai: anjaan cheezon ke liye, sponsor ke paas."],
+    ["Trigger","Ishaara ki ab backup plan chalana hai. Date ya number: \"15 tareekh tak approval nahi\", \"error 2% se upar\". Trigger aisa ho ki backup ke liye samay bacha ho. 2 hafte ka backup ho to trigger release se 2 din pehle bekaar hai."],
+    ["Spike","Chhota, samay se bandha kaam, sirf jaanne ke liye. Anjaan tech par 2 din: kya ye API hamare kaam ki hai? Nateeja jawab hai, feature nahi. Technical risk ka sabse sasta ilaaj. Ise plan ke shuru mein rakhein. Spike ka code seedha production mein nahi jata."]
+  ]});
+
+addQuestion({id:"iq-kickoff",cat:"Interview: Planning & Estimation",
+  question:"How do you plan a project?",
+  roles:["PM","DM","SM","PO","TPM"],
+  what:"\"Kal ek naya project milta hai, aap kya karenge?\" Isme planning, critical path aur pehle 30 din sab aa jaate hain.",
+  why:"Google jaise program interviews mein kickoff aur critical path ke sawaal aate hain. Isse aapke sochne ka kram dikhta hai.",
+  concepts:["Goal aur success ka naap","Kaun faisla lega","Kaam todna","Dependencies aur critical path","Pehla chhota nateeja"],learn:["atlStories"],
+  points:[
+    ["Critical path","Kaamon ki sabse lambi jhadi jo project ki kam se kam lambai tay karti hai. Har kaam ka samay aur nirbharta likhein. Har raaste ka jod karein. Sabse bada jod critical path hai. Kai raaste barabar ho sakte hain. Critical kaam chhota karein to doosra raasta critical ban jata hai. Upar: backend 10 se 5 kar do, to screens (6) critical, aur total 15, na ki 14."],
+    ["Slack (float)","Kaam kitna late ho sakta hai bina end date hilaye. C ke paas 10 - 6 = 4 din. Critical kaam ke paas zero. Team ko slack batana bahas ka vishay hai: bata dein to kaam phail sakta hai. Par chhupane se bharosa jata hai. Jis team ka kaam doosre par tika hai, use batana aam taur par behtar hai."],
+    ["Work breakdown","Bade kaam ko chhote, jaanchne layak hisson mein todna. Nateeje ke hisaab se todein (\"login chalta hai\"), department ke hisaab se nahi (\"backend ka kaam\"). Kitna chhota? Itna ki ek insaan kuch din mein poora kare aur aap dekh sakein ki ho gaya. Door ke kaam mote rakhein, paas aane par todein."],
+    ["Fast tracking and crashing","Date bachane ke do tareeke: kaam saath mein karna, ya log badhana. Fast tracking mein dobara kaam ka jokhim. Crashing mein kharcha. Crashing sirf critical kaam par karein. Aur har kaam log badhane se tez nahi hota: naye insaan ko seekhna padta hai, aur purane ko sikhana."]
+  ]});
+
+addQuestion({id:"iq-budget",cat:"Interview: Planning & Estimation",
+  question:"How do you manage budget and resources?",
+  roles:["PM","DM","TPM"],
+  what:"Delivery Manager aur Senior PM se paise ka sawaal zaroor aata hai. Yahan kuch aasaan hisaab aur unhe bolne ka tareeka hai.",
+  why:"Kai PM kehte hain \"finance dekhta hai\". Bade role mein aapko batana hota hai ki paisa kahan gaya aur ant mein kitna lagega.",
+  concepts:["Planned, earned, actual","CPI aur SPI","Ant ka anumaan","Burn rate","Margin"],learn:["pmiEvm"],
+  points:[
+    ["Earned value","Poore hue kaam ki keemat, budget ke hisaab se. Budget x poora hua pratishat. 10 lakh x 40% = 4 lakh. Poora hua pratishat kaun tay karta hai, sab usi par tika hai. Saaf niyam rakhein: kaam ya to 0% ya 100%. Agile mein poore hue story points ka hissa le sakte hain."],
+    ["Estimate at completion","Ant mein kul kitna lagega. Budget / CPI: 10 / 0.8 = 12.5 lakh. Ye maan kar ki aage bhi aisa hi chalega. Agar purani galti dobara nahi hogi to: kharcha + bacha hua kaam = 5 + 6 = 11 lakh. Do anumaan dekar wajah batana, sirf formula bolne se behtar hai."],
+    ["Burn rate","Har hafte kitna kharch ho raha hai. Team ka kharcha 1 lakh prati hafta aur 5 lakh bacha, to 5 hafte ka samay (runway). Burn sirf raftaar hai. Team khaali baithi ho tab bhi burn chalta hai. Isliye ise poore hue kaam ke saath dikhayein."],
+    ["Margin","Client se mila paisa minus hamara kharcha, pratishat mein. Client 12 lakh deta hai, kharcha 9 lakh: 3 / 12 = 25%. Kharcha 10.5 hua to margin 12.5%, yani aadha. Isliye chhoti si overrun bhi munafe par badi lagti hai. Utilisation aur logon ka mix isse jude hain."]
+  ]});
+
+addQuestion({id:"iq-prioritise",cat:"Interview: Planning & Estimation",
+  question:"You have ten feature requests and room for two. How do you choose?",
+  roles:["PM","DM","PO","TPM"],
+  what:"Sab kuch urgent hai, log kam hain. Product Owner, PM aur TPM, teeno se ye aata hai.",
+  why:"Google mein \"How do you prioritize projects?\" jaise sawaal pooche jaate hain. Framework ka naam lena aasaan hai, usse \"na\" kehna mushkil.",
+  concepts:["Goal se shuru","Value, samay ka asar, mehnat","RICE ka hisaab","Kya nahi karenge","Chhota karna"],learn:["riceIntercom"],
+  points:[
+    ["RICE","Chaar number se kram: reach, impact, confidence, effort. Reach: tay samay mein kitne log. Impact: 3 bahut bada se 0.25 bahut chhota. Confidence pratishat mein. Effort person-months mein. Number andaaze hain, isliye 1,600 aur 1,500 ka fark matlab nahi rakhta. Confidence imaandari ka number hai: data nahi to 50%. Log apni pasand ke liye reach badha dete hain, isliye source maangein."],
+    ["MoSCoW","Must, Should, Could, Won't. Release ke scope ke liye. Must ke bina release bekaar hai. Sab Must ho jaye to matlab khatam. Ek jaanch: iske bina release rok denge? Aur Must ka kaam capacity ke lagbhag 60% tak rakhein, taaki baaki jagah bache."],
+    ["Cost of delay","Ek hafta rukne se kitna nuksaan. Festival wala feature: date ke baad value zero. Tax rule: date ke baad jurmana. Aam sudhaar: dheere dheere. Cost of delay ko kaam ki lambai se bhaag dein, to chhote aur zaroori kaam upar aate hain (WSJF, SAFe mein use hota hai)."],
+    ["Technical debt","Jaldi mein liya shortcut, jiska byaaj baad mein lagta hai. Har naya badlav dheema aur jokhim bhara ho jata hai. Ise \"refactor\" kah kar nahi, asar kah kar rakhein: \"har release mein 2 din zyada\". Kai team har sprint ka tay hissa iske liye rakhti hain."]
+  ]});
+
+addQuestion({id:"iq-go-live",cat:"Interview: Release & Technical",
+  question:"How do you run UAT and go-live?",
+  roles:["PM","DM","SM","TPM"],
+  what:"Release ka din. Isme UAT, go ya no-go, deployment, rollback aur uske baad ki nazar, sab aata hai. Yahan PM ka hissa saaf karte hain.",
+  why:"Delivery aur TPM interview mein poochha jata hai ki aap deployment mein sach mein kya karte hain. \"DevOps karta hai\" kaafi nahi.",
+  concepts:["Go ya no-go ki sharten","Rollback ka trigger","UAT sign-off","Deployment ka tareeka","Hypercare"],learn:["fowlerCanary","atlCicd"],
+  points:[
+    ["Rollback","Purane, chalte version par wapas. Code wapas laana aasaan hai. Tay trigger, tay insaan, pehle se ki hui practice. Mushkil database hai. Naye version ne data badal diya to purana code use nahi samajhta. Isliye pehle sirf naya column jodte hain, purana baad mein hatate hain. Kabhi aage badhkar theek karna (roll forward) hi sahi hota hai."],
+    ["Blue-green deployment","Do ek jaise environment. Naya taiyaar, phir traffic udhar. Blue chal raha hai, green par naya version jaanchte hain, phir switch. Dikkat ho to turant wapas. Thode samay ke liye double kharcha. Aur database aksar dono ka ek hi hota hai, isliye uska badlav dono version ke saath chalna chahiye."],
+    ["Feature flag","Code live hai, par feature ka switch band. Deploy aur release alag ho jaate hain. Pehle team, phir 5% users, phir sab. Purane flag saaf karne padte hain, warna code uljhta hai. Har flag ka owner aur hatane ki date rakhein."],
+    ["UAT","Client ya asli users ki jaanch: kya isse mera kaam hota hai? QA dekhta hai ki sahi bana. UAT dekhta hai ki sahi cheez bani. Sign-off mein likhein ki kin khule bug ke saath manzoor hai. UAT mein pehli baar badi galti mile to dikkat demo ki hai: client ne pehle dekha hi nahi."],
+    ["Smoke test","Deploy ke turant baad ki chhoti jaanch. Login, ek order, ek payment, ek email. 10 se 15 minute. Kuch hissa automatic hona chahiye. Production mein payment ki jaanch ke liye tay test account aur refund ka tareeka pehle se ho."]
+  ]});
+
+addQuestion({id:"iq-outage",cat:"Interview: Release & Technical",
+  question:"Production goes down during a release. What do you do?",
+  roles:["PM","DM","TPM"],
+  what:"Raat ko live system band ho gaya. Is sawaal mein aapka dimaag, sandesh aur baad ki seekh, teeno dekhe jaate hain.",
+  why:"TPM aur Delivery Manager ke liye ye lagbhag pakka sawaal hai, khaas kar SLA wale clients ke saath.",
+  concepts:["Pehle service wapas, wajah baad mein","Roles: lead, fix, sandesh","Severity","Tay samay par update","Blameless review"],learn:["srePostmortem","sreSlo"],
+  points:[
+    ["SLA, SLO, SLI","Vaada, andar ka lakshya, aur asli naap. SLI: asli number, jaise 99.95% requests sahi. SLO: hamara lakshya, 99.9%. SLA: client se vaada, jaise 99.5%, tootne par penalty. SLO ko SLA se sakht rakhte hain, taaki vaada tootne se pehle pata chale. 30 din mein 99.9% matlab lagbhag 43 minute band rehne ki gunjaish. 99.5% matlab lagbhag 3.6 ghante."],
+    ["Error budget","Kitni galti ki jagah bachi hai. 100% - SLO. 43 minute mein se 30 lag gaye to 13 bache. Budget khatam to naye feature kam, stability zyada. Isse \"speed ya stability\" ki bahas ek number par aa jaati hai."],
+    ["MTTR","Theek hone mein ausat samay. Shuru se wapas aane tak. 3 incident: 20, 40, 60 minute, to ausat 40. Log alag alag ghadi shuru karte hain: pata chalne se ya shuru hone se. Pehle paribhasha poochhein. Ausat ek bahut lambi outage ko chhupa sakta hai, isliye sabse lambi bhi dikhayein."],
+    ["Severity","Dikkat kitni badi hai, tay levels mein. Sev 1: sab band ya paisa aur data ka khatra. Sev 2: bada hissa. Sev 3: chhota, raasta hai. Level asar se tay ho, gusse se nahi. Har level ka jawab ka samay aur kisko jagana hai, pehle se likha ho. Shak ho to upar ka level, baad mein ghata dein."]
+  ]});
+
+addQuestion({id:"iq-website",cat:"Interview: Release & Technical",
+  question:"What happens when you type a website address and press Enter?",
+  roles:["TPM","PM","DM","PO"],
+  what:"TPM interviews ka sabse mashhoor technical sawaal. Ek guide ke anusaar \"internet kaise kaam karta hai\" jaise sawaal unke jama kiye sawaalon mein lagbhag 15% the.",
+  why:"Ek hi jawab se DNS, server, database, security aur speed, sab par aapki samajh dikh jaati hai. Aur aage ke har technical sawaal ki neev yahi hai.",
+  concepts:["DNS se pata milna","HTTPS se surakshit baat","Frontend, backend, database","Cache aur CDN","Kahan dheema ya band ho sakta hai"],learn:["mdnWeb","cfHttps","mdnHttp"],
+  points:[
+    ["DNS","Naam ko IP address mein badalna. Browser, computer, phir internet provider ka resolver. Usko na pata ho to root, .com aur phir domain ka apna name server. Har record ka TTL hota hai: kitni der tak yaad rakhna hai. Server badalna ho to kuch din pehle TTL kam karte hain, taaki naya pata jaldi phaile. Migration plan mein ye line sabko pasand aati hai."],
+    ["TLS and HTTPS","HTTP, par encryption aur pehchaan ke saath. Server certificate dikhata hai, browser jaanchta hai ki bharose wali sanstha ne diya, phir dono ek chaabi tay karte hain. Dheemi asymmetric encryption sirf shuru mein, phir tez symmetric key. Certificate khatam ho to site \"band\" lagti hai. Auto-renewal aur alert dono chahiye. Aur HTTPS ka matlab ye nahi ki site imaandar hai."],
+    ["TCP and UDP","Data bhejne ke do tareeke: pakka, ya tez. TCP kram aur pahunch ki jaanch karta hai: pages, payments. UDP bina jaanch ke bhejta hai: video call, games. HTTP/3, QUIC par chalta hai jo UDP ke upar hai, aur pakkepan ka kaam khud karta hai. Isliye \"website hamesha TCP\" ab poora sach nahi."],
+    ["Load balancer","Traffic ko kai server mein baantne wala. Ek server band ho to baaki par bhejta hai. Health check se pata rakhta hai. Login ki jaankari ek server ki memory mein ho to doosre server par user logout ho jata hai. Isliye use saanjhi jagah rakhte hain. Scaling ki baat mein yahi poochha jata hai."],
+    ["Cache and CDN","Taiyaar copy, paas mein rakhi hui. Browser, CDN, server aur database, har jagah cache ho sakta hai. CDN duniya bhar mein images aur files rakhta hai. Mushkil: purani copy kab hatayein. Price badli par user ko purani dikhi, ye cache ki dikkat hai. Har user ka alag data, jaise cart, CDN par galti se cache ho jaye to suraksha ka mamla hai."]
+  ]});
+
+addQuestion({id:"iq-many-teams",cat:"Interview: Planning & Estimation",
+  question:"How do you track dependencies between teams that have different priorities?",
+  roles:["DM","SM","TPM","PM"],
+  what:"Program level ka sawaal: kai teams, ek hi release. Yahan SAFe, dependencies aur bina authority ke tal-mel aata hai.",
+  why:"Badi companies mein kaam ek team ka nahi hota. MNC job descriptions mein SAFe aur \"cross-team dependencies\" aksar likha hota hai.",
+  concepts:["Ek saanjha goal","Dependency ka owner aur date","Jaldi integration","Chhoti governance","SAFe ke shabd"],learn:["safePi","scrumGuide"],
+  points:[
+    ["PI Planning","SAFe mein kai teamon ki saanjhi planning, 8 se 12 hafte ke liye. Aam taur par do din. Business goal, team ke plan, dependency board, risk, aur ant mein team ka bharosa vote. Nateeja: PI objectives aur ART planning board (pehle ise program board kehte the). Objectives business value ke saath hote hain, story ki list nahi. Kuch \"uncommitted\" rakhe jaate hain, jahan pakka nahi. Ise 12 hafte ka fixed waterfall bana dena aam galti hai."],
+    ["Agile Release Train","Teamon ka samooh jo ek hi product ya value par saath chalta hai. Aksar 50 se 125 log, ek hi rhythm par. RTE ise chalata hai, Product Management backlog dekhta hai. Har department ka train banana galat hai. Train value ke hisaab se banna chahiye, taaki zyada tar dependency usi ke andar rahe."],
+    ["API contract","Do teamon ke beech tay format, code se pehle. Kaun se fields, kaunsi galti par kya jawab, ek likhit file mein. App team nakli API (mock) se kaam shuru karti hai. Contract test har build par jaanchta hai ki kisi ne format nahi toda. Badalna ho to naya version, purana kuch samay saath chalta hai."],
+    ["Scrum of Scrums","Har team ka ek insaan, chhoti baithak, sirf beech ki baatein. Kya badla, kya dene wale hain, kahan atke. Status meeting ban jaye to log aana band karte hain. Status board par, baithak sirf faislon ke liye. LeSS aur Nexus jaise doosre tareeke bhi hain, halke dhaanche ke saath."]
+  ]});
+
+addQuestion({id:"iq-metrics",cat:"Interview: Planning & Estimation",
+  question:"Which metrics do you track, and why?",
+  roles:["PM","DM","SM","PO","TPM"],
+  what:"Number bolna aasaan hai, sahi number chunna mushkil. Yahan seekhte hain kaun sa number kis faisle ke liye hai.",
+  why:"Senior interview mein poochha jata hai ki project theek chal raha hai, ye aapko kaise pata. \"Team happy hai\" kaafi nahi.",
+  concepts:["Output aur outcome ka fark","Flow ke number","Quality ke number","Number ka galat istemal","Number se faisla"],learn:["doraGuide","atlMetrics"],
+  points:[
+    ["Velocity","Ek sprint mein poora hua kaam, story points mein. Pichhle 3 se 5 sprint ka ausat. 20, 26, 23 ka ausat 23. 115 point bache to lagbhag 5 sprint. Ek number ki jagah range dein: 20 par 6 sprint (5.75), 26 par 5 (4.4). AI tools se coding badli to purani velocity par bharosa kam karein aur kuch sprint naya data lein."],
+    ["Cycle time and lead time","Cycle: kaam shuru se khatam. Lead: maang se khatam. Maang 1 tareekh, shuru 11, khatam 15. Cycle 4 din, lead 14 din. Client lead time mehsoos karta hai. Ausat se zyada \"85% kaam itne din mein\" kaam ka hai, usi se vaada hota hai. Little's Law: chalu kaam / roz ka poora kaam = ausat cycle time. 20 / 2 = 10 din. Chalu kaam 10 karein to 5 din."],
+    ["Burndown and burnup","Bacha kaam, ya poora hua kaam, samay ke saath. Burndown ek line: bacha hua. Burnup do line: poora hua aur kul scope. Scope badhne par burndown mein lagta hai team dheemi hai. Burnup mein dono alag dikhte hain. Isliye client ke liye burnup behtar."],
+    ["DORA metrics","Software delivery ki sehat ke mashhoor number. Paanch number hain. Speed: kitni baar release, badlav se live tak ka samay, kharab release se ubharne ka samay. Stability: kitni release mein dikkat, aur dikkat theek karne ke liye kitni extra release. Pehle chaar the, isliye purani kitaabon mein \"four keys\" milega. DORA ki research kehti hai ki achhi teams dono mein achhi hoti hain, ek ke badle doosra nahi. Ise logon ki tulna ke liye nahi, apni team ke sudhaar ke liye rakhein."],
+    ["Goodhart's law","Number ko lakshya bana do to wo achha naap nahi rehta. Bug ki ginti par inaam do to log chhote bug likhenge. Bachne ka tareeka: do number saath, jaise speed aur production bugs. Aur team ko khud number chunne mein shaamil karna."]
+  ]});

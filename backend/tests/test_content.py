@@ -43,7 +43,7 @@ def test_resource_urls_are_https():
 
 def test_lesson_format():
     for tid, lesson in DATA["lessons"].items():
-        assert lesson["sections"] and lesson["quiz"], tid
+        assert lesson["sections"] and (lesson["quiz"] or lesson.get("prep")), tid
         for s in lesson["sections"]:
             assert s["h"] and not re.match(r"^\d+\.", s["h"]), f"{tid}: numbered heading {s['h']!r}"
         for q in lesson["quiz"]:
@@ -56,12 +56,7 @@ def test_interview_prep_format():
     assert set(preps) == {tid for tid in TOPICS if tid.startswith("iq-")}
     for tid, prep in preps.items():
         assert prep["question"] and prep["roles"], tid
-        for r in prep["related"]:
-            assert r in TOPICS, f"{tid} links to unknown topic {r}"
-
-
-def test_level_terms_have_all_three_depths():
-    for tid, lesson in DATA["lessons"].items():
-        for s in lesson["sections"]:
-            for row in s.get("levels", []):
-                assert len(row) == 4 and all(row), f"{tid}: {row[0]}"
+        # Interview lessons stay short: only the technical points. The full answer is private, so it is never here.
+        sections = DATA["lessons"][tid]["sections"]
+        assert [x["h"] for x in sections] == ["Technical points"], tid
+        assert sections[0]["gloss"], tid

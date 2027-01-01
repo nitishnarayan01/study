@@ -2,6 +2,7 @@ import type {
   AudioLang,
   Catalog,
   Lesson,
+  PrivateAnswer,
   Progress,
   Resource,
   Team,
@@ -112,6 +113,10 @@ export const api = {
   myProgress: () => request<Progress[]>("/api/progress/me"),
   saveProgress: (topicId: string, body: Partial<Omit<Progress, "topic_id">>) =>
     request<Progress>(`/api/progress/me/${encodeURIComponent(topicId)}`, { method: "PUT", body: json(body) }),
+
+  myAnswers: () => request<PrivateAnswer[]>("/api/answers/me"),
+  saveAnswers: (answers: PrivateAnswer[]) =>
+    request<PrivateAnswer[]>("/api/answers/me", { method: "PUT", body: json({ answers }) }),
 
   users: () => request<User[]>("/api/users"),
   createUser: (body: { email: string; name: string; role: string; team_id: number | null; temporary_password: string }) =>

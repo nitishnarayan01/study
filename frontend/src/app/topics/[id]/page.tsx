@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Curriculum from "@/components/Curriculum";
 import AudioPlayer from "@/components/AudioPlayer";
-import InterviewPractice from "@/components/InterviewPractice";
+import InterviewLesson from "@/components/InterviewLesson";
 import LessonView, { readingMinutes } from "@/components/LessonView";
 import TopBar from "@/components/TopBar";
 import { Meter } from "@/components/ui";
@@ -120,9 +120,6 @@ export default function TopicPage() {
   const status = p.status;
   const prompt = promptFor(topic.title, topic.concepts, topic.interview);
   const prep = topic.lesson?.prep;
-  const interviewCard = prep && (
-    <InterviewPractice topicId={id} prep={prep} catalog={catalog} canPractise={user.role === "admin"} />
-  );
   const kpDone = topic.concepts.filter((_, i) => p.key_points[i]).length;
 
   async function completeAndContinue() {
@@ -171,17 +168,27 @@ export default function TopicPage() {
           <header className="lesson-head">
             <p className="eyebrow">Topic {posInPhase} of {pTopics.length}</p>
             <h1>{topic.title}</h1>
-            <div className="lesson-meta">
-              {topic.lesson && <span>{readingMinutes(topic.lesson)} min read</span>}
-              <span>{hoursLabel(topic.hours)} incl. practice</span>
-              <span>{topic.depth}</span>
-              {topic.priority === "P0" && <span className="tag core">Core</span>}
-              {topic.kind === "Refresh" && <span className="tag">Refresher</span>}
-              <span className={`status-chip s${status}`}>{STATUS[status]}</span>
-            </div>
+            {prep ? (
+              <p className="muted small">Asked for: {prep.roles.join(", ")}</p>
+            ) : (
+              <div className="lesson-meta">
+                {topic.lesson && <span>{readingMinutes(topic.lesson)} min read</span>}
+                <span>{hoursLabel(topic.hours)} incl. practice</span>
+                <span>{topic.depth}</span>
+                {topic.priority === "P0" && <span className="tag core">Core</span>}
+                {topic.kind === "Refresh" && <span className="tag">Refresher</span>}
+                <span className={`status-chip s${status}`}>{STATUS[status]}</span>
+              </div>
+            )}
           </header>
 
-          <div className="tabs" role="tablist" aria-label="Topic sections">
+          {prep && topic.lesson && (
+            <article className="lesson-card">
+              <InterviewLesson topicId={id} lesson={topic.lesson} isAdmin={user.role === "admin"} />
+            </article>
+          )}
+
+          {!prep && <div className="tabs" role="tablist" aria-label="Topic sections">
             {topic.lesson && (
               <button role="tab" aria-selected={tab === "lesson"} onClick={() => goTab("lesson")}>Lesson</button>
             )}
@@ -189,14 +196,13 @@ export default function TopicPage() {
               Practice{topic.concepts.length > 0 && <span className="count num">{kpDone}/{topic.concepts.length}</span>}
             </button>
             <button role="tab" aria-selected={tab === "notes"} onClick={() => goTab("notes")}>Notes</button>
-          </div>
+          </div>}
 
-          {tab === "lesson" && topic.lesson && (
+          {!prep && tab === "lesson" && topic.lesson && (
             <article className="lesson-card">
               {topic.audio_langs.length > 0 && <AudioPlayer key={topic.id} topicId={topic.id} langs={topic.audio_langs} />}
               {topic.summary && <p className="lesson-intro">{topic.summary}</p>}
               <LessonView lesson={topic.lesson} resources={topic.resources} />
-              {interviewCard}
               <div className="next-step">
                 <div>
                   <b>Finished reading?</b>
@@ -207,7 +213,7 @@ export default function TopicPage() {
             </article>
           )}
 
-          {tab === "practice" && (
+          {!prep && tab === "practice" && (
             <div className="practice">
               {topic.status === "outline" && (
                 <div className="notice">The full lesson for this topic is still being written. You can already practise, track it and take notes.</div>
@@ -215,8 +221,7 @@ export default function TopicPage() {
               {!topic.lesson && topic.summary && (
                 <section className="pcard"><h2>What it is</h2><p>{topic.summary}</p></section>
               )}
-              {interviewCard}
-              {topic.why && <section className="pcard"><h2>{prep ? "Why interviewers ask this" : "Why it matters to you as a TPM"}</h2><p>{topic.why}</p></section>}
+              {topic.why && <section className="pcard"><h2>Why it matters to you as a TPM</h2><p>{topic.why}</p></section>}
               {topic.concepts.length > 0 && (
                 <section className="pcard">
                   <h2>Can you explain these? <span className="muted small">Tick each one you could explain to a colleague.</span></h2>
@@ -265,7 +270,7 @@ export default function TopicPage() {
             </div>
           )}
 
-          {tab === "notes" && (
+          {!prep && tab === "notes" && (
             <div className="practice">
               <section className="pcard">
                 <h2>How confident are you?</h2>

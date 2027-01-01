@@ -122,6 +122,17 @@ class Progress(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
 
 
+class PrivateAnswer(Base):
+    """One person's own interview answer for a topic. Private to that person, so never part of content.json."""
+
+    __tablename__ = "private_answers"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    topic_id: Mapped[str] = mapped_column(ForeignKey("topics.id", ondelete="CASCADE"), primary_key=True)
+    answer: Mapped[str] = mapped_column(Text)
+    points: Mapped[list] = mapped_column(JSON, default=list)  # technical points: [term, explanation]
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
 class AppMeta(Base):
     """Small key/value store for app housekeeping, e.g. the fingerprint of the last loaded content."""
 
