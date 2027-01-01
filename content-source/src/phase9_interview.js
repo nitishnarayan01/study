@@ -29,6 +29,19 @@ function addQuestion({id,cat,question,roles,what,why,concepts,learn,points}){
     {sections:[{h:"Technical points",gloss:points}],quiz:[],deeper:[],prep:{question,roles}});
 }
 
+addQuestion({id:"iq-main-project",cat:"Your Projects",
+  question:"Walk me through your most challenging project.",
+  roles:["PM","DM","SM","PO","TPM"],
+  what:"Aapke sabse mushkil project ki kahani: kya mushkil tha, kis kram mein kaam hua, kya badla.",
+  why:"Lagbhag har interview mein sabse lambi baat isi project par hoti hai.",
+  concepts:["Mushkil kya thi","Kaam ka kram","Aapka apna hissa","Nateeja"],learn:["amazonStar"],
+  points:[
+    ["Legacy system","Wo purana system jo aaj bhi business chala raha hai, par jise badalna mushkil hai. Banane wale log aksar ja chuke hote hain aur documents kam hote hain. Isliye pehla kadam use chalana aur likhna hai ki wo asal mein kya karta hai."],
+    ["Payment gateway","Wo service jo customer ke card ya bank se paisa leti hai aur phir hamare system ko batati hai. Dikkat tab hoti hai jab paisa kat jaye par hamare system mein darj na ho. Isliye dono taraf ke record milaye jaate hain."],
+    ["Backward compatibility","Naya backend purane app ke saath bhi chale. Mobile app users ke phone mein hota hai aur sab ek din update nahi karte. Isliye purana tareeka kuch samay saath chalta hai, phir hataya jata hai."],
+    ["Vertical slice","Feature ka chhota par poora hissa, screen se database tak. Jaise pehle poora sign-in, phir booking. Har hisse ke baad kuch chalne layak milta hai aur dikkat jaldi dikhti hai."]
+  ]});
+
 addQuestion({id:"iq-project",cat:"Your Projects",
   question:"Describe a project you ran from start to finish.",
   roles:["PM","DM","SM","PO","TPM"],
