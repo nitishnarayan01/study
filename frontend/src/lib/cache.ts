@@ -2,7 +2,7 @@
 
 import { api } from "./api";
 import type { ProgMap } from "./curriculum";
-import type { Catalog, TopicDetail } from "./types";
+import type { Catalog, PrivateAnswer, TopicDetail } from "./types";
 
 /**
  * In-memory cache for data that rarely changes while you study, so moving between pages
@@ -13,6 +13,7 @@ let owner: number | null = null;
 let catalog: Catalog | null = null;
 let catalogReq: Promise<Catalog> | null = null;
 let progress: ProgMap | null = null;
+let answers: PrivateAnswer[] | null = null;
 const topics = new Map<string, TopicDetail>();
 const topicReqs = new Map<string, Promise<TopicDetail>>();
 
@@ -28,6 +29,7 @@ export function clearCache() {
   catalog = null;
   catalogReq = null;
   progress = null;
+  answers = null;
   topics.clear();
   topicReqs.clear();
 }
@@ -72,4 +74,14 @@ export function loadTopic(id: string): Promise<TopicDetail> {
 /** Fetch a topic in the background so opening it next is instant. Errors are ignored. */
 export function prefetchTopic(id: string) {
   if (!topics.has(id)) loadTopic(id).catch(() => undefined);
+}
+
+export const peekAnswers = () => answers;
+
+export async function loadAnswers(): Promise<PrivateAnswer[]> {
+  return answers ?? (answers = await api.myAnswers());
+}
+
+export async function saveAnswers(list: PrivateAnswer[]): Promise<PrivateAnswer[]> {
+  return (answers = await api.saveAnswers(list));
 }

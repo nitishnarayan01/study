@@ -38,8 +38,8 @@ def test_catalog_has_all_content(client, learner_h):
     c = client.get("/api/catalog", headers=learner_h).json()
     assert len(c["phases"]) == 9
     assert len(c["categories"]) == 27
-    assert len(c["topics"]) == 276
-    assert sum(t["has_lesson"] for t in c["topics"]) == 276
+    assert len(c["topics"]) == 277
+    assert sum(t["has_lesson"] for t in c["topics"]) == 277
 
 
 def test_topic_detail_with_lesson_and_resources(client, learner_h):
@@ -86,6 +86,24 @@ def test_progress_upsert_is_partial_and_per_user(client, learner_h):
     assert client.get("/api/progress/me", headers=other).json() == []
 
 
+def test_private_answers_belong_to_one_person(client, learner_h, admin_h):
+    assert client.get("/api/answers/me").status_code == 401
+    body = {"answers": [{"topic_id": "iq-intro", "answer": "First", "points": [["DNS", "The phone book"]]}]}
+    assert client.put("/api/answers/me", json=body, headers=learner_h).status_code == 200
+    # Loading a file again replaces an answer and keeps the ones it does not mention.
+    client.put("/api/answers/me", json={"answers": [{"topic_id": "iq-risks", "answer": "Risks"}]}, headers=learner_h)
+    body["answers"][0]["answer"] = "Second"
+    rows = client.put("/api/answers/me", json=body, headers=learner_h).json()
+    assert {x["topic_id"]: x["answer"] for x in rows} == {"iq-intro": "Second", "iq-risks": "Risks"}
+    assert client.get("/api/answers/me", headers=admin_h).json() == []
+
+
+def test_private_answers_validation(client, learner_h):
+    bad = {"answers": [{"topic_id": "iq-nope", "answer": "x"}]}
+    assert client.put("/api/answers/me", json=bad, headers=learner_h).status_code == 422
+    assert client.put("/api/answers/me", json={"answers": []}, headers=learner_h).status_code == 422
+
+
 def test_progress_validation(client, learner_h):
     assert client.put("/api/progress/me/hsw01", json={"status": 9}, headers=learner_h).status_code == 422
 
@@ -127,7 +145,7 @@ def test_manager_sees_only_own_team(client, manager_h, learner_h):
     assert [t["name"] for t in teams] == ["Team A"]
     r = client.get(f"/api/teams/{teams[0]['id']}/progress", headers=manager_h).json()
     lee = next(m for m in r["members"] if m["email"] == "learner@acme.com")
-    assert lee["done"] == 1 and lee["total"] == 276 and lee["by_phase"]["1"]["done"] == 1
+    assert lee["done"] == 1 and lee["total"] == 277 and lee["by_phase"]["1"]["done"] == 1
 
 
 def test_manager_blocked_from_other_team(client, manager_h, admin_h):

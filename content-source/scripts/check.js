@@ -14,7 +14,7 @@ P2.filter(t => t.id.startsWith(pre)).forEach(t => {
     L.deeper.forEach(k => R[k] || bad.push(t.id + ": unknown resource " + k));
     L.sections.forEach(s => s.h || bad.push(t.id + ": section without heading"));
   }
-  if (!EXT[t.id]) bad.push(t.id + ": no practice/misconceptions");
+  if (!EXT[t.id] && !(L && L.prep)) bad.push(t.id + ": no practice/misconceptions");
 });
 const wc = o => typeof o === "string" ? o.split(/\s+/).filter(Boolean).length : Array.isArray(o) ? o.reduce((a,x) => a + wc(x), 0) : (o && typeof o === "object") ? Object.values(o).reduce((a,x) => a + wc(x), 0) : 0;
 const w = P2.filter(t => t.id.startsWith(pre)).map(t => wc(LESSONS[t.id]) + wc(EXT[t.id]));
