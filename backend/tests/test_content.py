@@ -48,3 +48,20 @@ def test_lesson_format():
             assert s["h"] and not re.match(r"^\d+\.", s["h"]), f"{tid}: numbered heading {s['h']!r}"
         for q in lesson["quiz"]:
             assert len(q) == 2 and all(q), tid
+
+
+def test_interview_prep_format():
+    preps = {tid: x["prep"] for tid, x in DATA["lessons"].items() if x.get("prep")}
+    # The interview panel finds a question by its topic id, so every one needs the iq- prefix.
+    assert set(preps) == {tid for tid in TOPICS if tid.startswith("iq-")}
+    for tid, prep in preps.items():
+        assert prep["question"] and prep["roles"], tid
+        for r in prep["related"]:
+            assert r in TOPICS, f"{tid} links to unknown topic {r}"
+
+
+def test_level_terms_have_all_three_depths():
+    for tid, lesson in DATA["lessons"].items():
+        for s in lesson["sections"]:
+            for row in s.get("levels", []):
+                assert len(row) == 4 and all(row), f"{tid}: {row[0]}"

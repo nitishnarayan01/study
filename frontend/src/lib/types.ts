@@ -64,14 +64,24 @@ export interface LessonSection {
   bullets?: string[];
   gloss?: [string, string][];
   mis?: [string, string][];
+  /** Technical terms at three depths: [term, one line, how it works, if they dig deeper]. */
+  levels?: [string, string, string, string][];
   flow?: [string, [string, string][]][];
   flowLabel?: string;
+}
+
+/** Set only on interview questions. The topic id is also the question's id in the interview panel. */
+export interface InterviewPrep {
+  question: string;
+  roles: string[];
+  related: string[];
 }
 
 export interface Lesson {
   sections: LessonSection[];
   quiz: [string, string][];
   deeper: string[];
+  prep?: InterviewPrep | null;
 }
 
 /** hi = Hinglish, en = Indian English */

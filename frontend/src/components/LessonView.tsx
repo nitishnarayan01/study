@@ -53,6 +53,19 @@ export default function LessonView({ lesson, resources }: { lesson: Lesson; reso
               ))}
             </ul>
           )}
+          {s.levels && (
+            <div className="levels">
+              {s.levels.map(([term, one, how, deep], j) => (
+                <details className="level" key={j}>
+                  <summary><b>{term}</b><span>{one}</span></summary>
+                  <dl>
+                    <dt>How it works</dt><dd>{how}</dd>
+                    <dt>If they dig deeper</dt><dd>{deep}</dd>
+                  </dl>
+                </details>
+              ))}
+            </div>
+          )}
           {s.gloss && (
             <dl className="gl">
               {s.gloss.map(([term, def], j) => (

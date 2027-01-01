@@ -29,6 +29,8 @@ All course content is written here, then exported to `backend/app/seed/content.j
 | 5 PM practice | `phase5.js`, `deep_pmc_*.js`, `deep_com.js` |
 | 6 Prove it | `phase6.js`, `deep_cap_car.js` |
 | 7 Code to Live | `phase7_*.js` |
+| 8 Web Ecosystem | `phase8_*.js` |
+| 9 Interview Prep | `phase9_interview.js`, AI topics in `phase9_ai.js`, most asked PM questions in `phase9_core.js` (one `addQuestion` call per question; no personal content, this repo is public) |
 | Links (resources) | the `R` table in `data_p1.js`, plus `Object.assign(R, …)` blocks in later files |
 | Helpers and the original outline | `lessons.js`, `deepen_core.js` (shared functions), `data_rest.js` (original topic list) |
 

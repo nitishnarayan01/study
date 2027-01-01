@@ -161,6 +161,7 @@ class LessonIn(BaseModel):
     sections: list[dict]
     quiz: list[list[str]] = []
     deeper: list[str] = []
+    prep: dict | None = None  # interview questions only: question, roles and related topic ids
 
 
 # ---------- progress ----------

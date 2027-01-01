@@ -278,6 +278,11 @@ ul.mini a:hover { text-decoration: underline; }
 .lesson-intro { margin: 0; font-size: 17px; line-height: 1.6; padding: 14px 18px; background: var(--accent-soft); border-radius: 10px; border-left: 4px solid var(--accent); }
 .next-step { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 10px; background: var(--bg); border: 1px dashed var(--line-strong); flex-wrap: wrap; }
 .next-step p { margin: 2px 0 0; }
+.prep-card { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--accent-soft); }
+.prep-card p { margin: 0; }
+.prep-go { display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
+.prep-go > div { flex: 1 1 260px; }
+.prep-go > .prep-btns { flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: 8px; }
 .practice { display: flex; flex-direction: column; gap: 14px; }
 .pcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
 .pcard h2 { font-size: 16px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
@@ -320,6 +325,14 @@ table.lt tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--bg) 
 dl.gl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0; padding: 14px 16px; background: var(--bg); border-radius: 10px; }
 dl.gl dt { font-weight: 700; }
 dl.gl dd { margin: 0; }
+.levels { display: flex; flex-direction: column; gap: 8px; }
+.level { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface); }
+.level[open] { border-color: var(--accent); }
+.level summary { cursor: pointer; }
+.level summary span { display: block; margin-top: 2px; color: var(--muted); }
+.level dl { margin: 10px 0 0; }
+.level dt { font-size: 13px; font-weight: 700; color: var(--accent); margin-top: 8px; }
+.level dd { margin: 2px 0 0; max-width: 70ch; line-height: 1.6; }
 details.q { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface); }
 details.q[open] { border-color: var(--s3); background: color-mix(in srgb, var(--s3) 6%, var(--surface)); }
 details.q summary { cursor: pointer; font-weight: 600; }
