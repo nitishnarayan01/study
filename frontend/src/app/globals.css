@@ -278,6 +278,10 @@ ul.mini a:hover { text-decoration: underline; }
 .lesson-intro { margin: 0; font-size: 17px; line-height: 1.6; padding: 14px 18px; background: var(--accent-soft); border-radius: 10px; border-left: 4px solid var(--accent); }
 .next-step { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 10px; background: var(--bg); border: 1px dashed var(--line-strong); flex-wrap: wrap; }
 .next-step p { margin: 2px 0 0; }
+.prep-card { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--accent-soft); }
+.prep-card p { margin: 0; }
+.prep-go { display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
+.prep-go > div { flex: 1 1 260px; }
 .practice { display: flex; flex-direction: column; gap: 14px; }
 .pcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
 .pcard h2 { font-size: 16px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }

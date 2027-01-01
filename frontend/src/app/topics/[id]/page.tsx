@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Curriculum from "@/components/Curriculum";
 import AudioPlayer from "@/components/AudioPlayer";
+import InterviewPractice from "@/components/InterviewPractice";
 import LessonView, { readingMinutes } from "@/components/LessonView";
 import TopBar from "@/components/TopBar";
 import { Meter } from "@/components/ui";
@@ -118,6 +119,10 @@ export default function TopicPage() {
   const posInPhase = pTopics.findIndex((t) => t.id === id) + 1;
   const status = p.status;
   const prompt = promptFor(topic.title, topic.concepts, topic.interview);
+  const prep = topic.lesson?.prep;
+  const interviewCard = prep && (
+    <InterviewPractice topicId={id} prep={prep} catalog={catalog} canPractise={user.role === "admin"} />
+  );
   const kpDone = topic.concepts.filter((_, i) => p.key_points[i]).length;
 
   async function completeAndContinue() {
@@ -191,6 +196,7 @@ export default function TopicPage() {
               {topic.audio_langs.length > 0 && <AudioPlayer key={topic.id} topicId={topic.id} langs={topic.audio_langs} />}
               {topic.summary && <p className="lesson-intro">{topic.summary}</p>}
               <LessonView lesson={topic.lesson} resources={topic.resources} />
+              {interviewCard}
               <div className="next-step">
                 <div>
                   <b>Finished reading?</b>
@@ -209,7 +215,8 @@ export default function TopicPage() {
               {!topic.lesson && topic.summary && (
                 <section className="pcard"><h2>What it is</h2><p>{topic.summary}</p></section>
               )}
-              {topic.why && <section className="pcard"><h2>Why it matters to you as a TPM</h2><p>{topic.why}</p></section>}
+              {interviewCard}
+              {topic.why && <section className="pcard"><h2>{prep ? "Why interviewers ask this" : "Why it matters to you as a TPM"}</h2><p>{topic.why}</p></section>}
               {topic.concepts.length > 0 && (
                 <section className="pcard">
                   <h2>Can you explain these? <span className="muted small">Tick each one you could explain to a colleague.</span></h2>

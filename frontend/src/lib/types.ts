@@ -68,10 +68,18 @@ export interface LessonSection {
   flowLabel?: string;
 }
 
+/** Set only on interview questions. The topic id is also the question's id in the interview panel. */
+export interface InterviewPrep {
+  question: string;
+  roles: string[];
+  related: string[];
+}
+
 export interface Lesson {
   sections: LessonSection[];
   quiz: [string, string][];
   deeper: string[];
+  prep?: InterviewPrep | null;
 }
 
 /** hi = Hinglish, en = Indian English */

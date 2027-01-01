@@ -8,7 +8,7 @@ const SRC = path.join(ROOT, "src");
 const DIST = path.join(ROOT, "dist");
 
 // Order matters: later files build on earlier ones.
-const FILES = ['data_p1.js','data_p2.js','data_p2b.js','data_rest.js','lessons.js','lessons_hsw_a.js','lessons_hsw_b.js','lessons_aif.js','lessons_abt_a.js','lessons_abt_b.js','lessons_mam_a.js','lessons_mam_b.js','ext_hsw.js','ext_aif.js','ext_abt.js','ext_mam.js','phase3a.js','phase3b.js','phase4_evl.js','phase4_ops.js','phase4_dev.js','phase4_sys_mob.js','phase5.js','phase6.js','deepen_core.js','deep_pmc_a.js','deep_pmc_b.js','deep_com.js','deep_cap_car.js','phase7_web_a.js','phase7_web_b.js','phase7_mob.js','phase7_test.js','phase8_web.js','phase8_dns_api.js','phase8_cloud.js'];
+const FILES = ['data_p1.js','data_p2.js','data_p2b.js','data_rest.js','lessons.js','lessons_hsw_a.js','lessons_hsw_b.js','lessons_aif.js','lessons_abt_a.js','lessons_abt_b.js','lessons_mam_a.js','lessons_mam_b.js','ext_hsw.js','ext_aif.js','ext_abt.js','ext_mam.js','phase3a.js','phase3b.js','phase4_evl.js','phase4_ops.js','phase4_dev.js','phase4_sys_mob.js','phase5.js','phase6.js','deepen_core.js','deep_pmc_a.js','deep_pmc_b.js','deep_com.js','deep_cap_car.js','phase7_web_a.js','phase7_web_b.js','phase7_mob.js','phase7_test.js','phase8_web.js','phase8_dns_api.js','phase8_cloud.js','phase9_interview.js'];
 
 function build() {
   const data = FILES.map((f) => fs.readFileSync(path.join(SRC, f), "utf8")).join("\n");
