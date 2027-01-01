@@ -58,3 +58,10 @@ def test_interview_prep_format():
         assert prep["question"] and prep["roles"], tid
         for r in prep["related"]:
             assert r in TOPICS, f"{tid} links to unknown topic {r}"
+
+
+def test_level_terms_have_all_three_depths():
+    for tid, lesson in DATA["lessons"].items():
+        for s in lesson["sections"]:
+            for row in s.get("levels", []):
+                assert len(row) == 4 and all(row), f"{tid}: {row[0]}"

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { interviewUrlFor } from "@/lib/interview";
+import { interviewUrlFor, topicTestUrlFor } from "@/lib/interview";
 import type { Catalog, InterviewPrep } from "@/lib/types";
 
 /** Links an interview lesson to the same question in the interview panel, and to the lessons it builds on.
@@ -19,11 +19,16 @@ export default function InterviewPractice({
         <div className="prep-go">
           <div>
             <b>Ready to say it out loud?</b>
-            <p className="muted small">The interview panel opens on this question in a new tab. Speak your answer there and get a score.</p>
+            <p className="muted small">Practise the main question first. Then take the topic test: this question and its follow-ups, with a score and what to study again. Both open in the interview panel.</p>
           </div>
-          <a className="btn primary" href={interviewUrlFor(topicId)} target="_blank" rel="noopener noreferrer">
-            Practise in interview panel<span aria-hidden="true">&nbsp;↗</span>
-          </a>
+          <div className="prep-btns">
+            <a className="btn primary" href={interviewUrlFor(topicId)} target="_blank" rel="noopener noreferrer">
+              Practise this question<span aria-hidden="true">&nbsp;↗</span>
+            </a>
+            <a className="btn" href={topicTestUrlFor(topicId)} target="_blank" rel="noopener noreferrer">
+              Take topic test<span aria-hidden="true">&nbsp;↗</span>
+            </a>
+          </div>
         </div>
       )}
       <p className="small"><b>Asked for:</b> {prep.roles.join(", ")}</p>

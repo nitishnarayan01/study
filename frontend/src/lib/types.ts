@@ -64,6 +64,8 @@ export interface LessonSection {
   bullets?: string[];
   gloss?: [string, string][];
   mis?: [string, string][];
+  /** Technical terms at three depths: [term, one line, how it works, if they dig deeper]. */
+  levels?: [string, string, string, string][];
   flow?: [string, [string, string][]][];
   flowLabel?: string;
 }
