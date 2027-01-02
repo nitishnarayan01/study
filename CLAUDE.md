@@ -16,6 +16,8 @@ This repo is the TPM Learning Hub. The owner is a project manager who builds wit
 - Interview questions (Phase 9, ids start with `iq-`) set `prep` and show only four things: question, full answer, technical points, practice and test buttons. Keep them that short. The repo is public: never put real projects, client names or personal answers in it. Each person loads their own answers in the app; they are stored in `private_answers` and only that person can read them (`/api/answers/me`). The private interview panel opens a question by its topic id, so never rename an `iq-` id.
 - Resource URLs must be real and checked; never invent links.
 - Frontend calls go through `src/lib/api.ts`; types live in `src/lib/types.ts`.
+- GET handlers use a read-only session without a transaction (`app/db.py`), so never write to the database in one. The database is far from the server: keep the number of queries per request low.
+- The course list and topic statuses are saved in the browser (`src/lib/cache.ts`). Never save notes or private answers there, and wait for `fresh` from `useLearning` before changing progress automatically.
 - Keep UI text plain and specific. Use the existing CSS tokens for colours.
 - Never commit `.env` or secrets.
 

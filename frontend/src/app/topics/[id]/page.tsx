@@ -25,7 +25,7 @@ export default function TopicPage() {
   const { user } = useRequireAuth();
   const router = useRouter();
   const { id } = useParams<{ id: string }>();
-  const { catalog, prog, setProg, error: loadError } = useLearning(user);
+  const { catalog, prog, fresh, setProg, error: loadError } = useLearning(user);
   const [topic, setTopic] = useState<TopicDetail | null>(() => peekTopic(id));
   const [tab, setTab] = useState<Tab>(() => (peekTopic(id)?.lesson === null ? "practice" : "lesson"));
   const [error, setError] = useState("");
@@ -77,11 +77,11 @@ export default function TopicPage() {
 
   // Opening a topic marks it as "Learning" so it shows up under Continue.
   useEffect(() => {
-    if (!catalog || !topic || autoStarted.current === id) return;
+    if (!catalog || !topic || !fresh || autoStarted.current === id) return;
     autoStarted.current = id;
     if (statusOf(prog, id) === 0) save({ status: 1 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [catalog, topic, id]);
+  }, [catalog, topic, fresh, id]);
 
   // Fetch the next and previous topics in the background so clicking them is instant.
   useEffect(() => {
@@ -104,7 +104,7 @@ export default function TopicPage() {
   if (!user) return null;
   const err = error || loadError;
   if (err) return (<><TopBar /><div className="wrap narrow"><p className="error">{err}</p><Link href="/dashboard">Back to my learning</Link></div></>);
-  if (!topic || !catalog) return (<><TopBar /><div className="wrap narrow"><div className="skeleton hero-sk" /><div className="skeleton" /></div></>);
+  if (!topic || !catalog || !fresh) return (<><TopBar /><div className="wrap narrow"><div className="skeleton hero-sk" /><div className="skeleton" /></div></>);
 
   const all = orderedTopics(catalog);
   const idx = all.findIndex((t) => t.id === id);

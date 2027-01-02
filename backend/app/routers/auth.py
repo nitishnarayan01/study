@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import func, select
 
-from app.deps import DB, CurrentUser
+from app.deps import DB, CurrentUser, ReadDB
 from app.models import User
 from app.schemas import ChangePasswordIn, LoginIn, MeUpdate, TokenOut, UserOut
 from app.security import create_access_token, hash_password, verify_password
@@ -22,14 +22,14 @@ def _authenticate(db, email: str, password: str) -> User:
 
 
 @router.post("/login", response_model=TokenOut)
-def login(body: LoginIn, db: DB):
+def login(body: LoginIn, db: ReadDB):
     """Log in with email and password (JSON). Returns a bearer token."""
     user = _authenticate(db, body.email, body.password)
     return TokenOut(access_token=create_access_token(user.id, user.role))
 
 
 @router.post("/token", response_model=TokenOut, include_in_schema=False)
-def token(form: Annotated[OAuth2PasswordRequestForm, Depends()], db: DB):
+def token(form: Annotated[OAuth2PasswordRequestForm, Depends()], db: ReadDB):
     """Form-based login used by the 'Authorize' button in the /docs page."""
     user = _authenticate(db, form.username, form.password)
     return TokenOut(access_token=create_access_token(user.id, user.role))

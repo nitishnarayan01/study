@@ -2,9 +2,30 @@
 
 import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { api, getToken, setToken } from "./api";
+import { api, ApiError, getToken, setToken } from "./api";
 import type { Role, User } from "./types";
 import { clearCache } from "./cache";
+
+// The signed-in person's basic details, kept in this browser so pages can draw before the server answers.
+// The server still checks the login on every request.
+const USER_KEY = "lh_user";
+
+function storedUser(): User | null {
+  try {
+    return JSON.parse(localStorage.getItem(USER_KEY) ?? "null");
+  } catch {
+    return null;
+  }
+}
+
+function storeUser(user: User | null) {
+  try {
+    if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
+    else localStorage.removeItem(USER_KEY);
+  } catch {
+    /* storage unavailable */
+  }
+}
 
 interface AuthState {
   user: User | null;
@@ -22,14 +43,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(async () => {
     if (!getToken()) {
+      storeUser(null);
       setUser(null);
       setLoading(false);
       return;
     }
+    const saved = storedUser();
+    if (saved) {
+      setUser((now) => now ?? saved);
+      setLoading(false);
+    }
     try {
-      setUser(await api.me());
-    } catch {
-      setUser(null);
+      const me = await api.me();
+      storeUser(me);
+      // Keep the same object when nothing changed, so pages don't load their data twice.
+      setUser((now) => (JSON.stringify(now) === JSON.stringify(me) ? now : me));
+    } catch (e) {
+      // A brief connection problem shouldn't sign out someone we already know.
+      if (!saved || (e instanceof ApiError && e.status === 401)) {
+        storeUser(null);
+        setUser(null);
+      }
     } finally {
       setLoading(false);
     }
@@ -43,12 +77,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { access_token } = await api.login(email, password);
     setToken(access_token);
     const me = await api.me();
+    storeUser(me);
     setUser(me);
     return me;
   };
 
   const logout = () => {
     clearCache();
+    storeUser(null);
     setToken(null);
     setUser(null);
     window.location.href = "/login";
