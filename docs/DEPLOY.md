@@ -76,6 +76,8 @@ Open your Vercel address and sign in with the `ADMIN_EMAIL` and `ADMIN_PASSWORD`
 
 If the page sits loading for up to a minute, that's the free backend waking up. Refresh once it's awake.
 
+To make this rare, `.github/workflows/keep-awake.yml` calls the backend every few minutes from about 5:30 AM to 1:30 AM India time. It can still be asleep at night, or if GitHub runs the schedule late. GitHub turns the schedule off after 60 days with no activity in the repo; turn it back on under **Actions → Keep the server awake**.
+
 ---
 
 ## Updating later
