@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import CourseCard from "@/components/CourseCard";
 import TopBar from "@/components/TopBar";
 import { Meter, Ring, StatusIcon } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useAuth, useRequireAuth } from "@/lib/auth";
+import { prefetchTopic } from "@/lib/cache";
 import {
   categoryOf, hoursLabel, nextUp, orderedTopics, percentDone, phaseCategories, phaseTopics, statusOf,
 } from "@/lib/curriculum";
@@ -17,7 +19,13 @@ import { useLearning } from "@/lib/useLearning";
 export default function Home() {
   const { user } = useRequireAuth();
   const { refresh } = useAuth();
-  const { catalog, prog, error } = useLearning(user);
+  const { catalog, prog, fresh, error } = useLearning(user);
+
+  // Fetch the lesson behind the Resume button in the background so opening it is instant.
+  const resumeId = catalog && fresh ? nextUp(orderedTopics(catalog), prog)?.id : undefined;
+  useEffect(() => {
+    if (resumeId) prefetchTopic(resumeId);
+  }, [resumeId]);
 
   if (!user) return null;
   if (error) return (<><TopBar /><div className="wrap"><p className="error">{error}</p></div></>);

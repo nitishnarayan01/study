@@ -20,6 +20,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    max_age=7200,  # browsers remember the permission check for 2 hours instead of asking again
 )
 
 app.include_router(auth.router)

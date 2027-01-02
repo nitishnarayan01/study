@@ -197,3 +197,40 @@ def test_audio_missing_unknown_topic_or_language_404(client, learner_h, tmp_path
     assert client.get("/api/topics/hsw01/audio/hi", headers=learner_h).status_code == 404
     assert client.get("/api/topics/nope/audio/hi", headers=learner_h).status_code == 404
     assert client.get("/api/topics/hsw01/audio/fr", headers=learner_h).status_code == 404
+
+
+# ---------- speed: catalog cache and read sessions ----------
+def test_catalog_shows_edits_straight_away(client):
+    h = auth(client, "admin@acme.com", "AdminPass123")
+    before = client.get("/api/catalog", headers=h).json()
+    t = before["topics"][0]
+    full = client.get(f"/api/topics/{t['id']}", headers=h).json()
+    body = {k: full[k] for k in ("category", "depth", "priority", "kind", "hours", "order", "status", "summary", "why",
+                                 "concepts", "do_it", "prove", "interview", "covers")}
+    body |= {"title": "Renamed topic", "resources": [r["key"] for r in full["resources"]]}
+    assert client.put(f"/api/topics/{t['id']}", json=body, headers=h).status_code == 200
+    after = client.get("/api/catalog", headers=h).json()
+    assert next(x for x in after["topics"] if x["id"] == t["id"])["title"] == "Renamed topic"
+    assert client.delete(f"/api/topics/{t['id']}", headers=h).status_code == 204
+    assert t["id"] not in {x["id"] for x in client.get("/api/catalog", headers=h).json()["topics"]}
+
+
+def test_repeat_catalog_needs_only_two_queries(client):
+    from sqlalchemy import event
+
+    from app.db import engine
+    h = auth(client, "learner@acme.com", "LearnerPass1")
+    first = client.get("/api/catalog", headers=h).json()
+    seen = []
+    listener = lambda conn, cur, stmt, *a: seen.append(stmt)  # noqa: E731
+    event.listen(engine, "before_cursor_execute", listener)
+    try:
+        assert client.get("/api/catalog", headers=h).json() == first
+    finally:
+        event.remove(engine, "before_cursor_execute", listener)
+    assert len(seen) == 2  # who is asking, and has anything changed
+
+
+def test_catalog_still_needs_login(client):
+    client.get("/api/catalog", headers=auth(client, "learner@acme.com", "LearnerPass1"))
+    assert client.get("/api/catalog").status_code == 401

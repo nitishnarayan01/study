@@ -1,12 +1,13 @@
 from pathlib import Path
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, Response, status
 from fastapi.responses import FileResponse
-from sqlalchemy import select
+from sqlalchemy import func, select
+from sqlalchemy.orm import joinedload, load_only
 
 from app.config import get_settings
 from app.deps import DB, AdminUser, CurrentUser
-from app.models import Category, Lesson, Phase, Resource, Topic
+from app.models import AppMeta, Category, Lesson, Phase, Resource, Topic
 from app.schemas import (
     CatalogOut,
     LessonIn,
@@ -16,6 +17,7 @@ from app.schemas import (
     TopicSummary,
     TopicWrite,
 )
+from app.seed.seed import CONTENT_HASH_KEY
 
 router = APIRouter(prefix="/api", tags=["catalog"])
 
@@ -49,14 +51,45 @@ def _detail(db, t: Topic) -> TopicDetail:
     )
 
 
+# The last catalog sent, as (version, ready-to-send JSON). It is the same for everyone.
+_catalog_cache: tuple[tuple, bytes] | None = None
+
+# The only topic columns the catalog needs; the long texts are several times bigger.
+_SUMMARY_COLUMNS = load_only(
+    Topic.id, Topic.category, Topic.title, Topic.depth, Topic.priority, Topic.kind,
+    Topic.hours, Topic.order, Topic.status, Topic.concepts,
+)
+
+
+def _catalog_version(db) -> tuple:
+    """Changes whenever content is reloaded, or a topic or lesson is added, edited or removed. One small query."""
+    return tuple(db.execute(select(
+        select(AppMeta.value).where(AppMeta.key == CONTENT_HASH_KEY).scalar_subquery(),
+        select(AppMeta.updated_at).where(AppMeta.key == CONTENT_HASH_KEY).scalar_subquery(),
+        select(func.count(Topic.id)).scalar_subquery(),
+        select(func.max(Topic.updated_at)).scalar_subquery(),
+        select(func.count(Lesson.topic_id)).scalar_subquery(),
+    )).one())
+
+
 @router.get("/catalog", response_model=CatalogOut)
 def catalog(db: DB, user: CurrentUser):
     """Everything needed to draw the learning path: phases, categories and topic summaries."""
+    global _catalog_cache
+    version = _catalog_version(db)
+    cached = _catalog_cache
+    if cached is None or cached[0] != version:
+        cached = (version, _build_catalog(db).model_dump_json().encode())
+        _catalog_cache = cached
+    return Response(cached[1], media_type="application/json")
+
+
+def _build_catalog(db) -> CatalogOut:
     lesson_ids = set(db.scalars(select(Lesson.topic_id)))
     return CatalogOut(
         phases=list(db.scalars(select(Phase).order_by(Phase.number))),
         categories=list(db.scalars(select(Category).order_by(Category.order))),
-        topics=[_summary(t, lesson_ids) for t in db.scalars(select(Topic).order_by(Topic.order))],
+        topics=[_summary(t, lesson_ids) for t in db.scalars(select(Topic).options(_SUMMARY_COLUMNS).order_by(Topic.order))],
     )
 
 
@@ -67,7 +100,7 @@ def resources(db: DB, user: CurrentUser):
 
 @router.get("/topics/{topic_id}", response_model=TopicDetail)
 def get_topic(topic_id: str, db: DB, user: CurrentUser):
-    t = db.get(Topic, topic_id)
+    t = db.get(Topic, topic_id, options=[joinedload(Topic.lesson)])
     if not t:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Topic not found.")
     return _detail(db, t)
